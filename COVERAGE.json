@@ -1,0 +1,50 @@
+{
+  "coordinate": "FD file offsets; half-open; not SPI addresses",
+  "total": 35611176,
+  "recognized_container_bytes": 14893056,
+  "unclassified_bytes": 20718120,
+  "semantic_coverage": "unknown",
+  "ranges": [
+    [
+      0,
+      20480880,
+      "UNKNOWN"
+    ],
+    [
+      20480880,
+      32441200,
+      "FV_CONTAINER_ONLY"
+    ],
+    [
+      32441200,
+      32453488,
+      "UNKNOWN"
+    ],
+    [
+      32453488,
+      32895856,
+      "FV_CONTAINER_ONLY"
+    ],
+    [
+      32895856,
+      33059696,
+      "UNKNOWN"
+    ],
+    [
+      33059696,
+      34304880,
+      "FV_CONTAINER_ONLY"
+    ],
+    [
+      34304880,
+      35550064,
+      "FV_CONTAINER_ONLY"
+    ],
+    [
+      35550064,
+      35611176,
+      "UNKNOWN"
+    ]
+  ],
+  "note": "Conservative nonoverlapping REA volume intervals; not per-byte semantics. Independent scan found overlapping candidate at 32764792 not admitted to map."
+}
