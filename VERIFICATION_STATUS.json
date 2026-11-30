@@ -2,17 +2,25 @@
   "status": "PARTIALLY_RECOVERED",
   "functions": {
     "PROVEN_EQUIVALENT": 0,
-    "TESTED_EQUIVALENT": 0,
+    "TESTED_EQUIVALENT": 3,
     "total": "UNKNOWN",
-    "RECONSTRUCTED_UNVERIFIED": 1,
+    "RECONSTRUCTED_UNVERIFIED": 0,
     "model_comparisons_per_build": 4112,
     "builds_passed": 2,
-    "scope": "ordinary RAM postcondition only"
+    "scope": "TESTED_EQUIVALENT only for ordinary RAM postconditions and return values in enumerated inputs; no formal proof, exact access order, timing, or MMIO",
+    "direct_binary_comparisons_per_build": {
+      "zero_buffer": 4112,
+      "move_buffer": 263168,
+      "compare_buffer": 132612
+    },
+    "direct_binary_comparisons_total": 799784
   },
   "structural": {
     "ffs_header_checks_passed": 503,
     "pe_machine_x64": 378,
-    "main_lzma_complete": true
+    "main_lzma_complete": true,
+    "independent_top_level_section_matches": 1698,
+    "acpi_eram_named_fields": 212
   },
   "not_verified": [
     "signature trust",
