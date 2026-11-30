@@ -82,5 +82,36 @@
       ]
     },
     "unresolved": "extraction/stage2-structural.md"
+  },
+  "stage3": {
+    "amd_zlib": {
+      "fd_offsets": [
+        33059928,
+        34305112
+      ],
+      "compressed_bytes_each": 642620,
+      "decoded_bytes": 3145728,
+      "sha256": "24ad83fe94b86283b917349434117a39951413c7952398fad7666116cdc4d302"
+    },
+    "nested_fv": {
+      "parent": "amd-pei",
+      "guided_offset": 195896,
+      "decoded_offset": 128,
+      "length": 196608
+    },
+    "pei_inventory": {
+      "records": 215,
+      "direct_sections": 499,
+      "loose_sections": 35,
+      "PE_IA32": 111,
+      "report_sha256": "5e4046905ed6cca659ded67f780b072a5e2ba426c3f0af39a53f6c5938c29c0f",
+      "generator": "scripts/extract_amd_pei.py"
+    },
+    "acpi": {
+      "candidate_count": 84,
+      "report_sha256": "1bcf5bd78685de37ef92b1c53875799eed3594e17941f5ef1d8ca2c5eb3b58f6",
+      "generator": "scripts/acpi_index.py",
+      "details": "acpi/stage3-pmf.md"
+    }
   }
 }
