@@ -113,5 +113,37 @@
       "generator": "scripts/acpi_index.py",
       "details": "acpi/stage3-pmf.md"
     }
+  },
+  "stage4": {
+    "wrapper": {
+      "report": "hardware/fd-wrapper.json",
+      "report_sha256": "b447d9f2549a5355a911fe1ef0c9efcd36018103901e11c4ddc2a2d75f6862a6",
+      "added_classified_bytes": 24140
+    },
+    "pei": {
+      "module": "PlatformSpdReadPei",
+      "decoded_stream": "amd-pei",
+      "offset": 566848,
+      "length": 2080,
+      "sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+      "ranges": [
+        [
+          798,
+          837
+        ],
+        [
+          1491,
+          1537
+        ]
+      ],
+      "evidence": "verification/stage4-pei.md"
+    },
+    "pmf": {
+      "module": "AmdCpmPmfBoardPeim",
+      "offset": 353344,
+      "length": 1440,
+      "sha256": "64341e37a999966bdb8fe00f0d69cfc705980381fb20d3f4e2e4d0b437370b3f",
+      "evidence": "hardware/stage4-board.md"
+    }
   }
 }
