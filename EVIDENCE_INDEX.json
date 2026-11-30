@@ -177,5 +177,20 @@
       "report": "extraction/pattern-inventory.json",
       "report_sha256": "1b1ba8f7d023f970331116ea895a777d7220a44c1b5391586162c3118f41f262"
     }
+  },
+  "stage6": {
+    "module": "SpdDataReadPei",
+    "stream": "amd-pei",
+    "offset": 667328,
+    "length": 2144,
+    "sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+    "method_range": [
+      1225,
+      1394
+    ],
+    "method_sha256": "cb9756d0cd45e99f186d49a01b44cfac473819970f69a696986f86d6d6113825",
+    "report": "verification/spd-read-result.json",
+    "report_sha256": "1d616afe30842535e5777038b3ece958772adf0f54fb4c8f6fd2c409575a8e1d",
+    "evidence": "verification/stage6-spd.md"
   }
 }
