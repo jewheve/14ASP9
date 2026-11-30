@@ -3,7 +3,11 @@
   "functions": {
     "PROVEN_EQUIVALENT": 0,
     "TESTED_EQUIVALENT": 0,
-    "total": "UNKNOWN"
+    "total": "UNKNOWN",
+    "RECONSTRUCTED_UNVERIFIED": 1,
+    "model_comparisons_per_build": 4112,
+    "builds_passed": 2,
+    "scope": "ordinary RAM postcondition only"
   },
   "structural": {
     "ffs_header_checks_passed": 503,
