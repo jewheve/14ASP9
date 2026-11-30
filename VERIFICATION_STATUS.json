@@ -2,7 +2,7 @@
   "status": "PARTIALLY_RECOVERED",
   "functions": {
     "PROVEN_EQUIVALENT": 0,
-    "TESTED_EQUIVALENT": 3,
+    "TESTED_EQUIVALENT": 4,
     "total": "UNKNOWN",
     "RECONSTRUCTED_UNVERIFIED": 0,
     "model_comparisons_per_build": 4112,
@@ -27,7 +27,9 @@
     "distinct_known_pe_hashes": 489,
     "acpi_checksum_candidates": 84,
     "acpi_candidates_independent_offset_matches": 84,
-    "additional_loose_section_records": 35
+    "additional_loose_section_records": 35,
+    "outer_pe_wrapper_classified_bytes": 24140,
+    "pkcs7_parse_passed": true
   },
   "not_verified": [
     "signature trust",
@@ -35,5 +37,21 @@
     "timing",
     "EC architecture",
     "coreboot board port"
-  ]
+  ],
+  "stage4": {
+    "tested_full_functions": 1,
+    "tested_blocks": 1,
+    "comparisons_per_build": {
+      "spd_selector": 65536,
+      "next_guid_hob": 4080
+    },
+    "builds_passed": 2,
+    "comparisons_total": 139232,
+    "cumulative_comparisons_including_stage2": 939016,
+    "mode": "x86-64 execution of audited IA-32 slices with explicit restricted state; not IA-32 execution proof",
+    "formal_model": {
+      "result": "unsat",
+      "scope": "hand-lifted SPD selector AL model versus C expression; not verified binary lifting or compiled code proof"
+    }
+  }
 }
