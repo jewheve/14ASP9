@@ -15,6 +15,6 @@ The project branch's `scripts/rea-subset.cjs` manually invokes selected parser m
 
 ## Repository and execution state
 
-The private project repository is readable and reports push permission. The existing `reverse-engineering` branch was preserved at `f128911b0c43109c7804c29c9effe2d9f1f50e48`; `main` remained at `91a1de0e8534b4e40251d5aded70cad94b29fc6c` when checked. No proprietary firmware bytes were uploaded.
+The private project repository is readable and reports push permission. Before this note, the existing `reverse-engineering` branch was at `f128911b0c43109c7804c29c9effe2d9f1f50e48`; this note was committed as `1d7ece7fc0ec4e947bd0f9b0174ff08227624b5e`. `main` remained at `91a1de0e8534b4e40251d5aded70cad94b29fc6c` when checked. No proprietary firmware bytes were uploaded.
 
 The selected local execution environment became unavailable during this recheck. The prior stage's local detailed inventories were not present for reproduction here, so this document does not supersede the prior `PROGRESS.md`, `EVIDENCE_INDEX.json`, or `VERIFICATION_STATUS.json`. No live SPI or hardware data is needed to resume static analysis if the local environment and prior evidence are restored.
