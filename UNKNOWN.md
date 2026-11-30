@@ -9,3 +9,5 @@
 One reconstructed helper exists, but timing, MMIO semantics, full ABI and direct binary differential verification remain unknown.
 
 Stage 2: three helpers now directly differentially tested in ordinary RAM only. Remaining concerns: complete ABI, faults, timing and hardware behavior. Two VSS-style candidates overlap; raw guided section is not decoded. DSDT EC0/ERAM host interface known, but actual EC firmware, hardware addresses at runtime, fan tachometer field, units and read-only supported RPM method remain unknown. Full AML disassembly requires iASL; no live tables obtained.
+
+Stage 3: duplicate raw guided carriers resolved to AMD zlib PEI/recovery FV, plus nested LZMA. SEC/PEI and recovery module inventory expanded but no recovered executable semantics for them. VSS overlap remains unresolved. Earlier seven ACPI candidates superseded by 84; live installation and namespace still unknown. OEMPMF APX7 writes constant 0xffffffff to RPM-labelled field, not a sensor reading; linkage to OPM7 and actual fan RPM still unverified. TCPU thermal dataflow observed but scale and safety thresholds not verified. No new functional-equivalence tests.
