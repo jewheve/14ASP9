@@ -1,0 +1,23 @@
+; Hand-lifted semantics of the audited 39-byte block, not automatic lifting.
+(set-logic QF_BV)
+(declare-const a (_ BitVec 8))
+(declare-const b (_ BitVec 8))
+(define-fun eax0 () (_ BitVec 32) ((_ zero_extend 24) a))
+(define-fun eax1 () (_ BitVec 32) (bvsub eax0 #x00000000))
+(define-fun eax2 () (_ BitVec 32) (bvsub eax1 #x00000001))
+(define-fun ne () (_ BitVec 8) (ite (= b #x00) #x00 #x01))
+(define-fun setal ((x (_ BitVec 32)) (v (_ BitVec 8))) (_ BitVec 32)
+  (concat ((_ extract 31 8) x) v))
+(define-fun original () (_ BitVec 8)
+  ((_ extract 7 0)
+    (ite (= eax1 #x00000000)
+      (bvadd #x000000a0 (bvmul (setal eax1 ne) #x00000004))
+      (ite (= eax2 #x00000000)
+        (bvadd #x000000a2 (bvmul (setal eax2 ne) #x00000004))
+        (setal eax2 #x00)))))
+; C expression in pei_helpers.c. Integer promotion does not overflow on a<=1.
+(define-fun reconstructed () (_ BitVec 8)
+  (ite (bvugt a #x01) #x00
+    (bvadd (bvadd #xa0 (bvmul a #x02)) (ite (= b #x00) #x00 #x04))))
+(assert (not (= original reconstructed)))
+(check-sat)
