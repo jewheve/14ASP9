@@ -1,0 +1,2 @@
+# Hardware dependencies
+HARDWARE_VALIDATION_REQUIRED: exact board revision, installed BIOS and EC version, runtime ACPI tables, memory training, GPIO, USB-C/PD, power/thermal policy, SPI layout and recovery. Do not flash or probe EC registers. Acquire runtime ACPI tables and allowlisted device model/version first. No serials, UUIDs, secrets or raw live SPI image in repository. A live SPI read requires separately agreed secure acquisition and local handling.
