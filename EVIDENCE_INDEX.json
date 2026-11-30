@@ -1,0 +1,56 @@
+{
+  "coordinate": "separate FD and decoded-main streams",
+  "decoded_main": {
+    "source": "WinPSCN24WW.fd",
+    "section_offset": 20481032,
+    "section_size": 8059662,
+    "compressed_offset": 20481056,
+    "compressed_size": 8059638,
+    "method": "Python lzma FORMAT_ALONE; complete stream no trailing input",
+    "bytes": 36573184,
+    "sha256": "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a"
+  },
+  "raw_FV": [
+    {
+      "offset": 20480880,
+      "length": 11960320,
+      "sha256": "f8c52e81b4dfaf5cab3f408dd627b22ac5590045e7736327bd0073e49eb5340e"
+    },
+    {
+      "offset": 32453488,
+      "length": 442368,
+      "sha256": "3a2568e4be25afd8db3728624a3ec494172997e5190b8489f4ee9bdbff5ad066"
+    },
+    {
+      "offset": 33059696,
+      "length": 1245184,
+      "sha256": "96aeaab38bbd6ee71e90b17fddfa30f1dafbfd35ffb3e94dfac6b45d1af9f105"
+    },
+    {
+      "offset": 34304880,
+      "length": 1245184,
+      "sha256": "96aeaab38bbd6ee71e90b17fddfa30f1dafbfd35ffb3e94dfac6b45d1af9f105"
+    }
+  ],
+  "decoded_FV": {
+    "offset": 4096,
+    "length": 36569088,
+    "sha256": "374cd10f358fafe765b4929ec71887c0dc53bdeea9aab7badd43346659ddb2b4",
+    "ffs": 503,
+    "sections": 1698,
+    "pe_x64": 378
+  },
+  "overlapping_candidates": [
+    {
+      "stream": "FD",
+      "offset": 32764792,
+      "length": 442368
+    },
+    {
+      "stream": "decoded-main",
+      "offset": 18201498,
+      "length": 65536
+    }
+  ],
+  "psp": "4 checksum-admitted table candidates in FD, 1 in decoded stream; no address resolution or authentication"
+}
