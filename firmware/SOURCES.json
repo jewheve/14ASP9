@@ -1,0 +1,32 @@
+{
+  "updater": {
+    "name": "pscn24ww.exe",
+    "bytes": 19032152,
+    "sha256": "1db5bd13ad8e623c5df646aa8dbd3468e9838d58785e1d638326945a5e20f0a2",
+    "archive": {
+      "offset": 3936365,
+      "offset_hex": "0x3c106d",
+      "end_hex": "0x1223efb",
+      "header_crc": "passed",
+      "next_header_crc": "passed"
+    }
+  },
+  "fd": {
+    "name": "WinPSCN24WW.fd",
+    "bytes": 35611176,
+    "sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+    "source": "7z archive member; no linear mapping to compressed updater offset",
+    "type": "EFI application PE32+",
+    "authenticity": "not verified"
+  },
+  "rea": {
+    "version": "7.0.0",
+    "sha256": "2a7a08642669cf28f153e8600fbbc1206ca21ea94986c337d7b5a54e6ff67434",
+    "entries": 10562,
+    "regular": 9917,
+    "directories": 645,
+    "license": "MIT per supplied LICENSE",
+    "upstream": "https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0",
+    "archive_match": "not established"
+  }
+}
