@@ -1,0 +1,2 @@
+# Analysis rules
+Read PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json and VERIFICATION_STATUS.json before continuation. Preserve originals; record stream-specific offsets and hashes. Never claim functional equivalence from structure checks. Do not run supplied executables, install unreviewed dependencies, upload proprietary blobs or device secrets, flash hardware, or alter trust protections. Keep original analysis, functional specification and independent coreboot implementation separate. Work only on the analysis branch and verify remote writes.
