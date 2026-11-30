@@ -1,0 +1,6 @@
+{
+  "cases": 256,
+  "mock_events": 54048,
+  "instructions": 69,
+  "scope": "offline IA-32 subset interpretation vs compiled C, mocks only; full RAM buffer, return status and callback trace"
+}
