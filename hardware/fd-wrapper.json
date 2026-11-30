@@ -1,0 +1,97 @@
+{
+  "source_sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+  "bytes": 35611176,
+  "entry_rva": 4768,
+  "sections": [
+    {
+      "name": ".text",
+      "virtual_size": 21040,
+      "rva": 640,
+      "raw_size": 21056,
+      "raw_offset": 640,
+      "sha256": "5836445ce8180ee0e0a34c66a16027d1172f074b70c44cb6c913a59ef2121489"
+    },
+    {
+      "name": "",
+      "virtual_size": 684,
+      "rva": 21696,
+      "raw_size": 704,
+      "raw_offset": 21696,
+      "sha256": "2dd23156fbb26642d6f2194611e536f77213eb212f6a23654f9d5319a82ac556"
+    },
+    {
+      "name": ".xdata",
+      "virtual_size": 208,
+      "rva": 22400,
+      "raw_size": 224,
+      "raw_offset": 22400,
+      "sha256": "6eb69e26de2a26eda48af77d4cec893aa0cf4748a64cbefcfe11a22c1e680ad9"
+    },
+    {
+      "name": ".reloc",
+      "virtual_size": 35587104,
+      "rva": 22624,
+      "raw_size": 35587104,
+      "raw_offset": 22624,
+      "sha256": "c978f4bf7cb8647a9e00ff082ff3568cb59af3e798e0db6d07127d4523769d34"
+    }
+  ],
+  "relocation_blocks": [
+    {
+      "file_offset": 22624,
+      "page_rva": 0,
+      "length": 68,
+      "entries": 30,
+      "types": [
+        0,
+        10
+      ]
+    }
+  ],
+  "certificate": {
+    "offset": 35609728,
+    "length": 1448,
+    "revision": 512,
+    "type": 2,
+    "trust_verified": false
+  },
+  "classified_ranges": [
+    {
+      "start": 0,
+      "end": 640,
+      "kind": "PE_HEADERS",
+      "sha256": "1789765d9d39dd45bda1264beb592490e73ddbbbf293bacdd7301e8b86dd70b1"
+    },
+    {
+      "start": 640,
+      "end": 21696,
+      "kind": "PE_SECTION_.text",
+      "sha256": "5836445ce8180ee0e0a34c66a16027d1172f074b70c44cb6c913a59ef2121489"
+    },
+    {
+      "start": 21696,
+      "end": 22400,
+      "kind": "PE_SECTION_UNNAMED",
+      "sha256": "2dd23156fbb26642d6f2194611e536f77213eb212f6a23654f9d5319a82ac556"
+    },
+    {
+      "start": 22400,
+      "end": 22624,
+      "kind": "PE_SECTION_.xdata",
+      "sha256": "6eb69e26de2a26eda48af77d4cec893aa0cf4748a64cbefcfe11a22c1e680ad9"
+    },
+    {
+      "start": 22624,
+      "end": 22692,
+      "kind": "PE_BASE_RELOCATION_DIRECTORY",
+      "sha256": "673c26756baa75b321138ec1d045118118178e33f4483a453bad5663e6a09cff"
+    },
+    {
+      "start": 35609728,
+      "end": 35611176,
+      "kind": "PE_CERTIFICATE_CONTAINER",
+      "sha256": "83ca9f7ed56dcbc5f03f3771a47419f5d3df03977b1e87444becf32f9c4fcae8"
+    }
+  ],
+  "note": "Entire .reloc section is not relocation data; payload beyond relocation directory is separately analyzed."
+}
