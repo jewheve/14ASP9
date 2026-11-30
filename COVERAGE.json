@@ -87,5 +87,17 @@
     "PE_IA32": 111
   },
   "fv_only_recognized_bytes": 14893056,
-  "additional_pe_container_bytes": 24140
+  "additional_pe_container_bytes": 24140,
+  "stage5_byte_patterns": {
+    "report": "extraction/pattern-inventory.json",
+    "minimum_run_bytes": 4096,
+    "uniform_runs": 53,
+    "zero_bytes": 2648236,
+    "ff_bytes": 8850412,
+    "additional_uniform_bytes": 11498648,
+    "container_or_uniform_pattern_bytes": 26415844,
+    "remaining_without_either_description": 9195332,
+    "duplicate_span_bytes_each": 5019624,
+    "note": "Separate evidence dimension, not semantic or container coverage. Duplicate overlaps runs; not added. Uniform data role unproven."
+  }
 }
