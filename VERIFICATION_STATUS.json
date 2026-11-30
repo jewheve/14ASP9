@@ -65,5 +65,17 @@
     "scope": "restricted parser and mock state versus compiled C arithmetic; not direct AML execution, real mutex, timing or hardware equivalence",
     "independent_uniform_run_matches": 53,
     "spd_provider": "static GUID and service call relationship"
+  },
+  "stage6": {
+    "partially_recovered_spd_methods": 1,
+    "scenarios_per_build": 256,
+    "callback_events_per_build": 54048,
+    "builds_passed": 2,
+    "scenarios_total": 512,
+    "callback_events_total": 108096,
+    "instructions_visited": 69,
+    "instructions_total": 69,
+    "scope": "restricted IA-32 interpreter versus compiled C; mocked external calls, no native execution, hardware or full ABI proof",
+    "stage5_report_reproduction": "byte-identical pattern and thermal AST reports"
   }
 }
