@@ -3,3 +3,9 @@ PARTIAL. Verified source access, archive paths, repository private/push permissi
 
 First function recovered: AmdCpmPmfBoardDxe RVA 0x2a0 ordinary-RAM zero-buffer postcondition. Independent C and test files are committed and read back exactly. GCC 14.2.0 -O2 and -O0 -fsanitize=undefined each passed 4112 model comparisons. RECONSTRUCTED_UNVERIFIED (not direct binary differential). Two objdump engines agree on instruction boundaries. Offline inspector and REA subset adapter committed and read back. Full detailed FFS/PE/ACPI inventories are still local; regenerate with scripts. 7 checksum-filtered ACPI candidates (1 DSDT, 6 SSDT); not decompiled. Coreboot Glinda source inspected and recorded. Upstream REA package.json blob matches exactly; entire archive not verified.
 Next: independently check full section framing, PEI and recovery inventory; identify EC firmware and runtime ACPI interfaces before board implementation.
+
+## Recheck — 2026-12-01
+
+Re-hashed the currently attached updater and REA source archive; metadata, PE headers, the embedded 7z signature, and archive member paths were recorded in `docs/session-recheck-2026-12-01.md`. The official REA 7.0.0 UEFI call path and limits were inspected read-only. The subset adapter is not the full CLI/MCP scanner.
+
+The current executor became unavailable before these inputs or the previous local FFS/PE/ACPI inventories could be re-parsed. No new firmware extraction or equivalence check was completed. The separate executor's versions and missing hashes are appended to `TOOLCHAIN.lock`. No live SPI or hardware capture is currently required. Resume by restoring the executor and local evidence bundle, then reproduce the prior inventory before expanding it.
