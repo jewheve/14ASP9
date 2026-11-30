@@ -7,3 +7,13 @@ liblzma.so.5 sha256 01e05a4b5268805a10a2414a8904fb1fb45c60626dce53b5ea19c1d49104
 GNU objdump 2.44 sha256 96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f (PE headers)
 npm 10.9.2 (not used to install); GCC 14.2.0 (not used); git 2.47.3 (local version, remote via GitHub connector)
 Ghidra, UEFITool, UEFIExtract, iASL, PSPTool, angr, Z3, CBMC not available. Not a fully reproducible environment lock; transitive runtime binaries not fully pinned.
+
+Recheck session 2026-12-01 (separate executor):
+python3 3.12.14 (archive metadata/signature inspection; executable hash not captured)
+git 2.56.1 (version checked; no local clone)
+objdump (PE sections and headers; exact version and executable hash not captured)
+file (input type; exact version and executable hash not captured)
+tar (read-only archive listing; exact version and executable hash not captured)
+sha256sum (input hashing; exact version and executable hash not captured)
+host x86_64; 18 GiB workspace free when checked. CPU count and memory not captured before the executor became unavailable.
+No REA CLI/MCP invocation or firmware reparse in this recheck. Tool binaries from the earlier executor are not transferable as evidence of versions in this executor.
