@@ -17,3 +17,5 @@ tar (read-only archive listing; exact version and executable hash not captured)
 sha256sum (input hashing; exact version and executable hash not captured)
 host x86_64; 18 GiB workspace free when checked. CPU count and memory not captured before the executor became unavailable.
 No REA CLI/MCP invocation or firmware reparse in this recheck. Tool binaries from the earlier executor are not transferable as evidence of versions in this executor.
+
+Stage 3 rechecked python3 and node binary hashes unchanged. Python zlib build/runtime 1.3.1; Node zlib 1.3.0.1-motley-780819f (same algorithm family). No external dependencies installed.
