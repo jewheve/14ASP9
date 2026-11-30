@@ -1,12 +1,37 @@
 {
   "coordinate": "FD file offsets; half-open; not SPI addresses",
   "total": 35611176,
-  "recognized_container_bytes": 14893056,
-  "unclassified_bytes": 20718120,
+  "recognized_container_bytes": 14917196,
+  "unclassified_bytes": 20693980,
   "semantic_coverage": "unknown",
   "ranges": [
     [
       0,
+      640,
+      "PE_HEADERS"
+    ],
+    [
+      640,
+      21696,
+      "PE_SECTION_TEXT"
+    ],
+    [
+      21696,
+      22400,
+      "PE_SECTION_UNNAMED"
+    ],
+    [
+      22400,
+      22624,
+      "PE_SECTION_XDATA"
+    ],
+    [
+      22624,
+      22692,
+      "PE_BASE_RELOCATION_DIRECTORY"
+    ],
+    [
+      22692,
       20480880,
       "UNKNOWN"
     ],
@@ -42,11 +67,16 @@
     ],
     [
       35550064,
+      35609728,
+      "UNKNOWN"
+    ],
+    [
+      35609728,
       35611176,
-      "UNKNOWN"
+      "PE_CERTIFICATE_CONTAINER"
     ]
   ],
-  "note": "Conservative nonoverlapping REA volume intervals; not per-byte semantics. Independent scan found overlapping candidate at 32764792 not admitted to map. Both duplicate AMD zlib carriers resolved into PEI and nested FV; original raw intervals unchanged. Decoded sizes not added to FD coverage.",
+  "note": "Conservative nonoverlapping REA volume intervals; not per-byte semantics. Independent scan found overlapping candidate at 32764792 not admitted to map. Both duplicate AMD zlib carriers resolved into PEI and nested FV; original raw intervals unchanged. Decoded sizes not added to FD coverage. Stage 4 adds PE wrapper header/sections/actual relocation directory/certificate container, not full .reloc carrier or instruction-level coverage; certificate trust not verified.",
   "decoded_streams_stage3": {
     "unique_new_streams": 13,
     "cumulative_bytes_including_nested": 3445602,
@@ -55,5 +85,7 @@
     "direct_sections": 499,
     "loose_sections": 35,
     "PE_IA32": 111
-  }
+  },
+  "fv_only_recognized_bytes": 14893056,
+  "additional_pe_container_bytes": 24140
 }
