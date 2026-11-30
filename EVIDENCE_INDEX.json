@@ -145,5 +145,37 @@
       "sha256": "64341e37a999966bdb8fe00f0d69cfc705980381fb20d3f4e2e4d0b437370b3f",
       "evidence": "hardware/stage4-board.md"
     }
+  },
+  "stage5": {
+    "spd_provider": {
+      "module": "SpdDataReadPei",
+      "stream": "amd-pei",
+      "offset": 667328,
+      "length": 2144,
+      "sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+      "evidence": "hardware/stage5-spd.md"
+    },
+    "thermal": {
+      "stream": "decoded-main",
+      "offset": 14167956,
+      "length": 2363,
+      "sha256": "a7a9ca94ffcf79ad319d4fb8ae94fa8ad64aa04c4404fb64c294fc93a04b3513",
+      "method_ranges": [
+        [
+          1721,
+          1937
+        ],
+        [
+          2310,
+          2332
+        ]
+      ],
+      "report_sha256": "12b4caecfd15d65696f263debb7a067876190653828c47ff8bd5c52150fb4459",
+      "evidence": "acpi/stage5-thermal.md"
+    },
+    "patterns": {
+      "report": "extraction/pattern-inventory.json",
+      "report_sha256": "1b1ba8f7d023f970331116ea895a777d7220a44c1b5391586162c3118f41f262"
+    }
   }
 }
