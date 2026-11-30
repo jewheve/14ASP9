@@ -1,0 +1,20 @@
+{
+  "status": "PARTIALLY_RECOVERED",
+  "functions": {
+    "PROVEN_EQUIVALENT": 0,
+    "TESTED_EQUIVALENT": 0,
+    "total": "UNKNOWN"
+  },
+  "structural": {
+    "ffs_header_checks_passed": 503,
+    "pe_machine_x64": 378,
+    "main_lzma_complete": true
+  },
+  "not_verified": [
+    "signature trust",
+    "runtime hardware effects",
+    "timing",
+    "EC architecture",
+    "coreboot board port"
+  ]
+}
