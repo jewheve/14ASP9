@@ -20,7 +20,14 @@
     "pe_machine_x64": 378,
     "main_lzma_complete": true,
     "independent_top_level_section_matches": 1698,
-    "acpi_eram_named_fields": 212
+    "acpi_eram_named_fields": 212,
+    "additional_ffs_header_checks_passed": 215,
+    "additional_direct_section_matches": 499,
+    "pe_machine_ia32": 111,
+    "distinct_known_pe_hashes": 489,
+    "acpi_checksum_candidates": 84,
+    "acpi_candidates_independent_offset_matches": 84,
+    "additional_loose_section_records": 35
   },
   "not_verified": [
     "signature trust",
