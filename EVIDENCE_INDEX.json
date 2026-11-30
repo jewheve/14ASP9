@@ -52,5 +52,35 @@
       "length": 65536
     }
   ],
-  "psp": "4 checksum-admitted table candidates in FD, 1 in decoded stream; no address resolution or authentication"
+  "psp": "4 checksum-admitted table candidates in FD, 1 in decoded stream; no address resolution or authentication",
+  "stage2": {
+    "section_matches": 1698,
+    "dsdt": {
+      "stream": "decoded-main",
+      "offset": 17909224,
+      "length": 73803,
+      "sha256": "83232306a6e40c4c58d38dc968653b70c113afe9ff1457ca7c411bba034dc7fa",
+      "eram_field_count": 212,
+      "detail": "acpi/EC-interface.md"
+    },
+    "helpers": {
+      "module": "AmdCpmPmfBoardDxe",
+      "evidence": "verification/stage2-memory.md",
+      "ranges": [
+        [
+          672,
+          701
+        ],
+        [
+          704,
+          764
+        ],
+        [
+          768,
+          797
+        ]
+      ]
+    },
+    "unresolved": "extraction/stage2-structural.md"
+  }
 }
