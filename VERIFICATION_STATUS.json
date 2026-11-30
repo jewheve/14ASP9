@@ -53,5 +53,17 @@
       "result": "unsat",
       "scope": "hand-lifted SPD selector AL model versus C expression; not verified binary lifting or compiled code proof"
     }
+  },
+  "stage5": {
+    "partially_recovered_aml_methods": 2,
+    "model_comparisons_per_build": {
+      "tmp": 4096,
+      "crt": 256
+    },
+    "builds_passed": 2,
+    "model_comparisons_total": 8704,
+    "scope": "restricted parser and mock state versus compiled C arithmetic; not direct AML execution, real mutex, timing or hardware equivalence",
+    "independent_uniform_run_matches": 53,
+    "spd_provider": "static GUID and service call relationship"
   }
 }
