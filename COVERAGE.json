@@ -46,5 +46,14 @@
       "UNKNOWN"
     ]
   ],
-  "note": "Conservative nonoverlapping REA volume intervals; not per-byte semantics. Independent scan found overlapping candidate at 32764792 not admitted to map."
+  "note": "Conservative nonoverlapping REA volume intervals; not per-byte semantics. Independent scan found overlapping candidate at 32764792 not admitted to map. Both duplicate AMD zlib carriers resolved into PEI and nested FV; original raw intervals unchanged. Decoded sizes not added to FD coverage.",
+  "decoded_streams_stage3": {
+    "unique_new_streams": 13,
+    "cumulative_bytes_including_nested": 3445602,
+    "unique_FVs": 2,
+    "ffs_records": 215,
+    "direct_sections": 499,
+    "loose_sections": 35,
+    "PE_IA32": 111
+  }
 }
