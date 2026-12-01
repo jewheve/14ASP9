@@ -1,0 +1,46 @@
+{
+  "databases": [
+    {
+      "database_sha256": "af511166fa776d311de4c905412f942a3c52c9e6f7b1ae6bdd821667ff979db2",
+      "valid_original": true,
+      "negative_tests": [
+        "signature",
+        "version",
+        "default-length",
+        "all-sku-length",
+        "local-offset",
+        "local-count",
+        "sku-count",
+        "namespace-index",
+        "local-index",
+        "duplicate-local",
+        "unknown-storage",
+        "out-of-bounds-data",
+        "out-of-bounds-string",
+        "truncation"
+      ]
+    },
+    {
+      "database_sha256": "ff62ad77228f13b1826fda0075af03aaf1ee8e6add6ef8c8ac2b8f2da732e160",
+      "valid_original": true,
+      "negative_tests": [
+        "signature",
+        "version",
+        "default-length",
+        "all-sku-length",
+        "local-offset",
+        "local-count",
+        "sku-count",
+        "namespace-index",
+        "local-index",
+        "duplicate-local",
+        "unknown-storage",
+        "out-of-bounds-data",
+        "out-of-bounds-string",
+        "truncation"
+      ]
+    }
+  ],
+  "total_rejected": 28,
+  "scope": "parser negative tests, not firmware execution or equivalence"
+}
