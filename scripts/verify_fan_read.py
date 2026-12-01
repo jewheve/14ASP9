@@ -19,6 +19,7 @@ def rows(path,raw,a,z,cmd):
     p=a
     for q,v in sorted(result.items()):require(q==p,'boundary gap');p+=len(v)
     require(p==z,'range not consumed');return result
+
 def main():
     require(platform.system()=='Linux' and platform.machine()=='x86_64','x86-64 Linux required')
     path=pathlib.Path(sys.argv[1]).resolve();b=path.read_bytes();require(sha(b)==PE,'wrong PE')
