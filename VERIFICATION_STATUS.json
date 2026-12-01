@@ -139,5 +139,19 @@
     "new_complete_functions": 0,
     "new_formal_proofs": 0,
     "scope": "static PCD metadata and restricted payload mock comparisons; no runtime or full-function equivalence"
+  },
+  "stage10": {
+    "reproduced_core_reports": 5,
+    "pe_headers_rechecked": 489,
+    "directory_count": 6,
+    "directory_unique_hashes": 3,
+    "directory_entry_records": 160,
+    "independent_checksum_agreement": true,
+    "apcb_candidates": 6,
+    "apcb_unique_hashes": 2,
+    "negative_tests_rejected": 36,
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0,
+    "scope": "structural checks only; no authentication, address resolution or runtime verification"
   }
 }
