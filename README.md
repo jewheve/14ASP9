@@ -9,3 +9,5 @@ Stage 9 locates two PCD v7 databases (3985 records, 3141 distinct namespace/toke
 Stage 10 adds verified AMD directory framing (including BIOS L2 directories) and provisional APCB candidates. See [STAGE10.md](docs/STAGE10.md) and [directory index](extraction/amd-directory-index.json). No authentication or whole-firmware equivalence claim.
 
 Stage 11 structurally validates six APCB V3 copies and adds static fan diagnostics evidence. See [STAGE11.md](docs/STAGE11.md). No measured fan RPM path or hardware validation yet.
+
+Stage 12 identifies a static diagnostic RPM acquisition chain with a standard EC byte-read backend and adds a directly differentially tested decoding model. Actual Yoga activation not verified. See [STAGE12.md](docs/STAGE12.md).
