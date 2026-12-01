@@ -114,5 +114,12 @@
     "selected_question_records": 1848,
     "debug_entries": 498,
     "note": "No additional FD coverage claimed; decoded image metadata and model results only."
+  },
+  "stage9_metadata_evidence": {
+    "pcd_databases": 2,
+    "pcd_database_bytes": 80880,
+    "pcd_mapping_records": 3985,
+    "pcd_distinct_keys": 3141,
+    "note": "Decoded-stream metadata, not additional FD coverage or semantic coverage."
   }
 }
