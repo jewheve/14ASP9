@@ -1,0 +1,12 @@
+{
+  "exact_coordinate_matches": 1934,
+  "negative_cases_rejected": [
+    "wrong_machine",
+    "relocation_count",
+    "wrong_external_section",
+    "wrong_entry_offset",
+    "truncated_symbols",
+    "truncated_header"
+  ],
+  "scope": "independent regex search, shared pinned inventory and assembled code; malformed COFF tests, not firmware execution"
+}

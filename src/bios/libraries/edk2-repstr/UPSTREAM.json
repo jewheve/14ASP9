@@ -1,0 +1,38 @@
+{
+  "upstream": "https://github.com/tianocore/edk2",
+  "commit": "48056df9e08858a0743ad45d10942b18ae302be9",
+  "license": "BSD-2-Clause-Patent",
+  "license_git_blob": "ee840505cb0c041145ee87fa07be69a51fa325b2",
+  "original_inf_git_blob": "4dad964a97c19e243a42136476318458c5cf8e7a",
+  "adaptations": {
+    "x64": "9f1d5ec5a1038186c77375ff26b68237a049c7a6",
+    "ia32": "771b0da063982fd077b196ac1890ce21d3e3d11b"
+  },
+  "upstream_files": {
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/ZeroMem.nasm": "b0e6d1d6629102969fd0c384789787ca401817cd",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/CopyMem.nasm": "c29dab6cd041d38bcb44eefb01c4018249c18349",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/CompareMem.nasm": "5514ab663577d5b93c69f6c5f24d53d57cbc416a",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/SetMem.nasm": "d5eaf7a912427a30d08cb9cd5fe9b62ae6e94012",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/SetMem16.nasm": "6d3c59b09631cf3542548a7a218f465bdc8f4599",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/SetMem32.nasm": "fe0dcbebe7cd0c1de7f6a2c4ffbfbad00ee15801",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/SetMem64.nasm": "03228e02c3ecea96a589f6334c108e5c7a9b40d1",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/ScanMem8.nasm": "16fd931c0475fda6105e370f46634c24593cff7e",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/ScanMem16.nasm": "eb385a4a2366c208e24c562ca9f1b9000e7811ef",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/ScanMem32.nasm": "6fccdf2d1a21c29ff879fc5fdd4f4c9d91a09a77",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/ScanMem64.nasm": "6659aef4420893d00694e11e51cb231475d79d0a",
+    "MdePkg/Library/BaseMemoryLibRepStr/X64/IsZeroBuffer.nasm": "a6e1d817fb2ad68bd1253d52b3f2293ec3ced531",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/ZeroMem.nasm": "2b06a0958a184e09740a1e613d70e8df55db2f4a",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/CopyMem.nasm": "8203ffeb1f74bd71186b2d73053b740c6437fb19",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/CompareMem.nasm": "6d56d48f6c1c73bf0b540d490fbf222a183f351c",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/SetMem.nasm": "ec38f70b2a65d2a656ab0eb538f183e35a7ea679",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/SetMem16.nasm": "a529d103c1398917e6c29614c4126d70e81e930b",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/SetMem32.nasm": "787499a8a07f49afffeea28799f37d87e01264ba",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/SetMem64.nasm": "243cf18de4e3d8b133bec886c1dc20582e29d8f0",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/ScanMem8.nasm": "cd01de3c6eec39a1f9ed5682ab45ad288ba73a22",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/ScanMem16.nasm": "3432b5e4ccc7ed2bd2e7933a3b1610f54e20da63",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/ScanMem32.nasm": "fcfdda129038d0038e10dc15067551e1a028cf8a",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/ScanMem64.nasm": "b220645e12955167c97d5328ec581aa1b04f8806",
+    "MdePkg/Library/BaseMemoryLibRepStr/Ia32/IsZeroBuffer.nasm": "67288cdffbb18d9ef587fc06f745ecef51faeec3"
+  },
+  "scope": "Licensed upstream assembly adapted to GAS/COFF syntax. Exact byte matching identifies matching implementations, not the original vendor library release or original symbol names. Six architecture-specific candidates have no exact match and remain reference only."
+}

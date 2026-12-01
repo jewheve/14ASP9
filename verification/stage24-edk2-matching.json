@@ -1,0 +1,190 @@
+{
+  "pe_index_sha256": "e8ff8bb588a9502713d3802ce3b1802d238d890d65becda73ee31f2c02f52546",
+  "images_checked": 489,
+  "seed_report_sha256": "f697cb6903dc780f8f375cef527efb2495a342c7f3d1ffdad5732431544bdff2",
+  "source_sha256": {
+    "x64": "cd8bf00a1a81949c010dfef9bbeb5e74c87373021232ca7cdad75b0380b0400d",
+    "ia32": "00925aef5d2dcf8336b178603beff0922dfd3980747da8034bfdeebd9957fe5b"
+  },
+  "clang_version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+  "routines": {
+    "x64": {
+      "ZeroMem": {
+        "length": 29,
+        "sha256": "01875a58fd73e5ff7adcc365871ab793edb41d69ffbb4332d68fd66060912501",
+        "matches": 348,
+        "images": 348,
+        "direct_call_seeds": 308
+      },
+      "CopyMem": {
+        "length": 60,
+        "sha256": "4bf5f1d8df0543ebeba64bfbe5e7e79ef46905a607381c1e4c39128f443e8f84",
+        "matches": 354,
+        "images": 354,
+        "direct_call_seeds": 327
+      },
+      "CompareMem": {
+        "length": 29,
+        "sha256": "a5f77b5ee2c7182cd97b67636ac988c3e08a40de5697b2bb65150b1a4c2fb183",
+        "matches": 208,
+        "images": 208,
+        "direct_call_seeds": 199
+      },
+      "SetMem": {
+        "length": 17,
+        "sha256": "9925315d3eb9b34aee6f8d24c7dd40e88a2192d8c8ca7c247a464a4cd82de94e",
+        "matches": 191,
+        "images": 191,
+        "direct_call_seeds": 92
+      },
+      "SetMem16": {
+        "length": 18,
+        "sha256": "648aead9a3c1eb17f619999b5388e6420a0714308ae31425dee771781b2b22cf",
+        "matches": 28,
+        "images": 28,
+        "direct_call_seeds": 12
+      },
+      "SetMem32": {
+        "length": 17,
+        "sha256": "94235758d18f43503ef6542f7c6b37d85a416c2a3f28bb3fa8ff27330f378302",
+        "matches": 191,
+        "images": 191,
+        "direct_call_seeds": 3
+      },
+      "SetMem64": {
+        "length": 18,
+        "sha256": "6631e2a702bbbba58aedc5df737de1950d7d46ed0787296501fa30c2344e7ed6",
+        "matches": 191,
+        "images": 191,
+        "direct_call_seeds": 2
+      },
+      "ScanMem8": {
+        "length": 22,
+        "sha256": "3808a5231ed7bf156c526da7059ffa5d63ab87eb8990e50ae1bff1a3ab954ea0",
+        "matches": 4,
+        "images": 4,
+        "direct_call_seeds": 4
+      },
+      "ScanMem16": {
+        "length": 23,
+        "sha256": "4239aac00c9a2309c0ee31ed929744ac93e2717ef3c36c3fa34f653849a1f7bd",
+        "matches": 0,
+        "images": 0,
+        "direct_call_seeds": 0
+      },
+      "ScanMem32": {
+        "length": 22,
+        "sha256": "fd0887e93fa4c14f8b390748ff8b5d0b56c30885419ee7feb827ada52783ad69",
+        "matches": 4,
+        "images": 4,
+        "direct_call_seeds": 0
+      },
+      "ScanMem64": {
+        "length": 23,
+        "sha256": "342f3d5a7c92a48feea9bfd0bc2f92ebe0de250dfc1021ecca6f16f46095f9e3",
+        "matches": 4,
+        "images": 4,
+        "direct_call_seeds": 0
+      },
+      "IsZeroBuffer": {
+        "length": 44,
+        "sha256": "4d360d8e4e10ea474f6e67f5536a1d8c639c6faf4bdac0b20eae38be8d2cc632",
+        "matches": 0,
+        "images": 0,
+        "direct_call_seeds": 0
+      }
+    },
+    "ia32": {
+      "ZeroMem": {
+        "length": 29,
+        "sha256": "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2",
+        "matches": 102,
+        "images": 102,
+        "direct_call_seeds": 59
+      },
+      "CopyMem": {
+        "length": 57,
+        "sha256": "693f7d2f53808910efb069a9436d275a283718e2bedd82f8d4d02ae82f829194",
+        "matches": 104,
+        "images": 104,
+        "direct_call_seeds": 75
+      },
+      "CompareMem": {
+        "length": 29,
+        "sha256": "c5e63851b6b0395a89ecac34ed1214b87a4e6d1e797ca2f2df5a79ea15d15379",
+        "matches": 26,
+        "images": 26,
+        "direct_call_seeds": 16
+      },
+      "SetMem": {
+        "length": 21,
+        "sha256": "c8a739b7ccb6ce937c113b0f8b45d593f4f97d9698b2274df4a3f1dd2d8ccbf9",
+        "matches": 59,
+        "images": 59,
+        "direct_call_seeds": 27
+      },
+      "SetMem16": {
+        "length": 22,
+        "sha256": "a8c6ea80035402f6014c76daac09b1aecc0f21554f36c3eeba46b131f23d673c",
+        "matches": 1,
+        "images": 1,
+        "direct_call_seeds": 1
+      },
+      "SetMem32": {
+        "length": 21,
+        "sha256": "f693617f5018baf5daf81036f22c8695b86aee9ce855928f2f67db23bbd8186f",
+        "matches": 59,
+        "images": 59,
+        "direct_call_seeds": 0
+      },
+      "SetMem64": {
+        "length": 31,
+        "sha256": "a99cefb7de4e4a957d74a137a0bb092ddc5767558ee1903c5702f1058eddebb2",
+        "matches": 59,
+        "images": 59,
+        "direct_call_seeds": 0
+      },
+      "ScanMem8": {
+        "length": 24,
+        "sha256": "e83a912844cf13ae30b34073173dcff7cd4811cb44f2fa57a516927865620887",
+        "matches": 0,
+        "images": 0,
+        "direct_call_seeds": 0
+      },
+      "ScanMem16": {
+        "length": 25,
+        "sha256": "79e9090a11aaba81c920b827d9ba84ab693976a63b854a35a49f7abe255ae936",
+        "matches": 0,
+        "images": 0,
+        "direct_call_seeds": 0
+      },
+      "ScanMem32": {
+        "length": 24,
+        "sha256": "bf8f87cbf6447ee910a4103bc2d1e10d75f7b60649612e303d3b00008fc1c398",
+        "matches": 0,
+        "images": 0,
+        "direct_call_seeds": 0
+      },
+      "ScanMem64": {
+        "length": 42,
+        "sha256": "c5ed0e7935c121c86862a028853f7e22752e7bcf1c4589463b1e9fece36f470b",
+        "matches": 0,
+        "images": 0,
+        "direct_call_seeds": 0
+      },
+      "IsZeroBuffer": {
+        "length": 40,
+        "sha256": "140f776b3613b2ff7c1d23c74cce91c2fc137076131d2448875875e68b9ae34b",
+        "matches": 1,
+        "images": 1,
+        "direct_call_seeds": 1
+      }
+    }
+  },
+  "matched_images": 458,
+  "matched_instances": 1934,
+  "matched_bytes": 62077,
+  "direct_call_seed_matches": 1126,
+  "scope": "exact relocation-free COFF routine bytes in executable PE sections; optional historical dual-disassembler seeds; not source-text identity, target firmware link or whole-firmware equivalence",
+  "match_index_sha256": "faca9e0eedd5af0c4f598640c11650c49dc0da3c25f8b24a27110961e07e2d78"
+}
