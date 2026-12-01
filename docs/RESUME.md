@@ -7,6 +7,8 @@ Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, T
 
 Read [Stage 27](STAGE27.md). The callback in `PlatformSpdReadPei` now models HOB record selection, both reader slots, and the result byte under synthetic platform services. `PlatformStage1Pei` builds a four-byte payload under the same HOB GUID, and `SaveSpdToRomDxe` checks the byte the callback sets. Determine HOB order, dispatch conditions and the consumer of the installed request interface before connecting this path to LPDDR5X initialization.
 
+The [Stage 27 follow-up](STAGE27-SPD-MEMORY.md) checks the complete producer table in 865 cases per build and confirms that the four-byte Stage1 payload equals the full table's prefix. Follow the distinct `CpuInstallEfiMemoryPei` → `PlatformStage1Pei` PPI call to Stage1 RVA `0x69c` and trace its input provenance before making claims about physical memory initialization.
+
 ## Stage 26 handoff: SPD cache read path
 
 Read [Stage 26](STAGE26.md). The real source-tree and claims checks passed on a full checkout. The first `SpdDataReadPei` method at RVA `0x282` now has an offline host model and a differential check in the unified runner. `PlatformSpdReadPei` can call it through the installed PPI and fall back to the second slot. Next trace the `PlatformSpdReadPei` callers and the consumer of its results along the memory-init path, and validate the two interface methods together with the service boundaries in scope. Whether this path participates in the laptop's physical LPDDR5X initialization remains open.

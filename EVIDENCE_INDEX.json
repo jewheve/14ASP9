@@ -610,8 +610,10 @@
     "registry_git_blob": "55dbdfedc8bc804a66066749d099c22e0de63ae2",
     "reports": {
       "verification/stage27-spd-read-request.json": "b8d890633a2db0012d0cf437f2e466571ef182bd9475dd176c8de3b603baa940",
-      "verification/stage27-suite.json": "88555df35a28ac64cc131fd4933ec81c039356fcf16d25f5c90650ce102d1451"
+      "verification/stage27-suite.json": "88555df35a28ac64cc131fd4933ec81c039356fcf16d25f5c90650ce102d1451",
+      "verification/stage27-spd-memory-links.json": "538275fb765fcbd59b10a6e3343ac934f1e54a5a51569f16f51346ece30c2fa6"
     },
+    "layout_and_memory_install_follow_up": "docs/STAGE27-SPD-MEMORY.md",
     "scope": "Original request callback and reader slots interpreted with mocked services and compared with two compiled host builds."
   }
 }

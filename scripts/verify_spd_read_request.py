@@ -4,12 +4,14 @@ import argparse
 import ctypes as c
 from itertools import product
 import json
+import re
 from pathlib import Path
 import struct
 import subprocess
 import tempfile
 import uuid
 
+from pcd_inventory import amd_stream
 from test_spd_read import CPU, Mock
 from verify_pmf7 import pinned
 from verify_spd_cache import PRODUCER, SPD
@@ -27,6 +29,13 @@ READER_RANGES = ((0x4c9, 0x572),)
 PPI_GUID = uuid.UUID("d18338dc-65e8-4819-a6f7-6e71cf03861a").bytes_le
 STAGE1 = "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6"
 SAVER = "3e98c6d3a50a804ebe85e6af05ecb0c5f672f3d8325037cb2620e638146ce571"
+CPU_MEM = "24d3da6e4def856cdd21d9725fa9e5c53685f4cd4c38382013f5c34524ed190f"
+PLATFORM_PPI_GUID = uuid.UUID("5f02b45f-a78e-4462-ba08-c0c907fd6568").bytes_le
+STAGE1_PPI_GUID = uuid.UUID("63b6e435-32bc-49c6-81bd-b7a1a0fe1a6c").bytes_le
+CPU_MEM_PPI_GUID = uuid.UUID("9a7ef41e-c140-4bd1-b884-1e11240b4ce6").bytes_le
+PE_INVENTORY = "e8ff8bb588a9502713d3802ce3b1802d238d890d65becda73ee31f2c02f52546"
+DEPEX_INVENTORY = "0c5cd946e22d0496bd1d79eb6e4921bf59ea684468adcf93bbafe651a94e1cee"
+MAIN_STREAM = "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a"
 IDT, REQUEST, HOB, PPI = 0x2050, 0x2600, 0x2800, 0x3500
 HOBS, LOCATE, CACHE_READ, DEVICE_READ = (0x2300, 0x2304, 0x2308, 0x230c)
 OUTPUT = slice(BUF - 8, BUF + ENTRY_SIZE + 8)
@@ -282,7 +291,25 @@ def matrix(rows):
         yield keys, (hob_rows, noise, counts, locate, first, second)
 
 
-def run_checks(code, image, readers, rows):
+def full_table_cases(rows):
+    cache_reads = ((None, 0, 0), (0, 0, ERROR), (1, 1, 0))
+    device_reads = ((None, None, False, False), (0, None, False, True),
+                    (None, 0, False, False), (2, 127, True, True))
+    for index, typ, status, cache_fault, device_fault, initial in product(
+            range(4), (8, 11, 12), (0, 3, 0x8000000e), cache_reads, device_reads, (0, 1)):
+        keys = tuple(rows[5 * index + 1:5 * index + 3])
+        table = bytearray(rows)
+        table[4::5] = bytes([initial]) * 4
+        payload = GUID + rows[3::5] + table
+        # The matched HOB is exactly the full producer layout. Other entries are ordinary HOBs.
+        others = make_hobs(None, 1, 0)
+        hobs = others[:-8] + struct.pack("<HHI", 4, 8 + len(payload), 0) + payload + others[-8:]
+        yield keys, (rows, 0, keys, (typ, cache_fault, typ, device_fault)), hobs, status
+    keys = tuple(rows[1:3])
+    yield keys, (rows, 0, keys, (8, cache_reads[0], 8, device_reads[0])), make_hobs(None, 1, 0), 0
+
+
+def run_checks(code, image, readers, rows, *, full_table=False):
     builds = {}
     visited = set()
     with tempfile.TemporaryDirectory(prefix="spd-read-request-") as directory:
@@ -315,6 +342,27 @@ def run_checks(code, image, readers, rows):
                      f"notification mismatch for {keys!r}: status {actual[0]:#x}/{expected[0]:#x}; "
                      f"trace heads {model.trace[:6]!r}/{orig.trace[:6]!r}")
                 visited.update(cpu.visited)
+
+            if full_table:
+                counts = dict(cases=0, cache_only=0, fallback=0, locate_failed=0, missing_hob=0)
+                for keys, case, hobs, status in full_table_cases(rows):
+                    orig = ComposedFixture(case, readers, None)
+                    model = ComposedFixture(case, readers, library)
+                    orig.hobs = model.hobs = hobs
+                    orig.status = model.status = status
+                    check(keys, orig, model)
+                    events = {event[0] for event in orig.trace}
+                    if "second" in events:
+                        counts["fallback"] += 1
+                    elif "first" in events:
+                        counts["cache_only"] += 1
+                    elif "locate" in events:
+                        counts["locate_failed"] += 1
+                    else:
+                        counts["missing_hob"] += 1
+                    counts["cases"] += 1
+                builds[build] = counts
+                continue
 
             cases = composed = 0
             for keys, case in matrix(rows):
@@ -353,9 +401,57 @@ def check_hob_references(pe):
             "save_spd_sha256": SAVER, "save_spd_record_flag_check_rva": 0x1aa1}
 
 
+def verify_links(inventory, fd, stage1, producer, cpu_mem):
+    # Stage1 copies four bytes, then passes that length and the matching GUID to the HOB builder.
+    need(stage1[0x56f:0x580] == bytes.fromhex("bf 70 ec b1 09 8b ca 6a 04 2b fa 5b 8a 04 0f 88 01") and
+         stage1[0x2397:0x239d] == bytes.fromhex("83 c2 18 6a 04 59"), "Stage1 short HOB changed")
+    need(stage1[0x3710:0x3714] == producer[0x750:0x764][3::5], "SPD prefix bytes differ")
+    need(stage1[0x3680:0x3690] == STAGE1_PPI_GUID and
+         struct.unpack_from("<3I", stage1, 0x3714) == (0x10, 0x09b1ebe0, 0x09b1ec8c) and
+         struct.unpack_from("<II", stage1, 0x3734) == (4, 0x09b1ec70), "Stage1 address PPI changed")
+    need(producer[0x740:0x750] == PLATFORM_PPI_GUID and
+         producer[0x546:0x549] == bytes.fromhex("ff 51 1c") and
+         producer[0x69c:0x69f] == bytes.fromhex("ff 52 18"),
+         "producer callback descriptor changed")
+    # The memory-install PEIM also has a concrete call path through a different Stage1 PPI.
+    need(stage1[0x3550:0x3560] == cpu_mem[0xeb0:0xec0] == CPU_MEM_PPI_GUID and
+         stage1[0x538:0x541] == bytes.fromhex("68 9c ec b1 09 56 ff 50 18") and
+         struct.unpack_from("<3I", stage1, 0x373c) == (0x10, 0x09b1eab0, 0x09b1ecbc) and
+         struct.unpack_from("<I", stage1, 0x375c)[0] == 0x09b1bbfc and
+         cpu_mem[0x64a:0x654] == bytes.fromhex("b9 f0 bd b8 09 e8 f6 06 00 00") and
+         cpu_mem[0x65f:0x661] == bytes.fromhex("ff 10") and
+         cpu_mem[0xd6d:0xd70] == bytes.fromhex("ff 52 20"), "memory-install PPI path changed")
+    images = json.loads(pinned(inventory / "pe.json", PE_INVENTORY))
+    dependencies = json.loads(pinned(inventory / "depex.json", DEPEX_INVENTORY))
+    guids = {"spd_hob": GUID, "reader_ppi": PPI_GUID, "platform_callback_ppi": PLATFORM_PPI_GUID,
+             "stage1_address_ppi": STAGE1_PPI_GUID}
+    pe = inventory / "local-only/pe"
+    patterns = {name: re.compile(re.escape(value)) for name, value in guids.items()}
+    hits = {name: [] for name in patterns}
+    for row in images:
+        digest = row["sha256"]
+        image = pinned(pe / f"{digest}.efi", digest)
+        for name, pattern in patterns.items():
+            for match in pattern.finditer(image):
+                hits[name].append(dict(module=row["name"], sha256=digest, file_offset=match.start()))
+    deps = {name: [row["name"] for row in dependencies if str(uuid.UUID(bytes_le=pattern))
+            in row.get("postfix", ())] for name, pattern in guids.items()}
+    fd = fd.read_bytes()
+    decoded = pinned(inventory.parent / "decoded-main.bin", MAIN_STREAM)
+    streams = {label: {name: data.count(value) for name, value in guids.items()}
+               for label, data in (("FD", fd), ("decoded-main", decoded), ("amd-pei", amd_stream(fd)))}
+    return dict(images_scanned=len(images), depex_records_scanned=len(dependencies),
+                literal_references=hits, depex_operands=deps, decoded_stream_literal_counts=streams,
+                stage1_memory_install_ppi=str(uuid.UUID(bytes_le=CPU_MEM_PPI_GUID)),
+                short_hob_payload_bytes=4,
+                full_hob_payload_bytes_at_static_count=24, short_hob_matches_full_address_prefix=True)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inventory", type=Path)
+    parser.add_argument("--full-table-fd", type=Path,
+                        help="compare full-table fixtures and verify memory-install links with the pinned FD")
     args = parser.parse_args()
     pe = args.inventory / "local-only/pe"
     producer = pe / f"{PRODUCER}.efi"
@@ -374,8 +470,20 @@ def main():
     device = {pc: (end, op, (str(int(ops[0], 0)),)
                    if op in ("call", "jl", "js", "jne", "jb", "jmp") else ops)
               for pc, (end, op, ops) in device.items()}
-    builds, visited = run_checks(code, image, (reader_image, cache, device), image[0x750:0x764])
+    full_table = args.full_table_fd is not None
+    if full_table:
+        need(reader_image[0x720:0x730] == PPI_GUID and
+             struct.unpack_from("<2I", reader_image, 0x73c) == (READER_BASE + 0x282, READER_BASE + 0x4c9),
+             "reader PPI or its two slots changed")
+        early, cpu_mem = (pinned(pe / f"{h}.efi", h) for h in (STAGE1, CPU_MEM))
+        references.update(verify_links(args.inventory, args.full_table_fd, early, image, cpu_mem))
+        references["cpu_memory_sha256"] = CPU_MEM
+    builds, visited = run_checks(code, image, (reader_image, cache, device), image[0x750:0x764],
+                                 full_table=full_table)
     count = sum(BASE + ENTRY <= pc < BASE + 0x3b1 for pc in visited)
+    scope = "original callback and both reader slots under synthetic HOB/PCD/PEI and device services; EFI status, HOB, buffer and service trace"
+    if full_table:
+        scope = "connected reader slots with the full producer table or missing GUID and synthetic services; EFI status, HOB, buffer and service trace"
     print(json.dumps({"producer_sha256": PRODUCER, "reader_sha256": SPD,
                       "ranges": [[a, z, sha(image[a:z])] for a, z in RANGES],
                       "callback_instructions": sum(BASE + ENTRY <= pc < BASE + 0x3b1 for pc in code),
@@ -383,7 +491,7 @@ def main():
                       "interpreted_instruction_starts_visited": len(visited),
                       "builds": builds,
                       "hob_references": references,
-                      "scope": "original callback and both reader slots under synthetic HOB/PCD/PEI and device services; EFI status, HOB, buffer and service trace"},
+                      "scope": scope},
                      indent=2))
 
 

@@ -386,6 +386,12 @@
       "skipped": 8,
       "fail": 3
     },
-    "historical_slot2_cases_per_build_repeated": 256
+    "historical_slot2_cases_per_build_repeated": 256,
+    "full_producer_fixture_follow_up": {
+      "cases_per_build": 865,
+      "fallback_cases_per_build": 384,
+      "builds_passed": 2,
+      "scope": "existing request/reader models and original instructions, full producer fixtures or missing HOB; separate static memory-install PPI evidence"
+    }
   }
 }

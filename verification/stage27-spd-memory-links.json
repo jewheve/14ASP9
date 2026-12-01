@@ -1,0 +1,130 @@
+{
+  "producer_sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+  "reader_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+  "ranges": [
+    [
+      650,
+      945,
+      "71716930bad14acfc02808b5f513bb7d29c7b169054e7006355db66e3e92c8b4"
+    ],
+    [
+      1450,
+      1537,
+      "c7a2e836882f8032218e28c0ad74513f19fe346375724ee7f2e8eff199327ae7"
+    ],
+    [
+      1743,
+      1788,
+      "2306115452d31bdf81a64626a44aa00957106a8f96951128d94f29eb305eb4f6"
+    ]
+  ],
+  "callback_instructions": 110,
+  "callback_instruction_starts_visited": 108,
+  "interpreted_instruction_starts_visited": 163,
+  "builds": {
+    "O2": {
+      "cases": 865,
+      "cache_only": 192,
+      "fallback": 384,
+      "locate_failed": 288,
+      "missing_hob": 1
+    },
+    "UBSan": {
+      "cases": 865,
+      "cache_only": 192,
+      "fallback": 384,
+      "locate_failed": 288,
+      "missing_hob": 1
+    }
+  },
+  "hob_references": {
+    "platform_stage1_sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+    "platform_stage1_payload_bytes": 4,
+    "save_spd_sha256": "3e98c6d3a50a804ebe85e6af05ecb0c5f672f3d8325037cb2620e638146ce571",
+    "save_spd_record_flag_check_rva": 6817,
+    "images_scanned": 489,
+    "depex_records_scanned": 472,
+    "literal_references": {
+      "spd_hob": [
+        {
+          "module": "SaveSpdToRomDxe",
+          "sha256": "3e98c6d3a50a804ebe85e6af05ecb0c5f672f3d8325037cb2620e638146ce571",
+          "file_offset": 12848
+        },
+        {
+          "module": "PlatformStage1Pei",
+          "sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+          "file_offset": 13488
+        },
+        {
+          "module": "PlatformSpdReadPei",
+          "sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+          "file_offset": 1792
+        },
+        {
+          "module": "SpdDataReadPei",
+          "sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+          "file_offset": 1776
+        }
+      ],
+      "reader_ppi": [
+        {
+          "module": "PlatformSpdReadPei",
+          "sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+          "file_offset": 1840
+        },
+        {
+          "module": "SpdDataReadPei",
+          "sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+          "file_offset": 1824
+        }
+      ],
+      "platform_callback_ppi": [
+        {
+          "module": "PlatformSpdReadPei",
+          "sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+          "file_offset": 1856
+        }
+      ],
+      "stage1_address_ppi": [
+        {
+          "module": "PlatformStage1Pei",
+          "sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+          "file_offset": 13952
+        }
+      ]
+    },
+    "depex_operands": {
+      "spd_hob": [],
+      "reader_ppi": [],
+      "platform_callback_ppi": [],
+      "stage1_address_ppi": []
+    },
+    "decoded_stream_literal_counts": {
+      "FD": {
+        "spd_hob": 0,
+        "reader_ppi": 0,
+        "platform_callback_ppi": 0,
+        "stage1_address_ppi": 0
+      },
+      "decoded-main": {
+        "spd_hob": 1,
+        "reader_ppi": 0,
+        "platform_callback_ppi": 0,
+        "stage1_address_ppi": 0
+      },
+      "amd-pei": {
+        "spd_hob": 3,
+        "reader_ppi": 2,
+        "platform_callback_ppi": 1,
+        "stage1_address_ppi": 1
+      }
+    },
+    "stage1_memory_install_ppi": "9a7ef41e-c140-4bd1-b884-1e11240b4ce6",
+    "short_hob_payload_bytes": 4,
+    "full_hob_payload_bytes_at_static_count": 24,
+    "short_hob_matches_full_address_prefix": true,
+    "cpu_memory_sha256": "24d3da6e4def856cdd21d9725fa9e5c53685f4cd4c38382013f5c34524ed190f"
+  },
+  "scope": "connected reader slots with the full producer table or missing GUID and synthetic services; EFI status, HOB, buffer and service trace"
+}

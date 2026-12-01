@@ -85,6 +85,8 @@ def main():
     task("stage26-spd-cache-read", "verify_spd_cache_read.py", [inv], expected="6ca713e77b24de77b3ed5af8a635c59fe525b80fc06a4ab1da1d30c018ffc451")
     task("stage27-spd-read-request", "verify_spd_read_request.py", [inv],
          expected="b8d890633a2db0012d0cf437f2e466571ef182bd9475dd176c8de3b603baa940")
+    task("stage27-spd-memory-links", "verify_spd_read_request.py", [inv, "--full-table-fd", fd],
+         expected="538275fb765fcbd59b10a6e3343ac934f1e54a5a51569f16f51346ece30c2fa6")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):
