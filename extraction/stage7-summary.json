@@ -1,0 +1,63 @@
+{
+  "images": 489,
+  "machines": {
+    "0x8664": 378,
+    "0x14c": 111
+  },
+  "ffs": 718,
+  "depex": 472,
+  "depex_kinds": {
+    "BOOLEAN": 472
+  },
+  "depex_types": {
+    "19": 281,
+    "27": 110,
+    "28": 81
+  },
+  "depex_errors": 0,
+  "unique_dependency_guids": 225,
+  "runtime_function_records": 439,
+  "valid_runtime_function_records": 439,
+  "images_with_runtime_functions": 2,
+  "entry_mapped": 489,
+  "executable_raw_bytes": 15494944,
+  "acpi_candidates": 84,
+  "objdump_header_checks": 489,
+  "report_hashes": {
+    "acpi.json": "1bcf5bd78685de37ef92b1c53875799eed3594e17941f5ef1d8ca2c5eb3b58f6",
+    "depex.json": "0c5cd946e22d0496bd1d79eb6e4921bf59ea684468adcf93bbafe651a94e1cee",
+    "ffs.json": "a3c2a584c0569886834a88b5b281fb4db12a32bcf4f9eb33aba900c4d0f81f63",
+    "pe.json": "e8ff8bb588a9502713d3802ce3b1802d238d890d65becda73ee31f2c02f52546"
+  },
+  "hii": {
+    "candidates": 41,
+    "distinct_hashes": 40,
+    "ffs_guids": 21,
+    "opcodes": 19025,
+    "forms": 330,
+    "one_of": 762,
+    "checkbox": 494,
+    "numeric": 592,
+    "varstore": 36,
+    "varstore_efi": 10,
+    "report_sha256": "c74efd4f82b5ee68d6ee0e4dbd0b54c4a3dfa71ebbbbb90d73609fe319c708e8"
+  },
+  "disassembly": {
+    "images_completed": 489,
+    "gnu_rows": 4100375,
+    "llvm_rows": 4099526,
+    "matching_rows": 4095899,
+    "matching_bytes": 15422853,
+    "gnu_only_or_different": 4476,
+    "llvm_only_or_different": 3627,
+    "gnu_invalid": 4905,
+    "llvm_invalid": 5446,
+    "modules_with_differences": 189,
+    "direct_rel32_calls": 191935,
+    "calls_to_common_boundary": 191701,
+    "unique_seeds_per_image_sum": 41689,
+    "seeds_on_common_boundary": 41688,
+    "report_sha256": "f697cb6903dc780f8f375cef527efb2495a342c7f3d1ffdad5732431544bdff2",
+    "scope": "linear sweep, not verified function boundaries or execution"
+  }
+}
