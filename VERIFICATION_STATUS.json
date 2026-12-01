@@ -95,5 +95,31 @@
     "reproduced_reports": 6,
     "new_recovered_functions": 0,
     "scope": "structural validation and linear-sweep candidate evidence, no instruction reachability, formal equivalence or runtime execution"
+  },
+  "stage8": {
+    "guid_operand_scan_images": 489,
+    "distinct_guids": 225,
+    "guids_with_occurrences": 224,
+    "literal_occurrences": 2664,
+    "images_with_occurrences": 472,
+    "independent_byte_search_agreement": true,
+    "debug_directory_entries": 498,
+    "codeview_rsds_records": 9,
+    "hii_string_candidates_framed": 142,
+    "hii_defined_ids": 9543,
+    "selected_question_opcode_records": 1848,
+    "nonzero_prompt_ids_present_in_candidates": 1605,
+    "ambiguous_prompt_ids": 326,
+    "zero_prompt_ids": 243,
+    "guid_helper": {
+      "new_model_comparisons": 8194,
+      "builds_passed": 2,
+      "solver_result": "unsat",
+      "scope": "AL output model, fixed immutable reference and readable RAM; not compiled machine code or full state equivalence"
+    },
+    "regression_stdout_reports": 9,
+    "all_regression_checks_passed": true,
+    "new_complete_functions": 0,
+    "scope": "static metadata and scoped model checks; no hardware or runtime HII linkage"
   }
 }
