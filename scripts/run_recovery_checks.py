@@ -82,6 +82,7 @@ def main():
     task("stage25-claims", "check_recovery_claims.py", [])
     task("stage25-claims-negative", "../tests/test_recovery_claims.py", [], expected="9f4b36f567a17dce23dd0c5d6790ed3debb88647d43c66e73a39e85294fdb7b9")
     task("stage25-fan-input-negative", "../tests/test_fan_sampler_inputs.py", [], ["java"] if shutil.which("java") is None else [], "99c2a82e6498152f55aaf13b9a64e2ffeaba74ec3cd4248a0c684375c59ac9b4")
+    task("stage26-spd-cache-read", "verify_spd_cache_read.py", [inv], expected="6ca713e77b24de77b3ed5af8a635c59fe525b80fc06a4ab1da1d30c018ffc451")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

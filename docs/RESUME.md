@@ -1,13 +1,11 @@
-# Resume from main (cloud handoff, after stage 25)
+# Resume from main (cloud handoff, after stage 26)
 
 Repository: https://github.com/jewheve/14ASP9
 Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
 
-## Stage 26 priority: SPD cache read path
+## Stage 26 handoff: SPD cache read path
 
-1. On a full checkout of `main`, run `source-tree` and `stage25-claims` with [`scripts/run_recovery_checks.py`](../scripts/run_recovery_checks.py) and record both results. See [Stage 25](STAGE25.md) for the regression inputs and status.
-2. Start with the first `SpdDataReadPei` interface method at RVA `0x282`. Use the [Stage 15 evidence](STAGE15.md) and the existing [record selection and address calculation model](../recovered/spd_cache_model.c). Trace the GUID HOB from `PlatformSpdReadPei` to the method, including its callers, service dependencies, matching and no-match behavior, and failure paths.
-3. Reconstruct the method and compare its observable behavior with the original under documented offline test conditions. Record cases, outputs, side effects, and dependencies covered by the tests, and identify any unresolved parts. Whether this cache path is used to initialize the laptop's physical memory remains open.
+Read [Stage 26](STAGE26.md). The real source-tree and claims checks passed on a full checkout. The first `SpdDataReadPei` method at RVA `0x282` now has an offline host model and a differential check in the unified runner. `PlatformSpdReadPei` can call it through the installed PPI and fall back to the second slot. Next trace the `PlatformSpdReadPei` callers and the consumer of its results along the memory-init path, and validate the two interface methods together with the service boundaries in scope. Whether this path participates in the laptop's physical LPDDR5X initialization remains open.
 
 ## Minimum input
 

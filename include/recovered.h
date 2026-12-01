@@ -27,6 +27,20 @@ void model_pmf7(bool hook_resolved, uint8_t mode, uint32_t index,
                 uint8_t response[static 255], uint32_t *trace_value);
 uint32_t model_spd_cache_location(const uint8_t *records, uint8_t count,
                                   uint8_t key_a, uint8_t key_b);
+
+/* Offline services for well-formed HOB lists and mapped 512-byte cache entries.
+ * The callbacks supply synthetic memory and device results. */
+struct spd_cache_services {
+    const uint8_t *(*hob_list)(void *);
+    uint8_t (*get_count)(void *);
+    recovered_read_mock read;
+    recovered_page_mock page;
+    const uint8_t *(*cache)(void *, uint32_t, size_t);
+};
+bool spd_cache_read_model(const struct spd_cache_services *services, void *ctx,
+                          uint8_t address, uint8_t key_a, uint8_t key_b,
+                          uint8_t out[static 512]);
+
 void model_ec_fan_reply(uint16_t speed, uint8_t reply[static 2]);
 uint16_t model_ec_fan_speed(uint16_t counter);
 

@@ -589,5 +589,18 @@
       "verification/stage25-suite.json": "2d72de7eadaf09341db85fec82ce5e08caa5cba77f1cea2c9bda3c95b8b064e2"
     },
     "scope": "Five selected tests passed; actual full claims and source tree checks pending in cloned environment."
+  },
+  "stage26": {
+    "documentation": "docs/STAGE26.md",
+    "generator": "scripts/verify_spd_cache_read.py",
+    "source": "models/spd_cache_read.c",
+    "registry": "evidence/functions.json",
+    "registry_git_blob": "0dc754ca6d7d0093f1a5009d3c25f996082b5fa8",
+    "reports": {
+      "verification/stage26-spd-cache-read.json": "6ca713e77b24de77b3ed5af8a635c59fe525b80fc06a4ab1da1d30c018ffc451",
+      "verification/stage26-suite.json": "a7cd9458df635329aeaaec7b525dc60957c68961656742dd0bae436bf9628180"
+    },
+    "baseline_suite_sha256": "b2e87b8072c81e68d14520eba76199dee096578796b70554a82868965c724eee",
+    "scope": "Scoped original instruction interpretation against compiled C with deterministic service mocks."
   }
 }

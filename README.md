@@ -53,3 +53,5 @@ Stage 23 adds [three CODE/index helpers](src/ec/common/code_access.c), 2,113,536
 Stage 24 starts target matching: licensed [EDK II memory routines](src/bios/libraries/edk2-repstr/UPSTREAM.json) assembled for X64 and IA32. 18 of 24 architecture-specific bodies match 1934 nonoverlapping occurrences (62077 bytes) in 458 PE images; 1126 also have historical direct-call seed evidence. See [STAGE24.md](docs/STAGE24.md). This is separate from the host C registry and is not whole-firmware equivalence.
 
 Stage 25 hardens recovery-claim review, stage19 Ghidra TSV input validation, fail-fast UBSan and the historical SPD HOB regression. The unified runner has 29 tasks; five selected checks passed, 24 unselected. See [STAGE25.md](docs/STAGE25.md). No new recovered source bodies or semantic coverage.
+
+Stage 26 follows the SPD cache read and fallback from the PEI caller. The [offline model](models/spd_cache_read.c) matches the first method's return byte, output buffer and synthetic service trace in 2,593 cases per build. See [STAGE26.md](docs/STAGE26.md) for the verification and remaining memory-init questions.

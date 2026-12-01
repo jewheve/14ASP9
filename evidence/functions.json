@@ -17,7 +17,8 @@
     "src/ec/common/code_pointer.c": "85f6147f4f85cc28aaa0b6b76d6110d1b4d59e39",
     "src/ec/common/alu32.c": "ba5925c9793d4371e0bb12454e3ff62e41dfa888",
     "src/ec/common/compare32.c": "8a7d1c5f07ad5c1914b44b697162a55fdd774f95",
-    "src/ec/common/code_access.c": "f3730524a2dc5fc1d558135a598bf55eeb9c5731"
+    "src/ec/common/code_access.c": "f3730524a2dc5fc1d558135a598bf55eeb9c5731",
+    "models/spd_cache_read.c": "60d8af2a936d4faeac9f5d3e4cf0cb2a443d47f7"
   },
   "records": [
     {
@@ -1015,10 +1016,47 @@
         "report": "verification/stage23-code-access.json",
         "cases_per_build": 663552
       }
+    },
+    {
+      "symbol": "spd_cache_read_model",
+      "source": "models/spd_cache_read.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "SpdDataReadPei",
+      "original_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+      "coordinate": "pe-file-offset",
+      "entry": 642,
+      "ranges": [
+        [
+          544,
+          601
+        ],
+        [
+          642,
+          1225
+        ],
+        [
+          1420,
+          1492
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE26.md",
+      "scope": "Caller-level HOB lookup, PCD record selection, packed reads, cache comparison and copy; valid synthetic service outputs and memory; target linkage, live bus, dispatch and timing unverified.",
+      "range_sha256s": [
+        "693f7d2f53808910efb069a9436d275a283718e2bedd82f8d4d02ae82f829194",
+        "bb1efef0bcdce85e234ebaf9344d940efd460511eaf73e0bef552abde2780e9d",
+        "4b1dff5f81ef41fe958056c913249eb39b1d817c81ea312b9d822879710b5c5d"
+      ],
+      "verification": {
+        "cases_per_build": 2593,
+        "report": "verification/stage26-spd-cache-read.json"
+      }
     }
   ],
   "header_files": {
-    "include/recovered.h": "2ff53c99ef80c161f7903b0f9b2d644c27e15ca4",
+    "include/recovered.h": "c00fe733250b52195e57e85d82f216dc1f5301f3",
     "include/ec_compare.h": "8229017449cbec6d3c472b9ce1f2eb96de5b19fa",
     "include/ec_code_access.h": "07dacf80abf8c56a566fe234f92b95f90b0b4cb9"
   }

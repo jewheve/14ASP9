@@ -81,3 +81,7 @@ Rehashed updater/FD and regenerated base inventories. Reviewed 24 licensed EDK I
 
 # Stage 25 — main
 Pinned the reviewed C registry and 19 referenced evidence blobs; 29 records retain 18 scoped tested helpers and 11 partial models. Added explicit claim drift gate and ten rejected synthetic negative cases. Hardened stage19 TSV input schedule with 612 unique expected pairs, 128 independently matched Java Random pairs, nine rejected synthetic cases and fail-fast UBSan; original Ghidra comparison not rerun. Restored stage9 HOB regression using exact source/test blobs, 504 repeated comparisons passed. Runner now 29 tasks, five selected passed with pinned reports, 24 unselected. Full checkout/source-tree regression remains unavailable here; see docs/STAGE25.md. No new semantic coverage or target firmware link.
+
+# Stage 26 — main
+
+Verified the attached updater and FD, regenerated 489 PE images, and ran the real source-tree and claims checks on a complete checkout. Connected the PlatformSpdReadPei caller to both slots of the SpdDataReadPei PPI and reconstructed the first slot as an offline host model. 2,593 cases passed per build against restricted original IA-32 interpretation, covering all 188 method instruction starts with synthetic service responses. Registry now has 30 C exports (18 scoped tested helpers, 12 partial models). See [Stage 26](docs/STAGE26.md) for the call path, scope and unresolved hardware behavior.
