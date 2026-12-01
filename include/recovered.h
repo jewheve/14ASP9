@@ -39,4 +39,15 @@ struct ec_code_pointer {
 };
 struct ec_code_pointer ec_code_pointer_load(const uint8_t code[static 65536], uint16_t dptr);
 
+/* Selected 8051 register bank and accumulator/carry projection, not a CPU. */
+struct ec_alu_state { uint8_t r[8], a, cy; };
+void ec_u32_add(struct ec_alu_state *s);
+void ec_u32_and(struct ec_alu_state *s);
+void ec_u32_or(struct ec_alu_state *s);
+void ec_u32_xor(struct ec_alu_state *s);
+void ec_u32_not(struct ec_alu_state *s);
+void ec_u32_neg(struct ec_alu_state *s);
+void ec_u32_shr(struct ec_alu_state *s);
+void ec_u32_shl(struct ec_alu_state *s);
+
 #endif

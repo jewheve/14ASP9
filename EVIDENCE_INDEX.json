@@ -503,5 +503,18 @@
       "sha256": "7547c266b7edb42a915bcde03fe307df13b3a6355c0c3804fae93acb555b1bc1"
     },
     "scope": "host-side build and complete helper data outputs in pinned fixed views"
+  },
+  "stage21": {
+    "documentation": "docs/STAGE21.md",
+    "registry": "evidence/functions.json",
+    "registry_sha256": "6d0243ecb666c05d652c29ab53e58e7ee01d1bb4e688fe12a18f6b93aa41d708",
+    "recovered_source": "src/ec/common/alu32.c",
+    "generator": "scripts/verify_ec_alu32.py",
+    "reports": {
+      "verification/stage21-alu32.json": "745425f56d978f52bf9c74e603c80bec9b317ed156fdec19e5349194727336cc",
+      "verification/stage21-source-check.json": "7a57b588be707d5679f4dc1ac75d42c132fbe78ac203b06aeb9930d2cc7a59e0",
+      "verification/stage21-suite.json": "abc0be8567293015137be7e95870ee558b8983a2cbbd322e8e51bb31cfbc81f1"
+    },
+    "scope": "Eight common CODE register/accumulator/carry helpers; finite differential tests."
   }
 }

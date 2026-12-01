@@ -1,7 +1,7 @@
-# Resume from main (cloud handoff, after stage 20)
+# Resume from main (cloud handoff, after stage 21)
 
 Repository: https://github.com/jewheve/14ASP9
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
 
 ## Minimum input
 
@@ -53,4 +53,8 @@ Stage 15 linked the PEI and DXE SPD cache consumers and identified the board ID 
 
 ## Stage 20 source reconstruction foundation
 
-Read evidence/functions.json, include/recovered.h and docs/STAGE20.md. The registry covers all current 16 C exports and their binary provenance/scopes; legacy files remain in recovered/ for compatibility. Before further recovery, run scripts/check_source_tree.py and scripts/run_recovery_checks.py using the regenerated inventory and original FD. Use --help and provide pinned tool inputs where available; the runner is only partially exercised (3 selected checks passed). Integrate the remaining historical checks and do not mark skipped ones passed. Extend src/ with complete verified functions and update the registry and declarations. Do not silently promote models. Continue full module/bank analysis with the available tools and preserve detailed metadata. The current goal is source reconstruction, not fan investigation alone.
+Read evidence/functions.json, include/recovered.h and docs/STAGE20.md. The registry covers the 16 C exports known at stage 20 and their binary provenance/scopes; legacy files remain in recovered/ for compatibility. Before further recovery, run scripts/check_source_tree.py and scripts/run_recovery_checks.py using the regenerated inventory and original FD. Use --help and provide pinned tool inputs where available; the runner is only partially exercised (3 selected checks passed). Integrate the remaining historical checks and do not mark skipped ones passed. Extend src/ with complete verified functions and update the registry and declarations. Do not silently promote models. Continue full module/bank analysis with the available tools and preserve detailed metadata. The current goal is source reconstruction, not fan investigation alone.
+
+## Stage 21 common EC helpers
+
+Read docs/STAGE21.md and the updated registry. There are now 24 exports, of which 13 are whole helpers tested within stated scopes. The new alu32.c implements eight original common CODE arithmetic helpers; the selected register/A/CY tests pass in both builds. The regression runner has 19 tasks (two selected checks passed in stage21). Continue the original call graph, remaining arithmetic/comparison/division helpers and target ABI, then connected module reconstruction. Full flags, stack and timing remain outside the tests. Do not treat host build success as target firmware buildability.

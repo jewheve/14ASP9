@@ -1,0 +1,64 @@
+{
+  "ec_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+  "helpers": {
+    "add": {
+      "start": 27918,
+      "end": 27931,
+      "sha256": "159d91f2c7780f77ed7133ab84fe9918f07d102bec45998f55220f3bf74e3287",
+      "instruction_starts_visited": 13,
+      "cases_per_build": 73988
+    },
+    "and": {
+      "start": 28216,
+      "end": 28229,
+      "sha256": "45c7b12267b8975db32fc206ef3a3b9a91dadc4de3dddccb05cc351b3f5a5ebf",
+      "instruction_starts_visited": 13,
+      "cases_per_build": 73988
+    },
+    "or": {
+      "start": 28229,
+      "end": 28242,
+      "sha256": "4ffde056e3f527af7fa6c183f128d98a2f71efa3ad7edd39692168756cb96649",
+      "instruction_starts_visited": 13,
+      "cases_per_build": 73988
+    },
+    "xor": {
+      "start": 28242,
+      "end": 28255,
+      "sha256": "f722924128d790f21823430db9de603b189dcd37afad888f782284b26c2189bd",
+      "instruction_starts_visited": 13,
+      "cases_per_build": 73988
+    },
+    "not": {
+      "start": 28255,
+      "end": 28268,
+      "sha256": "c72ed76f1ecf2d938d7f6a3eec46742f162519a556dcead94349bbd7013e5880",
+      "instruction_starts_visited": 13,
+      "cases_per_build": 73988
+    },
+    "neg": {
+      "start": 28268,
+      "end": 28282,
+      "sha256": "0c57d30b1c6deafd014c9b00b21ed93b7baaeed28ab5d16e756ad4e7496eb3b7",
+      "instruction_starts_visited": 14,
+      "cases_per_build": 73988
+    },
+    "shr": {
+      "start": 28321,
+      "end": 28340,
+      "sha256": "d2d2d8448d4a5c4bba0274a693d9e7659ba5af1188fb4b6c3a08458d5ddbdaf4",
+      "instruction_starts_visited": 17,
+      "cases_per_build": 20992
+    },
+    "shl": {
+      "start": 28340,
+      "end": 28359,
+      "sha256": "2c7d9ce850287f459635588c84662ddc624eee10e07f61aeabd31e79c57f3551",
+      "instruction_starts_visited": 17,
+      "cases_per_build": 20992
+    }
+  },
+  "builds_passed": 2,
+  "total_comparisons": 971824,
+  "scope": "finite selected register bank, A and CY projection; no AC/OV/parity, stack, interrupts, timing or hardware"
+}

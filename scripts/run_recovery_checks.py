@@ -68,6 +68,7 @@ def main():
     task("stage18-pmc", "verify_pmc2_acpi.py", [inv, fd, a.iasl, a.acpiexec], missing_acpi, "6c4ceb5b81aa1103ca799bef7ace9f3e3597e173ea9bdbbfd8b51de3e905e01e")
     missing_speed = [name for name, value in (("--emulator-sources", a.emulator_sources), ("--ghidra-tsv", a.ghidra_tsv)) if value is None]
     task("stage19-speed", "verify_ec_fan_speed.py", [out / "ec-views/common-bank1.bin", a.emulator_sources, a.ghidra_tsv], missing_speed, "8818b522bcc3f9cf7659b1db53bf0bb00a4931978854f8058bdb8a52c2b8cf85")
+    task("stage21-alu32", "verify_ec_alu32.py", [fd], expected="745425f56d978f52bf9c74e603c80bec9b317ed156fdec19e5349194727336cc")
     if a.only and not set(a.only) <= set(tasks):
         p.error("unknown --only task; valid: " + ", ".join(tasks))
     if a.only and "stage19-speed" in a.only and "stage17-ec-inventory" not in a.only:

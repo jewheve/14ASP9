@@ -14,24 +14,669 @@
     "recovered/spd_read_model.c": "45984194eb0c9bb884c0464b27974ea6f021e1c0",
     "recovered/thermal_model.c": "0397b9a34547028dc898475ee7a8ac3cf0382a8c",
     "recovered/zero_buffer.c": "d242afd2226101d922f77895fb561c04d4662b1e",
-    "src/ec/common/code_pointer.c": "85f6147f4f85cc28aaa0b6b76d6110d1b4d59e39"
+    "src/ec/common/code_pointer.c": "85f6147f4f85cc28aaa0b6b76d6110d1b4d59e39",
+    "src/ec/common/alu32.c": "ba5925c9793d4371e0bb12454e3ff62e41dfa888"
   },
   "records": [
-    {"symbol": "zero_buffer", "source": "recovered/zero_buffer.c", "original_name": null, "architecture": "x86-64", "module": "AmdCpmPmfBoardDxe", "original_sha256": "37a7a348119804a37e73081e3cb4737cbec809f392e64f5f009326cd86089e4a", "coordinate": "pe-file-offset", "ranges": [[672, 701]], "status": "TESTED_EQUIVALENT", "kind": "whole_helper", "evidence": "verification/stage2-memory.md", "scope": "ordinary RAM zeroing and return pointer; valid ranges, DF clear; finite native tests, no ABI/timing/fault equivalence"},
-    {"symbol": "move_buffer", "source": "recovered/memory_helpers.c", "original_name": null, "architecture": "x86-64", "module": "AmdCpmPmfBoardDxe", "original_sha256": "37a7a348119804a37e73081e3cb4737cbec809f392e64f5f009326cd86089e4a", "coordinate": "pe-file-offset", "ranges": [[704, 764]], "status": "TESTED_EQUIVALENT", "kind": "whole_helper", "evidence": "verification/stage2-memory.md", "scope": "ordinary RAM move incl overlap and return pointer; valid ranges, DF clear; finite native tests, no ABI/timing/fault equivalence"},
-    {"symbol": "compare_buffer", "source": "recovered/memory_helpers.c", "original_name": null, "architecture": "x86-64", "module": "AmdCpmPmfBoardDxe", "original_sha256": "37a7a348119804a37e73081e3cb4737cbec809f392e64f5f009326cd86089e4a", "coordinate": "pe-file-offset", "ranges": [[768, 797]], "status": "TESTED_EQUIVALENT", "kind": "whole_helper", "evidence": "verification/stage2-memory.md", "scope": "ordinary RAM difference; zero length reads preceding bytes; valid ranges; finite native tests, no ABI/timing/fault equivalence"},
-    {"symbol": "spd_selector", "source": "recovered/pei_helpers.c", "original_name": null, "architecture": "IA-32", "module": "PlatformSpdReadPei", "original_sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957", "coordinate": "pe-file-offset", "ranges": [[798, 837]], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "verification/stage4-pei.md", "scope": "AL output only; restricted long-mode slices and hand-lifted SMT model"},
-    {"symbol": "next_guid_hob", "source": "recovered/pei_helpers.c", "original_name": null, "architecture": "IA-32", "module": "PlatformSpdReadPei", "original_sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957", "coordinate": "pe-file-offset", "ranges": [[1491, 1537]], "status": "TESTED_EQUIVALENT", "kind": "whole_helper", "evidence": "verification/stage4-pei.md", "scope": "return pointer for readable terminating non-wrapping list; restricted long-mode test, not full IA-32 ABI"},
-    {"symbol": "tmp_result", "source": "recovered/thermal_model.c", "original_name": "_TMP", "architecture": "AML", "module": "THERMAL0", "original_sha256": "a7a9ca94ffcf79ad319d4fb8ae94fa8ad64aa04c4404fb64c294fc93a04b3513", "coordinate": "aml-table-offset", "ranges": [[1721, 1937]], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "acpi/stage5-thermal.md", "scope": "_TMP arithmetic and abstract object presence; no mutex, sensor or timing"},
-    {"symbol": "crt_result", "source": "recovered/thermal_model.c", "original_name": "_CRT", "architecture": "AML", "module": "THERMAL0", "original_sha256": "a7a9ca94ffcf79ad319d4fb8ae94fa8ad64aa04c4404fb64c294fc93a04b3513", "coordinate": "aml-table-offset", "ranges": [[2310, 2332]], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "acpi/stage5-thermal.md", "scope": "_CRT arithmetic only; runtime threshold unknown"},
-    {"symbol": "spd_read_model", "source": "recovered/spd_read_model.c", "original_name": null, "architecture": "IA-32", "module": "SpdDataReadPei", "original_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01", "coordinate": "pe-file-offset", "ranges": [[1225, 1394]], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "verification/stage6-spd.md", "scope": "mocked read/page callbacks; finite caller-level control flow tests"},
-    {"symbol": "guid_equal", "source": "recovered/guid_equal.c", "original_name": null, "architecture": "IA-32", "module": "SpdDataReadPei", "original_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01", "coordinate": "pe-file-offset", "ranges": [[1443, 1492]], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "docs/STAGE8.md", "scope": "AL output against fixed immutable GUID; hand-lifted model proof, not full binary proof"},
-    {"symbol": "spd_hob_payload", "source": "recovered/spd_hob_payload.c", "original_name": null, "architecture": "IA-32", "module": "PlatformSpdReadPei", "original_sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957", "coordinate": "pe-file-offset", "ranges": [[971, 1013], [1049, 1108], [1108, 1198], [1400, 1421]], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "docs/STAGE9.md", "scope": "stable count >=4, successful services, payload only; model guards not original behavior"},
-    {"symbol": "fan_read_model", "source": "recovered/fan_read_model.c", "original_name": null, "architecture": "x86-64", "module": "UefiDiagnosticsApp", "original_sha256": "04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3", "coordinate": "pe-file-offset", "ranges": [[302635, 302918]], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "docs/STAGE12.md", "scope": "mock byte reads and output/status/trace; actual Yoga activation unverified"},
-    {"symbol": "model_pmf7", "source": "recovered/pmf7_model.c", "original_name": null, "architecture": "AML", "module": "CPMPMF", "original_sha256": "91fa43973a3136d57db8c15cdb305973f8728a32cd47cf4d1bc4482d850ba37d", "coordinate": "aml-table-offset", "ranges": [], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "docs/STAGE14.md", "scope": "CPMPMF/APX7 mocked output, conditional rename; multiple tables and method boundaries not consolidated"},
-    {"symbol": "model_spd_cache_location", "source": "recovered/spd_cache_model.c", "original_name": null, "architecture": "IA-32", "module": "SpdDataReadPei", "original_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01", "coordinate": "pe-file-offset", "ranges": [[803, 873]], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "docs/STAGE15.md", "scope": "selected cache search/address arithmetic, stable count; no physical dereference or comparison path"},
-    {"symbol": "model_ec_fan_reply", "source": "recovered/ec_fan_reply.c", "original_name": null, "architecture": "8051", "module": "PSEC24WW", "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c", "coordinate": "ec-bank1-code", "ranges": [], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "docs/STAGE17.md", "scope": "selected reply handler outputs with synthetic words and ready mock PMC; handler extent unresolved", "entry": 42062},
-    {"symbol": "model_ec_fan_speed", "source": "recovered/ec_fan_speed.c", "original_name": null, "architecture": "8051", "module": "PSEC24WW", "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c", "coordinate": "ec-bank1-code", "ranges": [[38078, 38217]], "status": "PARTIALLY_RECOVERED", "kind": "partial_model", "evidence": "docs/STAGE19.md", "scope": "cached arithmetic outputs only; stable counters; no timer, calibration, or full side effects"},
-    {"symbol": "ec_code_pointer_load", "source": "src/ec/common/code_pointer.c", "original_name": null, "architecture": "8051", "module": "PSEC24WW", "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c", "coordinate": "ec-common-code", "ranges": [[28561, 28573]], "status": "TESTED_EQUIVALENT", "kind": "whole_helper", "evidence": "docs/STAGE20.md", "scope": "complete 12-byte helper data outputs R3/R2/R1 and implicit A; fixed logical 64KiB views, all DPTR inputs; no complete register/stack/timing proof", "original_abi": {"input": "DPTR", "outputs": ["R3", "R2", "R1", "A"], "dptr_preserved": true}, "callees": [], "known_caller_sites": [{"bank": 1, "code": 39861}], "state_effects": "Three CODE reads; no data writes; A and selected-bank R3/R2/R1 updated.", "unverified": ["full flags", "stack", "interrupts", "physical bank mapping", "timing"]}
+    {
+      "symbol": "zero_buffer",
+      "source": "recovered/zero_buffer.c",
+      "original_name": null,
+      "architecture": "x86-64",
+      "module": "AmdCpmPmfBoardDxe",
+      "original_sha256": "37a7a348119804a37e73081e3cb4737cbec809f392e64f5f009326cd86089e4a",
+      "coordinate": "pe-file-offset",
+      "ranges": [
+        [
+          672,
+          701
+        ]
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "verification/stage2-memory.md",
+      "scope": "ordinary RAM zeroing and return pointer; valid ranges, DF clear; finite native tests, no ABI/timing/fault equivalence"
+    },
+    {
+      "symbol": "move_buffer",
+      "source": "recovered/memory_helpers.c",
+      "original_name": null,
+      "architecture": "x86-64",
+      "module": "AmdCpmPmfBoardDxe",
+      "original_sha256": "37a7a348119804a37e73081e3cb4737cbec809f392e64f5f009326cd86089e4a",
+      "coordinate": "pe-file-offset",
+      "ranges": [
+        [
+          704,
+          764
+        ]
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "verification/stage2-memory.md",
+      "scope": "ordinary RAM move incl overlap and return pointer; valid ranges, DF clear; finite native tests, no ABI/timing/fault equivalence"
+    },
+    {
+      "symbol": "compare_buffer",
+      "source": "recovered/memory_helpers.c",
+      "original_name": null,
+      "architecture": "x86-64",
+      "module": "AmdCpmPmfBoardDxe",
+      "original_sha256": "37a7a348119804a37e73081e3cb4737cbec809f392e64f5f009326cd86089e4a",
+      "coordinate": "pe-file-offset",
+      "ranges": [
+        [
+          768,
+          797
+        ]
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "verification/stage2-memory.md",
+      "scope": "ordinary RAM difference; zero length reads preceding bytes; valid ranges; finite native tests, no ABI/timing/fault equivalence"
+    },
+    {
+      "symbol": "spd_selector",
+      "source": "recovered/pei_helpers.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PlatformSpdReadPei",
+      "original_sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+      "coordinate": "pe-file-offset",
+      "ranges": [
+        [
+          798,
+          837
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "verification/stage4-pei.md",
+      "scope": "AL output only; restricted long-mode slices and hand-lifted SMT model"
+    },
+    {
+      "symbol": "next_guid_hob",
+      "source": "recovered/pei_helpers.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PlatformSpdReadPei",
+      "original_sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+      "coordinate": "pe-file-offset",
+      "ranges": [
+        [
+          1491,
+          1537
+        ]
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "verification/stage4-pei.md",
+      "scope": "return pointer for readable terminating non-wrapping list; restricted long-mode test, not full IA-32 ABI"
+    },
+    {
+      "symbol": "tmp_result",
+      "source": "recovered/thermal_model.c",
+      "original_name": "_TMP",
+      "architecture": "AML",
+      "module": "THERMAL0",
+      "original_sha256": "a7a9ca94ffcf79ad319d4fb8ae94fa8ad64aa04c4404fb64c294fc93a04b3513",
+      "coordinate": "aml-table-offset",
+      "ranges": [
+        [
+          1721,
+          1937
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "acpi/stage5-thermal.md",
+      "scope": "_TMP arithmetic and abstract object presence; no mutex, sensor or timing"
+    },
+    {
+      "symbol": "crt_result",
+      "source": "recovered/thermal_model.c",
+      "original_name": "_CRT",
+      "architecture": "AML",
+      "module": "THERMAL0",
+      "original_sha256": "a7a9ca94ffcf79ad319d4fb8ae94fa8ad64aa04c4404fb64c294fc93a04b3513",
+      "coordinate": "aml-table-offset",
+      "ranges": [
+        [
+          2310,
+          2332
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "acpi/stage5-thermal.md",
+      "scope": "_CRT arithmetic only; runtime threshold unknown"
+    },
+    {
+      "symbol": "spd_read_model",
+      "source": "recovered/spd_read_model.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "SpdDataReadPei",
+      "original_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+      "coordinate": "pe-file-offset",
+      "ranges": [
+        [
+          1225,
+          1394
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "verification/stage6-spd.md",
+      "scope": "mocked read/page callbacks; finite caller-level control flow tests"
+    },
+    {
+      "symbol": "guid_equal",
+      "source": "recovered/guid_equal.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "SpdDataReadPei",
+      "original_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+      "coordinate": "pe-file-offset",
+      "ranges": [
+        [
+          1443,
+          1492
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE8.md",
+      "scope": "AL output against fixed immutable GUID; hand-lifted model proof, not full binary proof"
+    },
+    {
+      "symbol": "spd_hob_payload",
+      "source": "recovered/spd_hob_payload.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PlatformSpdReadPei",
+      "original_sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+      "coordinate": "pe-file-offset",
+      "ranges": [
+        [
+          971,
+          1013
+        ],
+        [
+          1049,
+          1108
+        ],
+        [
+          1108,
+          1198
+        ],
+        [
+          1400,
+          1421
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE9.md",
+      "scope": "stable count >=4, successful services, payload only; model guards not original behavior"
+    },
+    {
+      "symbol": "fan_read_model",
+      "source": "recovered/fan_read_model.c",
+      "original_name": null,
+      "architecture": "x86-64",
+      "module": "UefiDiagnosticsApp",
+      "original_sha256": "04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3",
+      "coordinate": "pe-file-offset",
+      "ranges": [
+        [
+          302635,
+          302918
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE12.md",
+      "scope": "mock byte reads and output/status/trace; actual Yoga activation unverified"
+    },
+    {
+      "symbol": "model_pmf7",
+      "source": "recovered/pmf7_model.c",
+      "original_name": null,
+      "architecture": "AML",
+      "module": "CPMPMF",
+      "original_sha256": "91fa43973a3136d57db8c15cdb305973f8728a32cd47cf4d1bc4482d850ba37d",
+      "coordinate": "aml-table-offset",
+      "ranges": [],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE14.md",
+      "scope": "CPMPMF/APX7 mocked output, conditional rename; multiple tables and method boundaries not consolidated"
+    },
+    {
+      "symbol": "model_spd_cache_location",
+      "source": "recovered/spd_cache_model.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "SpdDataReadPei",
+      "original_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+      "coordinate": "pe-file-offset",
+      "ranges": [
+        [
+          803,
+          873
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE15.md",
+      "scope": "selected cache search/address arithmetic, stable count; no physical dereference or comparison path"
+    },
+    {
+      "symbol": "model_ec_fan_reply",
+      "source": "recovered/ec_fan_reply.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-bank1-code",
+      "ranges": [],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE17.md",
+      "scope": "selected reply handler outputs with synthetic words and ready mock PMC; handler extent unresolved",
+      "entry": 42062
+    },
+    {
+      "symbol": "model_ec_fan_speed",
+      "source": "recovered/ec_fan_speed.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-bank1-code",
+      "ranges": [
+        [
+          38078,
+          38217
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE19.md",
+      "scope": "cached arithmetic outputs only; stable counters; no timer, calibration, or full side effects"
+    },
+    {
+      "symbol": "ec_code_pointer_load",
+      "source": "src/ec/common/code_pointer.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28561,
+          28573
+        ]
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE20.md",
+      "scope": "complete 12-byte helper data outputs R3/R2/R1 and implicit A; fixed logical 64KiB views, all DPTR inputs; no complete register/stack/timing proof",
+      "original_abi": {
+        "input": "DPTR",
+        "outputs": [
+          "R3",
+          "R2",
+          "R1",
+          "A"
+        ],
+        "dptr_preserved": true
+      },
+      "callees": [],
+      "known_caller_sites": [
+        {
+          "bank": 1,
+          "code": 39861
+        }
+      ],
+      "state_effects": "Three CODE reads; no data writes; A and selected-bank R3/R2/R1 updated.",
+      "unverified": [
+        "full flags",
+        "stack",
+        "interrupts",
+        "physical bank mapping",
+        "timing"
+      ]
+    },
+    {
+      "symbol": "ec_u32_add",
+      "source": "src/ec/common/alu32.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          27918,
+          27931
+        ]
+      ],
+      "range_sha256": "159d91f2c7780f77ed7133ab84fe9918f07d102bec45998f55220f3bf74e3287",
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE21.md",
+      "scope": "finite selected register bank, A and CY; no full architectural state or timing",
+      "original_abi": {
+        "input": "R4..R7 and R0..R3",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "CY"
+        ]
+      },
+      "callees": [],
+      "state_effects": "R4..R7 updated; A and CY follow original; other selected registers preserved except R0 consumed by nonzero shifts; no external memory accesses or calls.",
+      "unverified": [
+        "AC/OV/parity",
+        "stack",
+        "interrupts",
+        "call graph",
+        "timing"
+      ],
+      "verification": {
+        "report": "verification/stage21-alu32.json",
+        "cases_per_build": 73988
+      }
+    },
+    {
+      "symbol": "ec_u32_and",
+      "source": "src/ec/common/alu32.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28216,
+          28229
+        ]
+      ],
+      "range_sha256": "45c7b12267b8975db32fc206ef3a3b9a91dadc4de3dddccb05cc351b3f5a5ebf",
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE21.md",
+      "scope": "finite selected register bank, A and CY; no full architectural state or timing",
+      "original_abi": {
+        "input": "R4..R7 and R0..R3",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "CY"
+        ]
+      },
+      "callees": [],
+      "state_effects": "R4..R7 updated; A and CY follow original; other selected registers preserved except R0 consumed by nonzero shifts; no external memory accesses or calls.",
+      "unverified": [
+        "AC/OV/parity",
+        "stack",
+        "interrupts",
+        "call graph",
+        "timing"
+      ],
+      "verification": {
+        "report": "verification/stage21-alu32.json",
+        "cases_per_build": 73988
+      }
+    },
+    {
+      "symbol": "ec_u32_or",
+      "source": "src/ec/common/alu32.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28229,
+          28242
+        ]
+      ],
+      "range_sha256": "4ffde056e3f527af7fa6c183f128d98a2f71efa3ad7edd39692168756cb96649",
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE21.md",
+      "scope": "finite selected register bank, A and CY; no full architectural state or timing",
+      "original_abi": {
+        "input": "R4..R7 and R0..R3",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "CY"
+        ]
+      },
+      "callees": [],
+      "state_effects": "R4..R7 updated; A and CY follow original; other selected registers preserved except R0 consumed by nonzero shifts; no external memory accesses or calls.",
+      "unverified": [
+        "AC/OV/parity",
+        "stack",
+        "interrupts",
+        "call graph",
+        "timing"
+      ],
+      "verification": {
+        "report": "verification/stage21-alu32.json",
+        "cases_per_build": 73988
+      }
+    },
+    {
+      "symbol": "ec_u32_xor",
+      "source": "src/ec/common/alu32.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28242,
+          28255
+        ]
+      ],
+      "range_sha256": "f722924128d790f21823430db9de603b189dcd37afad888f782284b26c2189bd",
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE21.md",
+      "scope": "finite selected register bank, A and CY; no full architectural state or timing",
+      "original_abi": {
+        "input": "R4..R7 and R0..R3",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "CY"
+        ]
+      },
+      "callees": [],
+      "state_effects": "R4..R7 updated; A and CY follow original; other selected registers preserved except R0 consumed by nonzero shifts; no external memory accesses or calls.",
+      "unverified": [
+        "AC/OV/parity",
+        "stack",
+        "interrupts",
+        "call graph",
+        "timing"
+      ],
+      "verification": {
+        "report": "verification/stage21-alu32.json",
+        "cases_per_build": 73988
+      }
+    },
+    {
+      "symbol": "ec_u32_not",
+      "source": "src/ec/common/alu32.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28255,
+          28268
+        ]
+      ],
+      "range_sha256": "c72ed76f1ecf2d938d7f6a3eec46742f162519a556dcead94349bbd7013e5880",
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE21.md",
+      "scope": "finite selected register bank, A and CY; no full architectural state or timing",
+      "original_abi": {
+        "input": "R4..R7",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "CY"
+        ]
+      },
+      "callees": [],
+      "state_effects": "R4..R7 updated; A and CY follow original; other selected registers preserved except R0 consumed by nonzero shifts; no external memory accesses or calls.",
+      "unverified": [
+        "AC/OV/parity",
+        "stack",
+        "interrupts",
+        "call graph",
+        "timing"
+      ],
+      "verification": {
+        "report": "verification/stage21-alu32.json",
+        "cases_per_build": 73988
+      }
+    },
+    {
+      "symbol": "ec_u32_neg",
+      "source": "src/ec/common/alu32.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28268,
+          28282
+        ]
+      ],
+      "range_sha256": "0c57d30b1c6deafd014c9b00b21ed93b7baaeed28ab5d16e756ad4e7496eb3b7",
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE21.md",
+      "scope": "finite selected register bank, A and CY; no full architectural state or timing",
+      "original_abi": {
+        "input": "R4..R7",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "CY"
+        ]
+      },
+      "callees": [],
+      "state_effects": "R4..R7 updated; A and CY follow original; other selected registers preserved except R0 consumed by nonzero shifts; no external memory accesses or calls.",
+      "unverified": [
+        "AC/OV/parity",
+        "stack",
+        "interrupts",
+        "call graph",
+        "timing"
+      ],
+      "verification": {
+        "report": "verification/stage21-alu32.json",
+        "cases_per_build": 73988
+      }
+    },
+    {
+      "symbol": "ec_u32_shr",
+      "source": "src/ec/common/alu32.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28321,
+          28340
+        ]
+      ],
+      "range_sha256": "d2d2d8448d4a5c4bba0274a693d9e7659ba5af1188fb4b6c3a08458d5ddbdaf4",
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE21.md",
+      "scope": "finite selected register bank, A and CY; no full architectural state or timing",
+      "original_abi": {
+        "input": "R4..R7 and R0 count",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "CY"
+        ]
+      },
+      "callees": [],
+      "state_effects": "R4..R7 updated; A and CY follow original; other selected registers preserved except R0 consumed by nonzero shifts; no external memory accesses or calls.",
+      "unverified": [
+        "AC/OV/parity",
+        "stack",
+        "interrupts",
+        "call graph",
+        "timing"
+      ],
+      "verification": {
+        "report": "verification/stage21-alu32.json",
+        "cases_per_build": 20992
+      }
+    },
+    {
+      "symbol": "ec_u32_shl",
+      "source": "src/ec/common/alu32.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28340,
+          28359
+        ]
+      ],
+      "range_sha256": "2c7d9ce850287f459635588c84662ddc624eee10e07f61aeabd31e79c57f3551",
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE21.md",
+      "scope": "finite selected register bank, A and CY; no full architectural state or timing",
+      "original_abi": {
+        "input": "R4..R7 and R0 count",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "CY"
+        ]
+      },
+      "callees": [],
+      "state_effects": "R4..R7 updated; A and CY follow original; other selected registers preserved except R0 consumed by nonzero shifts; no external memory accesses or calls.",
+      "unverified": [
+        "AC/OV/parity",
+        "stack",
+        "interrupts",
+        "call graph",
+        "timing"
+      ],
+      "verification": {
+        "report": "verification/stage21-alu32.json",
+        "cases_per_build": 20992
+      }
+    }
   ]
 }

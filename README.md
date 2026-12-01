@@ -42,4 +42,6 @@ Stage 19 recovers the EC counter conversion and verifies every 16-bit input on b
 
 Stage 20 begins systematic source reconstruction: [function registry](evidence/functions.json), shared host declarations, [new common EC helper](src/ec/common/code_pointer.c), strict host build and initial regression runner. All 16 registered exports link; 5 whole helpers are tested within explicitly limited scopes and 11 are partial models. No whole-firmware equivalence denominator or bootable image. See [STAGE20.md](docs/STAGE20.md).
 
+Stage 21 reconstructs [eight common EC arithmetic helpers](src/ec/common/alu32.c), tested against original instructions in a finite R0..R7/A/CY projection. The registry now records 24 exports (13 whole helpers scoped tested, 11 partial models). See [STAGE21.md](docs/STAGE21.md). No target firmware build or whole-firmware equivalence claim.
+
 For continuation in another environment, start with [docs/RESUME.md](docs/RESUME.md) and [firmware/HANDOFF_FILES.json](firmware/HANDOFF_FILES.json). The tested offline extractor recreates the FD from the exact original updater. The owner-supplied original updater is present in the repository root. Regenerate the FD and local inventories as needed.
