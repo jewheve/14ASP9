@@ -1,0 +1,14 @@
+{
+  "builds": {
+    "O2": {
+      "cases": 252,
+      "stdout_sha256": "8350c3c83bac588a7f577e2b8e762cef7c87be6c0c3d3358d139c0289f4a78f4"
+    },
+    "UBSan": {
+      "cases": 252,
+      "stdout_sha256": "8350c3c83bac588a7f577e2b8e762cef7c87be6c0c3d3358d139c0289f4a78f4"
+    }
+  },
+  "comparisons_total": 504,
+  "scope": "repeated stage9 scoped payload check; no original execution or new recovery credit"
+}

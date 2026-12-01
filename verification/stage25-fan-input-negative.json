@@ -1,0 +1,16 @@
+{
+  "unique_input_pairs": 612,
+  "java_random_pairs_matched": 128,
+  "rejected": [
+    "duplicate",
+    "reordered",
+    "missing",
+    "extra",
+    "bad_header",
+    "out_of_range",
+    "bad_word",
+    "extra_column",
+    "wrong_digest"
+  ],
+  "scope": "synthetic TSV fixtures and Java Random; no Ghidra or EC execution"
+}

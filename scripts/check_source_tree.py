@@ -13,6 +13,8 @@ from pathlib import Path
 import subprocess
 import tempfile
 
+from check_recovery_claims import validate as validate_claims
+
 ROOT = Path(__file__).resolve().parents[1]
 FD = "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff"
 EC = "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c"
@@ -144,6 +146,7 @@ def main():
     image = fd[0x268370:0x288370]
     need(sha(image) == EC, "wrong EC image")
     views = [image[:0x8000] + image[a:a + 0x8000] for a in (0x8000, 0x10000, 0x18000)]
+    validate_claims(ROOT)
     registry = json.loads((ROOT / "evidence/functions.json").read_text())
     symbols, original_views = registry_check(registry, args.inventory, image)
     sources = [str(ROOT / name) for name in sorted(registry["source_files"])]

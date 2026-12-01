@@ -1,0 +1,103 @@
+{
+  "audited_native_enabled": false,
+  "checks": {
+    "source-tree": {
+      "status": "NOT_SELECTED"
+    },
+    "stage8-xrefs": {
+      "status": "NOT_SELECTED"
+    },
+    "stage8-hii": {
+      "status": "NOT_SELECTED"
+    },
+    "stage8-models": {
+      "status": "NOT_SELECTED"
+    },
+    "stage9-pcd-negative": {
+      "status": "NOT_SELECTED"
+    },
+    "stage10-directories": {
+      "status": "NOT_SELECTED"
+    },
+    "stage11-apcb": {
+      "status": "NOT_SELECTED"
+    },
+    "stage11-fan": {
+      "status": "NOT_SELECTED"
+    },
+    "stage12-native": {
+      "status": "NOT_SELECTED"
+    },
+    "stage13-gate": {
+      "status": "NOT_SELECTED"
+    },
+    "stage14-aml": {
+      "status": "NOT_SELECTED"
+    },
+    "stage14-pmf": {
+      "status": "NOT_SELECTED"
+    },
+    "stage15-spd": {
+      "status": "NOT_SELECTED"
+    },
+    "stage16-wmi": {
+      "status": "NOT_SELECTED"
+    },
+    "stage17-ec-inventory": {
+      "status": "NOT_SELECTED"
+    },
+    "stage17-reply": {
+      "status": "NOT_SELECTED"
+    },
+    "stage18-pmc": {
+      "status": "NOT_SELECTED"
+    },
+    "stage19-speed": {
+      "status": "NOT_SELECTED"
+    },
+    "stage21-alu32": {
+      "status": "NOT_SELECTED"
+    },
+    "stage22-compare": {
+      "status": "NOT_SELECTED"
+    },
+    "stage22-compare-proof": {
+      "status": "NOT_SELECTED"
+    },
+    "stage22-registry-negative": {
+      "status": "NOT_SELECTED"
+    },
+    "stage23-code-access": {
+      "status": "NOT_SELECTED"
+    },
+    "stage24-match": {
+      "status": "PASS",
+      "stdout_sha256": "21b7cbd5a830dd0755492a4b7bc8198cb9afc391636b28fd1ed91c9bd890b4d1",
+      "pinned_reports_checked": 1
+    },
+    "stage24-match-negative": {
+      "status": "PASS",
+      "stdout_sha256": "586c4b1359cb554c8203ddb6b45338c416610100ab4783b5c4fb403b477b3c2b",
+      "pinned_reports_checked": 1
+    },
+    "stage25-hob": {
+      "status": "PASS",
+      "stdout_sha256": "8e81c152d481bf98be2a05c7da0b68889f2aefdf21db2a8f6f529f98d1071afe",
+      "pinned_reports_checked": 1
+    },
+    "stage25-claims": {
+      "status": "NOT_SELECTED"
+    },
+    "stage25-claims-negative": {
+      "status": "PASS",
+      "stdout_sha256": "9f4b36f567a17dce23dd0c5d6790ed3debb88647d43c66e73a39e85294fdb7b9",
+      "pinned_reports_checked": 1
+    },
+    "stage25-fan-input-negative": {
+      "status": "PASS",
+      "stdout_sha256": "99c2a82e6498152f55aaf13b9a64e2ffeaba74ec3cd4248a0c684375c59ac9b4",
+      "pinned_reports_checked": 1
+    }
+  },
+  "scope": "offline selected regression checks, not whole-firmware equivalence"
+}

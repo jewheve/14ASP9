@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "reviewed_at_commit": "0c3cf045bca5e1b38fb28d9262018fd95064f136",
+  "reviewed_registry_git_blob": "17c6e6f4dfba30632ad9a271d62faa8ac9d4e65f",
+  "reviewed_status_counts": {
+    "TESTED_EQUIVALENT": 18,
+    "PARTIALLY_RECOVERED": 11
+  },
+  "evidence_git_blobs": {
+    "verification/stage2-memory.md": "40c22714cbc84b89ff7943feced82175324b547a",
+    "verification/stage4-pei.md": "0fb579d48654a1c60a9821a609439faf7a028a51",
+    "acpi/stage5-thermal.md": "3a9148534b3ffa6521b8a10b6250a6c0478f6d3f",
+    "verification/stage6-spd.md": "ffc73344ee4ffe3436faffc8679b08d15e074cfb",
+    "docs/STAGE8.md": "01374c935113dbd3ad74e4a0d87815789f3d6ac7",
+    "docs/STAGE9.md": "722372df19f2c5dd5f950a7d953178837716a1d1",
+    "docs/STAGE12.md": "aaee71e463c3a34a0b3c53bc90a26554b2f9c750",
+    "docs/STAGE14.md": "15cfcb286c54f5696cb372ae691285dd9eb58cdb",
+    "docs/STAGE15.md": "544d89dc0b402d511cfb52e6c9d0855db73e0b34",
+    "docs/STAGE17.md": "23404cb0008c4b0d097d1d67d4a33183c4f75e1b",
+    "docs/STAGE19.md": "6e89b2d8607ec5da9d79ca6823a90cf176c89bed",
+    "docs/STAGE20.md": "941776594fce40d5d9d8be8b9fcd48bec1fd6d80",
+    "docs/STAGE21.md": "e1f29c70e217d218256cedbcd7b078e77e447d1e",
+    "verification/stage21-alu32.json": "8cf9f51b4d7afabc42c085f2d8b2c96fccbec21a",
+    "docs/STAGE22.md": "5aa557ddaf2e921cacc0ffaf2198e692ebbdc8eb",
+    "verification/stage22-compare.json": "6ee1a537765c010dca878fd0ecce82e841988ceb",
+    "verification/stage22-compare-proof.json": "04a01d98d566c6deca7d314fb48169a0d2ebc7e7",
+    "docs/STAGE23.md": "de426554c575a1d2e28ae2994a314a38e164e8db",
+    "verification/stage23-code-access.json": "e1a14f4014922850c629af3d1ef72a2d498e06f5"
+  },
+  "scope": "Pins the reviewed metadata and referenced evidence files against silent drift. The gate is not an independent semantic proof and does not authenticate a reviewer. Explicit updates require actual evidence review and tests."
+}

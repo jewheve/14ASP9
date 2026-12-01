@@ -7,6 +7,7 @@ Original native leaf slices are opt-in. Missing tool inputs are reported as skip
 import argparse
 import hashlib
 import json
+import shutil
 from pathlib import Path
 import subprocess
 import sys
@@ -26,8 +27,9 @@ def main():
     p.add_argument("work_inventory", type=Path)
     p.add_argument("fd", type=Path)
     p.add_argument("output", type=Path)
-    for opt in ("z3-library", "iasl", "acpiexec", "emulator-sources", "ghidra-tsv"):
+    for opt in ("z3-library", "iasl", "acpiexec", "emulator-sources", "ghidra-tsv", "matching-seeds"):
         p.add_argument("--" + opt, type=Path)
+    p.add_argument("--ghidra-tsv-sha256")
     p.add_argument("--audited-native", action="store_true")
     p.add_argument("--only", nargs="+")
     p.add_argument("--require-all", action="store_true")
@@ -37,7 +39,7 @@ def main():
         raise ValueError("wrong FD")
     inv = work / "inventory"
     pe = lambda h: inv / "local-only/pe" / (h + ".efi")
-    for opt in ("z3_library", "iasl", "acpiexec", "emulator_sources", "ghidra_tsv"):
+    for opt in ("z3_library", "iasl", "acpiexec", "emulator_sources", "ghidra_tsv", "matching_seeds"):
         if getattr(a, opt) is not None:
             setattr(a, opt, getattr(a, opt).resolve())
     tasks = {}
@@ -67,12 +69,21 @@ def main():
     task("stage17-reply", "verify_ec_fan_reply.py", [fd], expected="c1e7524afb35219830d2cf86d2e70977400ce5367221b75c82fbe8360561609d")
     task("stage18-pmc", "verify_pmc2_acpi.py", [inv, fd, a.iasl, a.acpiexec], missing_acpi, "6c4ceb5b81aa1103ca799bef7ace9f3e3597e173ea9bdbbfd8b51de3e905e01e")
     missing_speed = [name for name, value in (("--emulator-sources", a.emulator_sources), ("--ghidra-tsv", a.ghidra_tsv)) if value is None]
-    task("stage19-speed", "verify_ec_fan_speed.py", [out / "ec-views/common-bank1.bin", a.emulator_sources, a.ghidra_tsv], missing_speed, "8818b522bcc3f9cf7659b1db53bf0bb00a4931978854f8058bdb8a52c2b8cf85")
+    task("stage19-speed", "verify_ec_fan_speed.py", [out / "ec-views/common-bank1.bin", a.emulator_sources, a.ghidra_tsv] + (["--ghidra-tsv-sha256", a.ghidra_tsv_sha256] if a.ghidra_tsv_sha256 else []), missing_speed, "8818b522bcc3f9cf7659b1db53bf0bb00a4931978854f8058bdb8a52c2b8cf85")
     task("stage21-alu32", "verify_ec_alu32.py", [fd], expected="745425f56d978f52bf9c74e603c80bec9b317ed156fdec19e5349194727336cc")
     task("stage22-compare", "verify_ec_compare.py", [fd], expected="209aa09c345ba668da794617ad46f991da018e46671ccac4900efa28f6f8443b")
     task("stage22-compare-proof", "prove_ec_compare.py", [fd, a.z3_library], ["--z3-library"] if a.z3_library is None else [], "f47e56a7559e18fc4e71639fa17e9b6ef5f17b2c5c3253cd0930dd902bc34622")
     task("stage22-registry-negative", "test_registry_ranges.py", [inv, fd], expected="5aba10f511718629d0afab715e23d7534c281a61318c5edca07487c4cd882d48")
     task("stage23-code-access", "verify_ec_code_access.py", [fd], expected="3ce4edeb08c6d963bd4ac5fa46384db24f960c840fea18d9d79d6d582c2c5118")
+    matching_missing = (["--matching-seeds"] if a.matching_seeds is None else []) + (["clang"] if shutil.which("clang") is None else [])
+    task("stage24-match", "match_edk2_memory.py", [inv, out / "matching-local.json", "--seeds", a.matching_seeds], matching_missing, "21b7cbd5a830dd0755492a4b7bc8198cb9afc391636b28fd1ed91c9bd890b4d1")
+    task("stage24-match-negative", "../tests/test_match_edk2_memory.py", [inv, out / "matching-local.json"], matching_missing, "586c4b1359cb554c8203ddb6b45338c416610100ab4783b5c4fb403b477b3c2b")
+    task("stage25-hob", "verify_spd_hob_build.py", [pe(PEI)], expected="8e81c152d481bf98be2a05c7da0b68889f2aefdf21db2a8f6f529f98d1071afe")
+    task("stage25-claims", "check_recovery_claims.py", [])
+    task("stage25-claims-negative", "../tests/test_recovery_claims.py", [], expected="9f4b36f567a17dce23dd0c5d6790ed3debb88647d43c66e73a39e85294fdb7b9")
+    task("stage25-fan-input-negative", "../tests/test_fan_sampler_inputs.py", [], ["java"] if shutil.which("java") is None else [], "99c2a82e6498152f55aaf13b9a64e2ffeaba74ec3cd4248a0c684375c59ac9b4")
+    if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
+        p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):
         p.error("unknown --only task; valid: " + ", ".join(tasks))
     if a.only and "stage19-speed" in a.only and "stage17-ec-inventory" not in a.only:

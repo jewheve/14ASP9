@@ -2,7 +2,6 @@
 """Compare the fan speed model against two offline 8051 emulators."""
 
 import argparse
-import csv
 import ctypes
 import json
 import subprocess
@@ -10,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 from verify_pmf7 import pinned
+from fan_sampler_inputs import read_sampler_rows
 
 VIEW = "4164920af112983bc12e608518830fd0b18b1611171c693a921debf5593c385d"
 UPSTREAM = {
@@ -27,7 +27,8 @@ def build(path, flags, *sources):
     return ctypes.CDLL(str(path))
 
 
-def check(view, sources, ghidra_rows):
+def check(view, sources, ghidra_rows, expected_sha256=None):
+    rows = read_sampler_rows(ghidra_rows, expected_sha256)
     result = (ctypes.c_uint16 * 2)()
     ghidra_mismatches = 0
     examples = {}
@@ -41,7 +42,7 @@ def check(view, sources, ghidra_rows):
                            ctypes.POINTER(ctypes.c_uint16)]
         sample.restype = ctypes.c_int
         models = []
-        for label, flags in (("O2", []), ("UBSan", ["-O0", "-fsanitize=undefined"])):
+        for label, flags in (("O2", []), ("UBSan", ["-O0", "-fsanitize=undefined", "-fno-sanitize-recover=all"])):
             library = build(output / f"{label}.so", flags, ROOT / "recovered/ec_fan_speed.c")
             model = library.model_ec_fan_speed
             model.argtypes = [ctypes.c_uint16]
@@ -63,14 +64,9 @@ def check(view, sources, ghidra_rows):
             if a in (0, 16, 32, 214, 215, 216, 217, 65535):
                 examples[str(a)] = reference[0]
 
-        with ghidra_rows.open(newline="") as rows:
-            ghidra_count = 0
-            for row in csv.DictReader(rows, delimiter="\t"):
-                a, b, w1, w2 = (int(row[k]) for k in ("counter_a", "counter_b", "word_a", "word_b"))
-                ghidra_count += 1
-                ghidra_mismatches += sum(x != y for x, y in zip((w1, w2), observed(a, b)))
-        if ghidra_count != 612:
-            raise ValueError("unexpected Ghidra sample count")
+        ghidra_count = len(rows)
+        for a, b, w1, w2 in rows:
+            ghidra_mismatches += sum(x != y for x, y in zip((w1, w2), observed(a, b)))
     return {
         "code_view_sha256": VIEW,
         "original_sampler_inputs_per_channel": 65536,
@@ -88,11 +84,12 @@ def main():
     parser.add_argument("view", type=Path)
     parser.add_argument("emulator_sources", type=Path)
     parser.add_argument("ghidra_tsv", type=Path)
+    parser.add_argument("--ghidra-tsv-sha256")
     args = parser.parse_args()
     view = pinned(args.view, VIEW)
     for filename, sha in UPSTREAM.items():
         pinned(args.emulator_sources / filename, sha)
-    print(json.dumps(check(view, args.emulator_sources, args.ghidra_tsv), indent=2))
+    print(json.dumps(check(view, args.emulator_sources, args.ghidra_tsv, args.ghidra_tsv_sha256), indent=2))
 
 
 if __name__ == "__main__":

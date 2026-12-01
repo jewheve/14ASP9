@@ -1,0 +1,16 @@
+{
+  "positive_fixture_passed": true,
+  "rejected": [
+    "unreviewed_scope_change",
+    "partial_promoted",
+    "unsupported_proof",
+    "missing_scope",
+    "missing_range",
+    "duplicate_symbol",
+    "bad_case_count",
+    "unreviewed_evidence",
+    "changed_evidence",
+    "missing_evidence"
+  ],
+  "scope": "synthetic metadata tests; no semantic proof"
+}
