@@ -107,5 +107,12 @@
     "matching_address_byte_rows": 4095899,
     "seed_rvas": 41689,
     "note": "Separate decoded-stream metrics. Includes possible data, padding and invalid instruction rows; not semantic coverage or additional FD bytes."
+  },
+  "stage8_metadata_evidence": {
+    "guid_operand_literals": 2664,
+    "hii_string_candidates": 142,
+    "selected_question_records": 1848,
+    "debug_entries": 498,
+    "note": "No additional FD coverage claimed; decoded image metadata and model results only."
   }
 }
