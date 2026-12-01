@@ -192,5 +192,19 @@
     "report": "verification/spd-read-result.json",
     "report_sha256": "1d616afe30842535e5777038b3ece958772adf0f54fb4c8f6fd2c409575a8e1d",
     "evidence": "verification/stage6-spd.md"
+  },
+  "stage7": {
+    "report": "extraction/stage7-summary.json",
+    "handoff": "docs/HANDOFF.md",
+    "generator": "scripts/prepare_handoff.py",
+    "report_sha256": {
+      "pe": "e8ff8bb588a9502713d3802ce3b1802d238d890d65becda73ee31f2c02f52546",
+      "ffs": "a3c2a584c0569886834a88b5b281fb4db12a32bcf4f9eb33aba900c4d0f81f63",
+      "depex": "0c5cd946e22d0496bd1d79eb6e4921bf59ea684468adcf93bbafe651a94e1cee",
+      "acpi": "1bcf5bd78685de37ef92b1c53875799eed3594e17941f5ef1d8ca2c5eb3b58f6",
+      "hii": "c74efd4f82b5ee68d6ee0e4dbd0b54c4a3dfa71ebbbbb90d73609fe319c708e8",
+      "disassembly": "f697cb6903dc780f8f375cef527efb2495a342c7f3d1ffdad5732431544bdff2"
+    },
+    "local_metadata_archive_sha256": "39c836846beba1b40197a4669ea5d378bf3445c894a0bc0a1ef32036a10b335c"
   }
 }
