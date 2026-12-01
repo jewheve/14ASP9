@@ -1,0 +1,13 @@
+{
+  "cases": 252,
+  "decoded_operands": {
+    "factor": 6,
+    "first": 1875,
+    "loops": 4,
+    "stride": 5,
+    "copy_size": 20,
+    "start": 1872
+  },
+  "static_count4_payload_bytes": 24,
+  "scope": "compiled C versus decoded-operand mock of payload bytes; stable count >=4 and successful memory services; not full function, binary emulation or hardware behavior"
+}
