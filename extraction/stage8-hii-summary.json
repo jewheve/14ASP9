@@ -1,0 +1,22 @@
+{
+  "candidates": 142,
+  "fully_framed": 142,
+  "rejected": 0,
+  "languages": {
+    "en-US": 73,
+    "zh-CN": 63,
+    "fr-FR": 2,
+    "de-DE": 1,
+    "es-ES": 1,
+    "ja-JP": 1,
+    "zh-Hans": 1
+  },
+  "defined_ids_sum": 9543,
+  "forms_packages": 41,
+  "forms_packages_with_english_candidates": 41,
+  "questions": 1848,
+  "prompt_present_in_any_candidate": 1605,
+  "prompt_present_in_multiple_candidates": 326,
+  "prompt_id_zero": 243,
+  "report_sha256": "1d2bce71f930aa55f216a1c77ad3a1d4c167243e51b6809ec39c55dd14411b53"
+}
