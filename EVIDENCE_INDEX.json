@@ -206,5 +206,25 @@
       "disassembly": "f697cb6903dc780f8f375cef527efb2495a342c7f3d1ffdad5732431544bdff2"
     },
     "local_metadata_archive_sha256": "39c836846beba1b40197a4669ea5d378bf3445c894a0bc0a1ef32036a10b335c"
+  },
+  "stage8": {
+    "documentation": "docs/STAGE8.md",
+    "reports": {
+      "dependency-xrefs.json": "b93c5630f298cb9c5ac203c099521ce6ad95c40020a12cd1ed2ad4766aef3938",
+      "debug-index.json": "a753fc50ff42847aeb05a6a88667fbdb5fd5294eb5ffc5d99d76a1199fe32d08",
+      "hii-strings.json": "1d2bce71f930aa55f216a1c77ad3a1d4c167243e51b6809ec39c55dd14411b53",
+      "guid-equal.json": "6b0e2c68fd7badb5a556b2be840edea3a69b19c92c7681d33a080730ba191b32"
+    },
+    "guid_helper": {
+      "module": "SpdDataReadPei",
+      "module_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+      "method_range": [
+        1443,
+        1492
+      ],
+      "method_sha256": "daa845d8735931efa285f274142000b21860eea91b5102a440bdaacd68a1c402"
+    },
+    "regression": "verification/stage8-regression.json",
+    "local_metadata_archive_sha256": "c57cbe8e66dce4cdc0cd673e1c375a0463b42f1a5a70521a4bf00726b251c731"
   }
 }
