@@ -291,5 +291,96 @@
     "report_sha256": "86195c9143855a91067fb5cb3b7cdf462a49bebfd1da7d9f209506bcca2373e7",
     "generator_git_blob": "c3c478b7a61d51db55458ecb2be714db924b2ee7",
     "report_git_blob": "e5f769ddb4544f42ecfdd85eef3d3b2ee206b157"
+  },
+  "stage14": {
+    "documentation": "docs/STAGE14.md",
+    "acpi_report": "acpi/stage14-fan-inventory.json",
+    "acpi_report_sha256": "88b8d588062c851b42859cdbba4e8ce3d03461d51bccd030a3106d82ab1ede17",
+    "pmf7_report": "verification/pmf7-check.json",
+    "pmf7_report_sha256": "e670fe8c50afbe59db88d71a0d5e0b397ebfad7889fd8ade42a932aeab01232f",
+    "modules": {
+      "AcpiPlatform": {
+        "stream": "decoded-main",
+        "offset": 1790800,
+        "length": 21216,
+        "sha256": "66865955275d08e6be0919ae40acb4eaf3077cec8500199eb3139edf410187da",
+        "entry_rva": 912,
+        "ghidra_functions_decompiled": 69
+      },
+      "AmdCpmInitDxe": {
+        "stream": "decoded-main",
+        "offset": 13752972,
+        "length": 48160,
+        "sha256": "23f6e1fd21990c5c1c9821bd31002d1f12f08bbfe07152f9d42224c4f0dd5a62",
+        "entry_rva": 984,
+        "ghidra_functions_decompiled": 87
+      },
+      "AmdCpmOemAcpi": {
+        "stream": "decoded-main",
+        "offset": 14095328,
+        "length": 9536,
+        "sha256": "4dafd1ad30e6ee2dc980964a059537657dfc8e9dc70c6d9b4f6644941b296d7c",
+        "entry_rva": 852,
+        "ghidra_functions_decompiled": 14
+      },
+      "AmdCpmPmfBoardDxe": {
+        "stream": "decoded-main",
+        "offset": 14360792,
+        "length": 33312,
+        "sha256": "37a7a348119804a37e73081e3cb4737cbec809f392e64f5f009326cd86089e4a",
+        "entry_rva": 908,
+        "ghidra_functions_decompiled": 55
+      },
+      "AmdCpmPmfBoardPeim": {
+        "stream": "amd-pei",
+        "offset": 353344,
+        "length": 1440,
+        "sha256": "64341e37a999966bdb8fe00f0d69cfc705980381fb20d3f4e2e4d0b437370b3f",
+        "entry_rva": 544,
+        "ghidra_functions_decompiled": 1
+      },
+      "AmdCpmPmfDxe": {
+        "stream": "decoded-main",
+        "offset": 14068104,
+        "length": 2208,
+        "sha256": "5ce606844f97b75d0808b84a0832c5ae02e6398a1c043c8b9d82b636267abc3e",
+        "entry_rva": 700,
+        "ghidra_functions_decompiled": 3
+      },
+      "GpioCfgPei": {
+        "stream": "amd-pei",
+        "offset": 664096,
+        "length": 800,
+        "sha256": "919b3bc36e0d34ba32e42d07a4891c221687148ac3282fa62fb1d783a24e9f85",
+        "entry_rva": 544,
+        "ghidra_functions_decompiled": 2
+      },
+      "OemAcpiPlatform": {
+        "stream": "decoded-main",
+        "offset": 18222068,
+        "length": 8192,
+        "sha256": "b009f02aded5b9f4d9e70d03aa6d5b8b2918a9dcd85a6799184aa08c3644b044",
+        "entry_rva": 736,
+        "ghidra_functions_decompiled": 31
+      },
+      "PlatformBoardIdPei": {
+        "stream": "amd-pei",
+        "offset": 92096,
+        "length": 1344,
+        "sha256": "4efc63ac34b0e99094c1ff32d614e18a6c81b04cf64c725736a47862a49ec4b0",
+        "entry_rva": 637,
+        "ghidra_functions_decompiled": 5
+      },
+      "SpdDataReadPei": {
+        "stream": "amd-pei",
+        "offset": 667328,
+        "length": 2144,
+        "sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+        "entry_rva": 637,
+        "ghidra_functions_decompiled": 11
+      }
+    },
+    "verification_generator": "scripts/verify_pmf7.py",
+    "recovered_model": "recovered/pmf7_model.c"
   }
 }

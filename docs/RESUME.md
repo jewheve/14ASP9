@@ -1,7 +1,7 @@
-# Resume from main (cloud handoff, after stage 13)
+# Resume from main (cloud handoff, after stage 14)
 
-Repository: https://github.com/jewheve/Yoga-Pro-7-14ASP9-Firmware
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Repository: https://github.com/jewheve/14ASP9
+Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
 
 ## Minimum input
 
@@ -9,7 +9,7 @@ Only one of the two original firmware files is required for the existing offline
 - PSCN24WW updater: obtain the exact version from https://support.lenovo.com/us/en/downloads/ds570271 or use the owner's supplied local copy. The official support listing gives the same SHA-256 as firmware/SOURCES.json. Do not run the updater.
 - Alternatively, use the exact already extracted WinPSCN24WW.fd and verify its SHA-256.
 
-See firmware/HANDOFF_FILES.json for all five original filenames, byte sizes, SHA-256 hashes, recovery instructions and actual transfer status. The five binary/archive files were not uploaded to this repository: direct terminal DNS failed, and the connected API accepts supplied text/base64 but cannot open a local file path. Do not mistake their manifest entries for stored bytes. No vendor image was committed, and the repository was verified private before these changes. The official source page was verified but an actual fresh vendor download was not tested in the terminal.
+The owner-supplied `pscn24ww.exe` is now in the repository root. Verify its SHA-256 before extraction. Other binary/archive inputs may be regenerated or sourced separately using `firmware/HANDOFF_FILES.json`; entries alone do not imply available bytes. Keep newly extracted vendor bytes out of commits.
 
 ## Recreate the analysis inputs
 
@@ -26,4 +26,6 @@ Keep extracted vendor binaries and generated local-only trees outside Git histor
 
 ## Next technical work
 
-Verify actual Ghidra, Java, iASL and other tool versions. Use the regenerated inventory to analyze the known PE and AML files. The 41,689 candidate seeds are not confirmed functions. Resolve ACPI external references without assuming every static table is installed at runtime. Prioritize board-specific EC, VPC, PMF and RPM paths. The generic diagnostic provider analyzed in stages 12-13 fails the extracted PSCN24WW version-format gate, conditionally on live identity; its EC map must not be assumed applicable to the Yoga. Internal EC firmware, board-specific measured RPM, full function equivalence and a bootable coreboot port remain unresolved. No flashing, device writes or security/thermal policy changes. Update evidence, verification, unknowns and progress on main as work proceeds.
+Stage 14 exercised Ghidra 12.2 and iASL on the original inventory. It resolved the static PMF `OPM7` to `APX7` rewrite and verified original AML outputs using AcpiExec with simulated SystemIO. Read `docs/STAGE14.md` for commands and exact evidence. Reuse local exports if available, and regenerate them out of the checkout if a reset cleared them.
+
+Continue the SPD comparison source and board ID paths using the Ghidra PEI module exports, and inspect updater member metadata for a distinct EC image. Resolve OEM/board conditions before interpreting telemetry. The known PMF hook emits a fixed RPM slot, and the generic diagnostic provider remains conditionally rejected by the PSCN24WW version-format gate. Actual runtime namespace, physical RPM and EC firmware remain open. Update the evidence, verification, unknowns and progress on main after each stage.

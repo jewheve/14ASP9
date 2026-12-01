@@ -198,5 +198,14 @@
     "container_or_uniform_pattern_bytes": 26432164,
     "remaining_without_either_description": 9179012,
     "note": "Six disjoint structurally validated APCB V3 ranges; not semantic coverage. Historical stage10 counts retained."
+  },
+  "stage14": {
+    "additional_fd_range_bytes": 0,
+    "acpi_candidates_disassembled": 84,
+    "recompiled": 83,
+    "identical_aml_bodies": 12,
+    "ghidra_pe_images": 10,
+    "ghidra_functions_decompiled": 278,
+    "note": "Decoded artifacts and scoped simulator evidence. Whole-firmware semantic coverage remains unknown."
   }
 }

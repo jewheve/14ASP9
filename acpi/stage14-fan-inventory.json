@@ -1,0 +1,205 @@
+{
+  "inventory_sha256": "1bcf5bd78685de37ef92b1c53875799eed3594e17941f5ef1d8ca2c5eb3b58f6",
+  "iasl_sha256": "f2239c601513fae20b5db321ca046a354e25de43292b44d207a25c43cf826e26",
+  "disassembled": 84,
+  "recompiled": 83,
+  "identical_aml_bodies": 12,
+  "standard_or_yogafan_name_hits": 0,
+  "context_disassembly": {
+    "CPMCMN": {
+      "inputs": [
+        "91fa43973a3136d57db8c15cdb305973f8728a32cd47cf4d1bc4482d850ba37d",
+        "a7a9ca94ffcf79ad319d4fb8ae94fa8ad64aa04c4404fb64c294fc93a04b3513",
+        "ed73e76cc9576888a69a1675ccdf1579a435203c32693256ba9f83f84aae2e20",
+        "83232306a6e40c4c58d38dc968653b70c113afe9ff1457ca7c411bba034dc7fa"
+      ],
+      "opm7_external_declared": false,
+      "opm7_or_apx7_definitions": []
+    },
+    "CPMPMF": {
+      "inputs": [
+        "13f772839a996f44c52fe227470c6835c17abcfd56e7b386e88ccd34a1aa6e9c",
+        "a7a9ca94ffcf79ad319d4fb8ae94fa8ad64aa04c4404fb64c294fc93a04b3513",
+        "ed73e76cc9576888a69a1675ccdf1579a435203c32693256ba9f83f84aae2e20",
+        "83232306a6e40c4c58d38dc968653b70c113afe9ff1457ca7c411bba034dc7fa"
+      ],
+      "opm7_external_declared": true,
+      "opm7_or_apx7_definitions": []
+    },
+    "THERMAL0": {
+      "inputs": [
+        "13f772839a996f44c52fe227470c6835c17abcfd56e7b386e88ccd34a1aa6e9c",
+        "91fa43973a3136d57db8c15cdb305973f8728a32cd47cf4d1bc4482d850ba37d",
+        "ed73e76cc9576888a69a1675ccdf1579a435203c32693256ba9f83f84aae2e20",
+        "83232306a6e40c4c58d38dc968653b70c113afe9ff1457ca7c411bba034dc7fa"
+      ],
+      "opm7_external_declared": false,
+      "opm7_or_apx7_definitions": []
+    },
+    "OEMPMF": {
+      "inputs": [
+        "13f772839a996f44c52fe227470c6835c17abcfd56e7b386e88ccd34a1aa6e9c",
+        "91fa43973a3136d57db8c15cdb305973f8728a32cd47cf4d1bc4482d850ba37d",
+        "a7a9ca94ffcf79ad319d4fb8ae94fa8ad64aa04c4404fb64c294fc93a04b3513",
+        "83232306a6e40c4c58d38dc968653b70c113afe9ff1457ca7c411bba034dc7fa"
+      ],
+      "opm7_external_declared": false,
+      "opm7_or_apx7_definitions": [
+        "APX7"
+      ]
+    },
+    "H2O BIOS": {
+      "inputs": [
+        "13f772839a996f44c52fe227470c6835c17abcfd56e7b386e88ccd34a1aa6e9c",
+        "91fa43973a3136d57db8c15cdb305973f8728a32cd47cf4d1bc4482d850ba37d",
+        "a7a9ca94ffcf79ad319d4fb8ae94fa8ad64aa04c4404fb64c294fc93a04b3513",
+        "ed73e76cc9576888a69a1675ccdf1579a435203c32693256ba9f83f84aae2e20"
+      ],
+      "opm7_external_declared": false,
+      "opm7_or_apx7_definitions": []
+    }
+  },
+  "selected_evidence": [
+    {
+      "id": "CPMPMF",
+      "sha256": "91fa43973a3136d57db8c15cdb305973f8728a32cd47cf4d1bc4482d850ba37d",
+      "offset": 14060388,
+      "length": 7607,
+      "recompiled": true,
+      "identical_aml_body": false,
+      "raw_hits": {
+        "OPM7": [
+          1140,
+          3555,
+          3581,
+          3599
+        ]
+      },
+      "asl_tokens": [
+        "OPM7"
+      ],
+      "asl_id_mentions": []
+    },
+    {
+      "id": "OEMPMF",
+      "sha256": "ed73e76cc9576888a69a1675ccdf1579a435203c32693256ba9f83f84aae2e20",
+      "offset": 14357956,
+      "length": 2672,
+      "recompiled": true,
+      "identical_aml_body": false,
+      "raw_hits": {
+        "APX7": [
+          1293,
+          1330
+        ],
+        "ECFanRPM": [
+          1505
+        ]
+      },
+      "asl_tokens": [
+        "APX7"
+      ],
+      "asl_id_mentions": []
+    },
+    {
+      "id": "AOD",
+      "sha256": "2db382d2ecb3fc6b12caf77e92974a821acd77b63028b3e1022ad3c362430f6b",
+      "offset": 14650252,
+      "length": 4314,
+      "recompiled": true,
+      "identical_aml_body": false,
+      "raw_hits": {
+        "_WDG": [
+          879
+        ],
+        "PNP0C14": [
+          182
+        ]
+      },
+      "asl_tokens": [
+        "_WDG"
+      ],
+      "asl_id_mentions": [
+        "PNP0C14"
+      ]
+    },
+    {
+      "id": "H2O BIOS",
+      "sha256": "83232306a6e40c4c58d38dc968653b70c113afe9ff1457ca7c411bba034dc7fa",
+      "offset": 17909224,
+      "length": 73803,
+      "recompiled": true,
+      "identical_aml_body": false,
+      "raw_hits": {
+        "FNSP": [
+          21259,
+          48024,
+          48208,
+          48222
+        ],
+        "FULB": [
+          21922,
+          51768
+        ],
+        "FUHB": [
+          21927,
+          51780
+        ],
+        "MHIF": [
+          51623
+        ],
+        "DYTC": [
+          45690,
+          45719,
+          52002
+        ],
+        "VPCR": [
+          47808
+        ],
+        "VPCW": [
+          47845
+        ],
+        "_WDG": [
+          54358,
+          56513,
+          72783
+        ],
+        "PNP0C09": [
+          20693
+        ],
+        "PNP0C14": [
+          54337,
+          56493,
+          72767
+        ],
+        "VPC2004": [
+          47754
+        ]
+      },
+      "asl_tokens": [
+        "DYTC",
+        "FNSP",
+        "FUHB",
+        "FULB",
+        "MHIF",
+        "VPCR",
+        "VPCW",
+        "_WDG"
+      ],
+      "asl_id_mentions": [
+        "PNP0C09",
+        "PNP0C14",
+        "VPC2004"
+      ]
+    },
+    {
+      "id": "ALIB",
+      "sha256": "f0722cb2124d3cf9100228ce2ce8916f0ed8c5609ec7b9ed8522e7667e7f8165",
+      "offset": 27327072,
+      "length": 33790,
+      "recompiled": false,
+      "compiler_errors": 38
+    }
+  ],
+  "scope": "static AML candidates; binary and ASL name searches, no runtime namespace or telemetry result"
+}

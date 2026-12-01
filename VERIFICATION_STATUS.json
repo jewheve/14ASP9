@@ -192,5 +192,16 @@
     "scope": "static identity gate and two manually derived data-output models; conditional negative compatibility evidence; no live SMBIOS or identity-method execution",
     "new_complete_functions": 0,
     "new_formal_proofs": 0
+  },
+  "stage14": {
+    "core_inventories_reproduced": 5,
+    "aml_disassembled": 84,
+    "aml_recompiled": 83,
+    "identical_roundtrip_aml_bodies": 12,
+    "acpiexec_evaluations": 36,
+    "compiled_model_comparisons": 72,
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0,
+    "scope": "original AML methods with optional offline NameSeg rewrite, simulated SystemIO, mock debug method; runtime installation, timing and hardware unverified"
   }
 }

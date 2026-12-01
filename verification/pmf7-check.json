@@ -1,0 +1,17 @@
+{
+  "cpm_sha256": "91fa43973a3136d57db8c15cdb305973f8728a32cd47cf4d1bc4482d850ba37d",
+  "oem_sha256": "ed73e76cc9576888a69a1675ccdf1579a435203c32693256ba9f83f84aae2e20",
+  "selected_rename_sha256": "fbfee9826617981623f0e07b8bd45549824c25a8b2e04ed82f17883335ce80f7",
+  "opm7_offsets": [
+    1140,
+    3555,
+    3581,
+    3599
+  ],
+  "interpreter_evaluations": 36,
+  "builds": 2,
+  "model_comparisons": 72,
+  "response_bytes_checked_per_evaluation": 255,
+  "resolved_response_header": "0a00ffffffffffffffff",
+  "scope": "original AML methods with optional offline NameSeg rewrite, simulated SystemIO, mock debug method; runtime installation, timing and hardware unverified"
+}
