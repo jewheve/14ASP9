@@ -1,0 +1,59 @@
+{
+  "provider_sha256": "cb21466792475ba4c90c542f9b10d896a268ce5d39f61777de500ff4ed985d44",
+  "builder_sha256": "2fa53333a2fb5166d85a12513425e9c3a3bc6594a471accdb85a315d081a7f04",
+  "memory_map_ppi": "e54e6e84-020b-4081-8156-37e9c62c1ed6",
+  "apob_input_hob": "30b174f3-7712-4cca-bd13-d0b8a8801997",
+  "provider_slot_offset": 52,
+  "provider_method_rva": 926,
+  "apob_selector": [
+    9,
+    9
+  ],
+  "selected_instance": 0,
+  "provider": {
+    "instruction_boundaries_checked": 178,
+    "ranges": [
+      [
+        926,
+        1075,
+        "61b362525ee8ef1364f2559a14e40f410dc682d387e32d6bfca4a0a2d9d81613"
+      ],
+      [
+        1259,
+        1304,
+        "1b91b9de852105e0ef0ef7ed68181408e8c0f365393d8fc5a484c67b9115b8af"
+      ],
+      [
+        1333,
+        1390,
+        "5ace9989331c04f8ec7c14543a8cb99c88abe6937487dd4a44af2b8a5db5e2ad"
+      ],
+      [
+        1593,
+        1725,
+        "e92e253921becc45cb90b48d7eaf3c254c6c7bf6aef8c3cc6712c3e19f693dbb"
+      ],
+      [
+        1873,
+        1973,
+        "8b123b38237f65e8cc45a50601537729859eae9801509ab914479004013f18c6"
+      ]
+    ]
+  },
+  "builder": {
+    "instruction_boundaries_checked": 66,
+    "ranges": [
+      [
+        988,
+        1061,
+        "5e0250432399efa8204f033d73b9c8a02740daf4798cbc9f7b425870299447fe"
+      ],
+      [
+        2577,
+        2704,
+        "102c6b6aac13b5a5ead50dca7842d0997736c323905738f68b207e0f7fb8152c"
+      ]
+    ]
+  },
+  "scope": "Static input provenance; original instructions and GUIDs, no runtime APOB capture or DRAM training."
+}

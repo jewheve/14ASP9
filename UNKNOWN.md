@@ -61,3 +61,5 @@ Stage 26: actual source-tree and claim validation now ran on a clone. The SPD ca
 Stage 27: The platform SPD request callback and its two readers agree under scoped offline comparison. Actual dispatch, the consumer of the installed request interface, HOB ordering with the alternative four-byte PlatformStage1Pei payload, physical memory training, real bus effects and target linkage remain unresolved.
 
 Stage 28: The permanent memory installation path consumes a preexisting AMD memory-map HOB and a separate Stage1 reservation. Live map inputs, variable values, HOB order, dispatch conditions and any link from the platform SPD request to physical LPDDR5X training are unresolved.
+
+Stage 29: The AMD memory-map builder consumes selected APOB data through the pinned memory PPI. The live APOB input HOB producer/address, boot-time map contents and physical LPDDR5X training linkage remain unresolved.

@@ -93,3 +93,7 @@ Reconstructed the PlatformSpdReadPei request callback and linked its two existin
 # Stage 28 — main
 
 Traced the AMD memory-map HOB from AmdMemoryHobInfoPeim to CpuInstallEfiMemoryPei and followed the separate Stage1 reservation callback through the InstallPeiMemory call. Confirmed that the PEI and DXE static fallback PCDs carry the same ten memory-type records and 29,312 pages. Two disassemblers agreed on 400 selected boundaries. Runtime variables, map input provenance and SPD/LPDDR5X training linkage remain open. See [Stage 28](docs/STAGE28.md).
+
+# Stage 29 — main
+
+Traced the memory map upstream to the AmdMemFp8StxPei PPI and the APOB input HOB. Verified the selector pair, instance selection and response shape. GNU and LLVM agreed on 244 selected instruction boundaries. See [Stage 29](docs/STAGE29.md).

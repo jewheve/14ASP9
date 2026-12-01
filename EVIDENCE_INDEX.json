@@ -623,5 +623,12 @@
       "verification/stage28-pei-memory-reservation.json": "48ae4cb3ee792facb2c935e00f0d9785b5a43c0ff6f0fdfd5d4330a648ae2101"
     },
     "scope": "Static provenance for AMD memory-map HOB, memory-type reservation and permanent PEI memory installation."
+  },
+  "stage29": {
+    "documentation": "docs/STAGE29.md",
+    "generator": "scripts/verify_amd_memory_map_source.py",
+    "reports": {
+      "verification/stage29-amd-memory-map-source.json": "5fa3e9ed597ea3df2a570aaa5c19022247fa35f6a48b075da60f9732daad5285"
+    }
   }
 }

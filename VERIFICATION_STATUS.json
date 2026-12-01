@@ -404,5 +404,12 @@
     "repeat_report_identical": true,
     "new_complete_function_proofs": 0,
     "scope": "Static links and hash-pinned PCD defaults; hardware, runtime variables and LPDDR5X training unverified."
+  },
+  "stage29": {
+    "peims_traced": 2,
+    "instruction_boundaries_crosschecked": 244,
+    "targeted_previous_checks_passed": 4,
+    "repeat_report_identical": true,
+    "scope": "Static APOB-to-map input provenance; no live APOB capture or DRAM training."
   }
 }
