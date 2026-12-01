@@ -1,0 +1,15 @@
+{
+  "reports": {
+    "spd-selector-proof": "f35371ef2d907996afef1a0d2a92af7fd2ec0ccaa5083fda86dde8bff9e61e75",
+    "thermal-O2": "12b4caecfd15d65696f263debb7a067876190653828c47ff8bd5c52150fb4459",
+    "thermal-ubsan": "12b4caecfd15d65696f263debb7a067876190653828c47ff8bd5c52150fb4459",
+    "spd-read-O2": "1d616afe30842535e5777038b3ece958772adf0f54fb4c8f6fd2c409575a8e1d",
+    "spd-read-ubsan": "1d616afe30842535e5777038b3ece958772adf0f54fb4c8f6fd2c409575a8e1d",
+    "guid-equal-O2": "6b0e2c68fd7badb5a556b2be840edea3a69b19c92c7681d33a080730ba191b32",
+    "guid-equal-ubsan": "6b0e2c68fd7badb5a556b2be840edea3a69b19c92c7681d33a080730ba191b32",
+    "x64-memory-native": "106ca6b8ff42e8654573664b55b1397699cbb0402ad02adcf0ed5f43b36b8c26",
+    "pei-helper-slices": "f877aa27e08c406abe3f6022c544f45c17f72d1dcbf0f639a5948861b38a4003"
+  },
+  "native_audited_slice_tests": true,
+  "scope": "reproduction of finite scoped checks; not hardware or whole-firmware equivalence"
+}
