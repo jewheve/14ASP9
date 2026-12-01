@@ -168,5 +168,17 @@
     "new_complete_functions": 0,
     "new_formal_proofs": 0,
     "scope": "structural checks and UI-label evidence only; no hardware, actual RPM acquisition or full-function equivalence"
+  },
+  "stage12": {
+    "new_partially_recovered_fan_methods": 1,
+    "fan_read_method_instruction_rows": 85,
+    "static_chain_instruction_rows_matching": 492,
+    "static_chain_selected_ranges": 14,
+    "differential_cases_per_build": 267779,
+    "builds_passed": 2,
+    "differential_cases_total": 535558,
+    "scope": "native audited isolated method with mocked EC byte-read callbacks; output/status/guard/callback trace only; hardware and actual platform activation unverified",
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0
   }
 }
