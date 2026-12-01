@@ -1,0 +1,130 @@
+{
+  "images_scanned": 489,
+  "matching_images": [
+    {
+      "name": "SetupUtility",
+      "sha256": "8944684132d408caa11bc75451e4874d4985efd05afbde7a1d5b3ebc76a310f4",
+      "matches": [
+        {
+          "term": "Fan Speed",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            231552,
+            231762
+          ]
+        },
+        {
+          "term": "EC Version",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            219889
+          ]
+        }
+      ]
+    },
+    {
+      "name": "UefiDiagnosticsApp",
+      "sha256": "04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3",
+      "matches": [
+        {
+          "term": "Fan Speed",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            895602,
+            895710,
+            895886,
+            1008488,
+            1218153,
+            1218540,
+            1219447,
+            1219591,
+            1219742
+          ]
+        },
+        {
+          "term": "Embedded Controller",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            1156472,
+            1362131,
+            1363053,
+            1363174
+          ]
+        },
+        {
+          "term": "EC Firmware",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            1071258,
+            1159222
+          ]
+        },
+        {
+          "term": "EC Version",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            1187860,
+            1190387
+          ]
+        },
+        {
+          "term": "FAN_%d_SPEED",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            1179433,
+            1179468
+          ]
+        },
+        {
+          "term": "CPU_FAN_%d_SPEED",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            1179460
+          ]
+        },
+        {
+          "term": "Number of Fans:",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            1179301
+          ]
+        },
+        {
+          "term": "Fan %d: %d RPM",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            1218432
+          ]
+        },
+        {
+          "term": "FAN SPEED CHART (rpm/reads)",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            895602
+          ]
+        }
+      ]
+    },
+    {
+      "name": "b57undix64",
+      "sha256": "eb5a0eb1d80388a8cd7c559741a4325f6ad58a4ed5cdb64d2e8b0a9d4b7209d8",
+      "matches": [
+        {
+          "term": "EC Version",
+          "encoding": "utf-16le",
+          "file_offsets": [
+            31911
+          ]
+        }
+      ]
+    }
+  ],
+  "chart_reference": {
+    "image_sha256": "04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3",
+    "instruction_rva": 153050,
+    "target_rva": 895602,
+    "target_label": "FAN SPEED CHART (rpm/reads)",
+    "engines_agree": 2
+  },
+  "scope": "Static text matches and one UI label reference; not a measured RPM path, hardware protocol or evidence of support for this board"
+}
