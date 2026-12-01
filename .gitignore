@@ -20,3 +20,7 @@ ec-views*/
 local-only/
 local-export*/
 check-output*/
+
+# Target compilation and local matching products
+*.obj
+matching-local*.json

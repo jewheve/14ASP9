@@ -75,3 +75,6 @@ Reproduced five pinned base inventories; reconstructed two original common CODE 
 
 # Stage 23 — main
 Recovered two CODE word loads and DPTR index arithmetic (44 original bytes, 33 instructions); full selected R/A/B/final PSW and DPTR differential checks passed 2113536 new comparisons across two builds, repeat exact. Registry 29 exports/16 files/3 headers, 30 range digests, 18 scoped whole helpers and 11 partial models. Five of 23 regression tasks passed; 18 unselected. Previous stage22 proofs and registry-negative checks reproduced, not new credit. See docs/STAGE23.md. No complete formal proof, target build, or semantic denominator.
+
+# Stage 24 — main
+Rehashed updater/FD and regenerated base inventories. Reviewed 24 licensed EDK II NASM implementations, adapted to GAS, assembled reloc-free COFF objects for X64 and IA32 with verified symbol entries. 18 architecture-specific routines match 1934 nonoverlapping occurrences (62077 bytes) in 458/489 PE images; 1126 historical direct-call seeds corroborate. Independent regex scan agrees, six malformed COFF cases rejected, repeated report/index byte-identical. Source license and upstream blobs preserved. Stage23 C registry unchanged. No target firmware link, whole-function proof or FD range increase; historical suite not rerun. See docs/STAGE24.md.

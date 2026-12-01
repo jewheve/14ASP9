@@ -180,3 +180,7 @@ When work is blocked, document the specific blocker and distinguish completed wo
 Update the function registry, build status, evidence, coverage, verification status, unknowns, progress, and resume documentation after each stage.
 
 Do not declare the project complete merely because a research stage has finished.
+
+## 12. Mandatory source-matching track
+
+Keep host-side CPU/state models as verification references, not target source. Identify compiler-generated/runtime/library code separately from vendor-specific application logic. Prefer original-compatible licensed source when its compiled instruction bodies match, preserve exact upstream provenance and license, and record unmatched variants as references only. Recover original compiler/ABI/options and build for each original target; compare exact bytes and separately normalized instructions with explicit relocation assumptions. Maintain a distinct matching register/index for every occurrence, not inflated unique function or semantic coverage counts. Preserve original and inferred identifiers separately. Prioritize connected module entry points, callers, types, global data, error paths and linkage. Do not replace unresolved code with silently successful stubs or treat host models, counts of tests, or matching library copies as complete original source. Preserve full historical verification and require appropriate evidence for all recovery-status promotions.

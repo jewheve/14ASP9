@@ -552,5 +552,23 @@
       "verification/stage23-suite.json": "d2682eca3e22ff7c933b8b0282aaacdcd7eaab88fd32b0d11dad71287678c2aa"
     },
     "scope": "44 original bytes, three complete helper boundaries under finite projected-state tests."
+  },
+  "stage24": {
+    "documentation": "docs/STAGE24.md",
+    "upstream_manifest": "src/bios/libraries/edk2-repstr/UPSTREAM.json",
+    "sources": [
+      "src/bios/libraries/edk2-repstr/x64.S",
+      "src/bios/libraries/edk2-repstr/ia32.S"
+    ],
+    "generators": [
+      "scripts/match_edk2_memory.py",
+      "tests/test_match_edk2_memory.py"
+    ],
+    "reports": {
+      "verification/stage24-edk2-matching.json": "21b7cbd5a830dd0755492a4b7bc8198cb9afc391636b28fd1ed91c9bd890b4d1",
+      "verification/stage24-matching-negative.json": "586c4b1359cb554c8203ddb6b45338c416610100ab4783b5c4fb403b477b3c2b"
+    },
+    "match_index_sha256": "faca9e0eedd5af0c4f598640c11650c49dc0da3c25f8b24a27110961e07e2d78",
+    "scope": "Source matching separate from C registry; per-occurrence index regenerated locally."
   }
 }

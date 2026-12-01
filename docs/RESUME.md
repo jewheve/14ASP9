@@ -1,7 +1,7 @@
-# Resume from main (cloud handoff, after stage 23)
+# Resume from main (cloud handoff, after stage 24)
 
 Repository: https://github.com/jewheve/14ASP9
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
 
 ## Minimum input
 
@@ -64,3 +64,6 @@ Read docs/STAGE22.md. The registry schema v2 requires ordered range_sha256s for 
 
 ## Stage 23 continuation
 Read docs/STAGE23.md. The three common CODE/index helpers and new registry entries pass projected-state checks; 29 exports now link in host builds and 30 declared original ranges have pinned digests. Five of 23 checks selected passed. The other environment should prioritize full bank-aware call/ABI graph and target compiler fingerprinting, complete BIOS PE inventories and connected firmware modules, AML namespace/ALIB and the full regression, rather than repeating these small offline helper checks. Keep vendor-derived decompiler listings local and do not imply target build or 99% equivalence.
+
+## Stage 24 continuation
+Read docs/STAGE24.md and src/bios/libraries/edk2-repstr/UPSTREAM.json. Rebuild the licensed memory library with scripts/match_edk2_memory.py and run tests/test_match_edk2_memory.py. 18 of 24 target bodies match 1934 occurrences in 458 PE images; six variants are unmatched references. This is a separate matching track from the host C registry. The stage7 seed index is optional and hash pinned; do not conflate a missing seed report with missing machine-byte matching. Prioritize actual compiler/runtime identification, public wrappers, linked BIOS modules, EC bank/ABI and complete connected implementation, then full regression. No target firmware image has been linked.

@@ -325,5 +325,20 @@
     "regression_runner_selected_passed": 5,
     "regression_runner_not_selected": 18,
     "scope": "Selected R0..R7/A/B/final PSW/DPTR; finite fixed views and synthetic arithmetic, no full CPU or target firmware."
+  },
+  "stage24": {
+    "architecture_specific_bodies_built": 24,
+    "architecture_specific_bodies_matched": 18,
+    "matched_instances": 1934,
+    "matched_images": 458,
+    "matched_bytes": 62077,
+    "direct_call_seed_matches": 1126,
+    "pe_images_checked": 489,
+    "coff_target_builds": 2,
+    "independent_regex_matches": 1934,
+    "negative_cases_rejected": 6,
+    "report_reproduced": true,
+    "new_complete_function_proofs": 0,
+    "scope": "Exact relocation-free assembly bodies; no runtime, complete firmware linkage or whole-firmware proof."
   }
 }
