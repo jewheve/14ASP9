@@ -1,0 +1,124 @@
+{
+  "source_sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+  "directories": [
+    {
+      "offset": 2786160,
+      "length": 48,
+      "magic": "$PSP",
+      "entries": 2,
+      "entry_stride": 16,
+      "sha256": "9f179553f781b77c1261c65951eb9a7551b6f176093a72e54e385828c0af7852"
+    },
+    {
+      "offset": 2790256,
+      "length": 48,
+      "magic": "$PSP",
+      "entries": 2,
+      "entry_stride": 16,
+      "sha256": "9f179553f781b77c1261c65951eb9a7551b6f176093a72e54e385828c0af7852"
+    },
+    {
+      "offset": 2818928,
+      "length": 896,
+      "magic": "$PL2",
+      "entries": 55,
+      "entry_stride": 16,
+      "sha256": "7373871afb0f62d3b943ac096ce17ae8abf3277f7cb450fd7713c27f4950b990"
+    },
+    {
+      "offset": 7816048,
+      "length": 568,
+      "magic": "$BL2",
+      "entries": 23,
+      "entry_stride": 24,
+      "sha256": "7ab558639af126c602e8f71c799194707a8808ee204f1e5d8a650228450a6b38"
+    },
+    {
+      "offset": 8373104,
+      "length": 896,
+      "magic": "$PL2",
+      "entries": 55,
+      "entry_stride": 16,
+      "sha256": "7373871afb0f62d3b943ac096ce17ae8abf3277f7cb450fd7713c27f4950b990"
+    },
+    {
+      "offset": 13370224,
+      "length": 568,
+      "magic": "$BL2",
+      "entries": 23,
+      "entry_stride": 24,
+      "sha256": "7ab558639af126c602e8f71c799194707a8808ee204f1e5d8a650228450a6b38"
+    }
+  ],
+  "apcb_candidates": [
+    {
+      "offset": 7820144,
+      "length": 304,
+      "magic": "APCB",
+      "sha256": "89d21f90793e4f06bd47fd0749398e1271cf435a2a2e2aa89ec0112e5683d92a"
+    },
+    {
+      "offset": 7832432,
+      "length": 6040,
+      "magic": "APCB",
+      "sha256": "3196c725e137faf06ab73c66beab80a634157102bf3d3a48ecf682a75b3dc00f"
+    },
+    {
+      "offset": 7845744,
+      "length": 304,
+      "magic": "APCB",
+      "sha256": "89d21f90793e4f06bd47fd0749398e1271cf435a2a2e2aa89ec0112e5683d92a"
+    },
+    {
+      "offset": 13374320,
+      "length": 304,
+      "magic": "APCB",
+      "sha256": "89d21f90793e4f06bd47fd0749398e1271cf435a2a2e2aa89ec0112e5683d92a"
+    },
+    {
+      "offset": 13386608,
+      "length": 6040,
+      "magic": "APCB",
+      "sha256": "3196c725e137faf06ab73c66beab80a634157102bf3d3a48ecf682a75b3dc00f"
+    },
+    {
+      "offset": 13399920,
+      "length": 304,
+      "magic": "APCB",
+      "sha256": "89d21f90793e4f06bd47fd0749398e1271cf435a2a2e2aa89ec0112e5683d92a"
+    }
+  ],
+  "rejected_signature_counts": [
+    {
+      "magic": "$BL2",
+      "reason": "signature or count",
+      "count": 6
+    },
+    {
+      "magic": "$PL2",
+      "reason": "signature or count",
+      "count": 2
+    },
+    {
+      "magic": "$PSP",
+      "reason": "signature or count",
+      "count": 14
+    },
+    {
+      "magic": "APCB",
+      "reason": "candidate length",
+      "count": 2
+    }
+  ],
+  "summary": {
+    "directory_count": 6,
+    "directory_unique_hashes": 3,
+    "directory_entries": 160,
+    "directory_bytes": 3024,
+    "apcb_candidate_count": 6,
+    "apcb_unique_hashes": 2,
+    "apcb_candidate_bytes": 13296,
+    "negative_tests_rejected": 36
+  },
+  "scope": "directory framing checks only; APCB length at +8 provisional; no authentication, payload interpretation, flash mapping or runtime proof"
+}
