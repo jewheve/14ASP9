@@ -1,8 +1,8 @@
 {
   "coordinate": "FD file offsets; half-open; not SPI addresses",
   "total": 35611176,
-  "recognized_container_bytes": 14917196,
-  "unclassified_bytes": 20693980,
+  "recognized_container_bytes": 14920220,
+  "unclassified_bytes": 20690956,
   "semantic_coverage": "unknown",
   "ranges": [
     [
@@ -32,6 +32,66 @@
     ],
     [
       22692,
+      2786160,
+      "UNKNOWN"
+    ],
+    [
+      2786160,
+      2786208,
+      "AMD_DIRECTORY_CONTAINER"
+    ],
+    [
+      2786208,
+      2790256,
+      "UNKNOWN"
+    ],
+    [
+      2790256,
+      2790304,
+      "AMD_DIRECTORY_CONTAINER"
+    ],
+    [
+      2790304,
+      2818928,
+      "UNKNOWN"
+    ],
+    [
+      2818928,
+      2819824,
+      "AMD_DIRECTORY_CONTAINER"
+    ],
+    [
+      2819824,
+      7816048,
+      "UNKNOWN"
+    ],
+    [
+      7816048,
+      7816616,
+      "AMD_DIRECTORY_CONTAINER"
+    ],
+    [
+      7816616,
+      8373104,
+      "UNKNOWN"
+    ],
+    [
+      8373104,
+      8374000,
+      "AMD_DIRECTORY_CONTAINER"
+    ],
+    [
+      8374000,
+      13370224,
+      "UNKNOWN"
+    ],
+    [
+      13370224,
+      13370792,
+      "AMD_DIRECTORY_CONTAINER"
+    ],
+    [
+      13370792,
       20480880,
       "UNKNOWN"
     ],
@@ -121,5 +181,14 @@
     "pcd_mapping_records": 3985,
     "pcd_distinct_keys": 3141,
     "note": "Decoded-stream metadata, not additional FD coverage or semantic coverage."
+  },
+  "stage10": {
+    "additional_directory_bytes": 3024,
+    "recognized_container_bytes": 14920220,
+    "uniform_pattern_bytes": 11498648,
+    "container_or_uniform_pattern_bytes": 26418868,
+    "remaining_without_either_description": 9192308,
+    "apcb_candidate_bytes_excluded": 13296,
+    "note": "Stage5 numbers are historical. Six new directory ranges do not overlap prior containers or uniform runs. APCB candidates provisional; no semantic coverage or trust assertion."
   }
 }
