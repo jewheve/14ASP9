@@ -215,5 +215,15 @@
     "new_complete_functions": 0,
     "new_formal_proofs": 0,
     "scope": "hash-pinned instruction operands and stable-count software model; no CPU execution of PEI, bus access or mapping of firmware addresses to FD offsets"
+  },
+  "stage16": {
+    "acpi_guid_scan_tables": 84,
+    "acpiexec_driver_slots_tested": 4,
+    "read_results_with_object": 0,
+    "unchanged_mock_state_cases": 4,
+    "reproduced_report": true,
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0,
+    "scope": "isolated original WMAE with mock namespace; no kernel, runtime table or hardware checks"
   }
 }

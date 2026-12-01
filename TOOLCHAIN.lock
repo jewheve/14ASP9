@@ -43,3 +43,5 @@ Stage 13: Python 3.13.5 and GNU objdump 2.44 checked, LLVM objdump available and
 Stage 14: Python 3.12.14, GCC 14.2.0 and GNU objdump 2.44. Ghidra 12.2 release zip SHA-256 2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67; Temurin JDK 25.0.5.1+2 release archive SHA-256 760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0. ACPICA release 20260930 Linux iASL SHA-256 f2239c601513fae20b5db321ca046a354e25de43292b44d207a25c43cf826e26 and AcpiExec SHA-256 ed34c85d909778c833abed6be817dc3f46cf917b2e11a18bb6f6ec7e04776ad3 from https://github.com/open-acpica/acpica/releases/tag/20260930; both report 20260929. AcpiExec was run rootless in userspace with simulated SystemIO and initialization methods disabled. No system package installation.
 
 Stage 15: Reused stage 14 Ghidra 12.2, Temurin 25.0.5.1+2, Python 3.12.14, GNU objdump 2.44, GCC 14.2.0 and existing libarchive. No new tools installed. Scoped SPD tests used GCC -O2 and -O0 UBSan.
+
+Stage 16: Same pinned ACPICA 20260930 Linux iASL and AcpiExec binaries, Python 3.12.14. AcpiExec used the original extracted method in a synthetic namespace with no I/O regions. No dependencies installed.

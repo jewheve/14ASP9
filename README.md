@@ -1,6 +1,6 @@
 # Yoga-Pro-7-14ASP9-Firmware
 
-Work directly on `main`. Stage 7: batch structural analysis and handoff prepared for all 489 known PE images, 472 DEPEX sections, 84 ACPI candidates and 41 HII forms candidates. See [HANDOFF.md](docs/HANDOFF.md) and [stage7-summary.json](extraction/stage7-summary.json) for tested reproduction workflow and limitations. Four complete helpers and one SPD selector block tested in defined scopes; one hand-lifted model checked with Z3. Two thermal arithmetic models and one SPD read method partially recovered. No complete function formally proven; no bootable coreboot port. See [PROGRESS.md](PROGRESS.md), [COVERAGE.json](COVERAGE.json), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [UNKNOWN.md](UNKNOWN.md) and [AGENTS.md](AGENTS.md). No proprietary firmware images committed.
+Work directly on `main`. Stage 7: batch structural analysis and handoff prepared for all 489 known PE images, 472 DEPEX sections, 84 ACPI candidates and 41 HII forms candidates. See [HANDOFF.md](docs/HANDOFF.md) and [stage7-summary.json](extraction/stage7-summary.json) for tested reproduction workflow and limitations. Four complete helpers and one SPD selector block tested in defined scopes; one hand-lifted model checked with Z3. Two thermal arithmetic models and one SPD read method partially recovered. No complete function formally proven; no bootable coreboot port. See [PROGRESS.md](PROGRESS.md), [COVERAGE.json](COVERAGE.json), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [UNKNOWN.md](UNKNOWN.md) and [AGENTS.md](AGENTS.md).
 
 Stage 8 extends the dependency and HII string inventories, proves one additional scoped GUID comparison output model, and supplies a tested unified regression harness. See [STAGE8.md](docs/STAGE8.md). Further work is possible in the current environment; full firmware recovery remains incomplete.
 
@@ -14,4 +14,10 @@ Stage 12 identifies a static diagnostic RPM acquisition chain with a standard EC
 
 Stage 13 traces the diagnostic provider's platform identity gate; PSCN24WW fails its version-format model. See [STAGE13.md](docs/STAGE13.md) for conditional negative board compatibility evidence and limitations.
 
-For continuation in another environment, start with [docs/RESUME.md](docs/RESUME.md) and [firmware/HANDOFF_FILES.json](firmware/HANDOFF_FILES.json). The tested offline extractor recreates the FD from the exact original updater. Original binaries and convenience archives were not transferred to this repository.
+Stage 14 resolves the PMF hook rewrite and tests the original AML. The RPM slot is constant for the resolved hook. See [STAGE14.md](docs/STAGE14.md).
+
+Stage 15 links the PEI and DXE SPD cache paths, tests the scoped selection model and identifies board ID token defaults. See [STAGE15.md](docs/STAGE15.md).
+
+Stage 16 traces the Lenovo Other Mode hwmon read to the original WMAE. ACPICA returns no RPM object for its four tested request slots. See [STAGE16.md](docs/STAGE16.md).
+
+For continuation in another environment, start with [docs/RESUME.md](docs/RESUME.md) and [firmware/HANDOFF_FILES.json](firmware/HANDOFF_FILES.json). The tested offline extractor recreates the FD from the exact original updater. The owner-supplied original updater is present in the repository root. Regenerate the FD and local inventories as needed.

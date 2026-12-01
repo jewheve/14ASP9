@@ -436,5 +436,16 @@
         "ghidra_functions_decompiled": 54
       }
     }
+  },
+  "stage16": {
+    "documentation": "docs/STAGE16.md",
+    "report": "acpi/stage16-wmi-rpm.json",
+    "report_sha256": "b1436f5f8d7ec06d7aba5f1b046b21aa8dc130abfdb84b50a8ead666319f0123",
+    "generator": "scripts/verify_wmi_rpm.py",
+    "wmae_method": {
+      "table_offset": 56971,
+      "length": 239,
+      "sha256": "67c2e97d812ea2f9ebd5b895e528fd0dc87e34e125ad086e00d55ab85964e660"
+    }
   }
 }

@@ -1,7 +1,7 @@
-# Resume from main (cloud handoff, after stage 15)
+# Resume from main (cloud handoff, after stage 16)
 
 Repository: https://github.com/jewheve/14ASP9
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
 
 ## Minimum input
 
@@ -15,10 +15,10 @@ The owner-supplied `pscn24ww.exe` is now in the repository root. Verify its SHA-
 
 From repository root, with the local original updater available:
 
-    python3 scripts/extract_fd.py pscn24ww.exe WinPSCN24WW.fd
-    python3 scripts/prepare_handoff.py WinPSCN24WW.fd work-inventory --disassemble
+    python3 scripts/extract_fd.py pscn24ww.exe ../WinPSCN24WW.fd
+    python3 scripts/prepare_handoff.py ../WinPSCN24WW.fd ../work-inventory
 
-If FD is already available, skip the first command after verifying its hash. The new extractor uses Python 3 and the libarchive shared library; it extracts only the exact FD member into a new output file, validates both hashes and does not execute the original. It was actually tested on the original local updater and produced a byte-identical FD. Tested script Git blob 637e1c0719fd9fe5b48cafb9803ea1d74213cff5. The inventory script requires GNU and, with --disassemble, LLVM objdump. The base extraction pipeline was tested in stage 7, and the disassembly inventory separately in batches; the combined --disassemble invocation has not been rerun during this handoff.
+If FD is already available, skip the first command after verifying its hash. The extractor uses Python 3 and the libarchive shared library; it extracts only the exact FD member into a new output file, validates both hashes and does not execute the original. It was actually tested on the original local updater and produced a byte-identical FD. Stage 15 added metadata-only archive listing and rechecked exact extraction. The inventory script requires GNU and, with --disassemble, LLVM objdump. The base inventory was reproduced in stage 14. The optional --disassemble batch is useful when regenerating the GNU/LLVM seed index.
 
 Use docs/HANDOFF.md for the stage 7 inventory and docs/STAGE8.md for additional dependency/HII reports and regression commands. Stage 8 regression with the exact previous proof environment requires the pinned Z3 shared library; do not treat a different version or unavailable test as a verified match. REA is optional for this pipeline. The stage 7/8 archives are convenience copies of reports and code, not necessary prerequisites to regenerate the analysis; exact archive timestamps and compression need not be reproduced.
 
@@ -28,4 +28,4 @@ Keep extracted vendor binaries and generated local-only trees outside Git histor
 
 Stage 14 exercised Ghidra 12.2 and iASL on the original inventory. It resolved the static PMF `OPM7` to `APX7` rewrite and verified original AML outputs using AcpiExec with simulated SystemIO. Read `docs/STAGE14.md` for commands and exact evidence. Reuse local exports if available, and regenerate them out of the checkout if a reset cleared them.
 
-Stage 15 linked the PEI and DXE SPD cache consumers and identified the board ID PCD tokens. The updater member report has no separate named EC image. Continue the live/board-specific memory path and embedded EC provenance. Prioritize Lenovo WMI RPM call paths in the DSDT and compare them with the pinned OS drivers. Resolve OEM/board conditions before interpreting telemetry. The known PMF hook emits a fixed RPM slot, and the generic diagnostic provider remains conditionally rejected by the PSCN24WW version-format gate. Actual runtime namespace, physical RPM and EC firmware remain open. Update the evidence, verification, unknowns and progress on main after each stage.
+Stage 15 linked the PEI and DXE SPD cache consumers and identified the board ID PCD tokens. The updater member report has no separate named EC image. Continue the live/board-specific memory path and embedded EC provenance. Stage 16 verifies that the extracted WMAE returns no object for the pinned Linux Other Mode RPM read requests, even though its GUID appears in the DSDT. See docs/STAGE16.md. Resolve OEM/board conditions before interpreting telemetry. The known PMF hook emits a fixed RPM slot, and the generic diagnostic provider remains conditionally rejected by the PSCN24WW version-format gate. Actual runtime namespace, physical RPM and EC firmware remain open. Update the evidence, verification, unknowns and progress on main after each stage.

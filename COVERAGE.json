@@ -213,5 +213,10 @@
     "ghidra_pe_images": 5,
     "ghidra_functions_decompiled": 293,
     "note": "SPD cache linkage and board ID operands only; no whole-firmware semantic coverage change."
+  },
+  "stage16": {
+    "additional_fd_range_bytes": 0,
+    "acpi_tables_checked_for_guid": 84,
+    "note": "Static WMI descriptor and original-method simulation evidence; no additional FD coverage."
   }
 }

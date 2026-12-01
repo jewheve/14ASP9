@@ -1,0 +1,59 @@
+{
+  "dsdt_sha256": "83232306a6e40c4c58d38dc968653b70c113afe9ff1457ca7c411bba034dc7fa",
+  "acpi_tables_checked": 84,
+  "guid_occurrences": {
+    "other": [
+      {
+        "table": "H2O BIOS",
+        "offset": 56582
+      }
+    ],
+    "gamezone": [
+      {
+        "table": "H2O BIOS",
+        "offset": 56522
+      }
+    ],
+    "capdata00": [],
+    "capdata01": [],
+    "fan_test": []
+  },
+  "gzfd_driver_guid_blocks": {
+    "other": {
+      "object": "AE",
+      "instances": 1,
+      "flags": 2
+    },
+    "gamezone": {
+      "object": "AA",
+      "instances": 1,
+      "flags": 2
+    }
+  },
+  "original_wmae_method_offset": 56971,
+  "original_wmae_method_length": 239,
+  "original_wmae_method_sha256": "67c2e97d812ea2f9ebd5b895e528fd0dc87e34e125ad086e00d55ab85964e660",
+  "driver_read_observations": [
+    {
+      "driver_channel": 1,
+      "aml_returned_object": false,
+      "mock_values_preserved": true
+    },
+    {
+      "driver_channel": 2,
+      "aml_returned_object": false,
+      "mock_values_preserved": true
+    },
+    {
+      "driver_channel": 3,
+      "aml_returned_object": false,
+      "mock_values_preserved": true
+    },
+    {
+      "driver_channel": 4,
+      "aml_returned_object": false,
+      "mock_values_preserved": true
+    }
+  ],
+  "scope": "original method evaluated with synthetic namespace and no hardware; firmware runtime table or driver activation unverified"
+}
