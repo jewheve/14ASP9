@@ -13,3 +13,5 @@ Stage 11 structurally validates six APCB V3 copies and adds static fan diagnosti
 Stage 12 identifies a static diagnostic RPM acquisition chain with a standard EC byte-read backend and adds a directly differentially tested decoding model. Actual Yoga activation not verified. See [STAGE12.md](docs/STAGE12.md).
 
 Stage 13 traces the diagnostic provider's platform identity gate; PSCN24WW fails its version-format model. See [STAGE13.md](docs/STAGE13.md) for conditional negative board compatibility evidence and limitations.
+
+For continuation in another environment, start with [docs/RESUME.md](docs/RESUME.md) and [firmware/HANDOFF_FILES.json](firmware/HANDOFF_FILES.json). The tested offline extractor recreates the FD from the exact original updater. Original binaries and convenience archives were not transferred to this repository.
