@@ -1,0 +1,23 @@
+# Stage 7 — offline inventory and handoff
+
+Source: exact WinPSCN24WW.fd SHA-256 `5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff`. Updater, REA archive, and previously decoded main/AMD streams rehashed unchanged. No device access, dependency installation, firmware execution or trust-policy changes.
+
+## Results
+- 489 distinct PE files (378 AMD64, 111 IA-32) re-extracted and hash-checked. All entry RVAs map to executable raw sections. GNU objdump -f/-p independently agrees on architecture, entry RVA and image base for all 489. Total executable-section raw bytes 15,494,944; may include data/padding. 439 bounded x64 runtime-function records in two images (not all functions).
+- 718 FFS records, 472 syntactically valid PI postfix DEPEX sections (281 DXE, 81 MM/SMM, 110 PEI), 225 distinct GUID operands. No SOR/order expressions observed. DEPEX is not a complete protocol/provider graph or a runtime dispatch trace.
+- 84 checksum-valid ACPI candidates locally extracted by hash. 41 candidate HII forms packages (40 distinct hashes, 21 FFS GUIDs) in decoded-main, 19,025 framed IFR opcodes, 330 FORM opcodes, 762 ONE_OF, 494 CHECKBOX, 592 NUMERIC, 36 VARSTORE, 10 VARSTORE_EFI. Whole-stream and per-FFS-section scans agree; same recognizer, not independent parser implementations. A candidate requires a scoped FORM_SET first, package length bounds, balanced scopes, and recognized opcode range. It does not resolve strings, validate all operand types, prove option exposure or effects, or exhaust all possible package layouts.
+- GNU and LLVM linear sweeps both completed on all 489 images; 4,100,375 GNU rows; 4,099,526 LLVM rows; 4,095,899 address/byte matches; 4,476 GNU-only/different rows, 3,627 LLVM-only/different rows; 4,905 GNU and 5,446 LLVM invalid/unknown markers. 189 modules have boundary/byte-row differences, 300 do not. 191,935 mutually decoded E8 rel32 call rows, 191,701 target a common boundary. 41,689 seed RVAs summed across images (41,688 on common boundaries). Seeds are entry points, bounded runtime records, or direct-call targets; possible false positives/aliases/interior entries. Not a function count, instruction reachability, CFG recovery, or semantic coverage. Invalid rows can be included in matching rows. No new reconstructed function or formal equivalence claim.
+
+## Reproduce without full REA install
+From repository root, on Linux with Python 3 and GNU objdump, optionally LLVM objdump:
+
+```sh
+python3 scripts/prepare_handoff.py WinPSCN24WW.fd work-inventory
+```
+
+Add `--disassemble` to regenerate the linear-sweep inventory using both engines. Use an empty output location that does not already exist. This workflow was tested without `--disassemble`; the disassembly script itself was run in five batches (0..100, 100..200, 200..300, 300..400, 400..489) and reports combined in order. The one-step workflow regenerated PE/FFS/DEPEX/ACPI/HII reports byte-for-byte from the FD using the existing independent FFS parser, no REA/Node required. `work-inventory/decoded-main.bin` and `work-inventory/inventory/local-only/` contain proprietary binary data and must remain local. Do not commit them. This is specialized to the exact hash-pinned source, not a general untrusted firmware parser.
+
+## Next environment
+Use `inventory/pe.json` to identify each image by SHA-256, stream, FFS GUID, image base, entry RVA and section mapping. Use `disassembly-seeds.json` as *candidate* evidence for Ghidra headless analysis, not automatic trusted function definitions. Preserve disagreements. Use `inventory/acpi.json` and the local AML files with iASL, supplying appropriate external tables and retaining each static table's identity. Full AML namespace resolution and dynamic installation are unverified. Use `hii-candidates.json` to target IFR parsing/string linkage. Actual EC firmware, RPM source, device-specific hardware data, AMD external components, unresolved raw regions, all function semantics and formal equivalence remain substantial work, not merely final checks. No Ghidra/iASL available or run here. No guarantee all work possible in this environment is exhausted.
+
+Source references (inspected upstream EDK II master blobs): `MdePkg/Include/Pi/PiDependency.h` a67449af66b001a9a3c51e202a335747c3e21a5b; `MdePkg/Include/Pi/PiFirmwareFile.h` aadacefa04e26ff8bbf9b3a96984755582116a95; `MdePkg/Include/IndustryStandard/PeImage.h` 53e6f254e60e5017f378a3e6fe220edb21c9f354; `MdePkg/Include/Uefi/UefiInternalFormRepresentation.h` 0c79e9bfb2c5f3481f9670a960289fc845b7dcea; `MdeModulePkg/Library/UefiHiiLib/HiiLib.c` 2293a9e1efc81a85b310977d9249d1246faa79b7. The source headers inform constants and layout; not independent proof of semantics.
