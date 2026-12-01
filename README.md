@@ -1,5 +1,19 @@
 # Yoga-Pro-7-14ASP9-Firmware
 
+## Project objective
+
+This project aims to reconstruct the BIOS and EC firmware of the Lenovo Yoga Pro 7 14ASP9 through systematic reverse engineering of the original firmware binaries.
+
+The intended result is a coherent, readable, buildable source implementation with the highest demonstrable fidelity to the original firmware.
+
+The target is 99% or greater verified functional equivalence. This is a research objective, not a currently established result.
+
+Disassembly, decompilation, structural inventories, and behavioral models are supporting artifacts. They must not be confused with complete source reconstruction.
+
+Original source identity, unavailable vendor information, unresolved hardware behavior, and external dependencies are explicitly tracked.
+
+All contributors and automated agents must follow AGENTS.md.
+
 Work directly on `main`. Stage 7: batch structural analysis and handoff prepared for all 489 known PE images, 472 DEPEX sections, 84 ACPI candidates and 41 HII forms candidates. See [HANDOFF.md](docs/HANDOFF.md) and [stage7-summary.json](extraction/stage7-summary.json) for tested reproduction workflow and limitations. Four complete helpers and one SPD selector block tested in defined scopes; one hand-lifted model checked with Z3. Two thermal arithmetic models and one SPD read method partially recovered. No complete function formally proven; no bootable coreboot port. See [PROGRESS.md](PROGRESS.md), [COVERAGE.json](COVERAGE.json), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [UNKNOWN.md](UNKNOWN.md) and [AGENTS.md](AGENTS.md).
 
 Stage 8 extends the dependency and HII string inventories, proves one additional scoped GUID comparison output model, and supplies a tested unified regression harness. See [STAGE8.md](docs/STAGE8.md). Further work is possible in the current environment; full firmware recovery remains incomplete.
