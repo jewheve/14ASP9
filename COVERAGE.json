@@ -99,5 +99,13 @@
     "remaining_without_either_description": 9195332,
     "duplicate_span_bytes_each": 5019624,
     "note": "Separate evidence dimension, not semantic or container coverage. Duplicate overlaps runs; not added. Uniform data role unproven."
+  },
+  "stage7_static_executable_evidence": {
+    "images": 489,
+    "executable_section_raw_bytes": 15494944,
+    "matching_linear_sweep_row_bytes": 15422853,
+    "matching_address_byte_rows": 4095899,
+    "seed_rvas": 41689,
+    "note": "Separate decoded-stream metrics. Includes possible data, padding and invalid instruction rows; not semantic coverage or additional FD bytes."
   }
 }
