@@ -35,3 +35,5 @@ Stage 9: Python 3.13.5, GCC 14.2.0, GNU objdump 2.44, LLVM objdump executable ha
 Stage 10: Python 3.13.5 SHA256 17b78e0a93175e86f9ac03141924fd7a7f0c0c52e66b34bfa0de20ffef989df1; GNU objdump 2.44 version checked, hash not recaptured. libarchive.so.13 used for 7z, version/hash not recaptured. Python stdlib structural scan and synthetic negative tests. PSPTool/coreboot source reviewed only, not executed. No installations; Ghidra/iASL absent from PATH.
 
 Stage 11: Python 3.13.5 and GNU objdump 2.44 version checked. LLVM objdump available and actually used for one label-reference instruction comparison; executable hashes not recaptured in this turn. Python stdlib structural checks and byte search; no new packages. Ghidra and iASL not on PATH. Upstream Rust source inspected, not built or executed.
+
+Stage 12: verified versions Python 3.13.5, GCC 14.2.0, GNU objdump 2.44, LLVM objdump 17.0.0; did not recapture binary hashes. No new packages. Isolated audited x64 slice tested with mock callbacks, no hardware access.
