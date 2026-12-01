@@ -1,0 +1,103 @@
+{
+  "module_sha256": "04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3",
+  "slice_sha256": "1d9394292e0b69ec2771922b851663b5cca1d531fe3b4c2a186765abc15e95ff",
+  "ranges": [
+    {
+      "start": 152113,
+      "end": 152242,
+      "sha256": "5e26e90314f73f33d9f70d5256f7bfb0a96fc73fa05b57f06e8ac4b2c5e600f3",
+      "matched_instruction_rows": 26
+    },
+    {
+      "start": 154517,
+      "end": 154649,
+      "sha256": "70a49696eb62cca1a2e5b58ccb649199557310e6b617ee44d30cfcffdf69b7bd",
+      "matched_instruction_rows": 29
+    },
+    {
+      "start": 155892,
+      "end": 156364,
+      "sha256": "e1a980ecca2bdb87a3ad510cace720869ba3f141da2f297f114f24e105f4d4ac",
+      "matched_instruction_rows": 100
+    },
+    {
+      "start": 845560,
+      "end": 845668,
+      "sha256": "c51e9f99b2891cd0605a4853d174ef7a21cc0cb318262047b710a64582caf7e7",
+      "matched_instruction_rows": 34
+    },
+    {
+      "start": 859256,
+      "end": 859332,
+      "sha256": "0e9dc43b8f8acbc2f5015d2b0e19d16755752721954fe747178e7c007b837e4f",
+      "matched_instruction_rows": 19
+    },
+    {
+      "start": 464899,
+      "end": 464992,
+      "sha256": "5d7b52a3b533ce84482cdae89b24a963abe01c7d41d0717dde54242549676e2b",
+      "matched_instruction_rows": 14
+    },
+    {
+      "start": 721779,
+      "end": 721858,
+      "sha256": "8bfd3c15566af64e26f700e53516fa049e7f8a92cb589d6f149cac6ccc4a70a6",
+      "matched_instruction_rows": 19
+    },
+    {
+      "start": 735407,
+      "end": 735631,
+      "sha256": "ea42accfcb24f837fa1b1231f21fc8422745df087565a4bb32321620676cec1a",
+      "matched_instruction_rows": 41
+    },
+    {
+      "start": 216777,
+      "end": 217080,
+      "sha256": "0fbb742f91d3914e0d37699c2d0a9d983829b2a73a832091d623c18dda702bc3",
+      "matched_instruction_rows": 63
+    },
+    {
+      "start": 710991,
+      "end": 711024,
+      "sha256": "59f8275184cab296b3deba619ae75e575b2a546afa3081916c55278efa211c24",
+      "matched_instruction_rows": 9
+    },
+    {
+      "start": 302635,
+      "end": 302918,
+      "sha256": "1d9394292e0b69ec2771922b851663b5cca1d531fe3b4c2a186765abc15e95ff",
+      "matched_instruction_rows": 85
+    },
+    {
+      "start": 701,
+      "end": 822,
+      "sha256": "d7168d2d6cc0737e1be56bf7af03ad2d07866be7fb7c5038a7919b19423add65",
+      "matched_instruction_rows": 41
+    },
+    {
+      "start": 48458,
+      "end": 48479,
+      "sha256": "85764dd328c457c91e9076a45e66b5495aeae5bfa25bf42c8152b5bb17b04ed4",
+      "matched_instruction_rows": 8
+    },
+    {
+      "start": 4646,
+      "end": 4652,
+      "sha256": "0de10d6107a68a30cc0533f9a83ec72aac1bf62686c2d0be0bb5b40633e5f602",
+      "matched_instruction_rows": 4
+    }
+  ],
+  "total_matching_rows": 492,
+  "builds": [
+    {
+      "build": "O2",
+      "stdout": "PASS cases=267779"
+    },
+    {
+      "build": "ubsan",
+      "stdout": "PASS cases=267779"
+    }
+  ],
+  "cases_total": 535558,
+  "scope": "audited userspace slice with synthetic byte callbacks, no hardware execution; compare return, buffer guards and callback order; not whole-function hardware or timing equivalence"
+}
