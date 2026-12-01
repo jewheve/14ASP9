@@ -1,0 +1,109 @@
+{
+  "module_sha256": "04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3",
+  "decoded_main_sha256": "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a",
+  "version_label_offset": 15541170,
+  "version_label": "PSCN24WW",
+  "three_character_initials": "MNOPQRSTV",
+  "required_suffix": "ET",
+  "allowlist_count": 165,
+  "allowlist_sha256": "4cfc4e2e165aa9ea3a8ce7d22823a911fdcd683c747f643f75c540a8cd8075f1",
+  "short_id_length_counts": {
+    "2": 15,
+    "3": 150
+  },
+  "subtable_counts": [
+    6,
+    30,
+    4
+  ],
+  "synthetic_model_cases": 1655,
+  "pscn24ww_id": null,
+  "ranges": [
+    {
+      "start": 7469,
+      "end": 7491,
+      "sha256": "97100437159a18c71510db096fa52fcbc37ed80db956b233aaed97fedee6aabe",
+      "rows": 9
+    },
+    {
+      "start": 7532,
+      "end": 7655,
+      "sha256": "a62483da2195b71a7b84f8123438089c421fdda8c31127cd9a233514b316090a",
+      "rows": 32
+    },
+    {
+      "start": 23545,
+      "end": 23631,
+      "sha256": "67242be7d6bc74766441f612016404d01b5360d9a01d944db51062efbb954f49",
+      "rows": 29
+    },
+    {
+      "start": 29085,
+      "end": 29119,
+      "sha256": "b19bb2befd76ba1effbb359043aef7193661c45346be79bd17dfef640070609c",
+      "rows": 11
+    },
+    {
+      "start": 29266,
+      "end": 29281,
+      "sha256": "a428b2441e68c584bcb8f68a1e82ae0b22d0536dc66fcdcfee2a5cd4f8ec8e39",
+      "rows": 6
+    },
+    {
+      "start": 303537,
+      "end": 303708,
+      "sha256": "4fb2a94b9b6b46318c6d3e00629565cac5cd93a2a3e08879f41575c3e1519480",
+      "rows": 50
+    },
+    {
+      "start": 306757,
+      "end": 306916,
+      "sha256": "c913cd3c01b700e4ec5ce53b3beab92b9f5784369c2131833be7c7e0fe8c4cee",
+      "rows": 58
+    },
+    {
+      "start": 306916,
+      "end": 307295,
+      "sha256": "75812dfe5aa30f1e1e71574ba27076e25ab3d18632f53faf5b68d9d6f61991ad",
+      "rows": 87
+    },
+    {
+      "start": 308406,
+      "end": 308715,
+      "sha256": "5b58a76ee06e8da50788a46735eb454f18d16bfef1f5b3481ab209205e3dcf94",
+      "rows": 78
+    },
+    {
+      "start": 320219,
+      "end": 320603,
+      "sha256": "12f7a8c8191322c6ddf536f8ada9b0986fe270a514f74a03265c4619327a0c26",
+      "rows": 78
+    },
+    {
+      "start": 721779,
+      "end": 721858,
+      "sha256": "8bfd3c15566af64e26f700e53516fa049e7f8a92cb589d6f149cac6ccc4a70a6",
+      "rows": 19
+    },
+    {
+      "start": 734244,
+      "end": 734395,
+      "sha256": "c13e681ce35c0960fd3d7905c7dd61ea121e084f3b5c567043c0b4815b8cd33a",
+      "rows": 49
+    },
+    {
+      "start": 734395,
+      "end": 735037,
+      "sha256": "d680f82059c7b3229f56238897057a63a88762ab65b9e5365d6954415c708a67",
+      "rows": 144
+    },
+    {
+      "start": 735037,
+      "end": 736222,
+      "sha256": "89ed4d36ec3b4c92befc65d9fe7e486c1527b6fc619856fd8b760e3e1e1e19bf",
+      "rows": 265
+    }
+  ],
+  "matched_instruction_rows": 915,
+  "scope": "Static identity-gate dataflow and two pure expression models; no execution of identity method, SMBIOS runtime values or complete provider validation"
+}
