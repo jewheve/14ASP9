@@ -1,0 +1,72 @@
+{
+  "fd_sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+  "image_offset": 2524016,
+  "image_end_exclusive": 2655088,
+  "image_bytes": 131072,
+  "image_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+  "labels": {
+    "oem": "HUAQIN",
+    "customer": "Lenovo",
+    "soc": "AMD Strix Point",
+    "project": "NB6767D",
+    "version": "01.24.00.00",
+    "release": "PSEC24WW"
+  },
+  "regions": [
+    {
+      "fd_offset": 2524016,
+      "bytes": 32768,
+      "inferred_code_base": 0,
+      "sha256": "1d0476523a81fa141b510aa952223befec38fa2bd870fdfc3e31cf4d85ed791d"
+    },
+    {
+      "fd_offset": 2556784,
+      "bytes": 32768,
+      "inferred_code_base": 32768,
+      "sha256": "5297f3ac79859420ee093a75ceaee5ccecf8060a3774ea387b8353fe4de152d6"
+    },
+    {
+      "fd_offset": 2589552,
+      "bytes": 32768,
+      "inferred_code_base": 32768,
+      "sha256": "951499eb518fa390ac0a246c67660a7972c6e6d26d1245515a70b558eff96179"
+    },
+    {
+      "fd_offset": 2622320,
+      "bytes": 32768,
+      "inferred_code_base": 32768,
+      "sha256": "2ca26ed5db5d77f7e3f48fa6d62dbe24132c9eda4c52b617a0423e2c7717f08b"
+    }
+  ],
+  "common_vectors": [
+    {
+      "code": 0,
+      "target": 112
+    },
+    {
+      "code": 3,
+      "target": 34
+    },
+    {
+      "code": 11,
+      "target": 1272
+    },
+    {
+      "code": 19,
+      "target": 1327
+    },
+    {
+      "code": 27,
+      "target": 1424
+    },
+    {
+      "code": 35,
+      "target": 41
+    },
+    {
+      "code": 43,
+      "target": 42
+    }
+  ],
+  "scope": "static extraction and inferred logical banking; running version, physical placement and full instruction coverage unverified"
+}

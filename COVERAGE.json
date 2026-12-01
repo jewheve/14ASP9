@@ -218,5 +218,15 @@
     "additional_fd_range_bytes": 0,
     "acpi_tables_checked_for_guid": 84,
     "note": "Static WMI descriptor and original-method simulation evidence; no additional FD coverage."
+  },
+  "stage17": {
+    "identified_ec_region_fd_offsets": [
+      2524016,
+      2655088
+    ],
+    "identified_ec_image_bytes": 131072,
+    "overlap_known_uniform_bytes": 14869,
+    "additional_bytes_in_ec_image_beyond_containers_or_uniform_patterns": 116203,
+    "note": "Separate EC image identification, including code, data and fill. The candidate is within a prior UNKNOWN raw range and disjoint from the prior recognized containers and APCB regions. No semantic coverage percentage is implied."
   }
 }

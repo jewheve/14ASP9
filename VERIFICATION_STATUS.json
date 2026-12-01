@@ -225,5 +225,15 @@
     "new_complete_functions": 0,
     "new_formal_proofs": 0,
     "scope": "isolated original WMAE with mock namespace; no kernel, runtime table or hardware checks"
+  },
+  "stage17": {
+    "hash_pinned_ec_image": true,
+    "common_vectors_crosschecked_in_ghidra": 7,
+    "physical_tachometer_channels_in_original_sampler": 2,
+    "compiled_reply_model_cases_per_build": 131072,
+    "builds_passed": 2,
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0,
+    "scope": "EC code reads two tachometer channels. Only reply bytes for two selectors were tested against original instructions in a mock PMC, not a live host transport or end-to-end RPM reading."
   }
 }

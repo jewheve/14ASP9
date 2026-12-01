@@ -45,3 +45,5 @@ Stage 14: Python 3.12.14, GCC 14.2.0 and GNU objdump 2.44. Ghidra 12.2 release z
 Stage 15: Reused stage 14 Ghidra 12.2, Temurin 25.0.5.1+2, Python 3.12.14, GNU objdump 2.44, GCC 14.2.0 and existing libarchive. No new tools installed. Scoped SPD tests used GCC -O2 and -O0 UBSan.
 
 Stage 16: Same pinned ACPICA 20260930 Linux iASL and AcpiExec binaries, Python 3.12.14. AcpiExec used the original extracted method in a synthetic namespace with no I/O regions. No dependencies installed.
+
+Stage 17: reused Ghidra 12.2 and Temurin 25.0.5.1+2 with bundled 8051:BE:16:default processor. MCS-51 reply instruction interpretation uses Python 3.12.14 and model is built with GCC 14.2.0 at -O2 and -O0 with UBSan. No packages installed.

@@ -1,0 +1,23 @@
+{
+  "bank1_view_sha256": "4164920af112983bc12e608518830fd0b18b1611171c693a921debf5593c385d",
+  "channels": [
+    {
+      "selector": 24,
+      "counter_high": 6175,
+      "counter_low": 6174,
+      "speed_word": 34560
+    },
+    {
+      "selector": 25,
+      "counter_high": 6177,
+      "counter_low": 6176,
+      "speed_word": 34562
+    }
+  ],
+  "reply_byte_order": "low then high",
+  "compiled_model_cases": {
+    "O2": 131072,
+    "UBSan": 131072
+  },
+  "scope": "original reply instructions with synthetic speed words and an always-ready PMC; no live transport, sampling, timing or full routine equivalence"
+}

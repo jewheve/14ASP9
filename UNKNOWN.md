@@ -37,3 +37,5 @@ Stage 14: The static PMF hook mapping and scoped simulated output are resolved. 
 Stage 15: The SPD cache source calculation and peer DXE consumer are identified statically. Physical cache contents, live cache use by the soldered LPDDR5X path, complete SPD method semantics and independent board-ID PPI provenance remain open. The archive list does not identify a distinct EC member; embedded EC data still needs investigation.
 
 Stage 16: The pinned upstream Other Mode RPM calls are ruled out by the extracted WMAE method and absent static capability GUIDs. Live ACPI identity, OEM Windows paths, other vendors/alternate endpoints, actual RPM values and internal EC image are still unknown.
+
+Stage 17: PSEC24WW is identified inside the vendor FD. Running EC bytes, exact chip suffix, pin-to-fan mapping, EC bank transitions, physical flash mapping, tachometer calibration, and host PMC2 assignment and access remain unresolved. No whole-EC or BIOS functional equivalence.

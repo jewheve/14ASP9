@@ -447,5 +447,23 @@
       "length": 239,
       "sha256": "67c2e97d812ea2f9ebd5b895e528fd0dc87e34e125ad086e00d55ab85964e660"
     }
+  },
+  "stage17": {
+    "documentation": "docs/STAGE17.md",
+    "reports": {
+      "firmware/ec-image.json": "244dbc8c9959c911a10a55ba628ee24064c0d8fab3569f3bfe1d5d3e9a142ea5",
+      "verification/ec-fan-reply.json": "c1e7524afb35219830d2cf86d2e70977400ce5367221b75c82fbe8360561609d"
+    },
+    "fd_image_range": [
+      2524016,
+      2655088
+    ],
+    "ec_image_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+    "generators": [
+      "scripts/inventory_ec.py",
+      "scripts/SeedEc8051.java",
+      "scripts/verify_ec_fan_reply.py"
+    ],
+    "recovered_model": "recovered/ec_fan_reply.c"
   }
 }

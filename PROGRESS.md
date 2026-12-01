@@ -54,3 +54,6 @@ Ghidra exported 293 automatically discovered functions across five PE images. Th
 
 # Stage 16 — main
 Mapped the DSDT GZFD _WDG entries to Lenovo Gamezone and Other Mode. The capdata00, capdata01 and fan-test GUIDs do not occur in the known 84 AML tables. Traced the actual upstream hwmon fan-input call to WMAE and reproduced the four driver read requests in the ACPICA simulator. The original 239-byte WMAE method returns no object for any of the four requests and leaves both mock integer objects unchanged. The report reproduced byte for byte. See docs/STAGE16.md. No hardware, live tables, EC image, complete equivalence or additional FD coverage.
+
+# Stage 17 — main
+Located embedded PSEC24WW EC image in the hash-pinned PSCN24WW FD, offset 0x268370 and size 131072 bytes. Ghidra and independent opcode decoding agree on MCS-51 vectors; image metadata identifies Lenovo/Huaqin Strix Point NB6767D, EC 01.24.00.00. Traced two internal tachometer channels to cached speed words and a PMC2 reply path. Compared original reply instructions to compiled C for all words on both channels, 131,072 cases per build. Host transport resource assignment, OS driver, exact calibration, and live measurements remain open. See docs/STAGE17.md.

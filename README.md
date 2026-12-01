@@ -20,4 +20,6 @@ Stage 15 links the PEI and DXE SPD cache paths, tests the scoped selection model
 
 Stage 16 traces the Lenovo Other Mode hwmon read to the original WMAE. ACPICA returns no RPM object for its four tested request slots. See [STAGE16.md](docs/STAGE16.md).
 
+Stage 17 locates the embedded PSEC24WW EC image and verifies two-channel fan reply ordering inside the EC. Host reachability and measured RPM remain open. See [STAGE17.md](docs/STAGE17.md).
+
 For continuation in another environment, start with [docs/RESUME.md](docs/RESUME.md) and [firmware/HANDOFF_FILES.json](firmware/HANDOFF_FILES.json). The tested offline extractor recreates the FD from the exact original updater. The owner-supplied original updater is present in the repository root. Regenerate the FD and local inventories as needed.
