@@ -602,5 +602,16 @@
     },
     "baseline_suite_sha256": "b2e87b8072c81e68d14520eba76199dee096578796b70554a82868965c724eee",
     "scope": "Scoped original instruction interpretation against compiled C with deterministic service mocks."
+  },
+  "stage27": {
+    "documentation": "docs/STAGE27.md",
+    "generator": "scripts/verify_spd_read_request.py",
+    "source": "models/spd_read_request.c",
+    "registry_git_blob": "55dbdfedc8bc804a66066749d099c22e0de63ae2",
+    "reports": {
+      "verification/stage27-spd-read-request.json": "b8d890633a2db0012d0cf437f2e466571ef182bd9475dd176c8de3b603baa940",
+      "verification/stage27-suite.json": "88555df35a28ac64cc131fd4933ec81c039356fcf16d25f5c90650ce102d1451"
+    },
+    "scope": "Original request callback and reader slots interpreted with mocked services and compared with two compiled host builds."
   }
 }

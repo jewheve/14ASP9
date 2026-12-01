@@ -85,3 +85,7 @@ Pinned the reviewed C registry and 19 referenced evidence blobs; 29 records reta
 # Stage 26 — main
 
 Verified the attached updater and FD, regenerated 489 PE images, and ran the real source-tree and claims checks on a complete checkout. Connected the PlatformSpdReadPei caller to both slots of the SpdDataReadPei PPI and reconstructed the first slot as an offline host model. 2,593 cases passed per build against restricted original IA-32 interpretation, covering all 188 method instruction starts with synthetic service responses. Registry now has 30 C exports (18 scoped tested helpers, 12 partial models). See [Stage 26](docs/STAGE26.md) for the call path, scope and unresolved hardware behavior.
+
+# Stage 27 — main
+
+Reconstructed the PlatformSpdReadPei request callback and linked its two existing reader models in the offline regression. Original interpretation and compiled C agree on EFI status, the full synthetic HOB list, the output and guard bytes, and ordered service calls. Both builds passed 1,944 direct callback cases and 48 composed reader cases. PlatformStage1Pei's four-byte HOB uses the same GUID. SaveSpdToRomDxe statically consumes the result field. The registry has 31 exports, including 13 partial models. Live HOB order and LPDDR5X use remain open. See [Stage 27](docs/STAGE27.md).

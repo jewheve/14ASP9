@@ -1,0 +1,41 @@
+{
+  "producer_sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+  "reader_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+  "ranges": [
+    [
+      650,
+      945,
+      "71716930bad14acfc02808b5f513bb7d29c7b169054e7006355db66e3e92c8b4"
+    ],
+    [
+      1450,
+      1537,
+      "c7a2e836882f8032218e28c0ad74513f19fe346375724ee7f2e8eff199327ae7"
+    ],
+    [
+      1743,
+      1788,
+      "2306115452d31bdf81a64626a44aa00957106a8f96951128d94f29eb305eb4f6"
+    ]
+  ],
+  "callback_instructions": 110,
+  "callback_instruction_starts_visited": 110,
+  "interpreted_instruction_starts_visited": 165,
+  "builds": {
+    "O2": {
+      "cases": 1944,
+      "composed_reader_cases": 48
+    },
+    "UBSan": {
+      "cases": 1944,
+      "composed_reader_cases": 48
+    }
+  },
+  "hob_references": {
+    "platform_stage1_sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+    "platform_stage1_payload_bytes": 4,
+    "save_spd_sha256": "3e98c6d3a50a804ebe85e6af05ecb0c5f672f3d8325037cb2620e638146ce571",
+    "save_spd_record_flag_check_rva": 6817
+  },
+  "scope": "original callback and both reader slots under synthetic HOB/PCD/PEI and device services; EFI status, HOB, buffer and service trace"
+}

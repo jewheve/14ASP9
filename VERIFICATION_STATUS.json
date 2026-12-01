@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 26,
-    "source_files": 17,
-    "exports": 30,
+    "as_of_stage": 27,
+    "source_files": 18,
+    "exports": 31,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 12,
+    "partial_models": 13,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -370,5 +370,22 @@
       "skipped": 8,
       "fail": 3
     }
+  },
+  "stage27": {
+    "callback_cases_per_build": 1944,
+    "composed_reader_cases_per_build": 48,
+    "builds_passed": 2,
+    "callback_instruction_starts_visited": 110,
+    "interpreted_caller_and_helper_starts_visited": 165,
+    "reader_boundaries_crosschecked": 308,
+    "new_complete_function_proofs": 0,
+    "scope": "EFI status, HOB bytes, destination/guards and ordered synthetic services; no live HOB ordering or LPDDR5X initialization evidence.",
+    "targeted_checks_passed": 8,
+    "broader_regression": {
+      "pass": 20,
+      "skipped": 8,
+      "fail": 3
+    },
+    "historical_slot2_cases_per_build_repeated": 256
   }
 }

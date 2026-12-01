@@ -18,7 +18,8 @@
     "src/ec/common/alu32.c": "ba5925c9793d4371e0bb12454e3ff62e41dfa888",
     "src/ec/common/compare32.c": "8a7d1c5f07ad5c1914b44b697162a55fdd774f95",
     "src/ec/common/code_access.c": "f3730524a2dc5fc1d558135a598bf55eeb9c5731",
-    "models/spd_cache_read.c": "60d8af2a936d4faeac9f5d3e4cf0cb2a443d47f7"
+    "models/spd_cache_read.c": "60d8af2a936d4faeac9f5d3e4cf0cb2a443d47f7",
+    "models/spd_read_request.c": "aaf694ac924a2141c39f1cfc4d6be528ca70ac10"
   },
   "records": [
     {
@@ -1053,10 +1054,47 @@
         "cases_per_build": 2593,
         "report": "verification/stage26-spd-cache-read.json"
       }
+    },
+    {
+      "symbol": "spd_read_request_model",
+      "source": "models/spd_read_request.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PlatformSpdReadPei",
+      "original_sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+      "coordinate": "pe-file-offset",
+      "entry": 650,
+      "ranges": [
+        [
+          650,
+          945
+        ],
+        [
+          1450,
+          1537
+        ],
+        [
+          1743,
+          1788
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE27.md",
+      "scope": "Caller-level HOB lookup, record selection, two reader slots and record result byte with valid writable synthetic HOBs and mocked platform services. Live PPI dispatch, target linkage, bus behavior and hardware timing unverified.",
+      "range_sha256s": [
+        "71716930bad14acfc02808b5f513bb7d29c7b169054e7006355db66e3e92c8b4",
+        "c7a2e836882f8032218e28c0ad74513f19fe346375724ee7f2e8eff199327ae7",
+        "2306115452d31bdf81a64626a44aa00957106a8f96951128d94f29eb305eb4f6"
+      ],
+      "verification": {
+        "cases_per_build": 1992,
+        "report": "verification/stage27-spd-read-request.json"
+      }
     }
   ],
   "header_files": {
-    "include/recovered.h": "c00fe733250b52195e57e85d82f216dc1f5301f3",
+    "include/recovered.h": "1aed6cf7b9486e1c94d90068d536ec06a6cc5434",
     "include/ec_compare.h": "8229017449cbec6d3c472b9ce1f2eb96de5b19fa",
     "include/ec_code_access.h": "07dacf80abf8c56a566fe234f92b95f90b0b4cb9"
   }

@@ -41,6 +41,18 @@ bool spd_cache_read_model(const struct spd_cache_services *services, void *ctx,
                           uint8_t address, uint8_t key_a, uint8_t key_b,
                           uint8_t out[static 512]);
 
+/* The service context supplies a well-formed, writable HOB list with space
+ * for the selected record result, including the original no-match index. */
+struct spd_request_services {
+    uint8_t *(*hob_list)(void *);
+    uint8_t (*get_count)(void *);
+    uint32_t (*locate_reader)(void *);
+    uint8_t (*read_cache)(void *, uint8_t, uint8_t, uint8_t, uint8_t *);
+    uint32_t (*read_device)(void *, uint8_t, uint8_t *);
+};
+uint32_t spd_read_request_model(const struct spd_request_services *services, void *ctx,
+                               uint8_t key_a, uint8_t key_b, uint8_t out[static 512]);
+
 void model_ec_fan_reply(uint16_t speed, uint8_t reply[static 2]);
 uint16_t model_ec_fan_speed(uint16_t counter);
 

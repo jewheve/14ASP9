@@ -1,7 +1,11 @@
-# Resume from main (cloud handoff, after stage 26)
+# Resume from main (cloud handoff, after stage 27)
 
 Repository: https://github.com/jewheve/14ASP9
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md + docs/STAGE26.md + docs/STAGE27.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+
+## Stage 27 handoff: platform SPD request
+
+Read [Stage 27](STAGE27.md). The callback in `PlatformSpdReadPei` now models HOB record selection, both reader slots, and the result byte under synthetic platform services. `PlatformStage1Pei` builds a four-byte payload under the same HOB GUID, and `SaveSpdToRomDxe` checks the byte the callback sets. Determine HOB order, dispatch conditions and the consumer of the installed request interface before connecting this path to LPDDR5X initialization.
 
 ## Stage 26 handoff: SPD cache read path
 

@@ -29,7 +29,7 @@ REGISTERS = {reg: (f"e{pair}", width, shift) for pair, low, high in (
     ("ax", "al", "ah"), ("bx", "bl", "bh"), ("cx", "cl", "ch"), ("dx", "dl", "dh"),
 ) for reg, width, shift in ((pair, 16, 0), (low, 8, 0), (high, 8, 8))}
 REGISTERS.update(si=("esi", 16, 0), di=("edi", 16, 0))
-BRANCHES = {"je", "jne", "ja", "jae", "jb", "jbe", "jl", "jge", "jmp"}
+BRANCHES = {"je", "jne", "ja", "jae", "jb", "jbe", "jl", "jge", "js", "jmp"}
 SAVED_REGISTERS = dict(ebx=0x11223344, esi=0x22334455, edi=0x33445566, ebp=0x44556677)
 
 
@@ -38,20 +38,20 @@ def need(condition, message):
         raise ValueError(message)
 
 
-def code_ranges(path, image):
+def code_ranges(path, image, base=BASE, ranges=RANGES):
     instructions = {}
-    for start, stop in RANGES:
+    for start, stop in ranges:
         result = subprocess.run(["objdump", "-d", "-Mintel", "--insn-width=16",
-                                 f"--start-address={BASE + start}",
-                                 f"--stop-address={BASE + stop}", str(path)],
+                                 f"--start-address={base + start}",
+                                 f"--stop-address={base + stop}", str(path)],
                                 capture_output=True, text=True, check=True, timeout=15)
-        pc = BASE + start
+        pc = base + start
         for line in result.stdout.splitlines():
             row = re.match(r"^\s*([0-9a-f]+):\s+((?:[0-9a-f]{2}\s+)+)(\S.*)$", line)
             if row is None:
                 continue
             raw = bytes.fromhex(row[2])
-            need(int(row[1], 16) == pc and image[pc - BASE:pc - BASE + len(raw)] == raw,
+            need(int(row[1], 16) == pc and image[pc - base:pc - base + len(raw)] == raw,
                  "noncontiguous disassembly or instruction bytes changed")
             op, _, operands = row[3].strip().lower().partition(" ")
             end = pc + len(raw)
@@ -62,7 +62,7 @@ def code_ranges(path, image):
                 need(target == int(args[0], 0), "relative target disagrees with instruction bytes")
             instructions[pc] = (end, op, args)
             pc = end
-        need(pc == BASE + stop, "incomplete disassembly")
+        need(pc == base + stop, "incomplete disassembly")
     return instructions
 
 
@@ -218,40 +218,43 @@ class CacheCPU(CPU):
                 need(all(self.r[name] == value for name, value in SAVED_REGISTERS.items()),
                      "original did not preserve its callee-saved registers")
                 return self.read("al"), bytes(self.mem[BUF - 8:BUF + ENTRY_SIZE + 8])
-            self.visited.add(self.pc)
-            self.pc, op, args = self.code[self.pc]
-            x, y = (*args, "", "")[:2]
-            if op == "push":
-                self.push(self.read(x))
-            elif op == "pop":
-                self.write(x, self.pop())
-            elif op in ("mov", "movzx"):
-                self.write(x, self.read(y))
-            elif op == "lea":
-                self.write(x, self.addr(y))
-            elif op in ("and", "or", "xor", "add", "sub", "shl", "shr", "inc"):
-                self.arithmetic(op, x, y)
-            elif op == "cmp":
-                self.cmp(self.read(x), self.read(y), self.width(x))
-            elif op == "test":
-                self.cmp(self.read(x) & self.read(y), 0, self.width(x))
-            elif op in BRANCHES:
-                take = {"je": self.z, "jne": not self.z, "ja": not (self.c or self.z),
-                        "jae": not self.c, "jb": self.c, "jbe": self.c or self.z,
-                        "jl": self.s != self.o, "jge": self.s == self.o, "jmp": True}
-                if take[op]:
-                    self.pc = int(x, 0)
-            elif op == "call":
-                self.call(self.read(x))
-            elif op == "ret":
-                self.pc = self.pop()
-            elif op in ("cld", "std"):
-                self.df = op == "std"
-            elif op == "rep" and x.startswith("movs "):
-                self.move_string(4 if "dword" in x else 1)
-            else:
-                raise ValueError(f"unsupported operation {op} {args}")
+            self.step()
         raise ValueError("instruction budget exhausted")
+
+    def step(self):
+        self.visited.add(self.pc)
+        self.pc, op, args = self.code[self.pc]
+        x, y = (*args, "", "")[:2]
+        if op == "push":
+            self.push(self.read(x))
+        elif op == "pop":
+            self.write(x, self.pop())
+        elif op in ("mov", "movzx"):
+            self.write(x, self.read(y))
+        elif op == "lea":
+            self.write(x, self.addr(y))
+        elif op in ("and", "or", "xor", "add", "sub", "shl", "shr", "inc"):
+            self.arithmetic(op, x, y)
+        elif op == "cmp":
+            self.cmp(self.read(x), self.read(y), self.width(x))
+        elif op == "test":
+            self.cmp(self.read(x) & self.read(y), 0, self.width(x))
+        elif op in BRANCHES:
+            take = {"je": self.z, "jne": not self.z, "ja": not (self.c or self.z),
+                    "jae": not self.c, "jb": self.c, "jbe": self.c or self.z,
+                    "jl": self.s != self.o, "jge": self.s == self.o, "js": self.s, "jmp": True}
+            if take[op]:
+                self.pc = int(x, 0)
+        elif op == "call":
+            self.call(self.read(x))
+        elif op == "ret":
+            self.pc = self.pop()
+        elif op in ("cld", "std"):
+            self.df = op == "std"
+        elif op == "rep" and x.startswith("movs "):
+            self.move_string(4 if "dword" in x else 1)
+        else:
+            raise ValueError(f"unsupported operation {op} {args}")
 
     def arithmetic(self, op, x, y):
         a, b, width = self.read(x), self.read(y) if y else 1, self.width(x)
