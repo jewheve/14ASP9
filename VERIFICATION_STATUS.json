@@ -77,5 +77,23 @@
     "instructions_total": 69,
     "scope": "restricted IA-32 interpreter versus compiled C; mocked external calls, no native execution, hardware or full ABI proof",
     "stage5_report_reproduction": "byte-identical pattern and thermal AST reports"
+  },
+  "stage7": {
+    "images_reextracted_and_checked": 489,
+    "objdump_header_matches": 489,
+    "mapped_entry_points": 489,
+    "runtime_function_records_bounded": 439,
+    "depex_sections_parsed": 472,
+    "unique_depex_guid_operands": 225,
+    "hii_form_candidates": 41,
+    "hii_ifr_opcode_records": 19025,
+    "gnu_linear_sweep_rows": 4100375,
+    "llvm_linear_sweep_rows": 4099526,
+    "matching_address_byte_rows": 4095899,
+    "seed_rvas": 41689,
+    "modules_with_differences": 189,
+    "reproduced_reports": 6,
+    "new_recovered_functions": 0,
+    "scope": "structural validation and linear-sweep candidate evidence, no instruction reachability, formal equivalence or runtime execution"
   }
 }
