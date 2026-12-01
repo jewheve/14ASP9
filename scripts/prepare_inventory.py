@@ -15,6 +15,7 @@ def section_data(b,s):
     k=int.from_bytes(b[p:p+3],'little'); header=8 if k==0xffffff else 4
     require((u32(b,p+4) if header==8 else k)==n and b[p+3]==s['type'],'section header mismatch')
     return b[p+header:p+n],p+header
+
 def pe(b):
     require(len(b)>=64 and b[:2]==b'MZ','MZ'); p=u32(b,60); require(p+24<=len(b) and b[p:p+4]==b'PE\0\0','PE')
     m,n,_,_,_,sz,_=struct.unpack_from('<HHIIIHH',b,p+4); o=p+24; magic=u16(b,o)
