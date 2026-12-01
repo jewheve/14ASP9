@@ -283,5 +283,13 @@
     "report": "verification/fan-read-check.json",
     "report_sha256": "aeedfc875c718b5860b6bd6a560225359b97145145fd1ab0e886922b0b2d9759",
     "generator": "scripts/verify_fan_read.py"
+  },
+  "stage13": {
+    "documentation": "docs/STAGE13.md",
+    "generator": "scripts/fan_platform_gate.py",
+    "report": "hardware/fan-platform-gate.json",
+    "report_sha256": "86195c9143855a91067fb5cb3b7cdf462a49bebfd1da7d9f209506bcca2373e7",
+    "generator_git_blob": "c3c478b7a61d51db55458ecb2be714db924b2ee7",
+    "report_git_blob": "e5f769ddb4544f42ecfdd85eef3d3b2ee206b157"
   }
 }
