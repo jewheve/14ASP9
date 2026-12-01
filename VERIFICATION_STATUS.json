@@ -180,5 +180,17 @@
     "scope": "native audited isolated method with mocked EC byte-read callbacks; output/status/guard/callback trace only; hardware and actual platform activation unverified",
     "new_complete_functions": 0,
     "new_formal_proofs": 0
+  },
+  "stage13": {
+    "stage12_report_reproduced": true,
+    "prior_differential_cases_repeated": 535558,
+    "identity_gate_instruction_rows_matching": 915,
+    "selected_ranges": 14,
+    "unique_allowlist_ids": 165,
+    "model_cases": 1655,
+    "pscn24ww_identifier": null,
+    "scope": "static identity gate and two manually derived data-output models; conditional negative compatibility evidence; no live SMBIOS or identity-method execution",
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0
   }
 }
