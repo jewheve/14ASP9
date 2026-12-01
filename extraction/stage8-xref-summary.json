@@ -1,0 +1,21 @@
+{
+  "images": 489,
+  "guids": 225,
+  "guids_with_literal_occurrences": 224,
+  "consumer_guid_pairs": 1819,
+  "literal_occurrences": 2664,
+  "images_with_occurrences": 472,
+  "debug_images": 479,
+  "debug_records": 498,
+  "debug_signatures": {
+    "52534453": 9,
+    "other": 489
+  },
+  "pdb_basename_records": 9,
+  "debug_issue_count": 0,
+  "report_hashes": {
+    "debug-index.json": "a753fc50ff42847aeb05a6a88667fbdb5fd5294eb5ffc5d99d76a1199fe32d08",
+    "dependency-xrefs.json": "b93c5630f298cb9c5ac203c099521ce6ad95c40020a12cd1ed2ad4766aef3938"
+  },
+  "scope": "exact byte occurrences only; not executed references or proof of provider. Debug records are bounded metadata, not available symbols."
+}
