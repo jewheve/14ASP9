@@ -270,5 +270,18 @@
       "scripts/apcb_framing.py",
       "scripts/fan_evidence.py"
     ]
+  },
+  "stage12": {
+    "documentation": "docs/STAGE12.md",
+    "module": "UefiDiagnosticsApp",
+    "module_sha256": "04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3",
+    "method_range": [
+      302635,
+      302918
+    ],
+    "method_sha256": "1d9394292e0b69ec2771922b851663b5cca1d531fe3b4c2a186765abc15e95ff",
+    "report": "verification/fan-read-check.json",
+    "report_sha256": "aeedfc875c718b5860b6bd6a560225359b97145145fd1ab0e886922b0b2d9759",
+    "generator": "scripts/verify_fan_read.py"
   }
 }
