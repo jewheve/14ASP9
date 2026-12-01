@@ -1,0 +1,263 @@
+{
+  "scope": "Static disassembly and pinned PCD defaults. Firmware instructions were not executed.",
+  "fd_sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+  "amd_pei_sha256": "24ad83fe94b86283b917349434117a39951413c7952398fad7666116cdc4d302",
+  "decoded_main_sha256": "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a",
+  "module_ranges": {
+    "PlatformStage1Pei": {
+      "sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+      "image_base": "0x9b1b560",
+      "ranges": [
+        {
+          "start_rva": "0x608",
+          "end_rva": "0x69c",
+          "sha256": "c2dc02ec7e11d6ab944d0cb09845035bc0943715151740cba8e4acaca2c55adb",
+          "instruction_starts": 53
+        },
+        {
+          "start_rva": "0x69c",
+          "end_rva": "0x7e3",
+          "sha256": "6039379bb05ba1bbf0f4a94671bd563ecc6ec6a340424d1114bfd9705a412989",
+          "instruction_starts": 112
+        },
+        {
+          "start_rva": "0x15f5",
+          "end_rva": "0x1642",
+          "sha256": "1d0d8a518ea6c2d47aff4bb3008d08b08aa5a326a875a8b35ce220cc50590cc4",
+          "instruction_starts": 37
+        },
+        {
+          "start_rva": "0x235c",
+          "end_rva": "0x23e8",
+          "sha256": "1a8a825d7d512f4a200a06938f05b7199efbd1c9cf1cc4f3b79e8906bc1cb5fc",
+          "instruction_starts": 66
+        }
+      ]
+    },
+    "CpuInstallEfiMemoryPei": {
+      "sha256": "24d3da6e4def856cdd21d9725fa9e5c53685f4cd4c38382013f5c34524ed190f",
+      "image_base": "0x9b8af40",
+      "ranges": [
+        {
+          "start_rva": "0x365",
+          "end_rva": "0x376",
+          "sha256": "aad96c7573279fd0ad4e73426ffc323af4fe7878124d071bc2eda7d2d735199e",
+          "instruction_starts": 4
+        },
+        {
+          "start_rva": "0x3fa",
+          "end_rva": "0x406",
+          "sha256": "a5545a9a94ef64555f4ac0b66cb0cb3c8cdaf97c494ac2fed04f306205b1f7cf",
+          "instruction_starts": 5
+        },
+        {
+          "start_rva": "0x644",
+          "end_rva": "0x6e7",
+          "sha256": "3afbc407649348f08a24b46a636521d6690e1c04d238fe77744e8c5e9fea122c",
+          "instruction_starts": 55
+        },
+        {
+          "start_rva": "0x967",
+          "end_rva": "0x988",
+          "sha256": "1bf15915d1e09559a7660badd2904039c3a79b57a2c6d953e8f1ef2dd42cd745",
+          "instruction_starts": 12
+        }
+      ]
+    },
+    "AmdMemoryHobInfoPeim": {
+      "sha256": "2fa53333a2fb5166d85a12513425e9c3a3bc6594a471accdb85a315d081a7f04",
+      "image_base": "0x9c0edc0",
+      "ranges": [
+        {
+          "start_rva": "0x339",
+          "end_rva": "0x3a6",
+          "sha256": "868c9fc9c213c73569d8bd1377a90b5a22d50e5b1c198744787087175553a57d",
+          "instruction_starts": 43
+        },
+        {
+          "start_rva": "0x3f3",
+          "end_rva": "0x40a",
+          "sha256": "1dc332baa76571dacfac1cf837f91b69fe7328a1995f9bbe72da1c908a93da0f",
+          "instruction_starts": 9
+        },
+        {
+          "start_rva": "0xa11",
+          "end_rva": "0xaaa",
+          "sha256": "827c54e43a97ce951f8a16126c3eb54955998475c5c18a45971ce4e84576bd9f",
+          "instruction_starts": 53
+        },
+        {
+          "start_rva": "0xc0c",
+          "end_rva": "0xc72",
+          "sha256": "7b4f3037b452f6b3510b3551dace0be40941b67dd92931c7946e11b4a2413be7",
+          "instruction_starts": 47
+        }
+      ]
+    },
+    "AmdMemFp8StxPei": {
+      "sha256": "cb21466792475ba4c90c542f9b10d896a268ce5d39f61777de500ff4ed985d44",
+      "image_base": "0x9bcfa00",
+      "ranges": [
+        {
+          "start_rva": "0x39e",
+          "end_rva": "0x433",
+          "sha256": "61b362525ee8ef1364f2559a14e40f410dc682d387e32d6bfca4a0a2d9d81613",
+          "instruction_starts": 59
+        },
+        {
+          "start_rva": "0x4e2",
+          "end_rva": "0x515",
+          "sha256": "490202baf0b5c544981c29b0c5d97cbd4c87b05935c34d2386a94daf8b4b6242",
+          "instruction_starts": 15
+        },
+        {
+          "start_rva": "0x535",
+          "end_rva": "0x56e",
+          "sha256": "5ace9989331c04f8ec7c14543a8cb99c88abe6937487dd4a44af2b8a5db5e2ad",
+          "instruction_starts": 21
+        },
+        {
+          "start_rva": "0x639",
+          "end_rva": "0x6bd",
+          "sha256": "e92e253921becc45cb90b48d7eaf3c254c6c7bf6aef8c3cc6712c3e19f693dbb",
+          "instruction_starts": 41
+        }
+      ]
+    }
+  },
+  "memory_type_information": {
+    "variable": "MemoryTypeInformation",
+    "guid": "4c19049f-4137-4dd3-9c10-8b97a83ffdfa",
+    "pcd_namespace": "c51f1883-df00-4f6a-08a0-369f6098fdaf",
+    "pcd_token": "0x20000031",
+    "feature_pcd_namespace": "a1aff049-fdeb-442a-b320-13ab4cb72bbc",
+    "feature_pcd_token": "0x1005e",
+    "databases": {
+      "PEI": {
+        "database_sha256": "ff62ad77228f13b1826fda0075af03aaf1ee8e6add6ef8c8ac2b8f2da732e160",
+        "stream_offset": "0x6c84",
+        "table_local_token": 828,
+        "table_size_record_offset": "0x38bc",
+        "previous_pointer_tokens": 83,
+        "current_size": 80,
+        "table_offset": "0x3698",
+        "table_sha256": "8e47b0f63212df7a0ac62bbc30aaebcfe3364301f19ad04671ebb65437018d8b",
+        "table_rows": [
+          {
+            "type": 9,
+            "pages": 128
+          },
+          {
+            "type": 10,
+            "pages": 2048
+          },
+          {
+            "type": 0,
+            "pages": 4096
+          },
+          {
+            "type": 6,
+            "pages": 4096
+          },
+          {
+            "type": 5,
+            "pages": 2048
+          },
+          {
+            "type": 3,
+            "pages": 8192
+          },
+          {
+            "type": 4,
+            "pages": 8192
+          },
+          {
+            "type": 1,
+            "pages": 512
+          },
+          {
+            "type": 2,
+            "pages": 0
+          },
+          {
+            "type": 14,
+            "pages": 0
+          }
+        ],
+        "page_sum": 29312,
+        "feature_local_token": 724,
+        "feature_datum_offset": "0x3a53",
+        "feature_default": 1
+      },
+      "DXE": {
+        "database_sha256": "af511166fa776d311de4c905412f942a3c52c9e6f7b1ae6bdd821667ff979db2",
+        "stream_offset": "0x8ccdc",
+        "table_local_token": 828,
+        "table_size_record_offset": "0xe306",
+        "previous_pointer_tokens": 83,
+        "current_size": 80,
+        "table_offset": "0xbed8",
+        "table_sha256": "8e47b0f63212df7a0ac62bbc30aaebcfe3364301f19ad04671ebb65437018d8b",
+        "table_rows": [
+          {
+            "type": 9,
+            "pages": 128
+          },
+          {
+            "type": 10,
+            "pages": 2048
+          },
+          {
+            "type": 0,
+            "pages": 4096
+          },
+          {
+            "type": 6,
+            "pages": 4096
+          },
+          {
+            "type": 5,
+            "pages": 2048
+          },
+          {
+            "type": 3,
+            "pages": 8192
+          },
+          {
+            "type": 4,
+            "pages": 8192
+          },
+          {
+            "type": 1,
+            "pages": 512
+          },
+          {
+            "type": 2,
+            "pages": 0
+          },
+          {
+            "type": 14,
+            "pages": 0
+          }
+        ],
+        "page_sum": 29312,
+        "feature_local_token": 724,
+        "feature_datum_offset": "0xfff5",
+        "feature_default": 1
+      }
+    }
+  },
+  "map_provenance": {
+    "apob_info_hob_guid": "30b174f3-7712-4cca-bd13-d0b8a8801997",
+    "apob_memory_record_group": 9,
+    "apob_memory_record_type": 9,
+    "map_provider_ppi_guid": "e54e6e84-020b-4081-8156-37e9c62c1ed6",
+    "memory_map_hob_guid": "1bce3d14-a5fe-4a0b-9a8d-69ca5d9838d3",
+    "memory_map_hob_count_offset_from_header": "0x2a",
+    "first_map_record_offset_from_header": "0x2e",
+    "map_record_size": 24,
+    "stage1_ppi_guid": "9a7ef41e-c140-4bd1-b884-1e11240b4ce6",
+    "stage1_callback_rva": "0x69c",
+    "install_pei_memory_call_rva": "0x985"
+  }
+}
