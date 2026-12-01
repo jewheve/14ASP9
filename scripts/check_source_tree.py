@@ -51,6 +51,11 @@ def registry_check(registry, inventory, image):
     need(actual == set(sources), "unregistered or missing C source")
     for name, expected in sources.items():
         need(blob((ROOT / name).read_bytes()) == expected, f"source blob mismatch: {name}")
+    headers = registry["header_files"]
+    actual_headers = {str(p.relative_to(ROOT)) for p in (ROOT / "include").rglob("*.h")}
+    need(actual_headers == set(headers), "unregistered or missing header")
+    for name, expected in headers.items():
+        need(blob((ROOT / name).read_bytes()) == expected, f"header blob mismatch: {name}")
     symbols = [r["symbol"] for r in records]
     need(len(set(symbols)) == len(symbols), "duplicate symbol")
     need(set(r["source"] for r in records) == set(sources), "unregistered source")
@@ -71,6 +76,12 @@ def registry_check(registry, inventory, image):
         data = originals[key]
         for a, z in r["ranges"]:
             need(0 <= a < z <= len(data), "invalid original evidence range")
+        if r["kind"] == "whole_helper":
+            need(bool(r["ranges"]), "whole helper without original range")
+        actual_hashes = [sha(data[a:z]) for a, z in r["ranges"]]
+        need(r.get("range_sha256s") == actual_hashes, f"original range hash mismatch: {r['symbol']}")
+        if "range_sha256" in r:
+            need([r["range_sha256"]] == actual_hashes, "legacy range hash mismatch")
         if "entry" in r:
             need(0 <= r["entry"] < len(data), "invalid entry")
         need(bool(r["scope"]), "missing scope")
@@ -149,8 +160,11 @@ def main():
     print(json.dumps({
         "fd_sha256": FD, "ec_sha256": EC, "helper_sha256": HELPER,
         "bank_view_sha256": [sha(v) for v in views],
-        "source_files": len(sources), "registered_exports": len(symbols),
+        "source_files": len(sources),
+        "registered_headers": len(registry["header_files"]), "registered_exports": len(symbols),
         "original_coordinate_views": original_views,
+        "original_range_hashes_checked": sum(len(r["ranges"]) for r in registry["records"]),
+        "records_without_original_ranges": sum(not r["ranges"] for r in registry["records"]),
         "statuses": dict(collections.Counter(r["status"] for r in registry["records"])),
         "compiler": command("cc", "--version").splitlines()[0],
         "builds": builds,

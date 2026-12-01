@@ -238,7 +238,7 @@
     "note": "Scoped EC sampler output verification. No whole-firmware coverage estimate."
   },
   "current": {
-    "as_of_stage": 21,
+    "as_of_stage": 22,
     "total_fd_bytes": 35611176,
     "recognized_container_bytes": 14933516,
     "identified_ec_image_bytes": 131072,
@@ -267,5 +267,18 @@
     "original_function_denominator": "unknown",
     "new_fd_range_bytes": 0,
     "note": "New scoped common EC helpers within an already identified region; not whole-firmware equivalence."
+  },
+  "stage22": {
+    "registered_c_exports": 26,
+    "source_files": 15,
+    "registered_headers": 2,
+    "whole_helper_scoped_tested": 15,
+    "partial_models": 11,
+    "new_ec_original_bytes_audited": 39,
+    "new_ec_instruction_starts": 29,
+    "range_hashes_checked": 27,
+    "original_function_denominator": "unknown",
+    "new_fd_range_bytes": 0,
+    "note": "Projected-state compare evidence only; no additional raw FD or whole-firmware semantic coverage."
   }
 }

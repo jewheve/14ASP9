@@ -1,0 +1,17 @@
+{
+  "ec_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+  "z3_sha256": "7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0",
+  "helpers": {
+    "ec_i32_compare": {
+      "result": "unsat",
+      "formula_sha256": "2580eeb2d8cbb54bede6dc16c5b1ecd9b05be6ef4f106da867875804d3bfb6f4",
+      "equality_satisfiable": true
+    },
+    "ec_u32_compare": {
+      "result": "unsat",
+      "formula_sha256": "3345545a54896ae6f1d05896330237c5ed596babf5fc20142b66e7d345770357",
+      "equality_satisfiable": true
+    }
+  },
+  "scope": "symbolically decoded straight-line opcodes versus independent 33-bit subtraction and flag identities; all input bit patterns in selected projection; not compiled C, CPU stack or hardware proof"
+}

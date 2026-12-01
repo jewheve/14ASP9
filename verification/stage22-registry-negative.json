@@ -1,0 +1,14 @@
+{
+  "rejected": {
+    "wrong range digest": "original range hash mismatch: zero_buffer",
+    "missing range digest list": "original range hash mismatch: zero_buffer",
+    "wrong range digest count": "original range hash mismatch: zero_buffer",
+    "wrong legacy digest": "legacy range hash mismatch",
+    "shifted in-bounds range": "original range hash mismatch: zero_buffer",
+    "whole helper without range": "whole helper without original range",
+    "wrong header digest": "header blob mismatch: include/ec_compare.h",
+    "missing header": "unregistered or missing header"
+  },
+  "total": 8,
+  "scope": "metadata mutation tests; no firmware execution or modified on-disk files"
+}

@@ -254,10 +254,10 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 21,
-    "source_files": 14,
-    "exports": 24,
-    "whole_helper_scoped_tested": 13,
+    "as_of_stage": 22,
+    "source_files": 15,
+    "exports": 26,
+    "whole_helper_scoped_tested": 15,
     "partial_models": 11,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
@@ -291,5 +291,25 @@
     "regression_runner_selected_passed": 2,
     "regression_runner_not_selected": 17,
     "scope": "Finite selected R0..R7, A, CY projection; no full flags, stack, ABI, interrupts, timing or hardware."
+  },
+  "stage22": {
+    "base_inventories_reproduced": 5,
+    "new_whole_helpers_scoped_tested": 2,
+    "comparisons_per_helper_per_build": 147976,
+    "new_comparisons_total": 591904,
+    "projected_symbolic_model_unsat": 2,
+    "positive_equality_sat": 2,
+    "new_complete_function_proofs": 0,
+    "source_files": 15,
+    "headers": 2,
+    "linked_exports_per_build": 26,
+    "host_builds_passed": 2,
+    "original_range_hashes_checked": 27,
+    "registry_negative_cases_rejected": 8,
+    "previous_pointer_comparisons_repeated": 393216,
+    "regression_runner_tasks": 22,
+    "regression_runner_selected_passed": 6,
+    "regression_runner_not_selected": 16,
+    "scope": "Selected R0..R7, A, B, final PSW; symbolic instruction-model proof, not compiled C or full CPU/target firmware."
   }
 }

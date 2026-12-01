@@ -516,5 +516,27 @@
       "verification/stage21-suite.json": "abc0be8567293015137be7e95870ee558b8983a2cbbd322e8e51bb31cfbc81f1"
     },
     "scope": "Eight common CODE register/accumulator/carry helpers; finite differential tests."
+  },
+  "stage22": {
+    "documentation": "docs/STAGE22.md",
+    "registry": "evidence/functions.json",
+    "registry_git_blob": "d019eb8d551fd4f4594ee2ad1069f74f5bd7b8ba",
+    "source": "src/ec/common/compare32.c",
+    "header": "include/ec_compare.h",
+    "generators": [
+      "scripts/verify_ec_compare.py",
+      "scripts/prove_ec_compare.py",
+      "scripts/check_source_tree.py",
+      "scripts/test_registry_ranges.py",
+      "scripts/run_recovery_checks.py"
+    ],
+    "reports": {
+      "verification/stage22-compare.json": "209aa09c345ba668da794617ad46f991da018e46671ccac4900efa28f6f8443b",
+      "verification/stage22-compare-proof.json": "f47e56a7559e18fc4e71639fa17e9b6ef5f17b2c5c3253cd0930dd902bc34622",
+      "verification/stage22-source-check.json": "2d54ae3239540702898c1a1def1ad4081a2f4a8f750e82298d936753c504a3d8",
+      "verification/stage22-registry-negative.json": "5aba10f511718629d0afab715e23d7534c281a61318c5edca07487c4cd882d48",
+      "verification/stage22-suite.json": "21579ed25cdb71f55c4df2abfb71efbe102272a0795b62e5dae081305b8549a5"
+    },
+    "scope": "39 original bytes, two complete compare helpers under projected state; no whole CPU or compiled C proof."
   }
 }

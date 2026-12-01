@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "scope": "Registry of all currently known reconstructed C exports; not an inventory of all original functions. Reconstructed names are inferred; original names are recorded when known; ranges are half-open evidence spans, not necessarily full functions.",
   "source_files": {
     "recovered/ec_fan_reply.c": "9aba9843315bab8ae4fb0c2be236201771cc706d",
@@ -15,7 +15,8 @@
     "recovered/thermal_model.c": "0397b9a34547028dc898475ee7a8ac3cf0382a8c",
     "recovered/zero_buffer.c": "d242afd2226101d922f77895fb561c04d4662b1e",
     "src/ec/common/code_pointer.c": "85f6147f4f85cc28aaa0b6b76d6110d1b4d59e39",
-    "src/ec/common/alu32.c": "ba5925c9793d4371e0bb12454e3ff62e41dfa888"
+    "src/ec/common/alu32.c": "ba5925c9793d4371e0bb12454e3ff62e41dfa888",
+    "src/ec/common/compare32.c": "8a7d1c5f07ad5c1914b44b697162a55fdd774f95"
   },
   "records": [
     {
@@ -35,7 +36,10 @@
       "status": "TESTED_EQUIVALENT",
       "kind": "whole_helper",
       "evidence": "verification/stage2-memory.md",
-      "scope": "ordinary RAM zeroing and return pointer; valid ranges, DF clear; finite native tests, no ABI/timing/fault equivalence"
+      "scope": "ordinary RAM zeroing and return pointer; valid ranges, DF clear; finite native tests, no ABI/timing/fault equivalence",
+      "range_sha256s": [
+        "01875a58fd73e5ff7adcc365871ab793edb41d69ffbb4332d68fd66060912501"
+      ]
     },
     {
       "symbol": "move_buffer",
@@ -54,7 +58,10 @@
       "status": "TESTED_EQUIVALENT",
       "kind": "whole_helper",
       "evidence": "verification/stage2-memory.md",
-      "scope": "ordinary RAM move incl overlap and return pointer; valid ranges, DF clear; finite native tests, no ABI/timing/fault equivalence"
+      "scope": "ordinary RAM move incl overlap and return pointer; valid ranges, DF clear; finite native tests, no ABI/timing/fault equivalence",
+      "range_sha256s": [
+        "4bf5f1d8df0543ebeba64bfbe5e7e79ef46905a607381c1e4c39128f443e8f84"
+      ]
     },
     {
       "symbol": "compare_buffer",
@@ -73,7 +80,10 @@
       "status": "TESTED_EQUIVALENT",
       "kind": "whole_helper",
       "evidence": "verification/stage2-memory.md",
-      "scope": "ordinary RAM difference; zero length reads preceding bytes; valid ranges; finite native tests, no ABI/timing/fault equivalence"
+      "scope": "ordinary RAM difference; zero length reads preceding bytes; valid ranges; finite native tests, no ABI/timing/fault equivalence",
+      "range_sha256s": [
+        "a5f77b5ee2c7182cd97b67636ac988c3e08a40de5697b2bb65150b1a4c2fb183"
+      ]
     },
     {
       "symbol": "spd_selector",
@@ -92,7 +102,10 @@
       "status": "PARTIALLY_RECOVERED",
       "kind": "partial_model",
       "evidence": "verification/stage4-pei.md",
-      "scope": "AL output only; restricted long-mode slices and hand-lifted SMT model"
+      "scope": "AL output only; restricted long-mode slices and hand-lifted SMT model",
+      "range_sha256s": [
+        "ea7a33dc78a47503fc627e9cb8b95e2c40ab2dc30425f86779aee8e9a54b60f5"
+      ]
     },
     {
       "symbol": "next_guid_hob",
@@ -111,7 +124,10 @@
       "status": "TESTED_EQUIVALENT",
       "kind": "whole_helper",
       "evidence": "verification/stage4-pei.md",
-      "scope": "return pointer for readable terminating non-wrapping list; restricted long-mode test, not full IA-32 ABI"
+      "scope": "return pointer for readable terminating non-wrapping list; restricted long-mode test, not full IA-32 ABI",
+      "range_sha256s": [
+        "a4055e46b1a8defe5fa6b173334620fef40b36fad37eedefff5df7c7bfc50d26"
+      ]
     },
     {
       "symbol": "tmp_result",
@@ -130,7 +146,10 @@
       "status": "PARTIALLY_RECOVERED",
       "kind": "partial_model",
       "evidence": "acpi/stage5-thermal.md",
-      "scope": "_TMP arithmetic and abstract object presence; no mutex, sensor or timing"
+      "scope": "_TMP arithmetic and abstract object presence; no mutex, sensor or timing",
+      "range_sha256s": [
+        "d36e1c4f190fdf8fd7809ad517e73a1abcd23e10352f2794769311b56067d445"
+      ]
     },
     {
       "symbol": "crt_result",
@@ -149,7 +168,10 @@
       "status": "PARTIALLY_RECOVERED",
       "kind": "partial_model",
       "evidence": "acpi/stage5-thermal.md",
-      "scope": "_CRT arithmetic only; runtime threshold unknown"
+      "scope": "_CRT arithmetic only; runtime threshold unknown",
+      "range_sha256s": [
+        "2f81cd3e184eb42fc9857a6acbeb6add3071899e7ae8b45147f4d65ff87a28b0"
+      ]
     },
     {
       "symbol": "spd_read_model",
@@ -168,7 +190,10 @@
       "status": "PARTIALLY_RECOVERED",
       "kind": "partial_model",
       "evidence": "verification/stage6-spd.md",
-      "scope": "mocked read/page callbacks; finite caller-level control flow tests"
+      "scope": "mocked read/page callbacks; finite caller-level control flow tests",
+      "range_sha256s": [
+        "cb9756d0cd45e99f186d49a01b44cfac473819970f69a696986f86d6d6113825"
+      ]
     },
     {
       "symbol": "guid_equal",
@@ -187,7 +212,10 @@
       "status": "PARTIALLY_RECOVERED",
       "kind": "partial_model",
       "evidence": "docs/STAGE8.md",
-      "scope": "AL output against fixed immutable GUID; hand-lifted model proof, not full binary proof"
+      "scope": "AL output against fixed immutable GUID; hand-lifted model proof, not full binary proof",
+      "range_sha256s": [
+        "daa845d8735931efa285f274142000b21860eea91b5102a440bdaacd68a1c402"
+      ]
     },
     {
       "symbol": "spd_hob_payload",
@@ -218,7 +246,13 @@
       "status": "PARTIALLY_RECOVERED",
       "kind": "partial_model",
       "evidence": "docs/STAGE9.md",
-      "scope": "stable count >=4, successful services, payload only; model guards not original behavior"
+      "scope": "stable count >=4, successful services, payload only; model guards not original behavior",
+      "range_sha256s": [
+        "c1cd95d044d3d24122187df7f4d77a1c1a114fb7c18aa78d3a24c176c8a9eef8",
+        "400fbd62c90750ea10bb9879a304b9952b177e9933e0fb53b46af64e292932e9",
+        "718ef39070025ddfdd14696072d4e14152f6fc429c6e53af502ca9f66a17eca4",
+        "284e34cb31cb230ed3eb721b176ebf5b50f1a17a8307c3b04368092184a9a116"
+      ]
     },
     {
       "symbol": "fan_read_model",
@@ -237,7 +271,10 @@
       "status": "PARTIALLY_RECOVERED",
       "kind": "partial_model",
       "evidence": "docs/STAGE12.md",
-      "scope": "mock byte reads and output/status/trace; actual Yoga activation unverified"
+      "scope": "mock byte reads and output/status/trace; actual Yoga activation unverified",
+      "range_sha256s": [
+        "1d9394292e0b69ec2771922b851663b5cca1d531fe3b4c2a186765abc15e95ff"
+      ]
     },
     {
       "symbol": "model_pmf7",
@@ -251,7 +288,8 @@
       "status": "PARTIALLY_RECOVERED",
       "kind": "partial_model",
       "evidence": "docs/STAGE14.md",
-      "scope": "CPMPMF/APX7 mocked output, conditional rename; multiple tables and method boundaries not consolidated"
+      "scope": "CPMPMF/APX7 mocked output, conditional rename; multiple tables and method boundaries not consolidated",
+      "range_sha256s": []
     },
     {
       "symbol": "model_spd_cache_location",
@@ -270,7 +308,10 @@
       "status": "PARTIALLY_RECOVERED",
       "kind": "partial_model",
       "evidence": "docs/STAGE15.md",
-      "scope": "selected cache search/address arithmetic, stable count; no physical dereference or comparison path"
+      "scope": "selected cache search/address arithmetic, stable count; no physical dereference or comparison path",
+      "range_sha256s": [
+        "a0f1ab4a3e0d87994d2a0cb3548b56e14f08d2197c57de0a9f2f0bace09e300f"
+      ]
     },
     {
       "symbol": "model_ec_fan_reply",
@@ -285,7 +326,8 @@
       "kind": "partial_model",
       "evidence": "docs/STAGE17.md",
       "scope": "selected reply handler outputs with synthetic words and ready mock PMC; handler extent unresolved",
-      "entry": 42062
+      "entry": 42062,
+      "range_sha256s": []
     },
     {
       "symbol": "model_ec_fan_speed",
@@ -304,7 +346,10 @@
       "status": "PARTIALLY_RECOVERED",
       "kind": "partial_model",
       "evidence": "docs/STAGE19.md",
-      "scope": "cached arithmetic outputs only; stable counters; no timer, calibration, or full side effects"
+      "scope": "cached arithmetic outputs only; stable counters; no timer, calibration, or full side effects",
+      "range_sha256s": [
+        "6b1d2feba09f898280914d881d6fc845ea351196510a470f6fd5c2e00659ebc8"
+      ]
     },
     {
       "symbol": "ec_code_pointer_load",
@@ -348,6 +393,9 @@
         "interrupts",
         "physical bank mapping",
         "timing"
+      ],
+      "range_sha256s": [
+        "7547c266b7edb42a915bcde03fe307df13b3a6355c0c3804fae93acb555b1bc1"
       ]
     },
     {
@@ -389,7 +437,10 @@
       "verification": {
         "report": "verification/stage21-alu32.json",
         "cases_per_build": 73988
-      }
+      },
+      "range_sha256s": [
+        "159d91f2c7780f77ed7133ab84fe9918f07d102bec45998f55220f3bf74e3287"
+      ]
     },
     {
       "symbol": "ec_u32_and",
@@ -430,7 +481,10 @@
       "verification": {
         "report": "verification/stage21-alu32.json",
         "cases_per_build": 73988
-      }
+      },
+      "range_sha256s": [
+        "45c7b12267b8975db32fc206ef3a3b9a91dadc4de3dddccb05cc351b3f5a5ebf"
+      ]
     },
     {
       "symbol": "ec_u32_or",
@@ -471,7 +525,10 @@
       "verification": {
         "report": "verification/stage21-alu32.json",
         "cases_per_build": 73988
-      }
+      },
+      "range_sha256s": [
+        "4ffde056e3f527af7fa6c183f128d98a2f71efa3ad7edd39692168756cb96649"
+      ]
     },
     {
       "symbol": "ec_u32_xor",
@@ -512,7 +569,10 @@
       "verification": {
         "report": "verification/stage21-alu32.json",
         "cases_per_build": 73988
-      }
+      },
+      "range_sha256s": [
+        "f722924128d790f21823430db9de603b189dcd37afad888f782284b26c2189bd"
+      ]
     },
     {
       "symbol": "ec_u32_not",
@@ -553,7 +613,10 @@
       "verification": {
         "report": "verification/stage21-alu32.json",
         "cases_per_build": 73988
-      }
+      },
+      "range_sha256s": [
+        "c72ed76f1ecf2d938d7f6a3eec46742f162519a556dcead94349bbd7013e5880"
+      ]
     },
     {
       "symbol": "ec_u32_neg",
@@ -594,7 +657,10 @@
       "verification": {
         "report": "verification/stage21-alu32.json",
         "cases_per_build": 73988
-      }
+      },
+      "range_sha256s": [
+        "0c57d30b1c6deafd014c9b00b21ed93b7baaeed28ab5d16e756ad4e7496eb3b7"
+      ]
     },
     {
       "symbol": "ec_u32_shr",
@@ -635,7 +701,10 @@
       "verification": {
         "report": "verification/stage21-alu32.json",
         "cases_per_build": 20992
-      }
+      },
+      "range_sha256s": [
+        "d2d2d8448d4a5c4bba0274a693d9e7659ba5af1188fb4b6c3a08458d5ddbdaf4"
+      ]
     },
     {
       "symbol": "ec_u32_shl",
@@ -676,7 +745,108 @@
       "verification": {
         "report": "verification/stage21-alu32.json",
         "cases_per_build": 20992
+      },
+      "range_sha256s": [
+        "2c7d9ce850287f459635588c84662ddc624eee10e07f61aeabd31e79c57f3551"
+      ]
+    },
+    {
+      "symbol": "ec_i32_compare",
+      "source": "src/ec/common/compare32.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28282,
+          28304
+        ]
+      ],
+      "range_sha256": "87bc13421bd48c71fa383558e78ab3bd57fd39b58282a52af89ed30d4e9e02f7",
+      "range_sha256s": [
+        "87bc13421bd48c71fa383558e78ab3bd57fd39b58282a52af89ed30d4e9e02f7"
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE22.md",
+      "scope": "Finite compiled C differential verification of selected R0..R7, A, B and final PSW; separate all-input symbolic instruction-model proof; not full CPU or compiled C proof.",
+      "original_abi": {
+        "input": "R0..R3 lhs, R4..R7 rhs, incoming CY",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "B",
+          "PSW"
+        ]
+      },
+      "callees": [],
+      "state_effects": "R0 overwritten with biased RHS high byte; A OR of all four difference bytes, B OR of three low bytes; CY/AC/OV/P follow original, other PSW bits preserved; no external memory accesses or calls.",
+      "unverified": [
+        "original name and compiler identity",
+        "call graph",
+        "stack/RET",
+        "interrupts",
+        "timing",
+        "compiled-machine-code equivalence"
+      ],
+      "verification": {
+        "report": "verification/stage22-compare.json",
+        "cases_per_build": 147976,
+        "projected_symbolic_model_proof": "verification/stage22-compare-proof.json"
+      }
+    },
+    {
+      "symbol": "ec_u32_compare",
+      "source": "src/ec/common/compare32.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28304,
+          28321
+        ]
+      ],
+      "range_sha256": "03eea7c0225cd3cfc074309955082c4c1890c5eec9289fe5a397a9ad2c761090",
+      "range_sha256s": [
+        "03eea7c0225cd3cfc074309955082c4c1890c5eec9289fe5a397a9ad2c761090"
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE22.md",
+      "scope": "Finite compiled C differential verification of selected R0..R7, A, B and final PSW; separate all-input symbolic instruction-model proof; not full CPU or compiled C proof.",
+      "original_abi": {
+        "input": "R0..R3 lhs, R4..R7 rhs, incoming CY",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "B",
+          "PSW"
+        ]
+      },
+      "callees": [],
+      "state_effects": "R0..R7 preserved; A OR of all four difference bytes, B OR of three low bytes; CY/AC/OV/P follow original, other PSW bits preserved; no external memory accesses or calls.",
+      "unverified": [
+        "original name and compiler identity",
+        "call graph",
+        "stack/RET",
+        "interrupts",
+        "timing",
+        "compiled-machine-code equivalence"
+      ],
+      "verification": {
+        "report": "verification/stage22-compare.json",
+        "cases_per_build": 147976,
+        "projected_symbolic_model_proof": "verification/stage22-compare-proof.json"
       }
     }
-  ]
+  ],
+  "header_files": {
+    "include/recovered.h": "2ff53c99ef80c161f7903b0f9b2d644c27e15ca4",
+    "include/ec_compare.h": "8229017449cbec6d3c472b9ce1f2eb96de5b19fa"
+  }
 }

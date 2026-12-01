@@ -45,3 +45,5 @@ Stage 20 begins systematic source reconstruction: [function registry](evidence/f
 Stage 21 reconstructs [eight common EC arithmetic helpers](src/ec/common/alu32.c), tested against original instructions in a finite R0..R7/A/CY projection. The registry now records 24 exports (13 whole helpers scoped tested, 11 partial models). See [STAGE21.md](docs/STAGE21.md). No target firmware build or whole-firmware equivalence claim.
 
 For continuation in another environment, start with [docs/RESUME.md](docs/RESUME.md) and [firmware/HANDOFF_FILES.json](firmware/HANDOFF_FILES.json). The tested offline extractor recreates the FD from the exact original updater. The owner-supplied original updater is present in the repository root. Regenerate the FD and local inventories as needed.
+
+Stage 22 adds [two EC compare helpers](src/ec/common/compare32.c), complete final PSW projection tests and all-input symbolic instruction-model checks, registry range/header digests and negative tests. The registry has 26 exports (15 whole helpers scoped tested, 11 partial models). See [STAGE22.md](docs/STAGE22.md). No full-function proof or target firmware build.

@@ -1,7 +1,7 @@
-# Resume from main (cloud handoff, after stage 21)
+# Resume from main (cloud handoff, after stage 22)
 
 Repository: https://github.com/jewheve/14ASP9
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
 
 ## Minimum input
 
@@ -58,3 +58,6 @@ Read evidence/functions.json, include/recovered.h and docs/STAGE20.md. The regis
 ## Stage 21 common EC helpers
 
 Read docs/STAGE21.md and the updated registry. There are now 24 exports, of which 13 are whole helpers tested within stated scopes. The new alu32.c implements eight original common CODE arithmetic helpers; the selected register/A/CY tests pass in both builds. The regression runner has 19 tasks (two selected checks passed in stage21). Continue the original call graph, remaining arithmetic/comparison/division helpers and target ABI, then connected module reconstruction. Full flags, stack and timing remain outside the tests. Do not treat host build success as target firmware buildability.
+
+## Stage 22 continuation
+Read docs/STAGE22.md. The registry schema v2 requires ordered range_sha256s for all declared ranges, header_files Git blobs, and nonempty ranges for whole helpers. Extend the registry rather than bypass the checks. Two new compare helpers cover R0..R7/A/B/PSW with finite C tests and independent symbolic instruction-model proof. The new regression tasks are stage22-compare, stage22-compare-proof, stage22-registry-negative; six of 22 tasks ran, not the full suite. C51 runtime identity is a hypothesis, not an exact match. In the tool-equipped environment prioritize comprehensive Ghidra bank-aware call/ABI metadata, compiler/runtime fingerprinting and target builds, ALIB namespace work, full regression and connected BIOS modules. Preserve existing scoped proof distinctions.

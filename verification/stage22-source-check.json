@@ -1,0 +1,32 @@
+{
+  "fd_sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+  "ec_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+  "helper_sha256": "7547c266b7edb42a915bcde03fe307df13b3a6355c0c3804fae93acb555b1bc1",
+  "bank_view_sha256": [
+    "5a724fab8dc9325ea3e1873dc5e000be2b5089ba8402950c70a24a474014be37",
+    "4164920af112983bc12e608518830fd0b18b1611171c693a921debf5593c385d",
+    "d167b544a963c31c9ccb7f45fa23fdb1514954ee2469e8fd2fde3822cef566d8"
+  ],
+  "source_files": 15,
+  "registered_headers": 2,
+  "registered_exports": 26,
+  "original_coordinate_views": 8,
+  "original_range_hashes_checked": 27,
+  "records_without_original_ranges": 2,
+  "statuses": {
+    "TESTED_EQUIVALENT": 15,
+    "PARTIALLY_RECOVERED": 11
+  },
+  "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+  "builds": {
+    "O2": {
+      "linked_exports": 26,
+      "ec_pointer_cases": 196608
+    },
+    "UBSan": {
+      "linked_exports": 26,
+      "ec_pointer_cases": 196608
+    }
+  },
+  "scope": "host-side models link and exports match registry; original EC helper read outputs only, fixed bank views; other historical tests not rerun by this script"
+}

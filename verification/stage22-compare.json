@@ -1,0 +1,22 @@
+{
+  "ec_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+  "helpers": {
+    "ec_i32_compare": {
+      "start": 28282,
+      "end": 28304,
+      "sha256": "87bc13421bd48c71fa383558e78ab3bd57fd39b58282a52af89ed30d4e9e02f7",
+      "instruction_count": 16,
+      "cases_per_build": 147976
+    },
+    "ec_u32_compare": {
+      "start": 28304,
+      "end": 28321,
+      "sha256": "03eea7c0225cd3cfc074309955082c4c1890c5eec9289fe5a397a9ad2c761090",
+      "instruction_count": 13,
+      "cases_per_build": 147976
+    }
+  },
+  "builds_passed": 2,
+  "comparisons_total": 591904,
+  "scope": "selected R0..R7, A, B and final PSW; no stack, timing, interrupts or hardware"
+}

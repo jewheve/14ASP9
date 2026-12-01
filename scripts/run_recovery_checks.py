@@ -69,6 +69,9 @@ def main():
     missing_speed = [name for name, value in (("--emulator-sources", a.emulator_sources), ("--ghidra-tsv", a.ghidra_tsv)) if value is None]
     task("stage19-speed", "verify_ec_fan_speed.py", [out / "ec-views/common-bank1.bin", a.emulator_sources, a.ghidra_tsv], missing_speed, "8818b522bcc3f9cf7659b1db53bf0bb00a4931978854f8058bdb8a52c2b8cf85")
     task("stage21-alu32", "verify_ec_alu32.py", [fd], expected="745425f56d978f52bf9c74e603c80bec9b317ed156fdec19e5349194727336cc")
+    task("stage22-compare", "verify_ec_compare.py", [fd], expected="209aa09c345ba668da794617ad46f991da018e46671ccac4900efa28f6f8443b")
+    task("stage22-compare-proof", "prove_ec_compare.py", [fd, a.z3_library], ["--z3-library"] if a.z3_library is None else [], "f47e56a7559e18fc4e71639fa17e9b6ef5f17b2c5c3253cd0930dd902bc34622")
+    task("stage22-registry-negative", "test_registry_ranges.py", [inv, fd], expected="5aba10f511718629d0afab715e23d7534c281a61318c5edca07487c4cd882d48")
     if a.only and not set(a.only) <= set(tasks):
         p.error("unknown --only task; valid: " + ", ".join(tasks))
     if a.only and "stage19-speed" in a.only and "stage17-ec-inventory" not in a.only:
