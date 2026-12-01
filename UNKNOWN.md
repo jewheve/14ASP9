@@ -39,3 +39,5 @@ Stage 15: The SPD cache source calculation and peer DXE consumer are identified 
 Stage 16: The pinned upstream Other Mode RPM calls are ruled out by the extracted WMAE method and absent static capability GUIDs. Live ACPI identity, OEM Windows paths, other vendors/alternate endpoints, actual RPM values and internal EC image are still unknown.
 
 Stage 17: PSEC24WW is identified inside the vendor FD. Running EC bytes, exact chip suffix, pin-to-fan mapping, EC bank transitions, physical flash mapping, tachometer calibration, and host PMC2 assignment and access remain unresolved. No whole-EC or BIOS functional equivalence.
+
+Stage 18: Host PMC2 addresses are present in board AML and the EC logical device is enabled by its configuration table. Actual SoC forwarding and mailbox ownership, runtime read behavior, and scope of the EC divide/clamp arithmetic still need verification.

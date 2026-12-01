@@ -235,5 +235,12 @@
     "new_complete_functions": 0,
     "new_formal_proofs": 0,
     "scope": "EC code reads two tachometer channels. Only reply bytes for two selectors were tested against original instructions in a mock PMC, not a live host transport or end-to-end RPM reading."
+  },
+  "stage18": {
+    "original_ecmd_acpica_cases": 4,
+    "reproduced_report": true,
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0,
+    "scope": "Original AML with mocked I/O. No hardware or live EC traffic."
   }
 }

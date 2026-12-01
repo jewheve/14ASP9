@@ -57,3 +57,6 @@ Mapped the DSDT GZFD _WDG entries to Lenovo Gamezone and Other Mode. The capdata
 
 # Stage 17 — main
 Located embedded PSEC24WW EC image in the hash-pinned PSCN24WW FD, offset 0x268370 and size 131072 bytes. Ghidra and independent opcode decoding agree on MCS-51 vectors; image metadata identifies Lenovo/Huaqin Strix Point NB6767D, EC 01.24.00.00. Traced two internal tachometer channels to cached speed words and a PMC2 reply path. Compared original reply instructions to compiled C for all words on both channels, 131,072 cases per build. Host transport resource assignment, OS driver, exact calibration, and live measurements remain open. See docs/STAGE17.md.
+
+# Stage 18 — main
+Linked stage 17 PMC2 to its enabled logical device table entry and the specific host I/O fields in the original Lenovo DSDT. Tested original ECMD with four synthetic two-byte responses. It treats the low byte as a length and cannot return both bytes as one speed word. No live host decode or supported OS RPM interface verified. See docs/STAGE18.md.

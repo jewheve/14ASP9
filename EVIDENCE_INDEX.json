@@ -465,5 +465,11 @@
       "scripts/verify_ec_fan_reply.py"
     ],
     "recovered_model": "recovered/ec_fan_reply.c"
+  },
+  "stage18": {
+    "documentation": "docs/STAGE18.md",
+    "report": "verification/pmc2-acpi.json",
+    "report_sha256": "6c4ceb5b81aa1103ca799bef7ace9f3e3597e173ea9bdbbfd8b51de3e905e01e",
+    "generator": "scripts/verify_pmc2_acpi.py"
   }
 }

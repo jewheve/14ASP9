@@ -22,4 +22,6 @@ Stage 16 traces the Lenovo Other Mode hwmon read to the original WMAE. ACPICA re
 
 Stage 17 locates the embedded PSEC24WW EC image and verifies two-channel fan reply ordering inside the EC. Host reachability and measured RPM remain open. See [STAGE17.md](docs/STAGE17.md).
 
+Stage 18 maps the PMC2 fields in Lenovo AML and verifies the ECMD reply framing against the EC response. See [STAGE18.md](docs/STAGE18.md).
+
 For continuation in another environment, start with [docs/RESUME.md](docs/RESUME.md) and [firmware/HANDOFF_FILES.json](firmware/HANDOFF_FILES.json). The tested offline extractor recreates the FD from the exact original updater. The owner-supplied original updater is present in the repository root. Regenerate the FD and local inventories as needed.

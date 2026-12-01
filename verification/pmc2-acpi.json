@@ -1,0 +1,49 @@
+{
+  "pmc2_ec_init_table_register_values": {
+    "0x70": 0,
+    "0x30": 1
+  },
+  "dsdt_cmde_io_fields": {
+    "EC62": "0x62",
+    "EC66": "0x66",
+    "EC68": "0x68",
+    "EC6C": "0x6c"
+  },
+  "original_ecmd_offset": 23676,
+  "original_ecmd_sha256": "5019cc391ba02befc8ddf1c90ac7b42f5544ef1869716600a12e349215b9721e",
+  "simulated_aml_results": [
+    {
+      "synthetic_reply": [
+        0,
+        18
+      ],
+      "bytes_consumed": 1,
+      "aml_result": "zero-filled buffer"
+    },
+    {
+      "synthetic_reply": [
+        1,
+        52
+      ],
+      "bytes_consumed": 2,
+      "aml_result": "only the second reply byte copied"
+    },
+    {
+      "synthetic_reply": [
+        2,
+        86
+      ],
+      "bytes_consumed": 2,
+      "aml_result": "integer error after mocked exhaustion"
+    },
+    {
+      "synthetic_reply": [
+        255,
+        120
+      ],
+      "bytes_consumed": 2,
+      "aml_result": "integer error after mocked exhaustion"
+    }
+  ],
+  "scope": "original ECMD method with mocked I/O and wait methods; no firmware installation, host decode or live EC traffic checked"
+}
