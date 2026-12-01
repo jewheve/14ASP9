@@ -1,0 +1,126 @@
+{
+  "source_sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+  "records": [
+    {
+      "offset": 7820144,
+      "length": 304,
+      "sha256": "89d21f90793e4f06bd47fd0749398e1271cf435a2a2e2aa89ec0112e5683d92a",
+      "groups": [
+        {
+          "signature": "TOKN",
+          "length": 176,
+          "entries": 8
+        }
+      ]
+    },
+    {
+      "offset": 7832432,
+      "length": 6040,
+      "sha256": "3196c725e137faf06ab73c66beab80a634157102bf3d3a48ecf682a75b3dc00f",
+      "groups": [
+        {
+          "signature": "PSPG",
+          "length": 80,
+          "entries": 1
+        },
+        {
+          "signature": "MEMG",
+          "length": 4408,
+          "entries": 19
+        },
+        {
+          "signature": "GNBG",
+          "length": 624,
+          "entries": 2
+        },
+        {
+          "signature": "FCHG",
+          "length": 144,
+          "entries": 1
+        },
+        {
+          "signature": "TOKN",
+          "length": 656,
+          "entries": 4
+        }
+      ]
+    },
+    {
+      "offset": 7845744,
+      "length": 304,
+      "sha256": "89d21f90793e4f06bd47fd0749398e1271cf435a2a2e2aa89ec0112e5683d92a",
+      "groups": [
+        {
+          "signature": "TOKN",
+          "length": 176,
+          "entries": 8
+        }
+      ]
+    },
+    {
+      "offset": 13374320,
+      "length": 304,
+      "sha256": "89d21f90793e4f06bd47fd0749398e1271cf435a2a2e2aa89ec0112e5683d92a",
+      "groups": [
+        {
+          "signature": "TOKN",
+          "length": 176,
+          "entries": 8
+        }
+      ]
+    },
+    {
+      "offset": 13386608,
+      "length": 6040,
+      "sha256": "3196c725e137faf06ab73c66beab80a634157102bf3d3a48ecf682a75b3dc00f",
+      "groups": [
+        {
+          "signature": "PSPG",
+          "length": 80,
+          "entries": 1
+        },
+        {
+          "signature": "MEMG",
+          "length": 4408,
+          "entries": 19
+        },
+        {
+          "signature": "GNBG",
+          "length": 624,
+          "entries": 2
+        },
+        {
+          "signature": "FCHG",
+          "length": 144,
+          "entries": 1
+        },
+        {
+          "signature": "TOKN",
+          "length": 656,
+          "entries": 4
+        }
+      ]
+    },
+    {
+      "offset": 13399920,
+      "length": 304,
+      "sha256": "89d21f90793e4f06bd47fd0749398e1271cf435a2a2e2aa89ec0112e5683d92a",
+      "groups": [
+        {
+          "signature": "TOKN",
+          "length": 176,
+          "entries": 8
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "copies": 6,
+    "unique_hashes": 2,
+    "bytes": 13296,
+    "groups": 14,
+    "entries": 86,
+    "negative_tests_rejected": 28
+  },
+  "scope": "APCB V3 header/group/entry framing only; no payload, settings, signature verification or runtime proof"
+}
