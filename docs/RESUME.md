@@ -24,6 +24,27 @@ Use docs/HANDOFF.md for the stage 7 inventory and docs/STAGE8.md for additional 
 
 Keep extracted vendor binaries and generated local-only trees outside Git history. Do not commit private device dumps, proprietary images, secrets or credentials.
 
+## Mandatory continuation priority
+
+This project has progressed beyond initial firmware discovery. The next primary phase is systematic source reconstruction, integration, and verification.
+
+Before beginning another research stage:
+
+1. Audit the existing reconstructed code and verification scripts.
+2. Create a comprehensive machine-readable function recovery registry.
+3. Separate complete reconstructions from partial behavioral models.
+4. Establish reproducible build and unified regression infrastructure.
+5. Continue BIOS and EC analysis module by module, converting verified findings into complete source implementations.
+6. Preserve all existing evidence and validate migrated tests.
+
+Use the known PE inventory, AML inventory, and PSEC24WW EC bank views as reconstruction inputs.
+
+Continue unresolved technical investigations where they directly contribute to source reconstruction.
+
+The main acceptance criterion is verified reconstructed implementation, not the number of reports, extracted modules, or completed research stages.
+
+Follow all mandatory requirements in AGENTS.md.
+
 ## Next technical work
 
 Stage 14 exercised Ghidra 12.2 and iASL on the original inventory. It resolved the static PMF `OPM7` to `APX7` rewrite and verified original AML outputs using AcpiExec with simulated SystemIO. Read `docs/STAGE14.md` for commands and exact evidence. Reuse local exports if available, and regenerate them out of the checkout if a reset cleared them.
