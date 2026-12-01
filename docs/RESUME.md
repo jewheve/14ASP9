@@ -1,7 +1,11 @@
-# Resume from main (cloud handoff, after stage 27)
+# Resume from main (cloud handoff, after stage 28)
 
 Repository: https://github.com/jewheve/14ASP9
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md + docs/STAGE26.md + docs/STAGE27.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md + docs/STAGE26.md + docs/STAGE27.md + docs/STAGE28.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+
+## Stage 28 handoff: permanent PEI memory reservation
+
+Read [Stage 28](STAGE28.md). Stage1 RVA `0x69c` derives a reservation from boot mode, CPUID and the `MemoryTypeInformation` variable or its PCD fallback. The memory installer consumes that output and HOB plus the AMD range map. Trace the inputs passed to the map builder in `AmdMemoryHobInfoPeim` toward the silicon initialization service. The platform SPD request and physical LPDDR5X training linkage remain open.
 
 ## Stage 27 handoff: platform SPD request
 

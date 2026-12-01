@@ -1,0 +1,113 @@
+{
+  "stage1_sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+  "consumer_sha256": "24d3da6e4def856cdd21d9725fa9e5c53685f4cd4c38382013f5c34524ed190f",
+  "memory_map_producer_sha256": "2fa53333a2fb5166d85a12513425e9c3a3bc6594a471accdb85a315d081a7f04",
+  "memory_map_guid": "1bce3d14-a5fe-4a0b-9a8d-69ca5d9838d3",
+  "memory_type_guid": "4c19049f-4137-4dd3-9c10-8b97a83ffdfa",
+  "stage1_rva": 1692,
+  "install_pei_memory_call_rva": 2437,
+  "pcd_default_token": "0x20000031",
+  "pcd_cpuid_token": "0x1005e",
+  "callback": {
+    "instruction_boundaries_checked": 263,
+    "ranges": [
+      [
+        1544,
+        2019,
+        "cb72f6c2bf36654cc3e94fef2b40dc6acc4721f6958720ea831ee5df56a0b61c"
+      ],
+      [
+        3269,
+        3331,
+        "3d629b0c9ee4a14b7aedece62e22989a6b7b47f99811f52eafe7bafef79a3b40"
+      ],
+      [
+        5621,
+        5698,
+        "1d0d8a518ea6c2d47aff4bb3008d08b08aa5a326a875a8b35ce220cc50590cc4"
+      ],
+      [
+        9302,
+        9330,
+        "0a53585f4e2284ee1e3b7ae92031d06f62639861f9a7ed46daa0a2e612b1de14"
+      ],
+      [
+        9439,
+        9478,
+        "010e3f8d920c14f8157c8a9e37d2fc7fcfdf1bfa585d9507447493542959e2c9"
+      ]
+    ]
+  },
+  "consumer": {
+    "instruction_boundaries_checked": 79,
+    "ranges": [
+      [
+        869,
+        888,
+        "54d1c2ea18faf48a3a55e8b5c72c00dcef0b6ef3fafacbf74e6c93c826062aa1"
+      ],
+      [
+        1018,
+        1030,
+        "a5545a9a94ef64555f4ac0b66cb0cb3c8cdaf97c494ac2fed04f306205b1f7cf"
+      ],
+      [
+        1085,
+        1088,
+        "230f0d72044a4da5c0a411a11855cf0bebe3565658fe66d297d66d1159f25423"
+      ],
+      [
+        1604,
+        1771,
+        "a9ec20681a9bcf990603c36ddb3bfb755e7768d6e2149b648905605abe755cf2"
+      ],
+      [
+        2407,
+        2440,
+        "1bf15915d1e09559a7660badd2904039c3a79b57a2c6d953e8f1ef2dd42cd745"
+      ]
+    ]
+  },
+  "memory_map_producer": {
+    "instruction_boundaries_checked": 58,
+    "ranges": [
+      [
+        2671,
+        2704,
+        "192d5a5207e08fd6f8b3549b792225cbb2ff9e415cbd9317c03d3792b048d6a7"
+      ],
+      [
+        3084,
+        3186,
+        "7b4f3037b452f6b3510b3551dace0be40941b67dd92931c7946e11b4a2413be7"
+      ]
+    ]
+  },
+  "defaults": {
+    "PEI": {
+      "database_sha256": "ff62ad77228f13b1826fda0075af03aaf1ee8e6add6ef8c8ac2b8f2da732e160",
+      "local_token": 828,
+      "size_pair_offset": 14524,
+      "table_offset": 13976,
+      "table_length": 80,
+      "table_sha256": "8e47b0f63212df7a0ac62bbc30aaebcfe3364301f19ad04671ebb65437018d8b",
+      "records": 10,
+      "pages": 29312,
+      "contains_terminator": false,
+      "static_cpuid_gate": 1
+    },
+    "DXE": {
+      "database_sha256": "af511166fa776d311de4c905412f942a3c52c9e6f7b1ae6bdd821667ff979db2",
+      "local_token": 828,
+      "size_pair_offset": 58118,
+      "table_offset": 48856,
+      "table_length": 80,
+      "table_sha256": "8e47b0f63212df7a0ac62bbc30aaebcfe3364301f19ad04671ebb65437018d8b",
+      "records": 10,
+      "pages": 29312,
+      "contains_terminator": false,
+      "static_cpuid_gate": 1
+    }
+  },
+  "scope": "Static instruction and PCD evidence for PEI memory reservation; no live variables, dispatch, or DRAM training."
+}

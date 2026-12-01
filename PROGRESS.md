@@ -89,3 +89,7 @@ Verified the attached updater and FD, regenerated 489 PE images, and ran the rea
 # Stage 27 — main
 
 Reconstructed the PlatformSpdReadPei request callback and linked its two existing reader models in the offline regression. Original interpretation and compiled C agree on EFI status, the full synthetic HOB list, the output and guard bytes, and ordered service calls. Both builds passed 1,944 direct callback cases and 48 composed reader cases. PlatformStage1Pei's four-byte HOB uses the same GUID. SaveSpdToRomDxe statically consumes the result field. The registry has 31 exports, including 13 partial models. Live HOB order and LPDDR5X use remain open. See [Stage 27](docs/STAGE27.md).
+
+# Stage 28 — main
+
+Traced the AMD memory-map HOB from AmdMemoryHobInfoPeim to CpuInstallEfiMemoryPei and followed the separate Stage1 reservation callback through the InstallPeiMemory call. Confirmed that the PEI and DXE static fallback PCDs carry the same ten memory-type records and 29,312 pages. Two disassemblers agreed on 400 selected boundaries. Runtime variables, map input provenance and SPD/LPDDR5X training linkage remain open. See [Stage 28](docs/STAGE28.md).

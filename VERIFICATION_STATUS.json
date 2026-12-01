@@ -393,5 +393,16 @@
       "builds_passed": 2,
       "scope": "existing request/reader models and original instructions, full producer fixtures or missing HOB; separate static memory-install PPI evidence"
     }
+  },
+  "stage28": {
+    "peims_traced": 3,
+    "instruction_boundaries_crosschecked": 400,
+    "pcd_databases_agree": 2,
+    "static_table_records": 10,
+    "static_table_pages": 29312,
+    "targeted_previous_checks_passed": 6,
+    "repeat_report_identical": true,
+    "new_complete_function_proofs": 0,
+    "scope": "Static links and hash-pinned PCD defaults; hardware, runtime variables and LPDDR5X training unverified."
   }
 }

@@ -615,5 +615,13 @@
     },
     "layout_and_memory_install_follow_up": "docs/STAGE27-SPD-MEMORY.md",
     "scope": "Original request callback and reader slots interpreted with mocked services and compared with two compiled host builds."
+  },
+  "stage28": {
+    "documentation": "docs/STAGE28.md",
+    "generator": "scripts/verify_pei_memory_reservation.py",
+    "reports": {
+      "verification/stage28-pei-memory-reservation.json": "48ae4cb3ee792facb2c935e00f0d9785b5a43c0ff6f0fdfd5d4330a648ae2101"
+    },
+    "scope": "Static provenance for AMD memory-map HOB, memory-type reservation and permanent PEI memory installation."
   }
 }

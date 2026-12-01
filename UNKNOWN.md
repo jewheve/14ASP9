@@ -59,3 +59,5 @@ Stage 25: the claim gate pins reviewed metadata, not a semantic proof or authent
 Stage 26: actual source-tree and claim validation now ran on a clone. The SPD cache model compares the first method under well-formed HOBs and simulated PCD, device and cache services. The caller and fallback are confirmed statically. PEI dispatch on the laptop, SMBus state and timing, physical flash mapping, target linkage and the role of this call path in LPDDR5X initialization remain unverified.
 
 Stage 27: The platform SPD request callback and its two readers agree under scoped offline comparison. Actual dispatch, the consumer of the installed request interface, HOB ordering with the alternative four-byte PlatformStage1Pei payload, physical memory training, real bus effects and target linkage remain unresolved.
+
+Stage 28: The permanent memory installation path consumes a preexisting AMD memory-map HOB and a separate Stage1 reservation. Live map inputs, variable values, HOB order, dispatch conditions and any link from the platform SPD request to physical LPDDR5X training are unresolved.

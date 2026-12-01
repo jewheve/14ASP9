@@ -67,3 +67,5 @@ Stage 25: Python 3.13.5, GCC 14.2.0 O2 and fail-fast UBSan for historical HOB te
 Stage 26: Python 3.12.16, GCC 14.2.0 (Debian 14.2.0-19), GNU objdump 2.44 SHA-256 96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f, LLVM 19.1 disassembler library SHA-256 3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a. Original IA-32 instructions were interpreted with mocked firmware services. No vendor updater, PE image or hardware operation was launched.
 
 Stage 27: Python 3.12.16, GCC 14.2.0, GNU objdump 2.44 and the LLVM 19.1 disassembler library with the same recorded digests as Stage 26. Both disassemblers independently agreed on original IA-32 instruction boundaries. Host code built as strict C11 at -O2 and -O0 with fail-fast UBSan. Hardware and the vendor updater were not executed.
+
+Stage 28: Python 3.12.16, GNU objdump 2.44 and LLVM 19.1 disassembler library with the Stage 26 hashes. Independent boundaries agreed for 400 instructions. The updater and FD were checked through the existing extractor. No firmware or device operations executed.
