@@ -8,8 +8,8 @@
   "debug_images": 479,
   "debug_records": 498,
   "debug_signatures": {
-    "52534453": 9,
-    "other": 489
+    "other": 489,
+    "52534453": 9
   },
   "pdb_basename_records": 9,
   "debug_issue_count": 0,
