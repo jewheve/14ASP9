@@ -630,5 +630,21 @@
     "reports": {
       "verification/stage29-amd-memory-map-source.json": "5fa3e9ed597ea3df2a570aaa5c19022247fa35f6a48b075da60f9732daad5285"
     }
+  },
+  "stage30": {
+    "documentation": "docs/STAGE30.md",
+    "runner": "scripts/run_rea_uefi.py",
+    "generators": [
+      "scripts/verify_rea_apob.py",
+      "scripts/verify_apob_hob_model.py"
+    ],
+    "source": "models/apob_hob.c",
+    "registry_git_blob": "f2c3e0851f9c743bdab753bd1c71a44a1060ba22",
+    "reports": {
+      "verification/stage30-rea-apob.json": "97f0493b49e8ddf7e407783fd755d4bfabff80a302218642256338a1c19cad6e",
+      "verification/stage30-apob-hob-model.json": "63885f6ee82fee4fe502be7413020e590b7c938ea9921f145a27bcb79a8ea1d0",
+      "verification/stage30-suite.json": "af107ce3fee2b239ed93e5f53aad1fe715757bda6ee096379969202b21c4fa4d"
+    },
+    "scope": "REA extraction validation, static AMD APOB address provenance, and a scoped host model compared with original instructions."
   }
 }

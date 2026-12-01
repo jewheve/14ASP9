@@ -97,3 +97,7 @@ Traced the AMD memory-map HOB from AmdMemoryHobInfoPeim to CpuInstallEfiMemoryPe
 # Stage 29 — main
 
 Traced the memory map upstream to the AmdMemFp8StxPei PPI and the APOB input HOB. Verified the selector pair, instance selection and response shape. GNU and LLVM agreed on 244 selected instruction boundaries. See [Stage 29](docs/STAGE29.md).
+
+# Stage 30 — main
+
+Ran the full REA 7.0.0 UEFI CLI after providing a private temporary directory. The FD and decoded AMD PEI extractions matched all 489 known PE images and 718 known FFS records. An independent directory check found two `$BL2` entries with the same APOB destination. The `AmdSocFp8StxKrkPei` branch hands that address to the GUID HOB and publishes an allocation description. Its new partial C model passed 6,624 cases per build across two builds. The registry has 32 exports, including 14 partial models. See [Stage 30](docs/STAGE30.md).

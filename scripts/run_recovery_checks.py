@@ -27,7 +27,9 @@ def main():
     p.add_argument("work_inventory", type=Path)
     p.add_argument("fd", type=Path)
     p.add_argument("output", type=Path)
-    for opt in ("z3-library", "iasl", "acpiexec", "emulator-sources", "ghidra-tsv", "matching-seeds"):
+    optional_paths = ("z3-library", "iasl", "acpiexec", "emulator-sources", "ghidra-tsv",
+                      "matching-seeds", "rea-evidence")
+    for opt in optional_paths:
         p.add_argument("--" + opt, type=Path)
     p.add_argument("--ghidra-tsv-sha256")
     p.add_argument("--audited-native", action="store_true")
@@ -39,7 +41,7 @@ def main():
         raise ValueError("wrong FD")
     inv = work / "inventory"
     pe = lambda h: inv / "local-only/pe" / (h + ".efi")
-    for opt in ("z3_library", "iasl", "acpiexec", "emulator_sources", "ghidra_tsv", "matching_seeds"):
+    for opt in (name.replace("-", "_") for name in optional_paths):
         if getattr(a, opt) is not None:
             setattr(a, opt, getattr(a, opt).resolve())
     tasks = {}
@@ -87,6 +89,11 @@ def main():
          expected="b8d890633a2db0012d0cf437f2e466571ef182bd9475dd176c8de3b603baa940")
     task("stage27-spd-memory-links", "verify_spd_read_request.py", [inv, "--full-table-fd", fd],
          expected="538275fb765fcbd59b10a6e3343ac934f1e54a5a51569f16f51346ece30c2fa6")
+    task("stage30-apob-model", "verify_apob_hob_model.py", [inv],
+         expected="63885f6ee82fee4fe502be7413020e590b7c938ea9921f145a27bcb79a8ea1d0")
+    task("stage30-rea", "verify_rea_apob.py", [fd, inv, a.rea_evidence],
+         ["--rea-evidence"] if a.rea_evidence is None else [],
+         "97f0493b49e8ddf7e407783fd755d4bfabff80a302218642256338a1c19cad6e")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

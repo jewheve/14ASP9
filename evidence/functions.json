@@ -19,7 +19,8 @@
     "src/ec/common/compare32.c": "8a7d1c5f07ad5c1914b44b697162a55fdd774f95",
     "src/ec/common/code_access.c": "f3730524a2dc5fc1d558135a598bf55eeb9c5731",
     "models/spd_cache_read.c": "60d8af2a936d4faeac9f5d3e4cf0cb2a443d47f7",
-    "models/spd_read_request.c": "aaf694ac924a2141c39f1cfc4d6be528ca70ac10"
+    "models/spd_read_request.c": "aaf694ac924a2141c39f1cfc4d6be528ca70ac10",
+    "models/apob_hob.c": "72c2c1561e6580fabb28891887333b5931fbc303"
   },
   "records": [
     {
@@ -1091,11 +1092,39 @@
         "cases_per_build": 1992,
         "report": "verification/stage27-spd-read-request.json"
       }
+    },
+    {
+      "symbol": "apob_hob_model",
+      "source": "models/apob_hob.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 5337,
+      "ranges": [
+        [
+          5337,
+          5629
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE30.md",
+      "scope": "Selected APOB publication branch with an immutable synthetic header and mocked services. Projects diagnostic codes, GUID HOB allocation and copy, and the type-2 request. No actual PEI services, target linkage or DRAM training.",
+      "range_sha256s": [
+        "9967e5aeb6f4087860f2e5a888526ea6da082b7e1af19c4914fb2307991ed5a9"
+      ],
+      "verification": {
+        "cases_per_build": 6624,
+        "report": "verification/stage30-apob-hob-model.json"
+      }
     }
   ],
   "header_files": {
     "include/recovered.h": "1aed6cf7b9486e1c94d90068d536ec06a6cc5434",
     "include/ec_compare.h": "8229017449cbec6d3c472b9ce1f2eb96de5b19fa",
-    "include/ec_code_access.h": "07dacf80abf8c56a566fe234f92b95f90b0b4cb9"
+    "include/ec_code_access.h": "07dacf80abf8c56a566fe234f92b95f90b0b4cb9",
+    "include/apob_hob.h": "44c84671e9e8e7fe90c750c20fe276750e62f3b1"
   }
 }

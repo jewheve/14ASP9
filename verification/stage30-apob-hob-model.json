@@ -1,0 +1,15 @@
+{
+  "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "range": [
+    5337,
+    5629
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": 6624,
+  "original_instruction_starts": 91,
+  "fixture_projection_sha256": "c429a18f0ab586de1942829d4c713992c5399366d26aefdd0762d5753a00059c",
+  "scope": "Stable synthetic APOB header with mocked lookup, logging, GUID HOB, copy, and allocation services."
+}

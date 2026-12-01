@@ -411,5 +411,25 @@
     "targeted_previous_checks_passed": 4,
     "repeat_report_identical": true,
     "scope": "Static APOB-to-map input provenance; no live APOB capture or DRAM training."
+  },
+  "stage30": {
+    "rea_cli_version": "7.0.0",
+    "rea_parser_version": "1.0.0",
+    "extracted_files_rehashed": 2212,
+    "matching_known_pe_images": 489,
+    "matching_known_ffs_records": 718,
+    "instruction_boundaries_crosschecked": 369,
+    "writer_instruction_starts_visited": 91,
+    "cases_per_build": 6624,
+    "builds_passed": 2,
+    "new_complete_function_proofs": 0,
+    "repeat_reports_identical": true,
+    "broader_regression": {
+      "pass": 23,
+      "skipped": 8,
+      "fail": 3,
+      "failure_reason": "Historical checks require the missing llvm-objdump executable."
+    },
+    "scope": "Offline structural corpus comparison, static producer trace, and finite APOB writer projection against original IA-32 with synthetic services."
   }
 }

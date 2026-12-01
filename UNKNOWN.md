@@ -4,7 +4,7 @@
 - EC payload location, architecture, fan RPM/PWM, temperature thresholds and protections.
 - AMD PSP/SMU/AGESA components and external dependencies, full security policy.
 - HII/IFR consumption paths, AML runtime installation, all function and timing equivalence.
-- Full REA CLI/MCP and upstream file identity, current coreboot board tree.
+- REA MCP and deep decompiler provider operation, current coreboot board tree.
 
 One reconstructed helper exists, but timing, MMIO semantics, full ABI and direct binary differential verification remain unknown.
 
@@ -63,3 +63,5 @@ Stage 27: The platform SPD request callback and its two readers agree under scop
 Stage 28: The permanent memory installation path consumes a preexisting AMD memory-map HOB and a separate Stage1 reservation. Live map inputs, variable values, HOB order, dispatch conditions and any link from the platform SPD request to physical LPDDR5X training are unresolved.
 
 Stage 29: The AMD memory-map builder consumes selected APOB data through the pinned memory PPI. The live APOB input HOB producer/address, boot-time map contents and physical LPDDR5X training linkage remain unresolved.
+
+Stage 30: The static APOB writer and the two declared directory destinations are verified. The populated APOB buffer, runtime directory selection, both early writer gates, full GUID payload state, and original DRAM training remain open. The REA NVRAM query covers AMI NVAR and EDK2 stores in the update image. Its optional Ghidra provider could not open the PE, and the full native function has no recovered implementation.

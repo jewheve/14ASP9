@@ -1,0 +1,132 @@
+{
+  "fd_sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+  "main_sha256": "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a",
+  "amd_pei_sha256": "24ad83fe94b86283b917349434117a39951413c7952398fad7666116cdc4d302",
+  "rea_parser": {
+    "name": "rea-uefi",
+    "version": "1.0.0"
+  },
+  "extract": {
+    "fd": {
+      "files_verified": 1700,
+      "bytes_verified": 74404439,
+      "derivations": 1,
+      "coverage_label": "partial",
+      "recorded_gaps": {
+        "pad-file": 19,
+        "unparsed-region": 5
+      }
+    },
+    "amd-pei": {
+      "files_verified": 512,
+      "bytes_verified": 1768512,
+      "derivations": 12,
+      "coverage_label": "complete",
+      "recorded_gaps": {
+        "pad-file": 96
+      }
+    }
+  },
+  "matched_ffs_records": {
+    "decoded-main": 503,
+    "amd-pei": 200,
+    "amd-pei-2fd38": 15
+  },
+  "matched_pe_images": {
+    "decoded-main": 378,
+    "amd-pei-family": 111
+  },
+  "directories": {
+    "matched_tables": 4,
+    "missing_bl2_tables": [
+      {
+        "directory_fd_offset": 7816048,
+        "directory_sha256": "7ab558639af126c602e8f71c799194707a8808ee204f1e5d8a650228450a6b38",
+        "entry_fd_offset": 7816184,
+        "entry_flags": 97,
+        "size": 0,
+        "source": 0,
+        "destination": 166723584
+      },
+      {
+        "directory_fd_offset": 13370224,
+        "directory_sha256": "7ab558639af126c602e8f71c799194707a8808ee204f1e5d8a650228450a6b38",
+        "entry_fd_offset": 13370360,
+        "entry_flags": 97,
+        "size": 0,
+        "source": 0,
+        "destination": 166723584
+      }
+    ]
+  },
+  "rea_nvram": {
+    "ami_nvar_stores": 0,
+    "edk2_stores": 0
+  },
+  "apob_writer": {
+    "amd_stream_offset": 855136,
+    "ffs_guid": "eaf18db2-fbfd-4e50-8e77-aac8191628b5",
+    "module": "AmdSocFp8StxKrkPei",
+    "sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+    "preferred_base": 163384416,
+    "caller_rva": 1182,
+    "function_rva": 5252,
+    "guid_hob": "30b174f3-7712-4cca-bd13-d0b8a8801997",
+    "guid_hob_payload_size": 4096,
+    "observed_payload_offsets": {
+      "present": 0,
+      "size": 4,
+      "address": 8
+    },
+    "allocation_hob": {
+      "type": 2,
+      "length": 48,
+      "efi_memory_type": 10,
+      "length_granularity": 4096
+    },
+    "instruction_boundaries_checked": 369,
+    "ranges": [
+      [
+        1172,
+        1187,
+        "91ab9494995914ae8e0cfc18b0f7299ca9022487ed9c5403c0a813126a4d48e7"
+      ],
+      [
+        2766,
+        2952,
+        "ce42fe9ac6505bd395725e2d5ce7df0fb7b0b6ef18dcae7d9d6124b616ee7582"
+      ],
+      [
+        4519,
+        4576,
+        "4f43d102a2719b4b46ed49869b445cd37e03fec85cbe08c5482760aa4a521a47"
+      ],
+      [
+        5252,
+        5337,
+        "d0d223f70e54b585444a402388a2390664d41b74975e60bd03e883382177013e"
+      ],
+      [
+        5337,
+        5629,
+        "9967e5aeb6f4087860f2e5a888526ea6da082b7e1af19c4914fb2307991ed5a9"
+      ],
+      [
+        18892,
+        18958,
+        "d8c9f7075ad5283dce6ea6422ae15193ec10cf377635e08a9540e7910bc48272"
+      ],
+      [
+        20320,
+        20527,
+        "b616cab330886894d1abd758d4da4d9193887362a19f7949f81cc765f580de9c"
+      ],
+      [
+        21105,
+        21229,
+        "13c5473f93c3f0d5d252b07ed1933ab39bc6029ec7fdf06d542b0fd8045f1c6f"
+      ]
+    ]
+  },
+  "scope": "Local extraction cross-check and static PEI trace; no live APOB or training."
+}

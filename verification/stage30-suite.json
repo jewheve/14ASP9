@@ -1,0 +1,190 @@
+{
+  "audited_native_enabled": false,
+  "checks": {
+    "source-tree": {
+      "status": "PASS",
+      "stdout_sha256": "02ce868ce627e7872fca73e8eb70ac40fa4c89006a1084ae77113cd236d8f952",
+      "pinned_reports_checked": 0
+    },
+    "stage8-xrefs": {
+      "status": "PASS",
+      "stdout_sha256": "b0f9983165b49c04c0fa7f6a594c6d06c5f35c4ce7144326c98c0aa8ec307906",
+      "pinned_reports_checked": 2
+    },
+    "stage8-hii": {
+      "status": "PASS",
+      "stdout_sha256": "5d9204c12396a4679db34c8981ed73c7d3626e9e6cf04d7c41b065cc36c7395b",
+      "pinned_reports_checked": 1
+    },
+    "stage8-models": {
+      "status": "FAIL",
+      "error_type": "CalledProcessError",
+      "log": "stage8-models.stdout"
+    },
+    "stage9-pcd-negative": {
+      "status": "PASS",
+      "stdout_sha256": "e04124d60526afb5f56e5ef87efcc5c0346e94f3a0ed90c732bb811facaaef82",
+      "pinned_reports_checked": 1
+    },
+    "stage10-directories": {
+      "status": "PASS",
+      "stdout_sha256": "00837be3a7dc627098c5f8c9e57522ccbc55f8720bb4c46069c83bb7131e04d4",
+      "pinned_reports_checked": 1
+    },
+    "stage11-apcb": {
+      "status": "PASS",
+      "stdout_sha256": "798b668a9be7a5eaef43597b64182bbd5d9e275bbaa5706a6597863c31e58125",
+      "pinned_reports_checked": 1
+    },
+    "stage11-fan": {
+      "status": "FAIL",
+      "error_type": "CalledProcessError",
+      "log": "stage11-fan.stdout"
+    },
+    "stage12-native": {
+      "status": "SKIPPED",
+      "missing": [
+        "--audited-native"
+      ]
+    },
+    "stage13-gate": {
+      "status": "FAIL",
+      "error_type": "CalledProcessError",
+      "log": "stage13-gate.stdout"
+    },
+    "stage14-aml": {
+      "status": "SKIPPED",
+      "missing": [
+        "--iasl"
+      ]
+    },
+    "stage14-pmf": {
+      "status": "SKIPPED",
+      "missing": [
+        "--iasl",
+        "--acpiexec"
+      ]
+    },
+    "stage15-spd": {
+      "status": "PASS",
+      "stdout_sha256": "741bb309f8919d79d209d77ed09b5bc966aa11caf724dab2663131038d68079e",
+      "pinned_reports_checked": 1
+    },
+    "stage16-wmi": {
+      "status": "SKIPPED",
+      "missing": [
+        "--iasl",
+        "--acpiexec"
+      ]
+    },
+    "stage17-ec-inventory": {
+      "status": "PASS",
+      "stdout_sha256": "244dbc8c9959c911a10a55ba628ee24064c0d8fab3569f3bfe1d5d3e9a142ea5",
+      "pinned_reports_checked": 1
+    },
+    "stage17-reply": {
+      "status": "PASS",
+      "stdout_sha256": "c1e7524afb35219830d2cf86d2e70977400ce5367221b75c82fbe8360561609d",
+      "pinned_reports_checked": 1
+    },
+    "stage18-pmc": {
+      "status": "SKIPPED",
+      "missing": [
+        "--iasl",
+        "--acpiexec"
+      ]
+    },
+    "stage19-speed": {
+      "status": "SKIPPED",
+      "missing": [
+        "--emulator-sources",
+        "--ghidra-tsv"
+      ]
+    },
+    "stage21-alu32": {
+      "status": "PASS",
+      "stdout_sha256": "745425f56d978f52bf9c74e603c80bec9b317ed156fdec19e5349194727336cc",
+      "pinned_reports_checked": 1
+    },
+    "stage22-compare": {
+      "status": "PASS",
+      "stdout_sha256": "209aa09c345ba668da794617ad46f991da018e46671ccac4900efa28f6f8443b",
+      "pinned_reports_checked": 1
+    },
+    "stage22-compare-proof": {
+      "status": "PASS",
+      "stdout_sha256": "f47e56a7559e18fc4e71639fa17e9b6ef5f17b2c5c3253cd0930dd902bc34622",
+      "pinned_reports_checked": 1
+    },
+    "stage22-registry-negative": {
+      "status": "PASS",
+      "stdout_sha256": "5aba10f511718629d0afab715e23d7534c281a61318c5edca07487c4cd882d48",
+      "pinned_reports_checked": 1
+    },
+    "stage23-code-access": {
+      "status": "PASS",
+      "stdout_sha256": "3ce4edeb08c6d963bd4ac5fa46384db24f960c840fea18d9d79d6d582c2c5118",
+      "pinned_reports_checked": 1
+    },
+    "stage24-match": {
+      "status": "SKIPPED",
+      "missing": [
+        "--matching-seeds",
+        "clang"
+      ]
+    },
+    "stage24-match-negative": {
+      "status": "SKIPPED",
+      "missing": [
+        "--matching-seeds",
+        "clang"
+      ]
+    },
+    "stage25-hob": {
+      "status": "PASS",
+      "stdout_sha256": "8e81c152d481bf98be2a05c7da0b68889f2aefdf21db2a8f6f529f98d1071afe",
+      "pinned_reports_checked": 1
+    },
+    "stage25-claims": {
+      "status": "PASS",
+      "stdout_sha256": "f72a7e85fa393d21710c05f0f1d247f88899e61ea266d7ad3ed7760ae44ff966",
+      "pinned_reports_checked": 0
+    },
+    "stage25-claims-negative": {
+      "status": "PASS",
+      "stdout_sha256": "9f4b36f567a17dce23dd0c5d6790ed3debb88647d43c66e73a39e85294fdb7b9",
+      "pinned_reports_checked": 1
+    },
+    "stage25-fan-input-negative": {
+      "status": "PASS",
+      "stdout_sha256": "99c2a82e6498152f55aaf13b9a64e2ffeaba74ec3cd4248a0c684375c59ac9b4",
+      "pinned_reports_checked": 1
+    },
+    "stage26-spd-cache-read": {
+      "status": "PASS",
+      "stdout_sha256": "6ca713e77b24de77b3ed5af8a635c59fe525b80fc06a4ab1da1d30c018ffc451",
+      "pinned_reports_checked": 1
+    },
+    "stage27-spd-read-request": {
+      "status": "PASS",
+      "stdout_sha256": "b8d890633a2db0012d0cf437f2e466571ef182bd9475dd176c8de3b603baa940",
+      "pinned_reports_checked": 1
+    },
+    "stage27-spd-memory-links": {
+      "status": "PASS",
+      "stdout_sha256": "538275fb765fcbd59b10a6e3343ac934f1e54a5a51569f16f51346ece30c2fa6",
+      "pinned_reports_checked": 1
+    },
+    "stage30-apob-model": {
+      "status": "PASS",
+      "stdout_sha256": "63885f6ee82fee4fe502be7413020e590b7c938ea9921f145a27bcb79a8ea1d0",
+      "pinned_reports_checked": 1
+    },
+    "stage30-rea": {
+      "status": "PASS",
+      "stdout_sha256": "97f0493b49e8ddf7e407783fd755d4bfabff80a302218642256338a1c19cad6e",
+      "pinned_reports_checked": 1
+    }
+  },
+  "scope": "offline selected regression checks, not whole-firmware equivalence"
+}

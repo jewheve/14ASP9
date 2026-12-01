@@ -246,7 +246,7 @@
     "container_uniform_or_identified_ec_union_bytes": 26548367,
     "remaining_without_description": 9062809,
     "whole_firmware_semantic_coverage": "unknown",
-    "note": "Historical top-level fields/ranges are stage10 and stage11 summaries; current union includes stage17 EC without double counting. No new raw FD classification in stages20\u201329."
+    "note": "Historical top-level fields/ranges are stage10 and stage11 summaries; current union includes stage17 EC without double counting. No new raw FD classification in stages20\u201330."
   },
   "stage20": {
     "registered_c_exports": 16,
@@ -334,5 +334,17 @@
     "new_partial_models": 0,
     "instruction_boundaries_crosschecked": 244,
     "note": "Static source links from the APOB input HOB to the AMD PEI memory map."
+  },
+  "stage30": {
+    "new_fd_range_bytes": 0,
+    "new_partial_models": 1,
+    "registered_c_exports": 32,
+    "source_files": 19,
+    "registered_headers": 4,
+    "instruction_boundaries_crosschecked": 369,
+    "writer_instruction_starts_visited": 91,
+    "matching_known_ffs_records": 718,
+    "matching_known_pe_images": 489,
+    "note": "Independent structural cross-check of known decoded records. New finite mocked behavior covers one branch and does not change raw FD accounting."
   }
 }
