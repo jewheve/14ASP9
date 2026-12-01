@@ -151,6 +151,8 @@ Unknown regions must not be silently excluded to inflate progress.
 
 Prioritize the reconstruction of complete firmware subsystems over repeatedly collecting metadata.
 
+Choose one connected firmware path as the primary reconstruction deliverable for each stage. Trace its entry point, callers, dependencies, failure paths, and observable side effects. Reconstruct the behavior supported by the original instructions in readable source and preserve verified quirks. Compare the reconstruction with the original offline wherever feasible, and record the inputs, observed state and effects, emulated dependencies, and behavior that still requires hardware evidence. Document any unresolved parts before claiming the path is complete. The 99% target remains a research objective until the full scope is defined and equivalence can be measured reproducibly.
+
 Continue the board-specific fan RPM investigation, but do not allow this single subsystem to replace the broader BIOS and EC reconstruction objective.
 
 Cover initialization, memory configuration, platform services, ACPI, device communication, EC scheduling, thermal behavior, and other firmware subsystems systematically.

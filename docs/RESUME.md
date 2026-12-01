@@ -3,6 +3,12 @@
 Repository: https://github.com/jewheve/14ASP9
 Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
 
+## Stage 26 priority: SPD cache read path
+
+1. On a full checkout of `main`, run `source-tree` and `stage25-claims` with [`scripts/run_recovery_checks.py`](../scripts/run_recovery_checks.py) and record both results. See [Stage 25](STAGE25.md) for the regression inputs and status.
+2. Start with the first `SpdDataReadPei` interface method at RVA `0x282`. Use the [Stage 15 evidence](STAGE15.md) and the existing [record selection and address calculation model](../recovered/spd_cache_model.c). Trace the GUID HOB from `PlatformSpdReadPei` to the method, including its callers, service dependencies, matching and no-match behavior, and failure paths.
+3. Reconstruct the method and compare its observable behavior with the original under documented offline test conditions. Record cases, outputs, side effects, and dependencies covered by the tests, and identify any unresolved parts. Whether this cache path is used to initialize the laptop's physical memory remains open.
+
 ## Minimum input
 
 Only one of the two original firmware files is required for the existing offline extraction pipeline:

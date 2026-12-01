@@ -2,7 +2,7 @@
 
 ## Project objective
 
-This project aims to reconstruct the BIOS and EC firmware of the Lenovo Yoga Pro 7 14ASP9 through systematic reverse engineering of the original firmware binaries.
+The primary goal is to understand how the BIOS and EC firmware of the Lenovo Yoga Pro 7 14ASP9 work and determine which behavior and settings can be customized. The project reconstructs readable source from the original firmware binaries and verifies the recovered behavior. The findings may inform a separate coreboot project in the future.
 
 The intended result is a coherent, readable, buildable source implementation with the highest demonstrable fidelity to the original firmware.
 
