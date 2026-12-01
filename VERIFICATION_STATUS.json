@@ -121,5 +121,23 @@
     "all_regression_checks_passed": true,
     "new_complete_functions": 0,
     "scope": "static metadata and scoped model checks; no hardware or runtime HII linkage"
+  },
+  "stage9": {
+    "reproduced_core_reports": 5,
+    "pe_headers_rechecked": 489,
+    "pcd_version": 7,
+    "pcd_database_count": 2,
+    "pcd_mapping_records": 3985,
+    "pcd_distinct_keys": 3141,
+    "pcd_shared_keys_matching_types": 844,
+    "pcd_parser_negative_tests_rejected": 28,
+    "spd_static_count": 4,
+    "spd_hob_payload_bytes": 24,
+    "spd_hob_model_comparisons": 504,
+    "spd_hob_builds_passed": 2,
+    "audited_instruction_rows_matching": 69,
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0,
+    "scope": "static PCD metadata and restricted payload mock comparisons; no runtime or full-function equivalence"
   }
 }
