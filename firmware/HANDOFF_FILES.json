@@ -1,0 +1,45 @@
+{
+  "source_stage_commit": "996ef12deaf4d5e028645604f50e41be7ce4faa9",
+  "status": "Original five local binary files verified by SHA-256, not transferred to GitHub in this session.",
+  "files": [
+    {
+      "name": "pscn24ww.exe",
+      "bytes": 19032152,
+      "sha256": "1db5bd13ad8e623c5df646aa8dbd3468e9838d58785e1d638326945a5e20f0a2",
+      "required_if_no_fd": true,
+      "official_source": "https://support.lenovo.com/us/en/downloads/ds570271",
+      "vendor_sha256_matches": true,
+      "storage": "external; exact version PSCN24WW; never execute"
+    },
+    {
+      "name": "WinPSCN24WW.fd",
+      "bytes": 35611176,
+      "sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+      "regeneration": "python3 scripts/extract_fd.py pscn24ww.exe WinPSCN24WW.fd",
+      "storage": "local only; tested byte-identical extraction"
+    },
+    {
+      "name": "firmware-stage7-handoff.tar.gz",
+      "bytes": 428162,
+      "sha256": "39c836846beba1b40197a4669ea5d378bf3445c894a0bc0a1ef32036a10b335c",
+      "regeneration": "python3 scripts/prepare_handoff.py WinPSCN24WW.fd work-inventory --disassemble",
+      "storage": "local archive; report contents reproducible, archive framing/timestamps need not match"
+    },
+    {
+      "name": "firmware-stage8-handoff.tar.gz",
+      "bytes": 308534,
+      "sha256": "c57cbe8e66dce4cdc0cd673e1c375a0463b42f1a5a70521a4bf00726b251c731",
+      "regeneration": "see docs/STAGE8.md",
+      "storage": "local archive; report contents reproducible; exact solver library needed for prior regression checks"
+    },
+    {
+      "name": "rea-rea-agents-7.0.0.tar(1).gz",
+      "bytes": 32230393,
+      "sha256": "2a7a08642669cf28f153e8600fbbc1206ca21ea94986c337d7b5a54e6ff67434",
+      "upstream_release": "https://github.com/morluto/rea/releases/tag/rea-agents-7.0.0",
+      "required": false,
+      "storage": "local archive; upstream archive byte identity not established"
+    }
+  ],
+  "limitations": "Repository remains private. No vendor binaries or original archive bytes committed. GitHub connector supports text/base64 supplied in request but has no local filesystem path upload. Direct terminal DNS failed. Official vendor page and checksum are recorded; fresh download from terminal not tested. Preserve owner instructions on proprietary material."
+}
