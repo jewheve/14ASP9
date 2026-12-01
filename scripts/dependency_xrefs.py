@@ -15,6 +15,7 @@ def rva_to_file(image,rva,n):
         if s['rva']<=rva and rva+n<=s['rva']+s['raw_size']:
             return s['file_offset']+rva-s['rva']
     return None
+
 def debug(image,b):
     if len(image['directories'])<7 or not image['directories'][6][1]:return [],[]
     va,n=image['directories'][6];p=rva_to_file(image,va,n);out=[];issues=[]
