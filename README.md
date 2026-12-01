@@ -5,3 +5,5 @@ Work directly on `main`. Stage 7: batch structural analysis and handoff prepared
 Stage 8 extends the dependency and HII string inventories, proves one additional scoped GUID comparison output model, and supplies a tested unified regression harness. See [STAGE8.md](docs/STAGE8.md). Further work is possible in the current environment; full firmware recovery remains incomplete.
 
 Stage 9 locates two PCD v7 databases (3985 records, 3141 distinct namespace/token keys), resolves the static SPD count and tests a restricted HOB payload model. See [STAGE9.md](docs/STAGE9.md). No complete new function equivalence, hardware validation or EC recovery.
+
+Stage 10 adds verified AMD directory framing (including BIOS L2 directories) and provisional APCB candidates. See [STAGE10.md](docs/STAGE10.md) and [directory index](extraction/amd-directory-index.json). No authentication or whole-firmware equivalence claim.
