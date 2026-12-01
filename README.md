@@ -11,3 +11,5 @@ Stage 10 adds verified AMD directory framing (including BIOS L2 directories) and
 Stage 11 structurally validates six APCB V3 copies and adds static fan diagnostics evidence. See [STAGE11.md](docs/STAGE11.md). No measured fan RPM path or hardware validation yet.
 
 Stage 12 identifies a static diagnostic RPM acquisition chain with a standard EC byte-read backend and adds a directly differentially tested decoding model. Actual Yoga activation not verified. See [STAGE12.md](docs/STAGE12.md).
+
+Stage 13 traces the diagnostic provider's platform identity gate; PSCN24WW fails its version-format model. See [STAGE13.md](docs/STAGE13.md) for conditional negative board compatibility evidence and limitations.
