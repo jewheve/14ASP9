@@ -7,3 +7,5 @@ Stage 8 extends the dependency and HII string inventories, proves one additional
 Stage 9 locates two PCD v7 databases (3985 records, 3141 distinct namespace/token keys), resolves the static SPD count and tests a restricted HOB payload model. See [STAGE9.md](docs/STAGE9.md). No complete new function equivalence, hardware validation or EC recovery.
 
 Stage 10 adds verified AMD directory framing (including BIOS L2 directories) and provisional APCB candidates. See [STAGE10.md](docs/STAGE10.md) and [directory index](extraction/amd-directory-index.json). No authentication or whole-firmware equivalence claim.
+
+Stage 11 structurally validates six APCB V3 copies and adds static fan diagnostics evidence. See [STAGE11.md](docs/STAGE11.md). No measured fan RPM path or hardware validation yet.
