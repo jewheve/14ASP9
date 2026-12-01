@@ -1,0 +1,66 @@
+{
+  "audited_native_enabled": false,
+  "checks": {
+    "source-tree": {
+      "status": "PASS",
+      "stdout_sha256": "2a286a09c9d85ff55890190a49745b46723feb27c57e40958322aa6ea6fae757",
+      "pinned_reports_checked": 0
+    },
+    "stage8-xrefs": {
+      "status": "PASS",
+      "stdout_sha256": "b0f9983165b49c04c0fa7f6a594c6d06c5f35c4ce7144326c98c0aa8ec307906",
+      "pinned_reports_checked": 2
+    },
+    "stage8-hii": {
+      "status": "PASS",
+      "stdout_sha256": "5d9204c12396a4679db34c8981ed73c7d3626e9e6cf04d7c41b065cc36c7395b",
+      "pinned_reports_checked": 1
+    },
+    "stage8-models": {
+      "status": "NOT_SELECTED"
+    },
+    "stage9-pcd-negative": {
+      "status": "NOT_SELECTED"
+    },
+    "stage10-directories": {
+      "status": "NOT_SELECTED"
+    },
+    "stage11-apcb": {
+      "status": "NOT_SELECTED"
+    },
+    "stage11-fan": {
+      "status": "NOT_SELECTED"
+    },
+    "stage12-native": {
+      "status": "NOT_SELECTED"
+    },
+    "stage13-gate": {
+      "status": "NOT_SELECTED"
+    },
+    "stage14-aml": {
+      "status": "NOT_SELECTED"
+    },
+    "stage14-pmf": {
+      "status": "NOT_SELECTED"
+    },
+    "stage15-spd": {
+      "status": "NOT_SELECTED"
+    },
+    "stage16-wmi": {
+      "status": "NOT_SELECTED"
+    },
+    "stage17-ec-inventory": {
+      "status": "NOT_SELECTED"
+    },
+    "stage17-reply": {
+      "status": "NOT_SELECTED"
+    },
+    "stage18-pmc": {
+      "status": "NOT_SELECTED"
+    },
+    "stage19-speed": {
+      "status": "NOT_SELECTED"
+    }
+  },
+  "scope": "offline selected regression checks, not whole-firmware equivalence"
+}

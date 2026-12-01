@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""One entry point for existing offline verification stages. No hardware access.
+
+Original native leaf slices are opt-in. Missing tool inputs are reported as skips;
+--require-all makes any skipped check fail the overall invocation.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+SPD = "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01"
+PEI = "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957"
+DIAG = "04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3"
+
+
+def digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("work_inventory", type=Path)
+    p.add_argument("fd", type=Path)
+    p.add_argument("output", type=Path)
+    for opt in ("z3-library", "iasl", "acpiexec", "emulator-sources", "ghidra-tsv"):
+        p.add_argument("--" + opt, type=Path)
+    p.add_argument("--audited-native", action="store_true")
+    p.add_argument("--only", nargs="+")
+    p.add_argument("--require-all", action="store_true")
+    a = p.parse_args()
+    work, fd, out = (q.resolve() for q in (a.work_inventory, a.fd, a.output))
+    if digest(fd) != "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff":
+        raise ValueError("wrong FD")
+    inv = work / "inventory"
+    pe = lambda h: inv / "local-only/pe" / (h + ".efi")
+    for opt in ("z3_library", "iasl", "acpiexec", "emulator_sources", "ghidra_tsv"):
+        if getattr(a, opt) is not None:
+            setattr(a, opt, getattr(a, opt).resolve())
+    tasks = {}
+
+    def task(name, script, args, missing=(), expected=None, outputs=()):
+        tasks[name] = (script, args, missing, expected, outputs)
+
+    task("source-tree", "check_source_tree.py", [inv, fd])
+    task("stage8-xrefs", "dependency_xrefs.py", [inv, out / "xrefs"], outputs=[
+        (out / "xrefs/dependency-xrefs.json", "b93c5630f298cb9c5ac203c099521ce6ad95c40020a12cd1ed2ad4766aef3938"),
+        (out / "xrefs/debug-index.json", "a753fc50ff42847aeb05a6a88667fbdb5fd5294eb5ffc5d99d76a1199fe32d08")])
+    task("stage8-hii", "hii_string_inventory.py", [work / "decoded-main.bin", work / "main-independent.json", work / "hii-candidates.json", out / "hii"], outputs=[
+        (out / "hii/hii-strings.json", "1d2bce71f930aa55f216a1c77ad3a1d4c167243e51b6809ec39c55dd14411b53")])
+    task("stage8-models", "check_recovered.py", [work, out / "stage8-models", "--z3-library", a.z3_library] + (["--audited-native"] if a.audited_native else []), ["--z3-library"] if a.z3_library is None else [])
+    task("stage9-pcd-negative", "test_pcd_inventory.py", [work / "decoded-main.bin", fd], expected="e04124d60526afb5f56e5ef87efcc5c0346e94f3a0ed90c732bb811facaaef82")
+    task("stage10-directories", "amd_directory_inventory.py", [fd], expected="00837be3a7dc627098c5f8c9e57522ccbc55f8720bb4c46069c83bb7131e04d4")
+    task("stage11-apcb", "apcb_framing.py", [fd], expected="798b668a9be7a5eaef43597b64182bbd5d9e275bbaa5706a6597863c31e58125")
+    task("stage11-fan", "fan_evidence.py", [inv], expected="8c8892371eddfc6906a53dc8cc4f7989eeec2b9f9685ea2a56236209e05ac08b")
+    task("stage12-native", "verify_fan_read.py", [pe(DIAG)], ["--audited-native"] if not a.audited_native else [], "aeedfc875c718b5860b6bd6a560225359b97145145fd1ab0e886922b0b2d9759")
+    task("stage13-gate", "fan_platform_gate.py", [pe(DIAG), work / "decoded-main.bin"], expected="86195c9143855a91067fb5cb3b7cdf462a49bebfd1da7d9f209506bcca2373e7")
+    missing_acpi = [name for name, value in (("--iasl", a.iasl), ("--acpiexec", a.acpiexec)) if value is None]
+    task("stage14-aml", "aml_fan_inventory.py", [inv, a.iasl, out / "asl-review"], ["--iasl"] if a.iasl is None else [], "88b8d588062c851b42859cdbba4e8ce3d03461d51bccd030a3106d82ab1ede17")
+    task("stage14-pmf", "verify_pmf7.py", [inv, a.iasl, a.acpiexec], missing_acpi, "e670fe8c50afbe59db88d71a0d5e0b397ebfad7889fd8ade42a932aeab01232f")
+    task("stage15-spd", "verify_spd_cache.py", [work, fd], expected="741bb309f8919d79d209d77ed09b5bc966aa11caf724dab2663131038d68079e")
+    task("stage16-wmi", "verify_wmi_rpm.py", [inv, a.iasl, a.acpiexec], missing_acpi, "b1436f5f8d7ec06d7aba5f1b046b21aa8dc130abfdb84b50a8ead666319f0123")
+    task("stage17-ec-inventory", "inventory_ec.py", [fd, "--local-views", out / "ec-views"], expected="244dbc8c9959c911a10a55ba628ee24064c0d8fab3569f3bfe1d5d3e9a142ea5")
+    task("stage17-reply", "verify_ec_fan_reply.py", [fd], expected="c1e7524afb35219830d2cf86d2e70977400ce5367221b75c82fbe8360561609d")
+    task("stage18-pmc", "verify_pmc2_acpi.py", [inv, fd, a.iasl, a.acpiexec], missing_acpi, "6c4ceb5b81aa1103ca799bef7ace9f3e3597e173ea9bdbbfd8b51de3e905e01e")
+    missing_speed = [name for name, value in (("--emulator-sources", a.emulator_sources), ("--ghidra-tsv", a.ghidra_tsv)) if value is None]
+    task("stage19-speed", "verify_ec_fan_speed.py", [out / "ec-views/common-bank1.bin", a.emulator_sources, a.ghidra_tsv], missing_speed, "8818b522bcc3f9cf7659b1db53bf0bb00a4931978854f8058bdb8a52c2b8cf85")
+    if a.only and not set(a.only) <= set(tasks):
+        p.error("unknown --only task; valid: " + ", ".join(tasks))
+    if a.only and "stage19-speed" in a.only and "stage17-ec-inventory" not in a.only:
+        p.error("stage19-speed also requires stage17-ec-inventory")
+    out.mkdir(exist_ok=False)
+    results = {}
+    for name, (script, args, missing, expected, outputs) in tasks.items():
+        if a.only and name not in a.only:
+            results[name] = {"status": "NOT_SELECTED"}
+            continue
+        if missing:
+            results[name] = {"status": "SKIPPED", "missing": missing}
+            continue
+        log = out / (name + ".stdout")
+        try:
+            with log.open("xb") as f, (out / (name + ".stderr")).open("xb") as err:
+                subprocess.run([sys.executable, str(ROOT / "scripts" / script), *map(str, args)], stdout=f, stderr=err, check=True, timeout=900)
+            actual = digest(log)
+            if expected and actual != expected:
+                raise ValueError("stdout differs from pinned historical report")
+            for path, sha in outputs:
+                if digest(path) != sha:
+                    raise ValueError("generated report hash mismatch: " + path.name)
+            results[name] = {"status": "PASS", "stdout_sha256": actual, "pinned_reports_checked": int(expected is not None) + len(outputs)}
+        except (OSError, ValueError, subprocess.SubprocessError) as exc:
+            results[name] = {"status": "FAIL", "error_type": type(exc).__name__, "log": log.name}
+        print(name, results[name]["status"], flush=True)
+    summary = {"audited_native_enabled": a.audited_native, "checks": results,
+               "scope": "offline selected regression checks, not whole-firmware equivalence"}
+    (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+    bad = {"FAIL", "SKIPPED", "NOT_SELECTED"} if a.require_all else {"FAIL"}
+    return int(any(row["status"] in bad for row in results.values()))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

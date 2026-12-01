@@ -1,7 +1,7 @@
-# Resume from main (cloud handoff, after stage 19)
+# Resume from main (cloud handoff, after stage 20)
 
 Repository: https://github.com/jewheve/14ASP9
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
 
 ## Minimum input
 
@@ -50,3 +50,7 @@ Follow all mandatory requirements in AGENTS.md.
 Stage 14 exercised Ghidra 12.2 and iASL on the original inventory. It resolved the static PMF `OPM7` to `APX7` rewrite and verified original AML outputs using AcpiExec with simulated SystemIO. Read `docs/STAGE14.md` for commands and exact evidence. Reuse local exports if available, and regenerate them out of the checkout if a reset cleared them.
 
 Stage 15 linked the PEI and DXE SPD cache consumers and identified the board ID PCD tokens. The updater member report has no separate named EC image. The live memory initialization path remains open. Stage 16 verifies that the extracted WMAE returns no object for the pinned Linux Other Mode RPM read requests, even though its GUID appears in the DSDT. See docs/STAGE16.md. Resolve OEM/board conditions before interpreting telemetry. The known PMF hook emits a fixed RPM slot, and the generic diagnostic provider remains conditionally rejected by the PSCN24WW version-format gate. Stage 17 identifies the embedded PSEC24WW image and a two-channel tachometer read and reply path inside EC firmware. Recreate the local EC views with scripts/inventory_ec.py and use docs/STAGE17.md for the coordinates. Stage 18 mapped the second host channel in the DSDT and verified that the original ECMD treats the first response byte as a length. See docs/STAGE18.md. Stage 19 verified EC arithmetic using emu8051 after finding incorrect carry and borrow handling in the bundled Ghidra emulator. Verify live resource ownership and identify a compatible OS consumer, then establish the fan calibration and physical channel mapping. Update the evidence, verification, unknowns and progress on main after each stage.
+
+## Stage 20 source reconstruction foundation
+
+Read evidence/functions.json, include/recovered.h and docs/STAGE20.md. The registry covers all current 16 C exports and their binary provenance/scopes; legacy files remain in recovered/ for compatibility. Before further recovery, run scripts/check_source_tree.py and scripts/run_recovery_checks.py using the regenerated inventory and original FD. Use --help and provide pinned tool inputs where available; the runner is only partially exercised (3 selected checks passed). Integrate the remaining historical checks and do not mark skipped ones passed. Extend src/ with complete verified functions and update the registry and declarations. Do not silently promote models. Continue full module/bank analysis with the available tools and preserve detailed metadata. The current goal is source reconstruction, not fan investigation alone.

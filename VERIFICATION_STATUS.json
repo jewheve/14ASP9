@@ -252,5 +252,31 @@
     "scope": "stable synthetic tach counts, initial mock state and cached output words. Full EC effects and calibration remain unverified.",
     "new_complete_functions": 0,
     "new_formal_proofs": 0
+  },
+  "current_source_registry": {
+    "as_of_stage": 20,
+    "source_files": 13,
+    "exports": 16,
+    "whole_helper_scoped_tested": 5,
+    "partial_models": 11,
+    "complete_functions_proven_equivalent": 0,
+    "original_function_denominator": "unknown",
+    "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
+  },
+  "stage20": {
+    "base_inventories_reproduced": 5,
+    "prior_guid_model_comparisons_repeated": 8194,
+    "prior_guid_model_solver_checks_repeated": 2,
+    "registry_negative_cases_rejected": 5,
+    "host_builds_passed": 2,
+    "linked_exports_per_build": 16,
+    "new_helper_input_view_cases_per_build": 196608,
+    "new_helper_comparisons_total": 393216,
+    "new_whole_helpers_scoped_tested": 1,
+    "new_formal_proofs": 0,
+    "regression_runner_tasks": 18,
+    "regression_runner_selected_passed": 3,
+    "regression_runner_not_selected": 15,
+    "scope": "Fixed-view common CODE read outputs; no full architectural state, target firmware link, hardware or whole-firmware equivalence"
   }
 }

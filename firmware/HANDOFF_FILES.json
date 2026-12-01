@@ -1,6 +1,6 @@
 {
   "source_stage_commit": "996ef12deaf4d5e028645604f50e41be7ce4faa9",
-  "status": "Original five local binary files verified by SHA-256, not transferred to GitHub in this session.",
+  "status": "Stage20: owner-supplied exact PSCN24WW updater is in repository root. Local SHA-256 and remote Git blob match; connector did not return full binary. Other historical files are external or locally regenerable.",
   "files": [
     {
       "name": "pscn24ww.exe",
@@ -9,7 +9,8 @@
       "required_if_no_fd": true,
       "official_source": "https://support.lenovo.com/us/en/downloads/ds570271",
       "vendor_sha256_matches": true,
-      "storage": "external; exact version PSCN24WW; never execute"
+      "storage": "tracked repository root; verify SHA-256 after cloning; never execute",
+      "git_blob": "c58ccb15eb7323be7d0468da752db2551db64fa7"
     },
     {
       "name": "WinPSCN24WW.fd",
@@ -41,5 +42,7 @@
       "storage": "local archive; upstream archive byte identity not established"
     }
   ],
-  "limitations": "Repository remains private. No vendor binaries or original archive bytes committed. GitHub connector supports text/base64 supplied in request but has no local filesystem path upload. Direct terminal DNS failed. Official vendor page and checksum are recorded; fresh download from terminal not tested. Preserve owner instructions on proprietary material."
+  "limitations": "Repository verified public at stage20. Original updater is tracked; other vendor blobs, extracted views and original archive bytes must remain local unless redistribution rights permit publication. Direct terminal clone DNS failed; remote blob metadata matches local original. Manifest entries alone do not imply downloadable binary data.",
+  "historical_transfer_status": "Original five local binary files verified by SHA-256, not transferred to GitHub in this session.",
+  "historical_limitations": "Repository remains private. No vendor binaries or original archive bytes committed. GitHub connector supports text/base64 supplied in request but has no local filesystem path upload. Direct terminal DNS failed. Official vendor page and checksum are recorded; fresh download from terminal not tested. Preserve owner instructions on proprietary material."
 }

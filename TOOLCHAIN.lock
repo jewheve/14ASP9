@@ -51,3 +51,5 @@ Stage 17: reused Ghidra 12.2 and Temurin 25.0.5.1+2 with bundled 8051:BE:16:defa
 Stage 18: reused pinned iASL and AcpiExec 20260930 binaries and Python 3.12.14; tested original ECMD in a mock namespace without operation regions.
 
 Stage 19: Ghidra 12.2 plus independent emu8051 commit 5dc681275151c4a5d7b85ec9ff4ceb1b25abd5a8 (four source SHA-256 values checked by verify_ec_fan_speed.py), Python 3.12.14 and GCC 14.2.0. emu8051 compiled locally as a userspace library. Its stack memory limitation is covered by the harness setup. No tool installed system-wide.
+
+Stage 20: Python 3.13.5, GCC 14.2.0 (Debian 14.2.0-19), GNU objdump/nm 2.44, libarchive.so.13.7.4 used locally. Z3 shared library 4.13.3.0 SHA-256 7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0 rechecked; archived stage8 model report matches. Strict host C11 shared builds at -O2 and -O0 -fsanitize=undefined -fno-sanitize-recover=all. No new tools installed, executable hashes not recaptured. Ghidra/iASL/AcpiExec/SDCC absent on PATH; upstream emu8051 opcode source inspected but not executed. Direct clone DNS unavailable. New bounded interpreter uses Python stdlib.

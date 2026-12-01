@@ -482,5 +482,26 @@
     ],
     "recovered_model": "recovered/ec_fan_speed.c",
     "scope": "bank 1 CODE 0x94be through 0x9548 with common-bank helpers"
+  },
+  "stage20": {
+    "documentation": "docs/STAGE20.md",
+    "registry": "evidence/functions.json",
+    "registry_sha256": "d19964922afaf46ce358a7a73dc91de35b2b4e5ded61497464998806786a65bd",
+    "build_generator": "scripts/check_source_tree.py",
+    "regression_runner": "scripts/run_recovery_checks.py",
+    "reports": {
+      "verification/stage20-source-check.json": "2a286a09c9d85ff55890190a49745b46723feb27c57e40958322aa6ea6fae757",
+      "verification/stage20-suite.json": "b2e95cc1bef930eb9e6d68d2df92221438353e5cfe7c15b424520ca137ac1b19"
+    },
+    "recovered_source": "src/ec/common/code_pointer.c",
+    "helper": {
+      "coordinate": "EC common CODE, half-open",
+      "range": [
+        28561,
+        28573
+      ],
+      "sha256": "7547c266b7edb42a915bcde03fe307df13b3a6355c0c3804fae93acb555b1bc1"
+    },
+    "scope": "host-side build and complete helper data outputs in pinned fixed views"
   }
 }

@@ -1,0 +1,22 @@
+# Local extraction and reverse-engineering products (keep vendor bytes out of Git).
+*.fd
+*.FD
+*.efi
+*.EFI
+*.aml
+*.AML
+*.bin
+*.rom
+*.hex
+*.o
+*.so
+*.a
+*.gpr
+*.rep/
+__pycache__/
+*.pyc
+work-inventory*/
+ec-views*/
+local-only/
+local-export*/
+check-output*/

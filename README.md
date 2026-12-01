@@ -40,4 +40,6 @@ Stage 18 maps the PMC2 fields in Lenovo AML and verifies the ECMD reply framing 
 
 Stage 19 recovers the EC counter conversion and verifies every 16-bit input on both channels with independent 8051 emulation. See [STAGE19.md](docs/STAGE19.md).
 
+Stage 20 begins systematic source reconstruction: [function registry](evidence/functions.json), shared host declarations, [new common EC helper](src/ec/common/code_pointer.c), strict host build and initial regression runner. All 16 registered exports link; 5 whole helpers are tested within explicitly limited scopes and 11 are partial models. No whole-firmware equivalence denominator or bootable image. See [STAGE20.md](docs/STAGE20.md).
+
 For continuation in another environment, start with [docs/RESUME.md](docs/RESUME.md) and [firmware/HANDOFF_FILES.json](firmware/HANDOFF_FILES.json). The tested offline extractor recreates the FD from the exact original updater. The owner-supplied original updater is present in the repository root. Regenerate the FD and local inventories as needed.
