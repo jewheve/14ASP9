@@ -471,5 +471,16 @@
     "report": "verification/pmc2-acpi.json",
     "report_sha256": "6c4ceb5b81aa1103ca799bef7ace9f3e3597e173ea9bdbbfd8b51de3e905e01e",
     "generator": "scripts/verify_pmc2_acpi.py"
+  },
+  "stage19": {
+    "documentation": "docs/STAGE19.md",
+    "report": "verification/ec-fan-speed.json",
+    "report_sha256": "8818b522bcc3f9cf7659b1db53bf0bb00a4931978854f8058bdb8a52c2b8cf85",
+    "generators": [
+      "scripts/EmulateEcFanSampler.java",
+      "scripts/verify_ec_fan_speed.py"
+    ],
+    "recovered_model": "recovered/ec_fan_speed.c",
+    "scope": "bank 1 CODE 0x94be through 0x9548 with common-bank helpers"
   }
 }

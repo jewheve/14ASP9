@@ -232,5 +232,9 @@
   "stage18": {
     "additional_fd_range_bytes": 0,
     "note": "EC2I and host AML framing evidence only."
+  },
+  "stage19": {
+    "additional_fd_range_bytes": 0,
+    "note": "Scoped EC sampler output verification. No whole-firmware coverage estimate."
   }
 }

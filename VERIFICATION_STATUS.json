@@ -242,5 +242,15 @@
     "new_complete_functions": 0,
     "new_formal_proofs": 0,
     "scope": "Original AML with mocked I/O. No hardware or live EC traffic."
+  },
+  "stage19": {
+    "sampler_original_emulation_inputs_per_channel": 65536,
+    "model_word_checks_per_build": 131072,
+    "builds_passed": 2,
+    "ghidra_emulation_word_disagreements": 384,
+    "isolated_ghidra_flag_probe_disagreements": 2,
+    "scope": "stable synthetic tach counts, initial mock state and cached output words. Full EC effects and calibration remain unverified.",
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0
   }
 }

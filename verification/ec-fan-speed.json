@@ -1,0 +1,19 @@
+{
+  "code_view_sha256": "4164920af112983bc12e608518830fd0b18b1611171c693a921debf5593c385d",
+  "original_sampler_inputs_per_channel": 65536,
+  "model_word_checks_per_build": 131072,
+  "model_builds_passed": 2,
+  "ghidra_input_pairs": 612,
+  "ghidra_word_disagreements": 384,
+  "sample_outputs": {
+    "0": 0,
+    "16": 3693,
+    "32": 1846,
+    "214": 10000,
+    "215": 10000,
+    "216": 9982,
+    "217": 9936,
+    "65535": 32
+  },
+  "scope": "cached words with stable synthetic counters and a fixed code bank; no timer, interrupt, hardware I/O or pulse calibration"
+}

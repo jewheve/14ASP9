@@ -60,3 +60,6 @@ Located embedded PSEC24WW EC image in the hash-pinned PSCN24WW FD, offset 0x2683
 
 # Stage 18 — main
 Linked stage 17 PMC2 to its enabled logical device table entry and the specific host I/O fields in the original Lenovo DSDT. Tested original ECMD with four synthetic two-byte responses. It treats the low byte as a length and cannot return both bytes as one speed word. No live host decode or supported OS RPM interface verified. See docs/STAGE18.md.
+
+# Stage 19 — main
+Verified the two-channel EC speed conversion against independently emulated original 8051 instructions, covering every 16-bit input per channel, 131,072 output words per build. Recovered divisor, 16-bit narrowing before cap, and zero case. Ghidra 12.2 disagreed on 384 of 1,224 words in a separate sample; two synthetic carry/borrow probes and bundled SLEIGH explain a real tool limitation. See docs/STAGE19.md. No physical calibration, hardware testing or full-function equivalence.

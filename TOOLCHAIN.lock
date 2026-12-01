@@ -49,3 +49,5 @@ Stage 16: Same pinned ACPICA 20260930 Linux iASL and AcpiExec binaries, Python 3
 Stage 17: reused Ghidra 12.2 and Temurin 25.0.5.1+2 with bundled 8051:BE:16:default processor. MCS-51 reply instruction interpretation uses Python 3.12.14 and model is built with GCC 14.2.0 at -O2 and -O0 with UBSan. No packages installed.
 
 Stage 18: reused pinned iASL and AcpiExec 20260930 binaries and Python 3.12.14; tested original ECMD in a mock namespace without operation regions.
+
+Stage 19: Ghidra 12.2 plus independent emu8051 commit 5dc681275151c4a5d7b85ec9ff4ceb1b25abd5a8 (four source SHA-256 values checked by verify_ec_fan_speed.py), Python 3.12.14 and GCC 14.2.0. emu8051 compiled locally as a userspace library. Its stack memory limitation is covered by the harness setup. No tool installed system-wide.

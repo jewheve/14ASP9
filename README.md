@@ -24,4 +24,6 @@ Stage 17 locates the embedded PSEC24WW EC image and verifies two-channel fan rep
 
 Stage 18 maps the PMC2 fields in Lenovo AML and verifies the ECMD reply framing against the EC response. See [STAGE18.md](docs/STAGE18.md).
 
+Stage 19 recovers the EC counter conversion and verifies every 16-bit input on both channels with independent 8051 emulation. See [STAGE19.md](docs/STAGE19.md).
+
 For continuation in another environment, start with [docs/RESUME.md](docs/RESUME.md) and [firmware/HANDOFF_FILES.json](firmware/HANDOFF_FILES.json). The tested offline extractor recreates the FD from the exact original updater. The owner-supplied original updater is present in the repository root. Regenerate the FD and local inventories as needed.

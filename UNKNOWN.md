@@ -41,3 +41,5 @@ Stage 16: The pinned upstream Other Mode RPM calls are ruled out by the extracte
 Stage 17: PSEC24WW is identified inside the vendor FD. Running EC bytes, exact chip suffix, pin-to-fan mapping, EC bank transitions, physical flash mapping, tachometer calibration, and host PMC2 assignment and access remain unresolved. No whole-EC or BIOS functional equivalence.
 
 Stage 18: Host PMC2 addresses are present in board AML and the EC logical device is enabled by its configuration table. Actual SoC forwarding and mailbox ownership, runtime read behavior, and scope of the EC divide/clamp arithmetic still need verification.
+
+Stage 19: Cached-word arithmetic for stable counts is recovered and checked. Pulse calibration, fan location assignment, dynamic sampling and timing are still unknown. SoC forwarding, live ownership and an OS reader are unresolved. Ghidra 12.2 8051 p-code has demonstrated carry/borrow discrepancies; do not use its unadjusted sampler output as ground truth.
