@@ -53,3 +53,5 @@ Stage 22: compare-helper projected-state proof excludes stack, return address, i
 Stage 23: CODE loads verified in three fixed logical views, DPTR product verified in finite synthetic inputs. Full bank switching, validated reachability of caller sites, exact runtime compiler/library, target ABI, stack, interrupts and timing remain unknown. Whole-firmware semantic coverage and full regression still unverified.
 
 Stage 24: exact machine-byte library matches do not prove original EDK II version, symbol names, reachability of all occurrences or whole-module linkage. Six unmatched architecture-specific candidates remain references. Public wrappers and callers require reconstruction, compiler identification remains open, and the full C regression and firmware-wide denominator are not established.
+
+Stage 25: the claim gate pins reviewed metadata, not a semantic proof or authenticated approval. Full source-tree and actual full claim validation on a clone, stage19 emulator replay with a trusted TSV digest, full historical regression, target compiler/library identity and connected firmware linkage remain open. No new original-function denominator or recovery credit.

@@ -340,5 +340,20 @@
     "report_reproduced": true,
     "new_complete_function_proofs": 0,
     "scope": "Exact relocation-free assembly bodies; no runtime, complete firmware linkage or whole-firmware proof."
+  },
+  "stage25": {
+    "reviewed_c_claims": 29,
+    "reviewed_evidence_files": 19,
+    "synthetic_claim_negative_cases_rejected": 10,
+    "synthetic_fan_tsv_negative_cases_rejected": 9,
+    "java_random_pairs_matched": 128,
+    "prior_hob_comparisons_repeated": 504,
+    "regression_runner_tasks": 29,
+    "regression_runner_selected_passed": 5,
+    "regression_runner_not_selected": 24,
+    "full_source_tree_rerun": false,
+    "actual_stage19_rerun": false,
+    "new_complete_function_proofs": 0,
+    "scope": "Remote registry review, synthetic validation and repeated scoped checks; no full local regression or new semantic recovery."
   }
 }

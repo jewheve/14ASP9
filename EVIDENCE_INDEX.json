@@ -570,5 +570,24 @@
     },
     "match_index_sha256": "faca9e0eedd5af0c4f598640c11650c49dc0da3c25f8b24a27110961e07e2d78",
     "scope": "Source matching separate from C registry; per-occurrence index regenerated locally."
+  },
+  "stage25": {
+    "documentation": "docs/STAGE25.md",
+    "claim_manifest": "evidence/recovery-claims.json",
+    "generators": [
+      "scripts/check_recovery_claims.py",
+      "tests/test_recovery_claims.py",
+      "scripts/fan_sampler_inputs.py",
+      "tests/test_fan_sampler_inputs.py",
+      "scripts/verify_spd_hob_build.py",
+      "scripts/run_recovery_checks.py"
+    ],
+    "reports": {
+      "verification/stage25-spd-hob-regression.json": "8e81c152d481bf98be2a05c7da0b68889f2aefdf21db2a8f6f529f98d1071afe",
+      "verification/stage25-claims-negative.json": "9f4b36f567a17dce23dd0c5d6790ed3debb88647d43c66e73a39e85294fdb7b9",
+      "verification/stage25-fan-input-negative.json": "99c2a82e6498152f55aaf13b9a64e2ffeaba74ec3cd4248a0c684375c59ac9b4",
+      "verification/stage25-suite.json": "2d72de7eadaf09341db85fec82ce5e08caa5cba77f1cea2c9bda3c95b8b064e2"
+    },
+    "scope": "Five selected tests passed; actual full claims and source tree checks pending in cloned environment."
   }
 }

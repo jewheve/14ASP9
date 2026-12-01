@@ -1,7 +1,7 @@
-# Resume from main (cloud handoff, after stage 24)
+# Resume from main (cloud handoff, after stage 25)
 
 Repository: https://github.com/jewheve/14ASP9
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
 
 ## Minimum input
 
@@ -67,3 +67,6 @@ Read docs/STAGE23.md. The three common CODE/index helpers and new registry entri
 
 ## Stage 24 continuation
 Read docs/STAGE24.md and src/bios/libraries/edk2-repstr/UPSTREAM.json. Rebuild the licensed memory library with scripts/match_edk2_memory.py and run tests/test_match_edk2_memory.py. 18 of 24 target bodies match 1934 occurrences in 458 PE images; six variants are unmatched references. This is a separate matching track from the host C registry. The stage7 seed index is optional and hash pinned; do not conflate a missing seed report with missing machine-byte matching. Prioritize actual compiler/runtime identification, public wrappers, linked BIOS modules, EC bank/ABI and complete connected implementation, then full regression. No target firmware image has been linked.
+
+## Stage 25 continuation
+Read docs/STAGE25.md. The 29-task unified runner now includes stage24 matching (requires --matching-seeds for the pinned report), independent matching checks, the historical HOB regression, claim gate and synthetic negative tests. The five selected checks passed; 24 others, including actual source-tree and full claim validation, were not selected. The C registry and 19 evidence files were reviewed through the connector; run the local gate on the full checkout. Any registry/evidence change requires explicit reviewed manifest updates, not a bypass. Use --ghidra-tsv-sha256 with a trusted actual TSV digest for stage19. No new Ghidra/AcpiExec replay or full target build. Continue actual matching of vendor-specific modules, EDK II wrappers/callers and EC bank-aware source with the tool-equipped environment.
