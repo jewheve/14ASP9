@@ -1,0 +1,106 @@
+{
+  "cross_database": {
+    "shared_keys": 844,
+    "distinct_keys": 3141,
+    "matching_types": 844,
+    "shared_namespaces": 19
+  },
+  "databases": [
+    {
+      "stream": "decoded-main",
+      "offset": 576732,
+      "module": "PcdSmmDxe",
+      "ffs_guid": "80cf7257-87ab-47f9-a3fe-d50b76d89541",
+      "version": 7,
+      "length": 65936,
+      "sha256": "af511166fa776d311de4c905412f942a3c52c9e6f7b1ae6bdd821667ff979db2",
+      "uninitialized_size": 1281,
+      "sku_ids": [
+        0
+      ],
+      "table_offsets": {
+        "local": 25604,
+        "ex_map": 476,
+        "guid": 38168,
+        "strings": 45960,
+        "sizes": 57786,
+        "sku": 80,
+        "names": 0
+      },
+      "counts": {
+        "local": 3141,
+        "external": 3141,
+        "namespaces": 31
+      },
+      "storage_counts": {
+        "DATA": 1317,
+        "STRING": 1824
+      },
+      "datum_counts": {
+        "UINT8": 298,
+        "UINT16": 79,
+        "BOOL": 638,
+        "UINT32": 250,
+        "UINT64": 52,
+        "POINTER": 1824
+      },
+      "uninitialized_tokens": 414,
+      "spd_count": {
+        "namespace": "8b437a02-656e-47fc-96ad-d0dfab44ab60",
+        "external_token": 2415919105,
+        "local_token": 1,
+        "value_offset": 65142,
+        "static_value": 4
+      }
+    },
+    {
+      "stream": "amd-pei",
+      "offset": 27780,
+      "module": "PcdPeim",
+      "ffs_guid": "9b3ada4f-ae56-4c24-8dea-f03b7558ae50",
+      "version": 7,
+      "length": 14944,
+      "sha256": "ff62ad77228f13b1826fda0075af03aaf1ee8e6add6ef8c8ac2b8f2da732e160",
+      "uninitialized_size": 934,
+      "sku_ids": [
+        0
+      ],
+      "table_offsets": {
+        "local": 7044,
+        "ex_map": 292,
+        "guid": 10420,
+        "strings": 11080,
+        "sizes": 14192,
+        "sku": 80,
+        "names": 0
+      },
+      "counts": {
+        "local": 844,
+        "external": 844,
+        "namespaces": 19
+      },
+      "storage_counts": {
+        "DATA": 755,
+        "STRING": 89
+      },
+      "datum_counts": {
+        "UINT8": 237,
+        "UINT16": 64,
+        "BOOL": 244,
+        "UINT32": 191,
+        "UINT64": 19,
+        "POINTER": 89
+      },
+      "uninitialized_tokens": 339,
+      "spd_count": {
+        "namespace": "8b437a02-656e-47fc-96ad-d0dfab44ab60",
+        "external_token": 2415919105,
+        "local_token": 1,
+        "value_offset": 14588,
+        "static_value": 4
+      }
+    }
+  ],
+  "index_sha256": "b3f6f60dac5f5e31c62b1b27b82e77c00aab4bbf6588d4d2e4ac481f0645db10",
+  "scope": "Static v7 metadata only; no general default values or runtime PCD state. String target bounds, not full pointer-size-table semantics."
+}
