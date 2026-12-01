@@ -1,0 +1,31 @@
+{
+  "method_range": [
+    1443,
+    1492
+  ],
+  "checks": [
+    {
+      "input_offset": 0,
+      "reference_file_offset": 1776
+    },
+    {
+      "input_offset": 4,
+      "reference_file_offset": 1780
+    },
+    {
+      "input_offset": 8,
+      "reference_file_offset": 1784
+    },
+    {
+      "input_offset": 12,
+      "reference_file_offset": 1788
+    }
+  ],
+  "cases": 4097,
+  "proof": {
+    "version": "4.13.3.0",
+    "result": "unsat",
+    "library_sha256": "7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0"
+  },
+  "scope": "AL only, readable RAM, immutable reference; decoded branch model vs byte-equality expression, not compiled binary proof"
+}
