@@ -153,5 +153,20 @@
     "new_complete_functions": 0,
     "new_formal_proofs": 0,
     "scope": "structural checks only; no authentication, address resolution or runtime verification"
+  },
+  "stage11": {
+    "stage10_report_reproduced": true,
+    "apcb_copies": 6,
+    "apcb_unique_hashes": 2,
+    "apcb_group_records": 14,
+    "apcb_entry_records": 86,
+    "negative_cases_rejected": 28,
+    "independent_cursor_agreement": true,
+    "fan_scan_images": 489,
+    "fan_ec_matching_images": 3,
+    "chart_label_references_verified": 1,
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0,
+    "scope": "structural checks and UI-label evidence only; no hardware, actual RPM acquisition or full-function equivalence"
   }
 }
