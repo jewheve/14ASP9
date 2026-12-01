@@ -190,5 +190,13 @@
     "remaining_without_either_description": 9192308,
     "apcb_candidate_bytes_excluded": 13296,
     "note": "Stage5 numbers are historical. Six new directory ranges do not overlap prior containers or uniform runs. APCB candidates provisional; no semantic coverage or trust assertion."
+  },
+  "stage11": {
+    "additional_apcb_container_bytes": 13296,
+    "recognized_container_bytes": 14933516,
+    "uniform_pattern_bytes": 11498648,
+    "container_or_uniform_pattern_bytes": 26432164,
+    "remaining_without_either_description": 9179012,
+    "note": "Six disjoint structurally validated APCB V3 ranges; not semantic coverage. Historical stage10 counts retained."
   }
 }
