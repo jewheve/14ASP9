@@ -72,6 +72,7 @@ def main():
     task("stage22-compare", "verify_ec_compare.py", [fd], expected="209aa09c345ba668da794617ad46f991da018e46671ccac4900efa28f6f8443b")
     task("stage22-compare-proof", "prove_ec_compare.py", [fd, a.z3_library], ["--z3-library"] if a.z3_library is None else [], "f47e56a7559e18fc4e71639fa17e9b6ef5f17b2c5c3253cd0930dd902bc34622")
     task("stage22-registry-negative", "test_registry_ranges.py", [inv, fd], expected="5aba10f511718629d0afab715e23d7534c281a61318c5edca07487c4cd882d48")
+    task("stage23-code-access", "verify_ec_code_access.py", [fd], expected="3ce4edeb08c6d963bd4ac5fa46384db24f960c840fea18d9d79d6d582c2c5118")
     if a.only and not set(a.only) <= set(tasks):
         p.error("unknown --only task; valid: " + ", ".join(tasks))
     if a.only and "stage19-speed" in a.only and "stage17-ec-inventory" not in a.only:

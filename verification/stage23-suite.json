@@ -1,0 +1,85 @@
+{
+  "audited_native_enabled": false,
+  "checks": {
+    "source-tree": {
+      "status": "PASS",
+      "stdout_sha256": "946089993187fa8fa017a71778a8bb0be7035b366dcfd4ece64472a7a4b963df",
+      "pinned_reports_checked": 0
+    },
+    "stage8-xrefs": {
+      "status": "NOT_SELECTED"
+    },
+    "stage8-hii": {
+      "status": "NOT_SELECTED"
+    },
+    "stage8-models": {
+      "status": "NOT_SELECTED"
+    },
+    "stage9-pcd-negative": {
+      "status": "NOT_SELECTED"
+    },
+    "stage10-directories": {
+      "status": "NOT_SELECTED"
+    },
+    "stage11-apcb": {
+      "status": "NOT_SELECTED"
+    },
+    "stage11-fan": {
+      "status": "NOT_SELECTED"
+    },
+    "stage12-native": {
+      "status": "NOT_SELECTED"
+    },
+    "stage13-gate": {
+      "status": "NOT_SELECTED"
+    },
+    "stage14-aml": {
+      "status": "NOT_SELECTED"
+    },
+    "stage14-pmf": {
+      "status": "NOT_SELECTED"
+    },
+    "stage15-spd": {
+      "status": "NOT_SELECTED"
+    },
+    "stage16-wmi": {
+      "status": "NOT_SELECTED"
+    },
+    "stage17-ec-inventory": {
+      "status": "NOT_SELECTED"
+    },
+    "stage17-reply": {
+      "status": "NOT_SELECTED"
+    },
+    "stage18-pmc": {
+      "status": "NOT_SELECTED"
+    },
+    "stage19-speed": {
+      "status": "NOT_SELECTED"
+    },
+    "stage21-alu32": {
+      "status": "NOT_SELECTED"
+    },
+    "stage22-compare": {
+      "status": "PASS",
+      "stdout_sha256": "209aa09c345ba668da794617ad46f991da018e46671ccac4900efa28f6f8443b",
+      "pinned_reports_checked": 1
+    },
+    "stage22-compare-proof": {
+      "status": "PASS",
+      "stdout_sha256": "f47e56a7559e18fc4e71639fa17e9b6ef5f17b2c5c3253cd0930dd902bc34622",
+      "pinned_reports_checked": 1
+    },
+    "stage22-registry-negative": {
+      "status": "PASS",
+      "stdout_sha256": "5aba10f511718629d0afab715e23d7534c281a61318c5edca07487c4cd882d48",
+      "pinned_reports_checked": 1
+    },
+    "stage23-code-access": {
+      "status": "PASS",
+      "stdout_sha256": "3ce4edeb08c6d963bd4ac5fa46384db24f960c840fea18d9d79d6d582c2c5118",
+      "pinned_reports_checked": 1
+    }
+  },
+  "scope": "offline selected regression checks, not whole-firmware equivalence"
+}

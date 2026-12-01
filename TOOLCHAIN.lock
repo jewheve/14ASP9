@@ -57,3 +57,5 @@ Stage 20: Python 3.13.5, GCC 14.2.0 (Debian 14.2.0-19), GNU objdump/nm 2.44, lib
 Stage 21: Python 3.13.5, GCC 14.2.0 (Debian 14.2.0-19), existing nm and restricted Python opcode interpreter. Strict C11 O2 and fail-fast UBSan builds. Reviewed pinned emu8051 opcodes.c source (not built or run), no installations or executable hashes recaptured. Ghidra, iASL, AcpiExec, SDCC and analyzeHeadless not on PATH.
 
 Stage 22: Python 3.13.5, GCC 14.2.0 (Debian 14.2.0-19), GNU objdump/nm, exact Z3 shared library SHA-256 7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0, existing libarchive for earlier FD extraction. Restricted Python opcode interpreter and ctypes Z3_eval_smtlib2_string; strict C11 O2 and fail-fast UBSan. No packages installed. Ghidra, iASL, AcpiExec, SDCC and analyzeHeadless not available on PATH. No original native execution.
+
+Stage 23: same Python 3.13.5, GCC 14.2.0 O2 and fail-fast UBSan, pinned Z3 shared library used for repeated stage22 proof. Restricted Python opcode interpreter; no new tools installed, no native vendor execution or hardware access. Ghidra/iASL/AcpiExec/SDCC unavailable on PATH.

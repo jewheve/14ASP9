@@ -254,10 +254,10 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 22,
-    "source_files": 15,
-    "exports": 26,
-    "whole_helper_scoped_tested": 15,
+    "as_of_stage": 23,
+    "source_files": 16,
+    "exports": 29,
+    "whole_helper_scoped_tested": 18,
     "partial_models": 11,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
@@ -311,5 +311,19 @@
     "regression_runner_selected_passed": 6,
     "regression_runner_not_selected": 16,
     "scope": "Selected R0..R7, A, B, final PSW; symbolic instruction-model proof, not compiled C or full CPU/target firmware."
+  },
+  "stage23": {
+    "new_whole_helpers_scoped_tested": 3,
+    "new_comparisons_total": 2113536,
+    "new_complete_function_proofs": 0,
+    "source_files": 16,
+    "headers": 3,
+    "linked_exports_per_build": 29,
+    "host_builds_passed": 2,
+    "original_range_hashes_checked": 30,
+    "regression_runner_tasks": 23,
+    "regression_runner_selected_passed": 5,
+    "regression_runner_not_selected": 18,
+    "scope": "Selected R0..R7/A/B/final PSW/DPTR; finite fixed views and synthetic arithmetic, no full CPU or target firmware."
   }
 }

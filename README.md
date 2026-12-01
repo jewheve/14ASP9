@@ -47,3 +47,5 @@ Stage 21 reconstructs [eight common EC arithmetic helpers](src/ec/common/alu32.c
 For continuation in another environment, start with [docs/RESUME.md](docs/RESUME.md) and [firmware/HANDOFF_FILES.json](firmware/HANDOFF_FILES.json). The tested offline extractor recreates the FD from the exact original updater. The owner-supplied original updater is present in the repository root. Regenerate the FD and local inventories as needed.
 
 Stage 22 adds [two EC compare helpers](src/ec/common/compare32.c), complete final PSW projection tests and all-input symbolic instruction-model checks, registry range/header digests and negative tests. The registry has 26 exports (15 whole helpers scoped tested, 11 partial models). See [STAGE22.md](docs/STAGE22.md). No full-function proof or target firmware build.
+
+Stage 23 adds [three CODE/index helpers](src/ec/common/code_access.c), 2,113,536 scoped comparisons, and connected call-site candidates. Registry: 29 exports (18 scoped whole helpers, 11 partial models), 16 C files and three headers. See [STAGE23.md](docs/STAGE23.md). No target firmware build or whole-firmware equivalence claim.

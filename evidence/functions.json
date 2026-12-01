@@ -16,7 +16,8 @@
     "recovered/zero_buffer.c": "d242afd2226101d922f77895fb561c04d4662b1e",
     "src/ec/common/code_pointer.c": "85f6147f4f85cc28aaa0b6b76d6110d1b4d59e39",
     "src/ec/common/alu32.c": "ba5925c9793d4371e0bb12454e3ff62e41dfa888",
-    "src/ec/common/compare32.c": "8a7d1c5f07ad5c1914b44b697162a55fdd774f95"
+    "src/ec/common/compare32.c": "8a7d1c5f07ad5c1914b44b697162a55fdd774f95",
+    "src/ec/common/code_access.c": "f3730524a2dc5fc1d558135a598bf55eeb9c5731"
   },
   "records": [
     {
@@ -843,10 +844,182 @@
         "cases_per_build": 147976,
         "projected_symbolic_model_proof": "verification/stage22-compare-proof.json"
       }
+    },
+    {
+      "symbol": "ec_code_load_r4",
+      "source": "src/ec/common/code_access.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28403,
+          28419
+        ]
+      ],
+      "range_sha256": "8aa6e03b5cc264c253e6f55b8da58558b87e900160f1d91f61139129c0b216ba",
+      "range_sha256s": [
+        "8aa6e03b5cc264c253e6f55b8da58558b87e900160f1d91f61139129c0b216ba"
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE23.md",
+      "scope": "Finite compiled C comparison against exact bounded original opcodes; selected R0..R7, A, B, final PSW and DPTR; fixed logical CODE views or synthetic arithmetic; no full CPU proof.",
+      "original_abi": {
+        "input": "DPTR and fixed logical CODE view",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "B",
+          "PSW",
+          "DPTR"
+        ]
+      },
+      "call_site_candidates": [
+        {
+          "coordinate": "ec-common-code",
+          "address": 29420
+        }
+      ],
+      "callees": [],
+      "state_effects": "Loads four CODE bytes into R4..R7, address wrap at 16 bits. A final byte, P updated; DPTR, B, other selected registers and other PSW bits preserved. No memory stores.",
+      "unverified": [
+        "original name/compiler identity",
+        "full call graph and runtime banking",
+        "stack/RET",
+        "interrupts",
+        "timing",
+        "target compiled code"
+      ],
+      "verification": {
+        "report": "verification/stage23-code-access.json",
+        "cases_per_build": 196608
+      }
+    },
+    {
+      "symbol": "ec_code_load_r0",
+      "source": "src/ec/common/code_access.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28431,
+          28447
+        ]
+      ],
+      "range_sha256": "7648ee85ec906925a38ec11a09e68a1e7a6848bea148219e7aa5a09c2a5ce23f",
+      "range_sha256s": [
+        "7648ee85ec906925a38ec11a09e68a1e7a6848bea148219e7aa5a09c2a5ce23f"
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE23.md",
+      "scope": "Finite compiled C comparison against exact bounded original opcodes; selected R0..R7, A, B, final PSW and DPTR; fixed logical CODE views or synthetic arithmetic; no full CPU proof.",
+      "original_abi": {
+        "input": "DPTR and fixed logical CODE view",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "B",
+          "PSW",
+          "DPTR"
+        ]
+      },
+      "call_site_candidates": [
+        {
+          "coordinate": "ec-common-code",
+          "address": 29402
+        }
+      ],
+      "callees": [],
+      "state_effects": "Loads four CODE bytes into R0..R3, address wrap at 16 bits. A final byte, P updated; DPTR, B, other selected registers and other PSW bits preserved. No memory stores.",
+      "unverified": [
+        "original name/compiler identity",
+        "full call graph and runtime banking",
+        "stack/RET",
+        "interrupts",
+        "timing",
+        "target compiled code"
+      ],
+      "verification": {
+        "report": "verification/stage23-code-access.json",
+        "cases_per_build": 196608
+      }
+    },
+    {
+      "symbol": "ec_dptr_add_product",
+      "source": "src/ec/common/code_access.c",
+      "original_name": null,
+      "architecture": "8051",
+      "module": "PSEC24WW",
+      "original_sha256": "b9145f23558549d16489fce4279b498d5f45049539584c6d8f117a2f1e638a5c",
+      "coordinate": "ec-common-code",
+      "ranges": [
+        [
+          28508,
+          28520
+        ]
+      ],
+      "range_sha256": "5ae73a763515fd252bef899128e6d453b45d853ddc8d1f84751db497b4d532c1",
+      "range_sha256s": [
+        "5ae73a763515fd252bef899128e6d453b45d853ddc8d1f84751db497b4d532c1"
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE23.md",
+      "scope": "Finite compiled C comparison against exact bounded original opcodes; selected R0..R7, A, B, final PSW and DPTR; fixed logical CODE views or synthetic arithmetic; no full CPU proof.",
+      "original_abi": {
+        "input": "A, B, DPTR, PSW",
+        "outputs": [
+          "R0..R7",
+          "A",
+          "B",
+          "PSW",
+          "DPTR"
+        ]
+      },
+      "call_site_candidates": [
+        {
+          "coordinate": "ec-common-code",
+          "address": 1394
+        },
+        {
+          "coordinate": "ec-bank1-code",
+          "address": 39085
+        },
+        {
+          "coordinate": "ec-bank1-code",
+          "address": 39097
+        },
+        {
+          "coordinate": "ec-bank1-code",
+          "address": 39109
+        }
+      ],
+      "callees": [],
+      "state_effects": "DPTR plus unsigned A*B modulo 65536; A new high byte, B product high byte; final flags from high-byte ADDC; selected R preserved.",
+      "unverified": [
+        "original name/compiler identity",
+        "full call graph and runtime banking",
+        "stack/RET",
+        "interrupts",
+        "timing",
+        "target compiled code"
+      ],
+      "verification": {
+        "report": "verification/stage23-code-access.json",
+        "cases_per_build": 663552
+      }
     }
   ],
   "header_files": {
     "include/recovered.h": "2ff53c99ef80c161f7903b0f9b2d644c27e15ca4",
-    "include/ec_compare.h": "8229017449cbec6d3c472b9ce1f2eb96de5b19fa"
+    "include/ec_compare.h": "8229017449cbec6d3c472b9ce1f2eb96de5b19fa",
+    "include/ec_code_access.h": "07dacf80abf8c56a566fe234f92b95f90b0b4cb9"
   }
 }

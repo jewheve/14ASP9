@@ -538,5 +538,19 @@
       "verification/stage22-suite.json": "21579ed25cdb71f55c4df2abfb71efbe102272a0795b62e5dae081305b8549a5"
     },
     "scope": "39 original bytes, two complete compare helpers under projected state; no whole CPU or compiled C proof."
+  },
+  "stage23": {
+    "documentation": "docs/STAGE23.md",
+    "registry": "evidence/functions.json",
+    "registry_git_blob": "17c6e6f4dfba30632ad9a271d62faa8ac9d4e65f",
+    "source": "src/ec/common/code_access.c",
+    "header": "include/ec_code_access.h",
+    "generator": "scripts/verify_ec_code_access.py",
+    "reports": {
+      "verification/stage23-code-access.json": "3ce4edeb08c6d963bd4ac5fa46384db24f960c840fea18d9d79d6d582c2c5118",
+      "verification/stage23-source-check.json": "946089993187fa8fa017a71778a8bb0be7035b366dcfd4ece64472a7a4b963df",
+      "verification/stage23-suite.json": "d2682eca3e22ff7c933b8b0282aaacdcd7eaab88fd32b0d11dad71287678c2aa"
+    },
+    "scope": "44 original bytes, three complete helper boundaries under finite projected-state tests."
   }
 }
