@@ -207,5 +207,11 @@
     "ghidra_pe_images": 10,
     "ghidra_functions_decompiled": 278,
     "note": "Decoded artifacts and scoped simulator evidence. Whole-firmware semantic coverage remains unknown."
+  },
+  "stage15": {
+    "additional_fd_range_bytes": 0,
+    "ghidra_pe_images": 5,
+    "ghidra_functions_decompiled": 293,
+    "note": "SPD cache linkage and board ID operands only; no whole-firmware semantic coverage change."
   }
 }

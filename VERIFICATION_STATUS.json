@@ -203,5 +203,17 @@
     "new_complete_functions": 0,
     "new_formal_proofs": 0,
     "scope": "original AML methods with optional offline NameSeg rewrite, simulated SystemIO, mock debug method; runtime installation, timing and hardware unverified"
+  },
+  "stage15": {
+    "spd_model_cases_by_build": {
+      "O2": 65558,
+      "UBSan": 65558
+    },
+    "static_pcd_pair_agreement": true,
+    "updater_archive_members": 10,
+    "extractor_fd_byte_identity": true,
+    "new_complete_functions": 0,
+    "new_formal_proofs": 0,
+    "scope": "hash-pinned instruction operands and stable-count software model; no CPU execution of PEI, bus access or mapping of firmware addresses to FD offsets"
   }
 }

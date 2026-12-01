@@ -1,0 +1,52 @@
+[
+  {
+    "name": "Ding.wav",
+    "bytes": 105886,
+    "regular": true
+  },
+  {
+    "name": "platform.ini",
+    "bytes": 57860,
+    "regular": true
+  },
+  {
+    "name": "H2OFFT.cat",
+    "bytes": 11805,
+    "regular": true
+  },
+  {
+    "name": "InterToolx64.efi",
+    "bytes": 1355232,
+    "regular": true
+  },
+  {
+    "name": "WinPSCN24WW.fd",
+    "bytes": 35611176,
+    "regular": true
+  },
+  {
+    "name": "H2OFFT.inf",
+    "bytes": 6672,
+    "regular": true
+  },
+  {
+    "name": "FlsHook.exe",
+    "bytes": 2503608,
+    "regular": true
+  },
+  {
+    "name": "H2OFFT-Wx64.exe",
+    "bytes": 3754928,
+    "regular": true
+  },
+  {
+    "name": "BiosImageProcx64.dll",
+    "bytes": 286664,
+    "regular": true
+  },
+  {
+    "name": "H2OFFT64.sys",
+    "bytes": 38448,
+    "regular": true
+  }
+]

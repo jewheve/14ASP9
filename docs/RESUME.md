@@ -1,7 +1,7 @@
-# Resume from main (cloud handoff, after stage 14)
+# Resume from main (cloud handoff, after stage 15)
 
 Repository: https://github.com/jewheve/14ASP9
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
 
 ## Minimum input
 
@@ -28,4 +28,4 @@ Keep extracted vendor binaries and generated local-only trees outside Git histor
 
 Stage 14 exercised Ghidra 12.2 and iASL on the original inventory. It resolved the static PMF `OPM7` to `APX7` rewrite and verified original AML outputs using AcpiExec with simulated SystemIO. Read `docs/STAGE14.md` for commands and exact evidence. Reuse local exports if available, and regenerate them out of the checkout if a reset cleared them.
 
-Continue the SPD comparison source and board ID paths using the Ghidra PEI module exports, and inspect updater member metadata for a distinct EC image. Resolve OEM/board conditions before interpreting telemetry. The known PMF hook emits a fixed RPM slot, and the generic diagnostic provider remains conditionally rejected by the PSCN24WW version-format gate. Actual runtime namespace, physical RPM and EC firmware remain open. Update the evidence, verification, unknowns and progress on main after each stage.
+Stage 15 linked the PEI and DXE SPD cache consumers and identified the board ID PCD tokens. The updater member report has no separate named EC image. Continue the live/board-specific memory path and embedded EC provenance. Prioritize Lenovo WMI RPM call paths in the DSDT and compare them with the pinned OS drivers. Resolve OEM/board conditions before interpreting telemetry. The known PMF hook emits a fixed RPM slot, and the generic diagnostic provider remains conditionally rejected by the PSCN24WW version-format gate. Actual runtime namespace, physical RPM and EC firmware remain open. Update the evidence, verification, unknowns and progress on main after each stage.

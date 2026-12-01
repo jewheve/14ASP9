@@ -382,5 +382,59 @@
     },
     "verification_generator": "scripts/verify_pmf7.py",
     "recovered_model": "recovered/pmf7_model.c"
+  },
+  "stage15": {
+    "documentation": "docs/STAGE15.md",
+    "reports": {
+      "firmware/updater-members.json": "55fc4d2859a6eab33567cb503607e66c6ce159fc969bab8cc1744f39c07e582b",
+      "verification/spd-cache-check.json": "741bb309f8919d79d209d77ed09b5bc966aa11caf724dab2663131038d68079e"
+    },
+    "generators": [
+      "scripts/extract_fd.py",
+      "scripts/verify_spd_cache.py"
+    ],
+    "recovered_model": "recovered/spd_cache_model.c",
+    "modules": {
+      "AmdCpmInitPeim": {
+        "stream": "amd-pei",
+        "offset": 354976,
+        "length": 37120,
+        "sha256": "760ae8e419dfff15ce86bf05bd725295e8a09f4b53e39212f69a7c14652438ed",
+        "entry_rva": 825,
+        "ghidra_functions_decompiled": 136
+      },
+      "InitPortConfigPei": {
+        "stream": "amd-pei",
+        "offset": 448,
+        "length": 3936,
+        "sha256": "286ad18fd59fd77126814e5bebae059519caa9bd9fd40380ce9439b90016cb85",
+        "entry_rva": 637,
+        "ghidra_functions_decompiled": 12
+      },
+      "PlatformCustomizePei": {
+        "stream": "amd-pei",
+        "offset": 407616,
+        "length": 15232,
+        "sha256": "749991460d566251a6285d8d13e5b5fd5567605323dc2dd35e68a5e4e4a05b9f",
+        "entry_rva": 1029,
+        "ghidra_functions_decompiled": 75
+      },
+      "PlatformSpdReadPei": {
+        "stream": "amd-pei",
+        "offset": 566848,
+        "length": 2080,
+        "sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+        "entry_rva": 637,
+        "ghidra_functions_decompiled": 16
+      },
+      "SaveSpdToRomDxe": {
+        "stream": "decoded-main",
+        "offset": 18378084,
+        "length": 16896,
+        "sha256": "3e98c6d3a50a804ebe85e6af05ecb0c5f672f3d8325037cb2620e638146ce571",
+        "entry_rva": 4632,
+        "ghidra_functions_decompiled": 54
+      }
+    }
   }
 }

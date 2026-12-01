@@ -1,0 +1,56 @@
+{
+  "consumer_sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+  "hob_producer_sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+  "cache_dxe_sha256": "3e98c6d3a50a804ebe85e6af05ecb0c5f672f3d8325037cb2620e638146ce571",
+  "board_id_peim_sha256": "4efc63ac34b0e99094c1ff32d614e18a6c81b04cf64c725736a47862a49ec4b0",
+  "record_stride": 5,
+  "cache_entry_bytes": 512,
+  "static_address_base": "0xffd7b000",
+  "board_id_pcd_static": {
+    "amd-pei": [
+      {
+        "namespace": "4f5aa185-a1f1-4988-afbf-d1c6de62897d",
+        "token": "0x19000012",
+        "static_default": 1,
+        "local_token": 806,
+        "type": "BOOL",
+        "state": "initialized",
+        "data_offset": 14932
+      },
+      {
+        "namespace": "c51f1883-df00-4f6a-08a0-369f6098fdaf",
+        "token": "0x20000032",
+        "static_default": 0,
+        "local_token": 810,
+        "type": "UINT64",
+        "state": "zero-initialized area",
+        "data_offset": 15008
+      }
+    ],
+    "decoded-main": [
+      {
+        "namespace": "4f5aa185-a1f1-4988-afbf-d1c6de62897d",
+        "token": "0x19000012",
+        "static_default": 1,
+        "local_token": 806,
+        "type": "BOOL",
+        "state": "initialized",
+        "data_offset": 65526
+      },
+      {
+        "namespace": "c51f1883-df00-4f6a-08a0-369f6098fdaf",
+        "token": "0x20000032",
+        "static_default": 0,
+        "local_token": 810,
+        "type": "UINT64",
+        "state": "zero-initialized area",
+        "data_offset": 66000
+      }
+    ]
+  },
+  "compiled_model_cases": {
+    "O2": 65558,
+    "UBSan": 65558
+  },
+  "scope": "hash-pinned instruction operands and stable-count software model; no CPU execution of PEI, bus access or mapping of firmware addresses to FD offsets"
+}
