@@ -165,3 +165,7 @@ Recovered ordinary AllocatePool, raw/zeroed pool helpers, and original page allo
 # Stage 46 — main
 
 Recovered the complete aligned-page caller, preserving rounded page requests, ordered prefix/suffix release, low-word pointer handling and the original ignored release statuses. Both builds match 867 cases per build, visiting all 84 new instruction starts. GNU, LLVM and Ghidra agree on 820 selected starts. Unified regression: 46 passes, four skips, zero failures. Registry: 61 host exports, including 43 partial models. See [Stage 46](docs/STAGE46.md).
+
+# Stage 47 — main
+
+Recovered GUID equality, inclusive GUID HOB search and the list-head wrapper composed with native GetHobList. Both builds match 330 comparator, 496 from-record and 80 list-head cases per build. All 92 selected starts agree and were visited; Ghidra's merged tail-call body is explicitly reconciled. Unified regression: 47 passes, four skips, zero failures. Registry: 64 host exports, including 46 partial models. See [Stage 47](docs/STAGE47.md).

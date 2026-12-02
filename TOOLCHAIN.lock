@@ -105,3 +105,5 @@ Stage 44: Reused Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7 and strict C11
 Stage 45: Reused Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7 and strict C11 GCC 14.2.0/UBSan. Twenty selected functions decompiled; all 820 starts agree, 818 visited including all 122 new starts. Fresh Ghidra and REA static replays agree.
 
 Stage 46: Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7, strict GCC C11/UBSan; seventeen functions decompiled, all 820 selected starts agree and 800 visited. Fresh REA static extraction matches Stage 38.
+
+Stage 47: Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7, strict GCC C11/UBSan. Five decompiled bodies include the merged search/wrapper tail-call range; all 92 selected starts agree and are visited. Fresh REA extraction matches prior evidence.

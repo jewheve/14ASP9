@@ -837,5 +837,17 @@
       "verification/stage46-suite.json": "75a720ae3e6f997fe7c4c4c7fff306c1c9f8b8fc9e94c32318046532651d15e1"
     },
     "scope": "Complete aligned-page caller composed with original ordinary allocation/release services, synthetic guarded state and HOB descriptions only."
+  },
+  "stage47": {
+    "documentation": "docs/STAGE47.md",
+    "generator": "scripts/verify_pei_core_guid.py",
+    "source": "models/pei_core_guid.c",
+    "registry_git_blob": "1ae43e324188b44c895ebc31421673b6f873dc69",
+    "reports": {
+      "verification/stage47-pei-core-guid.json": "99495ce4cb453dad3b448e1516440158315f1c0fdd19977c6634ca26e8373fc4",
+      "verification/stage47-ghidra-audit.json": "46e63ffbefc86b51a85b80ddda4255e301494f503c3d151e5a8ebce227218fff",
+      "verification/stage47-suite.json": "d1c5b5f7f2c8a0d8eaf90a0361b19951726f357bdd72c6b982b1d6bdd36079ed"
+    },
+    "scope": "Complete ordinary GUID equality and inclusive HOB search through original GetHobList, bounded synthetic byte arrays; no physical memory access."
   }
 }

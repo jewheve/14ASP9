@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 46,
-    "source_files": 35,
-    "exports": 61,
+    "as_of_stage": 47,
+    "source_files": 36,
+    "exports": 64,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 43,
+    "partial_models": 46,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -902,6 +902,38 @@
     "scope": "Complete aligned-page caller composed with original ordinary allocation/release services, synthetic guarded state and HOB descriptions only.",
     "broader_regression": {
       "pass": 46,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage47": {
+    "instruction_boundaries_crosschecked": 92,
+    "instruction_starts_visited": 92,
+    "ghidra_functions_decompiled": 5,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_extraction_replays_stage38_identically": true,
+    "new_complete_function_proofs": 0,
+    "cases_per_build": {
+      "equal": 330,
+      "from": 496,
+      "head": 80
+    },
+    "search_results_per_build": {
+      "found": 186,
+      "not_found": 390
+    },
+    "host_bounds_cases_per_build": 2,
+    "unvisited_rvas": [],
+    "scope": "Complete ordinary GUID equality and inclusive HOB search through original GetHobList, bounded synthetic byte arrays; no physical memory access.",
+    "broader_regression": {
+      "pass": 47,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [

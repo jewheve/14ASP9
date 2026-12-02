@@ -97,3 +97,5 @@ Stage 44: Ordinary FreePages and top reclamation have bounded original-instructi
 Stage 45: Ordinary AllocatePool, raw/zeroed pool helpers and page allocation/release wrappers have verified bounded projections. The aligned-page allocation caller, GUID HOB search/comparator, other PEI runtime services and their callers, actual memory state and stack migration, target ABI linkage and bootability remain open.
 
 Stage 46: Aligned-page allocation has a guarded synthetic projection, including original page-service composition. GUID HOB lookup, other PEI runtime interfaces, physical memory and target linkage remain open.
+
+Stage 47: GUID equality and HOB lookup have guarded projections, including the tail-jump wrapper and native GetHobList. GUID HOB publication and actual callers, target linkage, runtime/hardware state and bootability remain unresolved.

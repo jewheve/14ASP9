@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "reviewed_at_commit": "d9d2747f7971ddb7ddab2c3fcc422891531359d2",
-  "reviewed_registry_git_blob": "271e933a42696029bd131b37fa103f220eece14a",
+  "reviewed_at_commit": "44c3e418cd432e0e8608681d541f922e9c3fb507",
+  "reviewed_registry_git_blob": "1ae43e324188b44c895ebc31421673b6f873dc69",
   "reviewed_status_counts": {
     "TESTED_EQUIVALENT": 18,
-    "PARTIALLY_RECOVERED": 43
+    "PARTIALLY_RECOVERED": 46
   },
   "evidence_git_blobs": {
     "verification/stage2-memory.md": "40c22714cbc84b89ff7943feced82175324b547a",
@@ -63,7 +63,9 @@
     "docs/STAGE45.md": "e5efb5c16d8e53c9b648f62fd5cd312cbd80f177",
     "verification/stage45-pei-core-pool.json": "4537f32444570e559b4d51d0da987ff03540cc5f",
     "docs/STAGE46.md": "82e33318999567283bad215bb063c2e5cc29cbc1",
-    "verification/stage46-pei-core-aligned.json": "7973bf38c0764113b6b95f8348868438f7543747"
+    "verification/stage46-pei-core-aligned.json": "7973bf38c0764113b6b95f8348868438f7543747",
+    "docs/STAGE47.md": "e7fe40263e6483d560d11a0e82537c184b001281",
+    "verification/stage47-pei-core-guid.json": "a4cd46f752d91db7bd8af88a28bbbd3a17357228"
   },
   "scope": "Pins the reviewed metadata and referenced evidence files against silent drift. The gate is not an independent semantic proof and does not authenticate a reviewer. Explicit updates require actual evidence review and tests."
 }

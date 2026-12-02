@@ -156,3 +156,7 @@ Read `docs/STAGE45.md`. Ordinary AllocatePool, raw/zeroed pool helpers, and nati
 ## Stage 46 continuation
 
 Read `docs/STAGE46.md`. Aligned page allocation is composed with the original ordinary allocation and release services. Continue GUID HOB search and comparison. Registry: 61 host exports, not a linked image or whole-firmware equivalence percentage.
+
+## Stage 47 continuation
+
+Read `docs/STAGE47.md`. GUID equality, inclusive HOB lookup, and the list-head wrapper are verified in bounded fixtures with original GetHobList. Continue ordinary GUID HOB publication and in-module callers. Registry: 64 host exports, not a linked image or whole-firmware equivalence percentage.

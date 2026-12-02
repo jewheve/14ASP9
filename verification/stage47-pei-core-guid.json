@@ -1,0 +1,48 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      17197,
+      17233
+    ],
+    [
+      16374,
+      16421
+    ],
+    [
+      16421,
+      16439
+    ],
+    [
+      16286,
+      16327
+    ],
+    [
+      16327,
+      16374
+    ],
+    [
+      12535,
+      12551
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": {
+    "equal": 330,
+    "from": 496,
+    "head": 80
+  },
+  "search_results_per_build": {
+    "found": 186,
+    "not_found": 390
+  },
+  "host_bounds_cases_per_build": 2,
+  "instruction_starts": 92,
+  "visited_instruction_starts": 92,
+  "unvisited_rvas": [],
+  "fixture_projection_sha256": "268b7f44a6797f9b1451c3edcb25ead0a4fc50ce9edc41319df0d66335c93c27",
+  "scope": "Complete ordinary GUID equality and inclusive HOB search through original GetHobList, bounded synthetic byte arrays; no physical memory access."
+}

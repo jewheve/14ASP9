@@ -36,7 +36,8 @@
     "models/pei_core_pages.c": "ef392084db0484cd32b60392264747c9eb795002",
     "models/pei_core_free.c": "1f39a34fdce42cbb07c7ea41c6252bcd53a44234",
     "models/pei_core_pool.c": "47be1ec9009c775a28ddfb28ab0c5957c63402b5",
-    "models/pei_core_aligned.c": "0f0f60d4d950bc3bcf0f2b1e96f3a1b39decce7b"
+    "models/pei_core_aligned.c": "0f0f60d4d950bc3bcf0f2b1e96f3a1b39decce7b",
+    "models/pei_core_guid.c": "7a22375c15b79320a4d91253a87beccdc6880b6e"
   },
   "records": [
     {
@@ -2573,6 +2574,122 @@
         "cases_per_build": 867,
         "report": "verification/stage46-pei-core-aligned.json"
       }
+    },
+    {
+      "symbol": "pei_core_guid_equal_model",
+      "source": "models/pei_core_guid.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 17197,
+      "ranges": [
+        [
+          17197,
+          17233
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE47.md",
+      "scope": "Complete ordinary GUID equality and inclusive HOB search through original GetHobList, bounded synthetic byte arrays; no physical memory access.",
+      "range_sha256s": [
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+      ],
+      "verification": {
+        "cases_per_build": 330,
+        "report": "verification/stage47-pei-core-guid.json"
+      }
+    },
+    {
+      "symbol": "pei_core_find_guid_from_model",
+      "source": "models/pei_core_guid.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 16374,
+      "ranges": [
+        [
+          16374,
+          16421
+        ],
+        [
+          17197,
+          17233
+        ],
+        [
+          16327,
+          16374
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE47.md",
+      "scope": "Complete ordinary GUID equality and inclusive HOB search through original GetHobList, bounded synthetic byte arrays; no physical memory access.",
+      "range_sha256s": [
+        "4ddb6932132ecae75e88ab1a48fe4df199931f710cd1a67cd3c6d29a4c96092c",
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc",
+        "e28340e4ce565d6ec945b47c9c5c5b3890c21f6df0e95353a3056ac7f44e2d7d"
+      ],
+      "verification": {
+        "cases_per_build": 496,
+        "report": "verification/stage47-pei-core-guid.json"
+      }
+    },
+    {
+      "symbol": "pei_core_find_guid_model",
+      "source": "models/pei_core_guid.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 16421,
+      "ranges": [
+        [
+          16421,
+          16439
+        ],
+        [
+          16374,
+          16421
+        ],
+        [
+          17197,
+          17233
+        ],
+        [
+          16327,
+          16374
+        ],
+        [
+          16286,
+          16327
+        ],
+        [
+          12535,
+          12551
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE47.md",
+      "scope": "Complete ordinary GUID equality and inclusive HOB search through original GetHobList, bounded synthetic byte arrays; no physical memory access.",
+      "range_sha256s": [
+        "12a15e7c9714f25a1e0f421d22dd8d1468e52da003009580fde48134574db17b",
+        "4ddb6932132ecae75e88ab1a48fe4df199931f710cd1a67cd3c6d29a4c96092c",
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc",
+        "e28340e4ce565d6ec945b47c9c5c5b3890c21f6df0e95353a3056ac7f44e2d7d",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "3409cb761bb986df3664a3f302a556919d7a4b1e34c6ff04c2751c99b7105a17"
+      ],
+      "verification": {
+        "cases_per_build": 80,
+        "report": "verification/stage47-pei-core-guid.json"
+      }
     }
   ],
   "header_files": {
@@ -2595,6 +2712,7 @@
     "include/pei_core_pages.h": "3964f93877800f6857541817df1c5b87a583cf35",
     "include/pei_core_free.h": "f4fab590b839b68bf690976270a606b3d9ef90de",
     "include/pei_core_pool.h": "65419423d03d27983cba2e452bb288a25ae706f5",
-    "include/pei_core_aligned.h": "cf9eddb3da1fb3deeb185c5e58c1d4d3d78e19e4"
+    "include/pei_core_aligned.h": "cf9eddb3da1fb3deeb185c5e58c1d4d3d78e19e4",
+    "include/pei_core_guid.h": "45c56d47a1ee9c805312b3d85a727c672b5b6051"
   }
 }
