@@ -120,3 +120,7 @@ Read `docs/STAGE36.md`, the installer and the pinned manifest `evidence/analysis
 ## Stage 37 continuation
 
 Read `docs/STAGE37.md` and `scripts/verify_apob_hob_build.py`. Both original HOB builders, descriptor-based wrappers and the zero helper are now integrated into the offline APOB writer comparison. Reuse Stage 36 tools directly. Pursue the PeiCore GetHobList/CreateHob implementations from its statically verified table, with ordinary bounded synthetic HOB memory. Source registry: 41 host exports, 23 partial models; not a target firmware image.
+
+## Stage 38 continuation
+
+Read `docs/STAGE38.md` and its two verification reports. PeiCore's `PEI SERV` table gives the two HOB service addresses and the original code copies the table template. Both service bodies are now linked into the existing synthetic APOB publication check, with exact bounded HOB arena comparisons. Continue original PHIT formation, safe ordinary memory-init integration and target source matching; use static REA extraction and standalone Ghidra, preserving auto-analysis misses and using table-backed discovery only with pinned evidence. The registry records 43 host exports; hardware and target firmware linkage are still open.

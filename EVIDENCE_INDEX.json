@@ -729,5 +729,17 @@
       "verification/stage37-suite.json": "f5eabf242d430158ed90f33e763f7650b9978dc5915dbc63af97000a6af30c65"
     },
     "scope": "Synthetic PEI service table and descriptor, exact HOB requests, selected record bytes and canaries; no real physical memory, native allocator or full payload copy."
+  },
+  "stage38": {
+    "documentation": "docs/STAGE38.md",
+    "generator": "scripts/verify_pei_core_hob.py",
+    "source": "models/pei_core_hob.c",
+    "registry_git_blob": "b2f8c60c821167069a6fdfbd691311dbeae6ebdc",
+    "reports": {
+      "verification/stage38-pei-core-hob.json": "6be0b2403edaef0a0cc47e5e060696e57abb3a80d86c75f9f2a04c6cb6a07820",
+      "verification/stage38-pei-core-evidence.json": "a01d18b64cdcbba872df726a1506cffb932a0a9ffa6ef6820a757860e36b8175",
+      "verification/stage38-suite.json": "31b083759b88ef1725aa05312e7fe54b313d33531883455204f914267d79fad9"
+    },
+    "scope": "Ordinary bounded synthetic PHIT/HOB memory, get/create service status, returned pointer, exact headers and guarded memory; composed caller projection copies only demonstrated payload fields."
   }
 }

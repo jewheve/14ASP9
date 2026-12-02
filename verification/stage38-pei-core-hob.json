@@ -1,0 +1,48 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "soc_image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "table_offset": 22096,
+  "table_sha256": "471064926613e86a0276c70a8c3ac6e3ecf0ed421ffabb7217857541dcd24dca",
+  "table_reference_offsets": [
+    1175,
+    1849
+  ],
+  "table_copy_boundaries_crosschecked": 35,
+  "service_slots": {
+    "0x30": 12535,
+    "0x34": 12551
+  },
+  "ranges": [
+    [
+      12535,
+      12551
+    ],
+    [
+      12551,
+      12713
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "create_cases_per_build": 216,
+  "get_cases_per_build": 5,
+  "composed_cases_per_build": 480,
+  "create_status_counts": {
+    "0x0": 153,
+    "0x80000009": 27,
+    "0x80000002": 36
+  },
+  "composed_create_status_counts": {
+    "4:0x80000009": 120,
+    "2:0x80000009": 118,
+    "2:0x0": 118,
+    "4:0x0": 116
+  },
+  "host_bounds_cases_per_build": 1,
+  "instruction_starts": 68,
+  "visited_instruction_starts": 68,
+  "fixture_projection_sha256": "effb5032ae5b6b0621544f22f2c38818a4722cdd5b4aad8e45afabe6fabb2336",
+  "scope": "Ordinary bounded synthetic PHIT/HOB memory, get/create service status, returned pointer, exact headers and guarded memory; composed caller projection copies only demonstrated payload fields."
+}

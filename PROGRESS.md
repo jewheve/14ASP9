@@ -129,3 +129,7 @@ Recovered the complete APOB writer's ordered service and field projection, inclu
 # Stage 37 — main
 
 Recovered the actual APOB GUID and allocation HOB helper behavior, original PEI wrapper calls and clear-field helper. Both strict C builds match 732 direct and 96 composed fixtures per build. All 113 selected original starts are visited and agree across GNU, LLVM and Ghidra; all five functions decompile. REA's native bridge is still socket-restricted after successful auto-analysis. The unified regression has 37 passes, four skips and zero failures. The host registry has 41 exports, including 23 partial models. See [Stage 37](docs/STAGE37.md).
+
+# Stage 38 — main
+
+Identified the actual PeiCore HOB service bodies through the static `PEI SERV` table and its copy sites. REA independently extracted the same PE. Reconstructed and tested the original GetHobList/CreateHob ordinary memory behavior; both builds match 216 create, five get and 480 composed writer/builder/Core cases per build. All 68 selected starts were visited and agree with GNU, LLVM and Ghidra. Ghidra completed both decompilations after table-backed discovery of one missed function. The unified regression has 38 passes, four skips and zero failures. The registry has 43 exports, including 25 partial models. See [Stage 38](docs/STAGE38.md).

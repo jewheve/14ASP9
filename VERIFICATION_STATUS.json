@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 37,
-    "source_files": 26,
-    "exports": 41,
+    "as_of_stage": 38,
+    "source_files": 27,
+    "exports": 43,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 23,
+    "partial_models": 25,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -555,6 +555,35 @@
     "scope": "Synthetic PEI service table and descriptor, exact HOB requests, selected record bytes and canaries; no real physical memory, native allocator or full payload copy.",
     "broader_regression": {
       "pass": 37,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage38": {
+    "instruction_boundaries_crosschecked": 68,
+    "instruction_starts_visited": 68,
+    "table_copy_boundaries_crosschecked": 35,
+    "create_cases_per_build": 216,
+    "get_cases_per_build": 5,
+    "composed_cases_per_build": 480,
+    "host_bounds_cases_per_build": 1,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_extracted_files_verified": 4,
+    "ghidra_functions_decompiled": 2,
+    "ghidra_table_seeded_functions": 1,
+    "new_complete_function_proofs": 0,
+    "scope": "Ordinary bounded synthetic PHIT/HOB memory, get/create service status, returned pointer, exact headers and guarded memory; composed caller projection copies only demonstrated payload fields.",
+    "independent_rea_ghidra_replay_identical": true,
+    "stage37_ghidra_replay_identical": true,
+    "broader_regression": {
+      "pass": 38,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [
