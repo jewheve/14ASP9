@@ -801,5 +801,17 @@
       "verification/stage43-suite.json": "146f0c59eeb2916d0cf8bf203dfca0692b7869830ed4d9ac87076ff9b77da932"
     },
     "scope": "Complete ordinary AllocatePages, first-fit allocation-HOB fallback and conventional merge with native Stage 42 helper instructions; bounded synthetic state/arena, no physical page access or target boot."
+  },
+  "stage44": {
+    "documentation": "docs/STAGE44.md",
+    "generator": "scripts/verify_pei_core_free.py",
+    "source": "models/pei_core_free.c",
+    "registry_git_blob": "22e7791592c228268fcf230654e98a8c664583c4",
+    "reports": {
+      "verification/stage44-pei-core-free.json": "e135104e461a540229454547a9592cc06c879637f5a0679459302e3c87d7dac1",
+      "verification/stage44-ghidra-audit.json": "c5ea24432e4f5607fa348ca8971faafd22d569b59e879437875d21405a6fbf8f",
+      "verification/stage44-suite.json": "7d0a5ed96c43dbdfcb3c3ab5f74bd60222a184f83f4eb48b6fd75f37ae15632a"
+    },
+    "scope": "Complete ordinary FreePages, range splitting and top reclamation; composed AllocatePages/FreePages sequences on synthetic guarded state and HOB descriptions, no physical memory access."
   }
 }

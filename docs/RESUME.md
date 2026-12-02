@@ -144,3 +144,7 @@ Read `docs/STAGE42.md`. Native type-2 allocation HOB creation/reuse and split pr
 ## Stage 43 continuation
 
 Read `docs/STAGE43.md`. Table member AllocatePages, its first-fit free-range fallback and conventional-type HOB merge are now composed with original Stage 42 creation/reuse/split. Continue ordinary FreePages and top-of-memory reclamation, then related pool and runtime integration. The registry has 53 host exports, not a whole-firmware equivalence percentage or linked image.
+
+## Stage 44 continuation
+
+Read `docs/STAGE44.md`. Ordinary FreePages and top reclamation are verified in bounded arenas and composed with AllocatePages. Continue ordinary AllocatePool and related runtime helpers. The registry has 55 host exports, not a whole-firmware equivalence percentage or linked image.

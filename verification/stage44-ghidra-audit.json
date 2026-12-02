@@ -1,0 +1,82 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ghidra_version": "12.2",
+  "complete_decompilations": 14,
+  "instruction_starts_agree_gnu_llvm_ghidra": 698,
+  "functions": [
+    {
+      "entry": 9359,
+      "instruction_starts": 50,
+      "decompiled": true
+    },
+    {
+      "entry": 9484,
+      "instruction_starts": 97,
+      "decompiled": true
+    },
+    {
+      "entry": 8715,
+      "instruction_starts": 75,
+      "decompiled": true
+    },
+    {
+      "entry": 8922,
+      "instruction_starts": 82,
+      "decompiled": true
+    },
+    {
+      "entry": 9125,
+      "instruction_starts": 93,
+      "decompiled": true
+    },
+    {
+      "entry": 8410,
+      "instruction_starts": 49,
+      "decompiled": true
+    },
+    {
+      "entry": 8537,
+      "instruction_starts": 69,
+      "decompiled": true
+    },
+    {
+      "entry": 16541,
+      "instruction_starts": 32,
+      "decompiled": true
+    },
+    {
+      "entry": 16439,
+      "instruction_starts": 29,
+      "decompiled": true
+    },
+    {
+      "entry": 16286,
+      "instruction_starts": 19,
+      "decompiled": true
+    },
+    {
+      "entry": 16327,
+      "instruction_starts": 21,
+      "decompiled": true
+    },
+    {
+      "entry": 12535,
+      "instruction_starts": 6,
+      "decompiled": true
+    },
+    {
+      "entry": 12551,
+      "instruction_starts": 62,
+      "decompiled": true
+    },
+    {
+      "entry": 672,
+      "instruction_starts": 14,
+      "decompiled": true
+    }
+  ],
+  "scope": "Native decompiler completion and exact function instruction boundaries; not pseudocode semantic proof.",
+  "table_seeded_entries": [
+    12535
+  ]
+}

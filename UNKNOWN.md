@@ -91,3 +91,5 @@ Stage 41: The post-copy PHIT slice and type-2 allocation-base relocation now hav
 Stage 42: Ordinary allocation HOB reuse, construction and splitting have bounded projections. Caller selection and page-allocation fallback, actual hardware state, target runtime linkage, stack migration and bootability remain unvalidated.
 
 Stage 43: AllocatePages and conventional-record fallback/merge have verified bounded state and arena projections. Native FreePages, top reclamation, actual physical page management, hardware/stack migration, target ABI linkage, and bootability remain open.
+
+Stage 44: Ordinary FreePages and top reclamation have bounded original-instruction projections, including allocate/release composition. AllocatePool and native runtime helpers, physical page management, actual runtime migration, target linkage and bootability remain open.

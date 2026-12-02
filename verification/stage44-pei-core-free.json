@@ -1,0 +1,103 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      9359,
+      9484
+    ],
+    [
+      9484,
+      9745
+    ],
+    [
+      8715,
+      8922
+    ],
+    [
+      8922,
+      9125
+    ],
+    [
+      9125,
+      9359
+    ],
+    [
+      8410,
+      8537
+    ],
+    [
+      8537,
+      8715
+    ],
+    [
+      16541,
+      16621
+    ],
+    [
+      16439,
+      16495
+    ],
+    [
+      16286,
+      16327
+    ],
+    [
+      16327,
+      16374
+    ],
+    [
+      12535,
+      12551
+    ],
+    [
+      12551,
+      12713
+    ],
+    [
+      672,
+      701
+    ]
+  ],
+  "service_table_slot": "0x84",
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "reclaim_cases_per_build": 276,
+  "free_cases_per_build": 3056,
+  "allocate_free_cycles_per_build": 259,
+  "failed_cycle_allocations_per_build": 189,
+  "host_bounds_cases_per_build": 1,
+  "new_instruction_starts": 147,
+  "new_instruction_starts_visited": 147,
+  "free_status_counts_per_build": {
+    "0x80000002": 1170,
+    "0x0": 390,
+    "0x8000000e": 1489,
+    "0xa0000002": 7
+  },
+  "free_reclaimed_records_per_build": 258,
+  "free_split_routes_per_build": {
+    "failed": 176,
+    "reused": 60,
+    "created": 244
+  },
+  "instruction_starts": 698,
+  "visited_instruction_starts": 686,
+  "unvisited_rvas": [
+    9171,
+    9174,
+    9176,
+    9178,
+    9180,
+    9183,
+    9185,
+    9190,
+    9199,
+    9204,
+    12586,
+    12591
+  ],
+  "fixture_projection_sha256": "158869a443093b754bb4770d49adb00afa68165102858d863b80abf51cfd8fe0",
+  "scope": "Complete ordinary FreePages, range splitting and top reclamation; composed AllocatePages/FreePages sequences on synthetic guarded state and HOB descriptions, no physical memory access."
+}

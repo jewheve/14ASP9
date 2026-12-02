@@ -153,3 +153,7 @@ Recovered the original allocation-record reuse/creation and splitting helpers, e
 # Stage 43 — main
 
 Recovered the full ordinary AllocatePages service and the first-fit conventional-HOB fallback and merge helper. Strict C builds match 13 merge, 702 fallback and 462 public-service cases per build, including Stage 42 native helper composition. All 551 selected starts agree and 549 were visited. Independent Ghidra and static REA replays match. The unified regression has 43 passes, four skips and zero failures. The registry has 53 host exports, including 35 partial models. See [Stage 43](docs/STAGE43.md).
+
+# Stage 44 — main
+
+Recovered ordinary FreePages and top reclamation with original split/native HOB helpers and composed AllocatePages/FreePages. Both strict host builds match 276 reclaim, 3,056 free, 259 allocation/release sequences and 189 unsuccessful allocation attempts. All 698 selected instruction starts agree; 686 visited including all 147 new starts. Unified regression: 44 passes, four skips, zero failures. Registry: 55 host exports, including 37 partial models. See [Stage 44](docs/STAGE44.md).

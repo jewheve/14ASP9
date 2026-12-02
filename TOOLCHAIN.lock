@@ -99,3 +99,5 @@ Stage 41: Reused Ghidra 12.2/Temurin 25, GNU objdump 2.44, LLVM 19.1.7 and GCC 1
 Stage 42: Reused Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7 and strict C11 GCC 14.2.0/UBSan. Nine selected functions decompiled; 301 starts agree, 299 interpreted in the fixed-length allocation-HOB path.
 
 Stage 43: Reused Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7 and GCC 14.2.0 strict C11/UBSan. Twelve selected functions decompiled and all 551 starts agree. The original interpreter enters Stage 42 native HOB operations on bounded ordinary fixture memory.
+
+Stage 44: Reused Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7 and strict C11 GCC 14.2.0/UBSan. Fourteen selected functions decompiled, 698 starts agree, 686 were visited including all 147 new starts. Fresh REA static extraction matched the pinned Stage 38 result.

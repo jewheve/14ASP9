@@ -33,7 +33,8 @@
     "models/pei_core_memory.c": "abef9253894d8509e40350938797ebd9560c37af",
     "models/pei_core_relocation.c": "84d89f4c90df0410dc239167f86625dfbf0c0e01",
     "models/pei_core_allocation.c": "77918ba6cbccb71c62d7dc6d13136b96c70973ee",
-    "models/pei_core_pages.c": "ef392084db0484cd32b60392264747c9eb795002"
+    "models/pei_core_pages.c": "ef392084db0484cd32b60392264747c9eb795002",
+    "models/pei_core_free.c": "1f39a34fdce42cbb07c7ea41c6252bcd53a44234"
   },
   "records": [
     {
@@ -2054,6 +2055,125 @@
         "cases_per_build": 462,
         "report": "verification/stage43-pei-core-pages.json"
       }
+    },
+    {
+      "symbol": "pei_core_reclaim_top_model",
+      "source": "models/pei_core_free.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 9359,
+      "ranges": [
+        [
+          9359,
+          9484
+        ],
+        [
+          16286,
+          16327
+        ],
+        [
+          16327,
+          16374
+        ],
+        [
+          12535,
+          12551
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE44.md",
+      "scope": "Complete ordinary FreePages, range splitting and top reclamation; composed AllocatePages/FreePages sequences on synthetic guarded state and HOB descriptions, no physical memory access.",
+      "range_sha256s": [
+        "044d57ba9c62b8b210cf70c301d411fbe6e59f6b31cca265d5f3747630bc7189",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "e28340e4ce565d6ec945b47c9c5c5b3890c21f6df0e95353a3056ac7f44e2d7d",
+        "3409cb761bb986df3664a3f302a556919d7a4b1e34c6ff04c2751c99b7105a17"
+      ],
+      "verification": {
+        "cases_per_build": 276,
+        "report": "verification/stage44-pei-core-free.json"
+      }
+    },
+    {
+      "symbol": "pei_core_free_pages_model",
+      "source": "models/pei_core_free.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 9484,
+      "ranges": [
+        [
+          9484,
+          9745
+        ],
+        [
+          9359,
+          9484
+        ],
+        [
+          8537,
+          8715
+        ],
+        [
+          8410,
+          8537
+        ],
+        [
+          16541,
+          16621
+        ],
+        [
+          16439,
+          16495
+        ],
+        [
+          16286,
+          16327
+        ],
+        [
+          16327,
+          16374
+        ],
+        [
+          12535,
+          12551
+        ],
+        [
+          12551,
+          12713
+        ],
+        [
+          672,
+          701
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE44.md",
+      "scope": "Complete ordinary FreePages, range splitting and top reclamation; composed AllocatePages/FreePages sequences on synthetic guarded state and HOB descriptions, no physical memory access.",
+      "range_sha256s": [
+        "09462ad845e44a3cb9c923a504b9c54b089eb8a7341444a04e7ac989964f0de7",
+        "044d57ba9c62b8b210cf70c301d411fbe6e59f6b31cca265d5f3747630bc7189",
+        "93f403fe9b090269e0e57cbebfcf55012a3103339217de30bd0e8ad1a5bf6373",
+        "874cf2fb71cfba43cbcb90f2f83e039664807570dad2248d1f3a9b4e79b90076",
+        "737a371ac175553748d00daeabfc83e9413fb1c29fe1ae70e9cb25235e5394f1",
+        "aeba0b435ff58eed4d57c5f53cb689ba8e89e48bc19418fe9663ff9dc4163373",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "e28340e4ce565d6ec945b47c9c5c5b3890c21f6df0e95353a3056ac7f44e2d7d",
+        "3409cb761bb986df3664a3f302a556919d7a4b1e34c6ff04c2751c99b7105a17",
+        "460a7ce9e6ea01f412e0f694e1c8722b34f73fb904a76f24956f4a82dddbfa3a",
+        "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2"
+      ],
+      "verification": {
+        "cases_per_build": 3056,
+        "report": "verification/stage44-pei-core-free.json"
+      }
     }
   ],
   "header_files": {
@@ -2073,6 +2193,7 @@
     "include/pei_core_memory.h": "2d214562d5d506437ba062692d92d3f644359c3a",
     "include/pei_core_relocation.h": "1ae091abd346b4f01c42b11979d71d70520bca03",
     "include/pei_core_allocation.h": "2b9e1b47d440bd64ce2c91b70fa5a7967f464f3d",
-    "include/pei_core_pages.h": "3964f93877800f6857541817df1c5b87a583cf35"
+    "include/pei_core_pages.h": "3964f93877800f6857541817df1c5b87a583cf35",
+    "include/pei_core_free.h": "f4fab590b839b68bf690976270a606b3d9ef90de"
   }
 }
