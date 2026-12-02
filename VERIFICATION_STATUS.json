@@ -449,5 +449,16 @@
       "fail": 3,
       "failure_reason": "Historical checks require the missing llvm-objdump executable."
     }
+  },
+  "stage32": {
+    "rea_targeted_extraction_files_rehashed": 4,
+    "instruction_boundaries_crosschecked": 561,
+    "instruction_starts_visited": 520,
+    "cases_per_build": 340,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "new_complete_function_proofs": 0,
+    "scope": "Sorted complete synthetic range maps, mocked PPI/PCD/HOB services, defined payload fields and original return status.",
+    "targeted_checks_passed": 5
   }
 }

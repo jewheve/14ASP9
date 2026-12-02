@@ -1,7 +1,11 @@
-# Resume from main (cloud handoff, after stage 31)
+# Resume from main (cloud handoff, after stage 32)
 
 Repository: https://github.com/jewheve/14ASP9
 Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md + docs/STAGE26.md + docs/STAGE27.md + docs/STAGE28.md + docs/STAGE29.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+
+## Stage 32 handoff: AMD memory-map HOB builder
+
+Read [Stage 32](STAGE32.md). The map builder converts source range types, fills gaps, merges selected available ranges and packs its header and records. Test both PCD flag values; the static default is 1 in both databases. Next trace the consumer's ordering and range selection in `CpuInstallEfiMemoryPei`.
 
 ## Stage 31 handoff: APOB memory-map provider
 

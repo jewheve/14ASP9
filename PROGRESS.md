@@ -105,3 +105,7 @@ Ran the full REA 7.0.0 UEFI CLI after providing a private temporary directory. T
 # Stage 31 — main
 
 Repeated the REA extraction of the memory-map provider and matched its PE bytes. Reconstructed the APOB HOB lookup, entry and instance selection, two copies and caller output projection in the PPI method. Both C builds matched 3,888 synthetic cases against the original IA-32 path, visiting 399 of 409 audited provider instruction starts. The map builder's immediate zero check tests its record pointer, which is initially null. Corrected the Stage 29 description and verified the separate caller range. The registry now has 33 exports, including 15 partial models. See [Stage 31](docs/STAGE31.md).
+
+# Stage 32 — main
+
+Reconstructed the AMD map builder's input-type conversion, gap merging, trailing gap, header packing and HOB request decisions. The two pinned PCD databases agree on the static UMA classification gate. Both C builds matched 340 fixtures, with 520 of 561 selected instruction starts visited. Targeted REA extraction matched the original builder PE. The registry has 34 exports, including 16 partial models. See [Stage 32](docs/STAGE32.md).

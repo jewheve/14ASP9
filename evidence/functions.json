@@ -21,7 +21,8 @@
     "models/spd_cache_read.c": "60d8af2a936d4faeac9f5d3e4cf0cb2a443d47f7",
     "models/spd_read_request.c": "aaf694ac924a2141c39f1cfc4d6be528ca70ac10",
     "models/apob_hob.c": "72c2c1561e6580fabb28891887333b5931fbc303",
-    "models/apob_memory_map.c": "76ab5e9e6221e4ae80b53be1a4644933d939495f"
+    "models/apob_memory_map.c": "76ab5e9e6221e4ae80b53be1a4644933d939495f",
+    "models/amd_map_builder.c": "1b6feacadd2fa047b2302e3f022ed1332537a592"
   },
   "records": [
     {
@@ -1167,6 +1168,33 @@
         "cases_per_build": 3888,
         "report": "verification/stage31-apob-memory-map.json"
       }
+    },
+    {
+      "symbol": "amd_map_builder_model",
+      "source": "models/amd_map_builder.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdMemoryHobInfoPeim",
+      "original_sha256": "2fa53333a2fb5166d85a12513425e9c3a3bc6594a471accdb85a315d081a7f04",
+      "coordinate": "pe-file-offset",
+      "entry": 934,
+      "ranges": [
+        [
+          934,
+          2730
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE32.md",
+      "scope": "Sorted complete synthetic range maps, mocked PPI/PCD/HOB services, defined payload fields and original return status.",
+      "range_sha256s": [
+        "a47e1b001c9b5bdf7b61c6761249978f70876c96bdb458cb01a708ef33918d1b"
+      ],
+      "verification": {
+        "cases_per_build": 340,
+        "report": "verification/stage32-amd-map-builder.json"
+      }
     }
   ],
   "header_files": {
@@ -1174,6 +1202,7 @@
     "include/ec_compare.h": "8229017449cbec6d3c472b9ce1f2eb96de5b19fa",
     "include/ec_code_access.h": "07dacf80abf8c56a566fe234f92b95f90b0b4cb9",
     "include/apob_hob.h": "44c84671e9e8e7fe90c750c20fe276750e62f3b1",
-    "include/apob_memory_map.h": "875ee63865c4a14a61c0d1a95bee5fa9e6da6741"
+    "include/apob_memory_map.h": "875ee63865c4a14a61c0d1a95bee5fa9e6da6741",
+    "include/amd_map_builder.h": "24b77e0d83e3ac94e59b9055c6bd149951ef285f"
   }
 }

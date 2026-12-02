@@ -1,0 +1,84 @@
+{
+  "image_sha256": "2fa53333a2fb5166d85a12513425e9c3a3bc6594a471accdb85a315d081a7f04",
+  "range": [
+    934,
+    2730
+  ],
+  "range_sha256": "a47e1b001c9b5bdf7b61c6761249978f70876c96bdb458cb01a708ef33918d1b",
+  "instruction_starts": 561,
+  "visited_instruction_starts": 520,
+  "unvisited_rvas": [
+    1443,
+    1446,
+    1448,
+    1453,
+    1455,
+    1458,
+    1460,
+    1465,
+    1467,
+    1470,
+    1472,
+    1477,
+    1479,
+    1482,
+    1484,
+    1489,
+    1491,
+    1494,
+    1499,
+    1501,
+    2105,
+    2469,
+    2472,
+    2474,
+    2479,
+    2481,
+    2484,
+    2486,
+    2491,
+    2493,
+    2496,
+    2498,
+    2503,
+    2505,
+    2508,
+    2510,
+    2515,
+    2517,
+    2522,
+    2525,
+    2527
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": 340,
+  "projection_sha256": "1766f02fc65cfcf0f9880d1888e21a1e78b205863052ae3d5e9dd5391b8a3eca",
+  "pcd_namespace": "7788adf0-9788-4a3f-83fa-cb512e7cf8dd",
+  "pcd_token": 266764,
+  "pcd_defaults": [
+    {
+      "phase": "PEI",
+      "local_token": 173,
+      "value": 1,
+      "database_sha256": "ff62ad77228f13b1826fda0075af03aaf1ee8e6add6ef8c8ac2b8f2da732e160"
+    },
+    {
+      "phase": "DXE",
+      "local_token": 173,
+      "value": 1,
+      "database_sha256": "af511166fa776d311de4c905412f942a3c52c9e6f7b1ae6bdd821667ff979db2"
+    }
+  ],
+  "debug_type_labels": {
+    "1": "Available",
+    "2": "UMA",
+    "3": "MMIO",
+    "4": "Reserved",
+    "9": "ReservedSmuFeatures",
+    "11": "ReservedABLOutput"
+  },
+  "scope": "Sorted complete synthetic range maps, mocked PPI/PCD/HOB services, defined payload fields and original return status."
+}

@@ -657,5 +657,16 @@
       "verification/stage31-suite.json": "07e0bcb78d55da9f6eff8135ac5c35602e03e6c22b9293ef5ff27481eb1d6517"
     },
     "scope": "Repeated targeted REA extraction, static instruction boundaries and finite memory-map PPI host projection against original interpreted IA-32."
+  },
+  "stage32": {
+    "documentation": "docs/STAGE32.md",
+    "generator": "scripts/verify_amd_map_builder.py",
+    "source": "models/amd_map_builder.c",
+    "registry_git_blob": "998a85d55acaebd2d425fd00c16f098f23a69c32",
+    "reports": {
+      "verification/stage32-amd-map-builder.json": "95038b6c17a6f138716f97bbcc6e09566896ab94a9e86941ee93daac781ef442",
+      "verification/stage32-suite.json": "85b755a3a07e40258451ceadc82838a9a57144704d91d6d2a91c160383587eca"
+    },
+    "scope": "Sorted complete synthetic range maps, mocked PPI/PCD/HOB services, defined payload fields and original return status."
   }
 }

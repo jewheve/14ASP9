@@ -96,6 +96,8 @@ def main():
          "97f0493b49e8ddf7e407783fd755d4bfabff80a302218642256338a1c19cad6e")
     task("stage31-apob-memory-map", "verify_apob_memory_map.py", [inv],
          expected="0c3f9eae4e5ee1c9dee02b8c9412be1e6468ce962db37f49f7f95d00f9f47e88")
+    task("stage32-amd-map-builder", "verify_amd_map_builder.py", [inv, fd],
+         expected="95038b6c17a6f138716f97bbcc6e09566896ab94a9e86941ee93daac781ef442")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):
