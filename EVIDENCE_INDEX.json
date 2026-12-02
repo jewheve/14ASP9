@@ -849,5 +849,17 @@
       "verification/stage47-suite.json": "d1c5b5f7f2c8a0d8eaf90a0361b19951726f357bdd72c6b982b1d6bdd36079ed"
     },
     "scope": "Complete ordinary GUID equality and inclusive HOB search through original GetHobList, bounded synthetic byte arrays; no physical memory access."
+  },
+  "stage48": {
+    "documentation": "docs/STAGE48.md",
+    "generator": "scripts/verify_amd_soc_heap.py",
+    "source": "models/amd_soc_heap.c",
+    "registry_git_blob": "c962eeedf5ff1174b1b5537ddec90903af0c02bf",
+    "reports": {
+      "verification/stage48-amd-soc-heap.json": "05b716d6f10c9ffa3076fd43706b505291a35b5e0f945ea87a0a5c4174e4a431",
+      "verification/stage48-heap-evidence.json": "931a0f689bf7608a35c9cdca881d189b26ca36c010fde169d144249962539e35",
+      "verification/stage48-suite.json": "8f24b6659f2f4234fe2a8a844791c5ddc3e6a3dbec2508a23642d631e9ba91f1"
+    },
+    "scope": "Ordinary synthetic heap GUID HOB allocation, find and locate, native SOC builder/copy/fill plus actual PeiCore GetHobList/CreateHob; final guarded memory and calls, not target execution or real stack contents."
   }
 }

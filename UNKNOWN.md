@@ -99,3 +99,5 @@ Stage 45: Ordinary AllocatePool, raw/zeroed pool helpers and page allocation/rel
 Stage 46: Aligned-page allocation has a guarded synthetic projection, including original page-service composition. GUID HOB lookup, other PEI runtime interfaces, physical memory and target linkage remain open.
 
 Stage 47: GUID equality and HOB lookup have guarded projections, including the tail-jump wrapper and native GetHobList. GUID HOB publication and actual callers, target linkage, runtime/hardware state and bootability remain unresolved.
+
+Stage 48: Ordinary heap GUID HOB allocation, find and locate have guarded final-state/call projections with original native copy/fill and two actual HOB service bodies. The get-or-allocate caller and other lifetime/consumer behavior, actual stack contents and runtime dependencies, target ABI linkage and bootability remain unverified.

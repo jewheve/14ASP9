@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 47,
-    "source_files": 36,
-    "exports": 64,
+    "as_of_stage": 48,
+    "source_files": 37,
+    "exports": 67,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 46,
+    "partial_models": 49,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -934,6 +934,56 @@
     "scope": "Complete ordinary GUID equality and inclusive HOB search through original GetHobList, bounded synthetic byte arrays; no physical memory access.",
     "broader_regression": {
       "pass": 47,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage48": {
+    "instruction_boundaries_crosschecked": 365,
+    "instruction_starts_visited": 365,
+    "ghidra_functions_decompiled": 14,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_verified_extractions": 2,
+    "new_complete_function_proofs": 0,
+    "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+    "core_image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+    "cases_per_build": {
+      "find": 45,
+      "locate": 45,
+      "allocate": 2044
+    },
+    "find_routes_per_build": {
+      "found": 6,
+      "not_found": 39
+    },
+    "allocation_status_counts_per_build": {
+      "0x7": 846,
+      "0x0": 850,
+      "0x2": 344,
+      "0x1": 4
+    },
+    "create_status_counts_per_build": {
+      "0x80000009": 842,
+      "0x0": 850,
+      "0x80000002": 4
+    },
+    "allocate_find_locate_duplicate_sequences_per_build": 60,
+    "copy_dependency_cases": 84,
+    "host_bounds_cases_per_build": 4,
+    "soc_instruction_starts": 297,
+    "core_instruction_starts": 68,
+    "unvisited_rvas": [],
+    "scope": "Ordinary synthetic heap GUID HOB allocation, find and locate, native SOC builder/copy/fill plus actual PeiCore GetHobList/CreateHob; final guarded memory and calls, not target execution or real stack contents.",
+    "independent_two_image_evidence_replay_identical": true,
+    "broader_regression": {
+      "pass": 48,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [

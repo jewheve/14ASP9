@@ -14,21 +14,21 @@ Original source identity, unavailable vendor information, unresolved hardware be
 
 All contributors and automated agents must follow AGENTS.md.
 
-## Current status — Stage 47
+## Current status — Stage 48
 
 | Metric | Current verified result |
 | --- | --- |
-| Latest completed stage | [Stage 47](docs/STAGE47.md) |
-| Registered C host exports | 64 |
+| Latest completed stage | [Stage 48](docs/STAGE48.md) |
+| Registered C host exports | 67 |
 | Whole helpers tested within explicit scopes | 18 |
-| Partial behavioral models | 46 |
-| Registered C source files | 36 |
-| Unified offline regression | [47 passed, 4 skipped, 0 failed](verification/stage47-suite.json) |
+| Partial behavioral models | 49 |
+| Registered C source files | 37 |
+| Unified offline regression | [48 passed, 4 skipped, 0 failed](verification/stage48-suite.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-The latest work recovers GUID equality and HOB search composed with the original GetHobList service, following the ordinary PEI memory allocation path. The models are tested on guarded synthetic memory, not on the physical laptop. Next connected work: trace ordinary GUID HOB publication and callers.
+The latest work recovers AMD heap GUID HOB allocation, find and locate through the original SoC builder, copy and fill and the native PeiCore HOB services. The models are tested on guarded synthetic memory, not on the physical laptop. Next connected work: the ordinary get-or-allocate caller and related heap lifetime/consumer paths.
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 
@@ -117,3 +117,5 @@ Stage 45: Recovers AllocatePool, raw/zeroed pool helpers and page allocation/rel
 Stage 46: Recovers the aligned-page allocation caller using the native allocation/release wrappers, preserving the original request arithmetic and release order. Both builds match 867 cases per build; all 84 new instruction starts visited. Unified regression: 46 passed, four skipped, zero failed. Registry: 61 exports. See [STAGE46.md](docs/STAGE46.md).
 
 Stage 47: Recovers GUID equality, inclusive HOB search and the list-head wrapper. Both builds match 906 cases per build; all 92 selected starts visited. Unified regression: 47 passed, four skipped, zero failed. Registry: 64 exports. See [STAGE47.md](docs/STAGE47.md).
+
+Stage 48: Recovers AMD heap GUID HOB allocate/find/locate, exercising the original SoC copy/fill and Core service bodies. Both builds match 2,134 direct cases and 60 composed sequences per build; all 365 selected starts visited. Unified regression: 48 passed, four skipped, zero failed. Registry: 67 exports. See [STAGE48.md](docs/STAGE48.md).

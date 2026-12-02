@@ -160,3 +160,7 @@ Read `docs/STAGE46.md`. Aligned page allocation is composed with the original or
 ## Stage 47 continuation
 
 Read `docs/STAGE47.md`. GUID equality, inclusive HOB lookup, and the list-head wrapper are verified in bounded fixtures with original GetHobList. Continue ordinary GUID HOB publication and in-module callers. Registry: 64 host exports, not a linked image or whole-firmware equivalence percentage.
+
+## Stage 48 continuation
+
+Read `docs/STAGE48.md`. Ordinary AMD heap GUID HOB allocate/find/locate are verified in bounded fixtures through the original SoC copy/fill and PeiCore service bodies. Continue the connected get-or-allocate caller at 0x09bd4b99 and related ordinary heap lifetime/consumer paths. Registry: 67 host exports, not a linked image or whole-firmware equivalence percentage.

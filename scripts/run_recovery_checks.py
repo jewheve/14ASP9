@@ -128,6 +128,8 @@ def main():
          expected="9e2b31ce9330dd5df2d34d004dda3909ee9049465a74b702d56bdb5bcf6a30f7")
     task("stage47-pei-core-guid", "verify_pei_core_guid.py", [inv],
          expected="99495ce4cb453dad3b448e1516440158315f1c0fdd19977c6634ca26e8373fc4")
+    task("stage48-amd-soc-heap", "verify_amd_soc_heap.py", [inv],
+         expected="05b716d6f10c9ffa3076fd43706b505291a35b5e0f945ea87a0a5c4174e4a431")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

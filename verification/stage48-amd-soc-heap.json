@@ -1,0 +1,98 @@
+{
+  "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "core_image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      15897,
+      16077
+    ],
+    [
+      16077,
+      16142
+    ],
+    [
+      16142,
+      16185
+    ],
+    [
+      2822,
+      2872
+    ],
+    [
+      2766,
+      2822
+    ],
+    [
+      2628,
+      2669
+    ],
+    [
+      2669,
+      2715
+    ],
+    [
+      2715,
+      2766
+    ],
+    [
+      2546,
+      2582
+    ],
+    [
+      2582,
+      2611
+    ],
+    [
+      576,
+      633
+    ],
+    [
+      736,
+      757
+    ]
+  ],
+  "core_ranges": [
+    [
+      12535,
+      12551
+    ],
+    [
+      12551,
+      12713
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": {
+    "find": 45,
+    "locate": 45,
+    "allocate": 2044
+  },
+  "find_routes_per_build": {
+    "found": 6,
+    "not_found": 39
+  },
+  "allocation_status_counts_per_build": {
+    "0x7": 846,
+    "0x0": 850,
+    "0x2": 344,
+    "0x1": 4
+  },
+  "create_status_counts_per_build": {
+    "0x80000009": 842,
+    "0x0": 850,
+    "0x80000002": 4
+  },
+  "allocate_find_locate_duplicate_sequences_per_build": 60,
+  "copy_dependency_cases": 84,
+  "host_bounds_cases_per_build": 4,
+  "soc_instruction_starts": 297,
+  "core_instruction_starts": 68,
+  "instruction_starts": 365,
+  "visited_instruction_starts": 365,
+  "unvisited_rvas": [],
+  "fixture_projection_sha256": "9ca75b5a566cca930ea271de78c5fde2db22eee21331b3cf4e0bb5a9822c9805",
+  "scope": "Ordinary synthetic heap GUID HOB allocation, find and locate, native SOC builder/copy/fill plus actual PeiCore GetHobList/CreateHob; final guarded memory and calls, not target execution or real stack contents."
+}

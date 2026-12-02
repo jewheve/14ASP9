@@ -37,7 +37,8 @@
     "models/pei_core_free.c": "1f39a34fdce42cbb07c7ea41c6252bcd53a44234",
     "models/pei_core_pool.c": "47be1ec9009c775a28ddfb28ab0c5957c63402b5",
     "models/pei_core_aligned.c": "0f0f60d4d950bc3bcf0f2b1e96f3a1b39decce7b",
-    "models/pei_core_guid.c": "7a22375c15b79320a4d91253a87beccdc6880b6e"
+    "models/pei_core_guid.c": "7a22375c15b79320a4d91253a87beccdc6880b6e",
+    "models/amd_soc_heap.c": "7b1c713bc8373ac6e2eee1c39c05fc186f360e32"
   },
   "records": [
     {
@@ -2690,6 +2691,233 @@
         "cases_per_build": 80,
         "report": "verification/stage47-pei-core-guid.json"
       }
+    },
+    {
+      "symbol": "amd_soc_heap_find_model",
+      "source": "models/amd_soc_heap.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 16077,
+      "ranges": [
+        [
+          16077,
+          16142
+        ],
+        [
+          2628,
+          2669
+        ],
+        [
+          2715,
+          2766
+        ],
+        [
+          2669,
+          2715
+        ],
+        [
+          2546,
+          2582
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE48.md",
+      "scope": "Ordinary GUID HOB find by handle, marker and active byte; native scanner and GetHobList; bounded fixtures.",
+      "original_calling_convention": "ECX handle; EAX payload-header address or null",
+      "cross_image_dependencies": [
+        {
+          "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+          "ranges": [
+            [
+              12535,
+              12551
+            ]
+          ],
+          "evidence": "verification/stage48-heap-evidence.json"
+        }
+      ],
+      "range_sha256s": [
+        "063efef3837c1fae22fed3eaabbfd942657ca20aa316ceac12958e8b23e3e795",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "cc0f4d637949bbd57c44ce4946e00cd516a7572d5dc25f8d9c4a8f315fa4e440",
+        "a4055e46b1a8defe5fa6b173334620fef40b36fad37eedefff5df7c7bfc50d26",
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+      ],
+      "verification": {
+        "cases_per_build": 45,
+        "composed_sequences_per_build": 60,
+        "report": "verification/stage48-amd-soc-heap.json"
+      }
+    },
+    {
+      "symbol": "amd_soc_heap_locate_model",
+      "source": "models/amd_soc_heap.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 16142,
+      "ranges": [
+        [
+          16142,
+          16185
+        ],
+        [
+          16077,
+          16142
+        ],
+        [
+          2628,
+          2669
+        ],
+        [
+          2715,
+          2766
+        ],
+        [
+          2669,
+          2715
+        ],
+        [
+          2546,
+          2582
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE48.md",
+      "scope": "Ordinary locate request plus native find; exact packed request fields and unchanged HOB arena.",
+      "original_calling_convention": "ECX request pointer; EAX status; size/data address writes",
+      "cross_image_dependencies": [
+        {
+          "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+          "ranges": [
+            [
+              12535,
+              12551
+            ]
+          ],
+          "evidence": "verification/stage48-heap-evidence.json"
+        }
+      ],
+      "range_sha256s": [
+        "0a25b2405f31ad3a790e8d3559ebb0fcaba7370102bfc50af657c56ab641e195",
+        "063efef3837c1fae22fed3eaabbfd942657ca20aa316ceac12958e8b23e3e795",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "cc0f4d637949bbd57c44ce4946e00cd516a7572d5dc25f8d9c4a8f315fa4e440",
+        "a4055e46b1a8defe5fa6b173334620fef40b36fad37eedefff5df7c7bfc50d26",
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+      ],
+      "verification": {
+        "cases_per_build": 45,
+        "composed_sequences_per_build": 60,
+        "report": "verification/stage48-amd-soc-heap.json"
+      }
+    },
+    {
+      "symbol": "amd_soc_heap_allocate_model",
+      "source": "models/amd_soc_heap.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 15897,
+      "ranges": [
+        [
+          15897,
+          16077
+        ],
+        [
+          16142,
+          16185
+        ],
+        [
+          16077,
+          16142
+        ],
+        [
+          2628,
+          2669
+        ],
+        [
+          2715,
+          2766
+        ],
+        [
+          2669,
+          2715
+        ],
+        [
+          2546,
+          2582
+        ],
+        [
+          2822,
+          2872
+        ],
+        [
+          2766,
+          2822
+        ],
+        [
+          2582,
+          2611
+        ],
+        [
+          576,
+          633
+        ],
+        [
+          736,
+          757
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE48.md",
+      "scope": "Ordinary heap HOB allocation via original lookup and actual cross-image services, copy and zero fill; final guarded state, not transient stack-equivalence.",
+      "original_calling_convention": "ECX packed allocation request; EAX status; data address write",
+      "cross_image_dependencies": [
+        {
+          "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+          "ranges": [
+            [
+              12535,
+              12551
+            ],
+            [
+              12551,
+              12713
+            ]
+          ],
+          "evidence": "verification/stage48-heap-evidence.json"
+        }
+      ],
+      "range_sha256s": [
+        "e3d679daf7ee17fe50f2e25bd8d19c7dd253edf11dcc79fd83bfd3b588f36aad",
+        "0a25b2405f31ad3a790e8d3559ebb0fcaba7370102bfc50af657c56ab641e195",
+        "063efef3837c1fae22fed3eaabbfd942657ca20aa316ceac12958e8b23e3e795",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "cc0f4d637949bbd57c44ce4946e00cd516a7572d5dc25f8d9c4a8f315fa4e440",
+        "a4055e46b1a8defe5fa6b173334620fef40b36fad37eedefff5df7c7bfc50d26",
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc",
+        "a55c5eafb1fb55ac0f32efa51e2f1c121104a4c95b2b90595c9be9c5e86c2e00",
+        "aeba0b435ff58eed4d57c5f53cb689ba8e89e48bc19418fe9663ff9dc4163373",
+        "92f991a2e703878bee46d1799d4b31b214a2cbf217228dcd3698d863194a9d9f",
+        "693f7d2f53808910efb069a9436d275a283718e2bedd82f8d4d02ae82f829194",
+        "c8a739b7ccb6ce937c113b0f8b45d593f4f97d9698b2274df4a3f1dd2d8ccbf9"
+      ],
+      "verification": {
+        "cases_per_build": 2044,
+        "composed_sequences_per_build": 60,
+        "report": "verification/stage48-amd-soc-heap.json"
+      }
     }
   ],
   "header_files": {
@@ -2713,6 +2941,7 @@
     "include/pei_core_free.h": "f4fab590b839b68bf690976270a606b3d9ef90de",
     "include/pei_core_pool.h": "65419423d03d27983cba2e452bb288a25ae706f5",
     "include/pei_core_aligned.h": "cf9eddb3da1fb3deeb185c5e58c1d4d3d78e19e4",
-    "include/pei_core_guid.h": "45c56d47a1ee9c805312b3d85a727c672b5b6051"
+    "include/pei_core_guid.h": "45c56d47a1ee9c805312b3d85a727c672b5b6051",
+    "include/amd_soc_heap.h": "57ad19b0df6af0f2998ecac5c41b3486e2ffb424"
   }
 }

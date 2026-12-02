@@ -169,3 +169,7 @@ Recovered the complete aligned-page caller, preserving rounded page requests, or
 # Stage 47 — main
 
 Recovered GUID equality, inclusive GUID HOB search and the list-head wrapper composed with native GetHobList. Both builds match 330 comparator, 496 from-record and 80 list-head cases per build. All 92 selected starts agree and were visited; Ghidra's merged tail-call body is explicitly reconciled. Unified regression: 47 passes, four skips, zero failures. Registry: 64 host exports, including 46 partial models. See [Stage 47](docs/STAGE47.md).
+
+# Stage 48 — main
+
+Recovered the AMD heap GUID HOB allocator, find and locate functions. Both strict builds match 45 find, 45 locate, 2,044 allocate and 60 composed allocate/find/locate/duplicate-rejection sequences per build. Original SoC builder/copy/fill and actual cross-image PeiCore HOB services are interpreted; all 365 selected starts agree and are visited. Independent REA/Ghidra and model replays match; unified regression: 48 passes, four skips, zero failures. Registry: 67 host exports, including 49 partial models. See [Stage 48](docs/STAGE48.md).
