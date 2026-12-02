@@ -431,5 +431,23 @@
       "failure_reason": "Historical checks require the missing llvm-objdump executable."
     },
     "scope": "Offline structural corpus comparison, static producer trace, and finite APOB writer projection against original IA-32 with synthetic services."
+  },
+  "stage31": {
+    "rea_targeted_extraction_files_rehashed": 5,
+    "rea_pe_byte_match": true,
+    "instruction_boundaries_crosschecked": 409,
+    "instruction_starts_visited": 399,
+    "cases_per_build": 3888,
+    "builds_passed": 2,
+    "new_complete_function_proofs": 0,
+    "scope": "Terminating HOB lists, mapped complete APOB records, synthetic allocation and diagnostics; original PPI and ordinary-memory helpers interpreted.",
+    "caller_boundaries_crosschecked": 45,
+    "repeat_report_identical": true,
+    "broader_regression": {
+      "pass": 24,
+      "skipped": 8,
+      "fail": 3,
+      "failure_reason": "Historical checks require the missing llvm-objdump executable."
+    }
   }
 }

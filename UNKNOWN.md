@@ -65,3 +65,5 @@ Stage 28: The permanent memory installation path consumes a preexisting AMD memo
 Stage 29: The AMD memory-map builder consumes selected APOB data through the pinned memory PPI. The live APOB input HOB producer/address, boot-time map contents and physical LPDDR5X training linkage remain unresolved.
 
 Stage 30: The static APOB writer and the two declared directory destinations are verified. The populated APOB buffer, runtime directory selection, both early writer gates, full GUID payload state, and original DRAM training remain open. The REA NVRAM query covers AMI NVAR and EDK2 stores in the update image. Its optional Ghidra provider could not open the PE, and the full native function has no recovered implementation.
+
+Stage 31: The downstream memory-map PPI has a verified finite host projection with complete synthetic records, HOBs and services. The actual APOB contents and producer, native PEI services, complete range record meanings, map-builder normalization, target linkage and physical memory training remain open. The ten unvisited selected provider instructions and mocked diagnostics are outside the equivalence scope.

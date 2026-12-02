@@ -1,7 +1,11 @@
-# Resume from main (cloud handoff, after stage 30)
+# Resume from main (cloud handoff, after stage 31)
 
 Repository: https://github.com/jewheve/14ASP9
 Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md + docs/STAGE26.md + docs/STAGE27.md + docs/STAGE28.md + docs/STAGE29.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+
+## Stage 31 handoff: APOB memory-map provider
+
+Read [Stage 31](STAGE31.md). The APOB HOB lookup and memory-map PPI slot now have a single connected host model. The caller tests its initially null record pointer when the provider returns. Next recover the map builder's 24-byte record normalization and output HOB, or continue tracing the still-unresolved producer and boot-time APOB data. Keep the finite fixture scope distinct from target firmware linkage.
 
 ## Stage 30 handoff: REA and APOB publication
 

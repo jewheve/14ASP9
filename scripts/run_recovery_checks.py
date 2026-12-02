@@ -94,6 +94,8 @@ def main():
     task("stage30-rea", "verify_rea_apob.py", [fd, inv, a.rea_evidence],
          ["--rea-evidence"] if a.rea_evidence is None else [],
          "97f0493b49e8ddf7e407783fd755d4bfabff80a302218642256338a1c19cad6e")
+    task("stage31-apob-memory-map", "verify_apob_memory_map.py", [inv],
+         expected="0c3f9eae4e5ee1c9dee02b8c9412be1e6468ce962db37f49f7f95d00f9f47e88")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

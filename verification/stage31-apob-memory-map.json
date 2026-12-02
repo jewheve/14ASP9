@@ -1,0 +1,61 @@
+{
+  "image_sha256": "cb21466792475ba4c90c542f9b10d896a268ce5d39f61777de500ff4ed985d44",
+  "entry_rva": 926,
+  "ranges": [
+    [
+      544,
+      601,
+      "693f7d2f53808910efb069a9436d275a283718e2bedd82f8d4d02ae82f829194"
+    ],
+    [
+      926,
+      1075,
+      "61b362525ee8ef1364f2559a14e40f410dc682d387e32d6bfca4a0a2d9d81613"
+    ],
+    [
+      1304,
+      2063,
+      "3a313c165390839341f99f75d2867d4bf160a6f98f829805eee7fdf7ef761531"
+    ],
+    [
+      2802,
+      2892,
+      "7a02872fb2f1ea548733779950c2e918cfad238898c064a183bf770c4cb31185"
+    ],
+    [
+      2994,
+      3030,
+      "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+    ]
+  ],
+  "instruction_starts": 409,
+  "visited_instruction_starts": 399,
+  "unvisited_rvas": [
+    582,
+    584,
+    588,
+    1330,
+    1332,
+    1340,
+    1345,
+    1701,
+    1706,
+    1711
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": 3888,
+  "outcomes_per_build": {
+    "0x00000000": 144,
+    "0x00000001": 72,
+    "0x80000003": 72,
+    "0x80000009": 72,
+    "0x8000000e": 3528
+  },
+  "published_ranges_per_build": 72,
+  "empty_success_per_build": 72,
+  "projection_sha256": "3c284f559ad177508e002e13728ed300de7fd302130f5bbea0d8fe1943aaa04a",
+  "scope": "Terminating HOB lists, mapped complete APOB records, synthetic allocation and diagnostics; original PPI and ordinary-memory helpers interpreted."
+}

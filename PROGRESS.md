@@ -101,3 +101,7 @@ Traced the memory map upstream to the AmdMemFp8StxPei PPI and the APOB input HOB
 # Stage 30 — main
 
 Ran the full REA 7.0.0 UEFI CLI after providing a private temporary directory. The FD and decoded AMD PEI extractions matched all 489 known PE images and 718 known FFS records. An independent directory check found two `$BL2` entries with the same APOB destination. The `AmdSocFp8StxKrkPei` branch hands that address to the GUID HOB and publishes an allocation description. Its new partial C model passed 6,624 cases per build across two builds. The registry has 32 exports, including 14 partial models. See [Stage 30](docs/STAGE30.md).
+
+# Stage 31 — main
+
+Repeated the REA extraction of the memory-map provider and matched its PE bytes. Reconstructed the APOB HOB lookup, entry and instance selection, two copies and caller output projection in the PPI method. Both C builds matched 3,888 synthetic cases against the original IA-32 path, visiting 399 of 409 audited provider instruction starts. The map builder's immediate zero check tests its record pointer, which is initially null. Corrected the Stage 29 description and verified the separate caller range. The registry now has 33 exports, including 15 partial models. See [Stage 31](docs/STAGE31.md).

@@ -20,7 +20,8 @@
     "src/ec/common/code_access.c": "f3730524a2dc5fc1d558135a598bf55eeb9c5731",
     "models/spd_cache_read.c": "60d8af2a936d4faeac9f5d3e4cf0cb2a443d47f7",
     "models/spd_read_request.c": "aaf694ac924a2141c39f1cfc4d6be528ca70ac10",
-    "models/apob_hob.c": "72c2c1561e6580fabb28891887333b5931fbc303"
+    "models/apob_hob.c": "72c2c1561e6580fabb28891887333b5931fbc303",
+    "models/apob_memory_map.c": "76ab5e9e6221e4ae80b53be1a4644933d939495f"
   },
   "records": [
     {
@@ -1119,12 +1120,60 @@
         "cases_per_build": 6624,
         "report": "verification/stage30-apob-hob-model.json"
       }
+    },
+    {
+      "symbol": "apob_memory_map_model",
+      "source": "models/apob_memory_map.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdMemFp8StxPei",
+      "original_sha256": "cb21466792475ba4c90c542f9b10d896a268ce5d39f61777de500ff4ed985d44",
+      "coordinate": "pe-file-offset",
+      "entry": 926,
+      "ranges": [
+        [
+          544,
+          601
+        ],
+        [
+          926,
+          1075
+        ],
+        [
+          1304,
+          2063
+        ],
+        [
+          2802,
+          2892
+        ],
+        [
+          2994,
+          3030
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE31.md",
+      "scope": "Memory-map PPI slot, APOB HOB lookup and record selection, two copies and output/status projection under well-formed synthetic HOBs, mapped complete records and mocked allocation and diagnostics. Native services, logging, hardware and full firmware linkage are outside this scope.",
+      "range_sha256s": [
+        "693f7d2f53808910efb069a9436d275a283718e2bedd82f8d4d02ae82f829194",
+        "61b362525ee8ef1364f2559a14e40f410dc682d387e32d6bfca4a0a2d9d81613",
+        "3a313c165390839341f99f75d2867d4bf160a6f98f829805eee7fdf7ef761531",
+        "7a02872fb2f1ea548733779950c2e918cfad238898c064a183bf770c4cb31185",
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+      ],
+      "verification": {
+        "cases_per_build": 3888,
+        "report": "verification/stage31-apob-memory-map.json"
+      }
     }
   ],
   "header_files": {
     "include/recovered.h": "1aed6cf7b9486e1c94d90068d536ec06a6cc5434",
     "include/ec_compare.h": "8229017449cbec6d3c472b9ce1f2eb96de5b19fa",
     "include/ec_code_access.h": "07dacf80abf8c56a566fe234f92b95f90b0b4cb9",
-    "include/apob_hob.h": "44c84671e9e8e7fe90c750c20fe276750e62f3b1"
+    "include/apob_hob.h": "44c84671e9e8e7fe90c750c20fe276750e62f3b1",
+    "include/apob_memory_map.h": "875ee63865c4a14a61c0d1a95bee5fa9e6da6741"
   }
 }

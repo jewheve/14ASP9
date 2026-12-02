@@ -646,5 +646,16 @@
       "verification/stage30-suite.json": "af107ce3fee2b239ed93e5f53aad1fe715757bda6ee096379969202b21c4fa4d"
     },
     "scope": "REA extraction validation, static AMD APOB address provenance, and a scoped host model compared with original instructions."
+  },
+  "stage31": {
+    "documentation": "docs/STAGE31.md",
+    "generator": "scripts/verify_apob_memory_map.py",
+    "source": "models/apob_memory_map.c",
+    "registry_git_blob": "e3b3223104917155dd216a8c8c92a22ed92b27d2",
+    "reports": {
+      "verification/stage31-apob-memory-map.json": "0c3f9eae4e5ee1c9dee02b8c9412be1e6468ce962db37f49f7f95d00f9f47e88",
+      "verification/stage31-suite.json": "07e0bcb78d55da9f6eff8135ac5c35602e03e6c22b9293ef5ff27481eb1d6517"
+    },
+    "scope": "Repeated targeted REA extraction, static instruction boundaries and finite memory-map PPI host projection against original interpreted IA-32."
   }
 }
