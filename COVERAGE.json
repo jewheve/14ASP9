@@ -238,7 +238,7 @@
     "note": "Scoped EC sampler output verification. No whole-firmware coverage estimate."
   },
   "current": {
-    "as_of_stage": 42,
+    "as_of_stage": 43,
     "total_fd_bytes": 35611176,
     "recognized_container_bytes": 14933516,
     "identified_ec_image_bytes": 131072,
@@ -246,7 +246,7 @@
     "container_uniform_or_identified_ec_union_bytes": 26548367,
     "remaining_without_description": 9062809,
     "whole_firmware_semantic_coverage": "unknown",
-    "note": "Historical top-level fields/ranges are stage10 and stage11 summaries; current union includes stage17 EC without double counting. No new raw FD classification in stages20\u201342."
+    "note": "Historical top-level fields/ranges are stage10 and stage11 summaries; current union includes stage17 EC without double counting. No new raw FD classification in stages20\u201343."
   },
   "stage20": {
     "registered_c_exports": 16,
@@ -475,5 +475,16 @@
     "instruction_starts_visited": 299,
     "ghidra_functions_decompiled": 9,
     "note": "Selected allocation HOB reuse/create/split including previously reviewed services; fixed create length; bounded fixtures."
+  },
+  "stage43": {
+    "new_fd_range_bytes": 0,
+    "new_partial_models": 3,
+    "registered_c_exports": 53,
+    "source_files": 32,
+    "registered_headers": 17,
+    "instruction_boundaries_crosschecked": 551,
+    "instruction_starts_visited": 549,
+    "ghidra_functions_decompiled": 12,
+    "note": "Complete selected ordinary AllocatePages, fallback, merge and prior helpers; bounded fixtures."
   }
 }

@@ -149,3 +149,7 @@ Recovered the post-copy PHIT rewrite and the complete ordinary allocation-HOB re
 # Stage 42 — main
 
 Recovered the original allocation-record reuse/creation and splitting helpers, entering native GetHobList/CreateHob and zeroing code. Both builds match 192 record and 480 split cases per build. All 301 selected starts agree across GNU, LLVM and Ghidra; 299 visited, two unreachable from the fixed native creation size. The unified regression has 42 passes, four skips and zero failures. Registry: 50 host exports, including 32 partial models. See [Stage 42](docs/STAGE42.md).
+
+# Stage 43 — main
+
+Recovered the full ordinary AllocatePages service and the first-fit conventional-HOB fallback and merge helper. Strict C builds match 13 merge, 702 fallback and 462 public-service cases per build, including Stage 42 native helper composition. All 551 selected starts agree and 549 were visited. Independent Ghidra and static REA replays match. The unified regression has 43 passes, four skips and zero failures. The registry has 53 host exports, including 35 partial models. See [Stage 43](docs/STAGE43.md).

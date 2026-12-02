@@ -789,5 +789,17 @@
       "verification/stage42-suite.json": "1195ab48e76f53446f98d4ec6c92ae65a4a8ced15a184e7830d4f57c3c70f41a"
     },
     "scope": "Ordinary allocation-HOB reuse/new record and remainder splitting; bounded synthetic arena, actual native list and CreateHob instruction paths, no physical memory access."
+  },
+  "stage43": {
+    "documentation": "docs/STAGE43.md",
+    "generator": "scripts/verify_pei_core_pages.py",
+    "source": "models/pei_core_pages.c",
+    "registry_git_blob": "7b58158b1a8597a290b5d843c44d6781b8b6a0a6",
+    "reports": {
+      "verification/stage43-pei-core-pages.json": "1828313772ce66c74b60f40f950aacdf66dcb1c1f75fd3decca65d4e3cbc7f62",
+      "verification/stage43-ghidra-audit.json": "dbf912532005fd594ff435df88733dbcf3c70b887a002ed12f6362c52739d368",
+      "verification/stage43-suite.json": "146f0c59eeb2916d0cf8bf203dfca0692b7869830ed4d9ac87076ff9b77da932"
+    },
+    "scope": "Complete ordinary AllocatePages, first-fit allocation-HOB fallback and conventional merge with native Stage 42 helper instructions; bounded synthetic state/arena, no physical page access or target boot."
   }
 }

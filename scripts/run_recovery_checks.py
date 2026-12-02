@@ -118,6 +118,8 @@ def main():
          expected="54590c071984dd612e6a7650231fb0c9169f056918d6e80b67a57b16100dfbc6")
     task("stage42-pei-core-allocation", "verify_pei_core_allocation.py", [inv],
          expected="a219b2ff90bf4f888f4959b57b7e8a3241638d2e4e6df0b153c667bf8f18a972")
+    task("stage43-pei-core-pages", "verify_pei_core_pages.py", [inv],
+         expected="1828313772ce66c74b60f40f950aacdf66dcb1c1f75fd3decca65d4e3cbc7f62")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

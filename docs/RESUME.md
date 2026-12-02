@@ -140,3 +140,7 @@ Read `docs/STAGE41.md`. Post-copy PHIT rewrite and allocation HOB base relocatio
 ## Stage 42 continuation
 
 Read `docs/STAGE42.md`. Native type-2 allocation HOB creation/reuse and split projections now enter the native ordinary list and creation functions. Continue the table-backed AllocatePages service and its fallback selection/merge using bounded synthetic arenas. The registry records 50 host exports, not a whole-firmware equivalence count.
+
+## Stage 43 continuation
+
+Read `docs/STAGE43.md`. Table member AllocatePages, its first-fit free-range fallback and conventional-type HOB merge are now composed with original Stage 42 creation/reuse/split. Continue ordinary FreePages and top-of-memory reclamation, then related pool and runtime integration. The registry has 53 host exports, not a whole-firmware equivalence percentage or linked image.

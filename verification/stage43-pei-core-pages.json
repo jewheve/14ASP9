@@ -1,0 +1,83 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      8715,
+      8922
+    ],
+    [
+      8922,
+      9125
+    ],
+    [
+      9125,
+      9359
+    ],
+    [
+      8410,
+      8537
+    ],
+    [
+      8537,
+      8715
+    ],
+    [
+      16541,
+      16621
+    ],
+    [
+      16439,
+      16495
+    ],
+    [
+      16286,
+      16327
+    ],
+    [
+      16327,
+      16374
+    ],
+    [
+      12535,
+      12551
+    ],
+    [
+      12551,
+      12713
+    ],
+    [
+      672,
+      701
+    ]
+  ],
+  "service_table_slot": "0x48",
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "merge_cases_per_build": 13,
+  "fallback_cases_per_build": 702,
+  "allocate_pages_cases_per_build": 462,
+  "host_bounds_cases_per_build": 2,
+  "service_status_counts_per_build": {
+    "0xa0000002": 9,
+    "0x0": 187,
+    "0x80000002": 8,
+    "0x80000009": 258
+  },
+  "service_record_routes_per_build": {
+    "reused": 27,
+    "created": 117,
+    "failed": 12
+  },
+  "service_fallback_cases_per_build": 163,
+  "service_merged_records_per_build": 132,
+  "instruction_starts": 551,
+  "visited_instruction_starts": 549,
+  "unvisited_rvas": [
+    12586,
+    12591
+  ],
+  "fixture_projection_sha256": "a739b67682678bf23f2b804eaf14f6a51694267a635ced6c2d9b3686ed6fd929",
+  "scope": "Complete ordinary AllocatePages, first-fit allocation-HOB fallback and conventional merge with native Stage 42 helper instructions; bounded synthetic state/arena, no physical page access or target boot."
+}

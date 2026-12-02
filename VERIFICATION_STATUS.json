@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 42,
-    "source_files": 31,
-    "exports": 50,
+    "as_of_stage": 43,
+    "source_files": 32,
+    "exports": 53,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 32,
+    "partial_models": 35,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -714,5 +714,44 @@
       ]
     },
     "rea_extraction_replays_stage38_identically": true
+  },
+  "stage43": {
+    "instruction_boundaries_crosschecked": 551,
+    "instruction_starts_visited": 549,
+    "unvisited_rvas": [
+      12586,
+      12591
+    ],
+    "merge_cases_per_build": 13,
+    "fallback_cases_per_build": 702,
+    "allocate_pages_cases_per_build": 462,
+    "service_status_counts_per_build": {
+      "0xa0000002": 9,
+      "0x0": 187,
+      "0x80000002": 8,
+      "0x80000009": 258
+    },
+    "service_fallback_cases_per_build": 163,
+    "service_merged_records_per_build": 132,
+    "host_bounds_cases_per_build": 2,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "ghidra_functions_decompiled": 12,
+    "stage42_ghidra_replay_identical": true,
+    "scope": "Complete ordinary AllocatePages, first-fit allocation-HOB fallback and conventional merge with native Stage 42 helper instructions; bounded synthetic state/arena, no physical page access or target boot.",
+    "new_complete_function_proofs": 0,
+    "independent_ghidra_replay_identical": true,
+    "rea_extraction_replays_stage38_identically": true,
+    "broader_regression": {
+      "pass": 43,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
   }
 }
