@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 41,
-    "source_files": 30,
-    "exports": 48,
+    "as_of_stage": 42,
+    "source_files": 31,
+    "exports": 50,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 30,
+    "partial_models": 32,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -681,5 +681,38 @@
         "stage24-match-negative"
       ]
     }
+  },
+  "stage42": {
+    "instruction_boundaries_crosschecked": 301,
+    "instruction_starts_visited": 299,
+    "unvisited_rvas": [
+      12586,
+      12591
+    ],
+    "record_cases_per_build": 192,
+    "split_cases_per_build": 480,
+    "record_routes_per_build": {
+      "reused": 318,
+      "created": 224,
+      "failed": 178
+    },
+    "host_bounds_cases_per_build": 2,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "ghidra_functions_decompiled": 9,
+    "scope": "Ordinary allocation-HOB reuse/new record and remainder splitting; bounded synthetic arena, actual native list and CreateHob instruction paths, no physical memory access.",
+    "new_complete_function_proofs": 0,
+    "broader_regression": {
+      "pass": 42,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    },
+    "rea_extraction_replays_stage38_identically": true
   }
 }

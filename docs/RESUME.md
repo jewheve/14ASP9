@@ -136,3 +136,7 @@ Read `docs/STAGE40.md`. Native InstallPeiMemory and the ordinary page-copy helpe
 ## Stage 41 continuation
 
 Read `docs/STAGE41.md`. Post-copy PHIT rewrite and allocation HOB base relocation are now linked to native interpreted Stage 40 registration/page-copy with guarded arenas. Continue ordinary allocation-HOB reuse/build and the remaining related private-state pointer updates from original evidence. The registry has 48 host exports, not a whole-firmware equivalence percentage.
+
+## Stage 42 continuation
+
+Read `docs/STAGE42.md`. Native type-2 allocation HOB creation/reuse and split projections now enter the native ordinary list and creation functions. Continue the table-backed AllocatePages service and its fallback selection/merge using bounded synthetic arenas. The registry records 50 host exports, not a whole-firmware equivalence count.

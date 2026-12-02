@@ -145,3 +145,7 @@ Recovered the actual table-backed InstallPeiMemory registration leaf and the ful
 # Stage 41 — main
 
 Recovered the post-copy PHIT rewrite and the complete ordinary allocation-HOB relocation helper, including its original list wrapper, GetHobList and scanner. Both strict host builds match 144 PHIT, 252 relocation and 135 composed Stage 40 fixtures per build. All 143 selected instruction starts agree between GNU, LLVM and Ghidra and were visited. The unified regression has 41 passes, four skips and zero failures. The registry has 48 host exports, including 30 partial models. See [Stage 41](docs/STAGE41.md).
+
+# Stage 42 — main
+
+Recovered the original allocation-record reuse/creation and splitting helpers, entering native GetHobList/CreateHob and zeroing code. Both builds match 192 record and 480 split cases per build. All 301 selected starts agree across GNU, LLVM and Ghidra; 299 visited, two unreachable from the fixed native creation size. The unified regression has 42 passes, four skips and zero failures. Registry: 50 host exports, including 32 partial models. See [Stage 42](docs/STAGE42.md).

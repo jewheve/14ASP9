@@ -1,0 +1,61 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      8410,
+      8537
+    ],
+    [
+      8537,
+      8715
+    ],
+    [
+      16541,
+      16621
+    ],
+    [
+      16439,
+      16495
+    ],
+    [
+      16286,
+      16327
+    ],
+    [
+      16327,
+      16374
+    ],
+    [
+      12535,
+      12551
+    ],
+    [
+      12551,
+      12713
+    ],
+    [
+      672,
+      701
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "record_cases_per_build": 192,
+  "split_cases_per_build": 480,
+  "record_routes_per_build": {
+    "reused": 318,
+    "created": 224,
+    "failed": 178
+  },
+  "host_bounds_cases_per_build": 2,
+  "instruction_starts": 301,
+  "visited_instruction_starts": 299,
+  "unvisited_rvas": [
+    12586,
+    12591
+  ],
+  "fixture_projection_sha256": "b895aeeab5c2771c55d065dafca93e3f35b6843944213972d0cf5a1c6b20fa03",
+  "scope": "Ordinary allocation-HOB reuse/new record and remainder splitting; bounded synthetic arena, actual native list and CreateHob instruction paths, no physical memory access."
+}

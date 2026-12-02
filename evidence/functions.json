@@ -31,7 +31,8 @@
     "models/pei_core_hob.c": "1e22e1cc386b7a9d2189d88334f36352e3542d13",
     "models/pei_core_phit.c": "1b01277fd63a602cebff5de62a2862a2c9825d48",
     "models/pei_core_memory.c": "abef9253894d8509e40350938797ebd9560c37af",
-    "models/pei_core_relocation.c": "84d89f4c90df0410dc239167f86625dfbf0c0e01"
+    "models/pei_core_relocation.c": "84d89f4c90df0410dc239167f86625dfbf0c0e01",
+    "models/pei_core_allocation.c": "77918ba6cbccb71c62d7dc6d13136b96c70973ee"
   },
   "records": [
     {
@@ -1722,6 +1723,135 @@
         "cases_per_build": 252,
         "report": "verification/stage41-pei-core-relocation.json"
       }
+    },
+    {
+      "symbol": "pei_core_record_allocation_model",
+      "source": "models/pei_core_allocation.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 8410,
+      "ranges": [
+        [
+          8410,
+          8537
+        ],
+        [
+          16541,
+          16621
+        ],
+        [
+          16439,
+          16495
+        ],
+        [
+          16286,
+          16327
+        ],
+        [
+          16327,
+          16374
+        ],
+        [
+          12535,
+          12551
+        ],
+        [
+          12551,
+          12713
+        ],
+        [
+          672,
+          701
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE42.md",
+      "scope": "Ordinary allocation-HOB reuse/new record and remainder splitting; bounded synthetic arena, actual native list and CreateHob instruction paths, no physical memory access.",
+      "range_sha256s": [
+        "874cf2fb71cfba43cbcb90f2f83e039664807570dad2248d1f3a9b4e79b90076",
+        "737a371ac175553748d00daeabfc83e9413fb1c29fe1ae70e9cb25235e5394f1",
+        "aeba0b435ff58eed4d57c5f53cb689ba8e89e48bc19418fe9663ff9dc4163373",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "e28340e4ce565d6ec945b47c9c5c5b3890c21f6df0e95353a3056ac7f44e2d7d",
+        "3409cb761bb986df3664a3f302a556919d7a4b1e34c6ff04c2751c99b7105a17",
+        "460a7ce9e6ea01f412e0f694e1c8722b34f73fb904a76f24956f4a82dddbfa3a",
+        "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2"
+      ],
+      "verification": {
+        "cases_per_build": 192,
+        "report": "verification/stage42-pei-core-allocation.json"
+      }
+    },
+    {
+      "symbol": "pei_core_split_allocation_model",
+      "source": "models/pei_core_allocation.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 8537,
+      "ranges": [
+        [
+          8537,
+          8715
+        ],
+        [
+          8410,
+          8537
+        ],
+        [
+          16541,
+          16621
+        ],
+        [
+          16439,
+          16495
+        ],
+        [
+          16286,
+          16327
+        ],
+        [
+          16327,
+          16374
+        ],
+        [
+          12535,
+          12551
+        ],
+        [
+          12551,
+          12713
+        ],
+        [
+          672,
+          701
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE42.md",
+      "scope": "Ordinary allocation-HOB reuse/new record and remainder splitting; bounded synthetic arena, actual native list and CreateHob instruction paths, no physical memory access.",
+      "range_sha256s": [
+        "93f403fe9b090269e0e57cbebfcf55012a3103339217de30bd0e8ad1a5bf6373",
+        "874cf2fb71cfba43cbcb90f2f83e039664807570dad2248d1f3a9b4e79b90076",
+        "737a371ac175553748d00daeabfc83e9413fb1c29fe1ae70e9cb25235e5394f1",
+        "aeba0b435ff58eed4d57c5f53cb689ba8e89e48bc19418fe9663ff9dc4163373",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "e28340e4ce565d6ec945b47c9c5c5b3890c21f6df0e95353a3056ac7f44e2d7d",
+        "3409cb761bb986df3664a3f302a556919d7a4b1e34c6ff04c2751c99b7105a17",
+        "460a7ce9e6ea01f412e0f694e1c8722b34f73fb904a76f24956f4a82dddbfa3a",
+        "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2"
+      ],
+      "verification": {
+        "cases_per_build": 480,
+        "report": "verification/stage42-pei-core-allocation.json"
+      }
     }
   ],
   "header_files": {
@@ -1739,6 +1869,7 @@
     "include/pei_core_hob.h": "0b613c0b48d1b0882a3465e625f8b4ef0ae57fbe",
     "include/pei_core_phit.h": "62ec837dcc8b0348549c1e8b7d0f2fdc386e4582",
     "include/pei_core_memory.h": "2d214562d5d506437ba062692d92d3f644359c3a",
-    "include/pei_core_relocation.h": "1ae091abd346b4f01c42b11979d71d70520bca03"
+    "include/pei_core_relocation.h": "1ae091abd346b4f01c42b11979d71d70520bca03",
+    "include/pei_core_allocation.h": "2b9e1b47d440bd64ce2c91b70fa5a7967f464f3d"
   }
 }

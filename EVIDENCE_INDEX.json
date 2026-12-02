@@ -777,5 +777,17 @@
       "verification/stage41-suite.json": "cfaea9d22f11c9c6fdd881bd502be82f5c5baf3d7f6fee632dcd4e19ae030341"
     },
     "scope": "Post-copy PHIT slice and complete ordinary type-2 allocation HOB relocation, original GetHobList and traversal, bounded synthetic arena and Stage 40 composition; no stack, physical or target runtime migration."
+  },
+  "stage42": {
+    "documentation": "docs/STAGE42.md",
+    "generator": "scripts/verify_pei_core_allocation.py",
+    "source": "models/pei_core_allocation.c",
+    "registry_git_blob": "514119b53b77ce3506e642b63c39582edfd30d44",
+    "reports": {
+      "verification/stage42-pei-core-allocation.json": "a219b2ff90bf4f888f4959b57b7e8a3241638d2e4e6df0b153c667bf8f18a972",
+      "verification/stage42-ghidra-audit.json": "f3329f48077a7c4339fb7e0ec0e382ea10c1248b719ddab9a64434d7956a7360",
+      "verification/stage42-suite.json": "1195ab48e76f53446f98d4ec6c92ae65a4a8ced15a184e7830d4f57c3c70f41a"
+    },
+    "scope": "Ordinary allocation-HOB reuse/new record and remainder splitting; bounded synthetic arena, actual native list and CreateHob instruction paths, no physical memory access."
   }
 }
