@@ -813,5 +813,17 @@
       "verification/stage44-suite.json": "7d0a5ed96c43dbdfcb3c3ab5f74bd60222a184f83f4eb48b6fd75f37ae15632a"
     },
     "scope": "Complete ordinary FreePages, range splitting and top reclamation; composed AllocatePages/FreePages sequences on synthetic guarded state and HOB descriptions, no physical memory access."
+  },
+  "stage45": {
+    "documentation": "docs/STAGE45.md",
+    "generator": "scripts/verify_pei_core_pool.py",
+    "source": "models/pei_core_pool.c",
+    "registry_git_blob": "0df82efe4ad2b338f36b15dd5b68728305a73634",
+    "reports": {
+      "verification/stage45-pei-core-pool.json": "3a776a5580ca64aff449ceefef885f118de0c4457bea2f76a9e7ecfbe66cca98",
+      "verification/stage45-ghidra-audit.json": "aa0e0ff8bada97f8a68e40791485b62985f0d7f7194f5126b6cadeb217b4972c",
+      "verification/stage45-suite.json": "48fadbd1f2c72745b98825f0e2a59151b4dbb7c046b895abe66d2c1ae7602ead"
+    },
+    "scope": "Ordinary AllocatePool, raw and zeroed pool helpers, and page allocation/release wrappers through native table-backed services; bounded synthetic arenas and IDT/service table, no physical memory access or firmware execution."
   }
 }

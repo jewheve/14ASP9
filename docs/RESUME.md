@@ -148,3 +148,7 @@ Read `docs/STAGE43.md`. Table member AllocatePages, its first-fit free-range fal
 ## Stage 44 continuation
 
 Read `docs/STAGE44.md`. Ordinary FreePages and top reclamation are verified in bounded arenas and composed with AllocatePages. Continue ordinary AllocatePool and related runtime helpers. The registry has 55 host exports, not a whole-firmware equivalence percentage or linked image.
+
+## Stage 45 continuation
+
+Read `docs/STAGE45.md`. Ordinary AllocatePool, raw/zeroed pool helpers, and native AllocatePages/FreePages wrappers are composed with original service instructions. Continue the aligned-page allocation caller at 0x09b05055, then the GUID HOB search/comparison path and other PEI runtime interfaces and callers. The registry has 60 host exports, not a whole-firmware equivalence percentage or linked image.

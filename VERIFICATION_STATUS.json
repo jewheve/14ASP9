@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 44,
-    "source_files": 33,
-    "exports": 55,
+    "as_of_stage": 45,
+    "source_files": 34,
+    "exports": 60,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 37,
+    "partial_models": 42,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -799,6 +799,53 @@
     "scope": "Complete ordinary FreePages, range splitting and top reclamation; composed AllocatePages/FreePages sequences on synthetic guarded state and HOB descriptions, no physical memory access.",
     "broader_regression": {
       "pass": 44,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage45": {
+    "instruction_boundaries_crosschecked": 820,
+    "instruction_starts_visited": 818,
+    "ghidra_functions_decompiled": 20,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_extraction_replays_stage38_identically": true,
+    "new_complete_function_proofs": 0,
+    "service_table_slot": "0x4c",
+    "cases_per_build": {
+      "service": 546,
+      "raw": 546,
+      "zero": 546,
+      "allocate_wrapper": 1200,
+      "free_wrapper": 1440
+    },
+    "pool_service_status_counts_per_build": {
+      "0x80000009": 320,
+      "0x0": 226
+    },
+    "pool_output_routes_per_build": {
+      "success_pointer": 226,
+      "error_null_output": 216,
+      "error_untouched_output": 104
+    },
+    "host_bounds_cases_per_build": 3,
+    "new_instruction_starts": 122,
+    "new_instruction_starts_visited": 122,
+    "unvisited_rvas": [
+      12586,
+      12591
+    ],
+    "scope": "Ordinary AllocatePool, raw and zeroed pool helpers, and page allocation/release wrappers through native table-backed services; bounded synthetic arenas and IDT/service table, no physical memory access or firmware execution.",
+    "stage44_ghidra_replay_identical": true,
+    "independent_ghidra_replay_identical": true,
+    "broader_regression": {
+      "pass": 45,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [

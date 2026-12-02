@@ -93,3 +93,5 @@ Stage 42: Ordinary allocation HOB reuse, construction and splitting have bounded
 Stage 43: AllocatePages and conventional-record fallback/merge have verified bounded state and arena projections. Native FreePages, top reclamation, actual physical page management, hardware/stack migration, target ABI linkage, and bootability remain open.
 
 Stage 44: Ordinary FreePages and top reclamation have bounded original-instruction projections, including allocate/release composition. AllocatePool and native runtime helpers, physical page management, actual runtime migration, target linkage and bootability remain open.
+
+Stage 45: Ordinary AllocatePool, raw/zeroed pool helpers and page allocation/release wrappers have verified bounded projections. The aligned-page allocation caller, GUID HOB search/comparator, other PEI runtime services and their callers, actual memory state and stack migration, target ABI linkage and bootability remain open.

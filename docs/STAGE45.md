@@ -1,0 +1,30 @@
+# Stage 45 — AllocatePool and native memory-service runtime wrappers
+
+## Original behavior
+
+The pinned PeiCore IA-32 image is unchanged (SHA-256 `335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874`, preferred base `0x09b01220`). The `PEI SERV` table at file offset 0x5650 contains AllocatePool at member 0x4c (`0x09b03831`). The service rejects a requested size greater than 0xfff0 with status 0x80000009 and does not write the caller's output. Otherwise it uses the original IDT-mediated service pointer to call CreateHob (member 0x34) for type 7, length size+8. The original CreateHob aligns the total length and places the end HOB and updates the PHIT as established in Stage 38. On a negative CreateHob status, AllocatePool writes a null output; on success, it writes the created record address plus 8. It returns the actual CreateHob status in either case. No payload clearing happens in this service.
+
+At `0x09b05119`, a runtime helper accepts the size in ECX and obtains the service table through the same IDT lookup. It invokes member 0x4c with a local output pointer and returns null on a negative status; otherwise it returns the pointer. The helper at `0x09b0514e` invokes the raw pool helper and returns null if it fails. For a nonzero pointer, it passes the pointer and original size to `0x09b05528`, which returns the pointer unchanged for size zero, or calls the prior native zeroing routine (`0x09b014c0`) and returns its pointer result. Only requested bytes are zeroed, not alignment padding. A successful zero-size pool request creates the header with no payload; zeroing writes no bytes.
+
+The related native wrappers `0x09b053d6` and `0x09b05400` enter the actual AllocatePages and FreePages service bodies via table members 0x48 and 0x84. For the first wrapper the original private calling convention passes memory type in ECX, page count in EDX and output pointer in the first stack argument; the second passes page count in ECX and the low/high words of the base as stack arguments. Both obtain the service pointer using the original IDT lookup and forward the original return status and effects. The target calling convention is identified by instruction operands and original call sites, not by a guessed C ABI. Our host projection replaces the physical context lookup with explicit guarded state and an arena; it is not target-compatible code.
+
+Static direct-call edges in the pinned image additionally confirm real callers: the pool pointer helper is called at 0x09b03902 and 0x09b03934 (array growth in the containing function), the zero pool helper at 0x09b03996 and 0x09b039a9, and the allocate-pages wrapper at 0x09b05096 and 0x09b050fe. The same enclosing function beginning 0x09b05055 calls FreePages at 0x09b050cb and 0x09b050ed with the observed page count in ECX. These caller bodies are not yet reconstructed.
+
+## Verification scope and results
+
+The [five C host exports](../models/pei_core_pool.c) preserve the service and runtime effects, not physical addresses. The independent instruction interpreter enters the original native table-backed service bodies, using a synthetic IDT and service dispatch table; no vendor code is executed on the host CPU. Both strict C11 GCC -O0 and -O2 builds with fail-fast UBSan match 546 direct service, 546 raw pointer, 546 zeroed pool, 1,200 AllocatePages wrapper and 1,440 FreePages wrapper cases per build. The pool test arena contains up to 0x11000 synthetic bytes to test full-size requests; the test checks the entire guarded arena, state, return status/output, and record effects. Size zero, nonaligned lengths, alignment padding, the exact size maximum, oversized sizes, exhausted space, pre-existing HOBs, missing-list gates in the page wrappers, requested page types, numeric high-address cases, remainders and first-fit fallback are covered.
+
+The 546 direct pool cases per build return 226 success pointers, 216 resource failures writing null, and 104 early size rejections preserving the prior output. Both failure categories return 0x80000009. These are expected fixture outcomes. Three host-only short-arena rejection checks pass without arena writes. The original service lacks these host-only bounds checks.
+
+All 820 selected instruction starts agree between GNU, LLVM and standalone Ghidra 12.2 across twenty complete native decompilations, with 818 visited, including all 122 newly selected starts in the six new functions (five modeled exports and the composed zero-buffer helper). The two unvisited starts are the native CreateHob out-of-range length rejection, previously covered in Stage 38; admitted pool sizes and fixed allocation record sizes cannot reach them. The Stage 45 import independently reproduces all fourteen Stage 44 Ghidra rows, and a second fresh import reproduces the Stage 45 audit byte for byte. The model report independently reproduces byte for byte from the separated source directory and repo source. REA static FFS extraction again reproduces the pinned Stage 38 evidence; the native REA bridge remains socket-restricted in this environment.
+
+```fish
+python3 scripts/verify_pei_core_pool.py ../cont-inventory/inventory
+python3 scripts/verify_pei_core_pool_ghidra.py ../cont-inventory/inventory ../stage45-ghidra.log
+```
+
+Use the Stage 36 read-only Headless workflow with `PeiCoreMemoryServicesAudit.java` and entries `09b03831 09b05119 09b0514e 09b05528 09b053d6 09b05400 09b036af 09b0372c 09b0342b 09b034fa 09b035c5 09b032fa 09b03379 09b052bd 09b05257 09b051be 09b051e7 09b04317 09b04327 09b014c0`.
+
+Next connected work: the aligned-page allocation caller beginning 0x09b05055, followed by the GUID HOB search/comparator and other ordinary PEI runtime interfaces. The target's actual memory initialization, native execution environment, migration/stack transition, complete module linkage and firmware bootability remain unresolved.
+
+The unified regression completed with 45 passes, 4 skips and zero failures; both host builds linked all 60 registered exports (18 scoped tested-equivalent, 42 partial). Skipped tasks: `stage12-native`, `stage19-speed`, `stage24-match`, `stage24-match-negative`.

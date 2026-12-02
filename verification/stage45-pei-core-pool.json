@@ -1,0 +1,117 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      9745,
+      9833
+    ],
+    [
+      16121,
+      16174
+    ],
+    [
+      16174,
+      16198
+    ],
+    [
+      17160,
+      17177
+    ],
+    [
+      16822,
+      16864
+    ],
+    [
+      16864,
+      16909
+    ],
+    [
+      9359,
+      9484
+    ],
+    [
+      9484,
+      9745
+    ],
+    [
+      8715,
+      8922
+    ],
+    [
+      8922,
+      9125
+    ],
+    [
+      9125,
+      9359
+    ],
+    [
+      8410,
+      8537
+    ],
+    [
+      8537,
+      8715
+    ],
+    [
+      16541,
+      16621
+    ],
+    [
+      16439,
+      16495
+    ],
+    [
+      16286,
+      16327
+    ],
+    [
+      16327,
+      16374
+    ],
+    [
+      12535,
+      12551
+    ],
+    [
+      12551,
+      12713
+    ],
+    [
+      672,
+      701
+    ]
+  ],
+  "service_table_slot": "0x4c",
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": {
+    "service": 546,
+    "raw": 546,
+    "zero": 546,
+    "allocate_wrapper": 1200,
+    "free_wrapper": 1440
+  },
+  "pool_service_status_counts_per_build": {
+    "0x80000009": 320,
+    "0x0": 226
+  },
+  "pool_output_routes_per_build": {
+    "success_pointer": 226,
+    "error_null_output": 216,
+    "error_untouched_output": 104
+  },
+  "host_bounds_cases_per_build": 3,
+  "new_instruction_starts": 122,
+  "new_instruction_starts_visited": 122,
+  "instruction_starts": 820,
+  "visited_instruction_starts": 818,
+  "unvisited_rvas": [
+    12586,
+    12591
+  ],
+  "fixture_projection_sha256": "151e7b9a798bfc1f3d1edd9ff7d8604f0769c633af896458c67f21f7b8eea8fa",
+  "scope": "Ordinary AllocatePool, raw and zeroed pool helpers, and page allocation/release wrappers through native table-backed services; bounded synthetic arenas and IDT/service table, no physical memory access or firmware execution."
+}

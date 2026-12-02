@@ -157,3 +157,7 @@ Recovered the full ordinary AllocatePages service and the first-fit conventional
 # Stage 44 — main
 
 Recovered ordinary FreePages and top reclamation with original split/native HOB helpers and composed AllocatePages/FreePages. Both strict host builds match 276 reclaim, 3,056 free, 259 allocation/release sequences and 189 unsuccessful allocation attempts. All 698 selected instruction starts agree; 686 visited including all 147 new starts. Unified regression: 44 passes, four skips, zero failures. Registry: 55 host exports, including 37 partial models. See [Stage 44](docs/STAGE44.md).
+
+# Stage 45 — main
+
+Recovered ordinary AllocatePool, raw/zeroed pool helpers, and original page allocation/release runtime wrappers. Both strict builds match 546 direct pool, 546 raw, 546 zeroed, 1,200 allocate wrapper and 1,440 release wrapper cases. All 820 selected instruction starts agree across three disassemblers; 818 visited, including all 122 new starts. Fresh Ghidra and REA static replays match. The unified regression has 45 passes, four skips, and zero failures. Registry: 60 host exports, including 42 partial models. See [Stage 45](docs/STAGE45.md).
