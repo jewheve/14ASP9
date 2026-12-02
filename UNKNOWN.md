@@ -83,3 +83,5 @@ Stage 37: The ordinary APOB HOB construction helpers are verified with initializ
 Stage 38: Static PeiCore service identity and the two ordinary HOB leaf implementations have a verified bounded arena projection linked to Stage 36 and 37. Runtime service table selection, initial PHIT construction, permanent-memory migration and actual memory initialization, full payload copy and native target linkage are still open. REA native socket restriction persists; its static extraction and standalone Ghidra analysis work.
 
 Stage 39: The initial PHIT construction has a verified bounded projection including the synthetic handoff size carry and exact header/terminator bytes. The surrounding function, actual SEC handoff inputs, permanent-memory migration, full payload copy and target firmware linkage are not validated.
+
+Stage 40: The permanent-memory registration and ordinary page-copy helpers have bounded full-function projections and two-image placement integration. The prior allocated-page fields, other platform services, actual runtime handoff, later relocation/stack transition, complete target linkage and bootability remain unvalidated. No physical memory is accessed.

@@ -29,7 +29,8 @@
     "models/apob_writer.c": "3080ccdd546644f06e0ed90f7416996a9cbf3e23",
     "models/apob_hob_build.c": "04984262a36864df41d5c9dacb96712471f3e2ce",
     "models/pei_core_hob.c": "1e22e1cc386b7a9d2189d88334f36352e3542d13",
-    "models/pei_core_phit.c": "1b01277fd63a602cebff5de62a2862a2c9825d48"
+    "models/pei_core_phit.c": "1b01277fd63a602cebff5de62a2862a2c9825d48",
+    "models/pei_core_memory.c": "abef9253894d8509e40350938797ebd9560c37af"
   },
   "records": [
     {
@@ -1587,6 +1588,70 @@
         "cases_per_build": 45,
         "report": "verification/stage39-pei-core-phit.json"
       }
+    },
+    {
+      "symbol": "pei_core_install_memory_model",
+      "source": "models/pei_core_memory.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 7991,
+      "ranges": [
+        [
+          7991,
+          8067
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE40.md",
+      "scope": "InstallPeiMemory state and ordinary page-copy helper; bounded synthetic PHIT/arena, real original copy wrapper and memmove interpretation, Stage 34 installation call composition. No physical access or stack migration.",
+      "range_sha256s": [
+        "8d948e7684bba33098e53f32adc05259fca483007dc00a30512ed87b68f7bb74"
+      ],
+      "verification": {
+        "cases_per_build": 108,
+        "report": "verification/stage40-pei-core-memory.json"
+      }
+    },
+    {
+      "symbol": "pei_core_migrate_pages_model",
+      "source": "models/pei_core_memory.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 8067,
+      "ranges": [
+        [
+          8067,
+          8251
+        ],
+        [
+          17126,
+          17160
+        ],
+        [
+          608,
+          665
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE40.md",
+      "scope": "InstallPeiMemory state and ordinary page-copy helper; bounded synthetic PHIT/arena, real original copy wrapper and memmove interpretation, Stage 34 installation call composition. No physical access or stack migration.",
+      "range_sha256s": [
+        "4914b00551d77842f4e195c494e8468a3dcd02c3998bbdc3c803845e74e4ce7e",
+        "35494a922f03d3149bd39828ee76e1f995440450eb113e2b0546a98e66438525",
+        "693f7d2f53808910efb069a9436d275a283718e2bedd82f8d4d02ae82f829194"
+      ],
+      "verification": {
+        "cases_per_build": 432,
+        "report": "verification/stage40-pei-core-memory.json"
+      }
     }
   ],
   "header_files": {
@@ -1602,6 +1667,7 @@
     "include/apob_writer.h": "94549233fe2f8134aa03f7995d4aef04f53537ee",
     "include/apob_hob_build.h": "1a680e7aaf2e92837e6cfe819b3a28935469ecfe",
     "include/pei_core_hob.h": "0b613c0b48d1b0882a3465e625f8b4ef0ae57fbe",
-    "include/pei_core_phit.h": "62ec837dcc8b0348549c1e8b7d0f2fdc386e4582"
+    "include/pei_core_phit.h": "62ec837dcc8b0348549c1e8b7d0f2fdc386e4582",
+    "include/pei_core_memory.h": "2d214562d5d506437ba062692d92d3f644359c3a"
   }
 }

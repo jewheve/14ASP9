@@ -137,3 +137,7 @@ Identified the actual PeiCore HOB service bodies through the static `PEI SERV` t
 # Stage 39 — main
 
 Reconstructed the cold-entry PHIT initialization slice in PeiCore and composed its actual guarded bytes with the earlier original GetHobList/CreateHob and APOB publication path. Both builds match 45 direct, 72 service-chain and 96 full-chain cases per build. GNU, LLVM and Ghidra agree on 40 selected original starts, all visited. The unified regression has 39 passes, four skips and zero failures. The registry now has 44 host exports, including 26 partial models. See [Stage 39](docs/STAGE39.md).
+
+# Stage 40 — main
+
+Recovered the actual table-backed InstallPeiMemory registration leaf and the full ordinary page-copy helper, including two native copy functions. Both strict host builds match 108 direct registration, 12 repeated-registration, 432 PHIT-to-migration and 34 Stage 34 placement-to-native-installation cases. All 126 selected original starts are visited and agree across GNU, LLVM and Ghidra. The unified regression has 40 passes, four skips and zero failures. The registry has 46 host exports, including 28 partial models. See [Stage 40](docs/STAGE40.md).

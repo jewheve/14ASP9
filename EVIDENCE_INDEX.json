@@ -753,5 +753,17 @@
       "verification/stage39-suite.json": "4a7f04778b40539ca143a0c4b896c4748628a8a4c67c6e8956f0a3e93f0a44c3"
     },
     "scope": "Cold-entry PHIT slice only, bounded synthetic SEC handoff and guarded HOB arena; native original get/create instruction interpretation composed with host models."
+  },
+  "stage40": {
+    "documentation": "docs/STAGE40.md",
+    "generator": "scripts/verify_pei_core_memory.py",
+    "source": "models/pei_core_memory.c",
+    "registry_git_blob": "b1f6a2447a85d7c3119d49ac7382d5f1d9c12370",
+    "reports": {
+      "verification/stage40-pei-core-memory.json": "12738e99ce8a7e2e90d6e765fcade80d51eb38d403acec941446915d55fe001d",
+      "verification/stage40-ghidra-audit.json": "c11b2f37947a9de10a209dc54c1e6a893d49ab33a8a166fe3bdc6bf71efa99b7",
+      "verification/stage40-suite.json": "cd4bc7841b0958f7994605e10b920a318712e715a267841896da77fc4778eb3f"
+    },
+    "scope": "InstallPeiMemory state and ordinary page-copy helper; bounded synthetic PHIT/arena, real original copy wrapper and memmove interpretation, Stage 34 installation call composition. No physical access or stack migration."
   }
 }

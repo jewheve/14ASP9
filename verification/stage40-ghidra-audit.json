@@ -1,0 +1,29 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ghidra_version": "12.2",
+  "complete_decompilations": 4,
+  "instruction_starts_agree_gnu_llvm_ghidra": 126,
+  "functions": [
+    {
+      "entry": 7991,
+      "instruction_starts": 25,
+      "decompiled": true
+    },
+    {
+      "entry": 8067,
+      "instruction_starts": 62,
+      "decompiled": true
+    },
+    {
+      "entry": 17126,
+      "instruction_starts": 14,
+      "decompiled": true
+    },
+    {
+      "entry": 608,
+      "instruction_starts": 25,
+      "decompiled": true
+    }
+  ],
+  "scope": "Native decompiler completion and exact function instruction boundaries; not pseudocode semantic proof."
+}

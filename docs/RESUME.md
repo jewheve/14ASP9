@@ -128,3 +128,7 @@ Read `docs/STAGE38.md` and its two verification reports. PeiCore's `PEI SERV` ta
 ## Stage 39 continuation
 
 Read `docs/STAGE39.md`. The cold-entry PHIT slice now initializes the guarded arena used by the prior PeiCore HOB and APOB chain models. Continue ordinary permanent-memory migration and runtime handoff integration from pinned evidence. There are 44 registered host exports; do not equate this count with whole-firmware coverage or target buildability.
+
+## Stage 40 continuation
+
+Read `docs/STAGE40.md`. Native InstallPeiMemory and the ordinary page-copy helper now have bounded verified projections, linking prior Stage 34 placement and Stage 39 PHIT construction. Continue post-copy ordinary allocation-HOB relocation and pointer updates; leave runtime stack/hardware behavior and source-matching gaps explicit. The registry has 46 host exports, not a whole firmware equivalence count.

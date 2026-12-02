@@ -1,0 +1,60 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "placement_image_sha256": "24d3da6e4def856cdd21d9725fa9e5c53685f4cd4c38382013f5c34524ed190f",
+  "ranges": [
+    [
+      7991,
+      8067
+    ],
+    [
+      8067,
+      8251
+    ],
+    [
+      17126,
+      17160
+    ],
+    [
+      608,
+      665
+    ]
+  ],
+  "caller_ranges": [
+    [
+      11066,
+      11088
+    ],
+    [
+      11093,
+      11102
+    ]
+  ],
+  "caller_boundaries_crosschecked": 12,
+  "install_service_table_slot": "0x44",
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "direct_install_cases_per_build": 108,
+  "repeated_install_cases_per_build": 12,
+  "migration_cases_per_build": 432,
+  "placement_install_cases_per_build": 34,
+  "host_bounds_cases_per_build": 1,
+  "instruction_starts": 126,
+  "visited_instruction_starts": 126,
+  "migration_outcomes_per_build": {
+    "copy_requests": 378,
+    "no_copy_requests": 54,
+    "same_address_requests": 42,
+    "lower_destination": 168,
+    "upper_or_equal_destination": 210
+  },
+  "copy_direction_counts_per_build": {
+    "backward": 30,
+    "forward": 306,
+    "same_address": 42,
+    "none": 54
+  },
+  "fixture_projection_sha256": "7a8adb7e2e7d2d709fa81988f8341a299525be37ed8c5e85190a5ab1ff42ff77",
+  "scope": "InstallPeiMemory state and ordinary page-copy helper; bounded synthetic PHIT/arena, real original copy wrapper and memmove interpretation, Stage 34 installation call composition. No physical access or stack migration."
+}
