@@ -1,0 +1,34 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ghidra_version": "12.2",
+  "complete_decompilations": 4,
+  "instruction_starts_agree_gnu_llvm_ghidra": 106,
+  "functions": [
+    {
+      "entry": 8251,
+      "instruction_starts": 60,
+      "decompiled": true
+    },
+    {
+      "entry": 16286,
+      "instruction_starts": 19,
+      "decompiled": true
+    },
+    {
+      "entry": 16327,
+      "instruction_starts": 21,
+      "decompiled": true
+    },
+    {
+      "entry": 12535,
+      "instruction_starts": 6,
+      "decompiled": true
+    }
+  ],
+  "scope": "Complete selected function boundaries and PHIT slice, not semantic proof of entire containing function.",
+  "table_seeded_entry": 12535,
+  "containing_function_entry": 1118,
+  "containing_function_decompiled": true,
+  "slice_instruction_starts_agree": 37,
+  "total_selected_instruction_starts_agree": 143
+}

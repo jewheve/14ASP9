@@ -132,3 +132,7 @@ Read `docs/STAGE39.md`. The cold-entry PHIT slice now initializes the guarded ar
 ## Stage 40 continuation
 
 Read `docs/STAGE40.md`. Native InstallPeiMemory and the ordinary page-copy helper now have bounded verified projections, linking prior Stage 34 placement and Stage 39 PHIT construction. Continue post-copy ordinary allocation-HOB relocation and pointer updates; leave runtime stack/hardware behavior and source-matching gaps explicit. The registry has 46 host exports, not a whole firmware equivalence count.
+
+## Stage 41 continuation
+
+Read `docs/STAGE41.md`. Post-copy PHIT rewrite and allocation HOB base relocation are now linked to native interpreted Stage 40 registration/page-copy with guarded arenas. Continue ordinary allocation-HOB reuse/build and the remaining related private-state pointer updates from original evidence. The registry has 48 host exports, not a whole-firmware equivalence percentage.

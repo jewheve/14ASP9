@@ -93,3 +93,5 @@ Stage 38: Reused Stage 36/37 tools. REA 7.0.0 selected PeiCore at the pinned FFS
 Stage 39: Reused Ghidra 12.2 and Temurin 25, GNU objdump and LLVM 19.1.7. The direct native decompiler completed the containing PeiCore function and all 40 selected starts agreed. Strict C11 GCC builds with UBSan verified bounded ordinary memory against the pinned instructions.
 
 Stage 40: Reused Ghidra 12.2/Temurin 25, GNU objdump 2.44, LLVM 19.1.7, and strict C11 GCC 14.2.0 with fail-fast UBSan. Four original memory-service functions completed direct Ghidra decompilation; all 126 starts agree across the three disassemblers. The composed test interprets ordinary copy instructions in a bounded arena, not native vendor execution.
+
+Stage 41: Reused Ghidra 12.2/Temurin 25, GNU objdump 2.44, LLVM 19.1.7 and GCC 14.2.0 strict C11/UBSan. Ghidra completed four selected functions and the containing PHIT function after the observed table-backed GetHobList seed. All 143 selected starts agree; no physical instructions are executed on the host.

@@ -114,6 +114,8 @@ def main():
          expected="c9f22084606467708879ebb7f4c5b62251199a155a6254f9690f8df274d94fb6")
     task("stage40-pei-core-memory", "verify_pei_core_memory.py", [inv, fd],
          expected="12738e99ce8a7e2e90d6e765fcade80d51eb38d403acec941446915d55fe001d")
+    task("stage41-pei-core-relocation", "verify_pei_core_relocation.py", [inv],
+         expected="54590c071984dd612e6a7650231fb0c9169f056918d6e80b67a57b16100dfbc6")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

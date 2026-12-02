@@ -1,0 +1,65 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      1573,
+      1702
+    ],
+    [
+      8251,
+      8410
+    ],
+    [
+      16286,
+      16327
+    ],
+    [
+      16327,
+      16374
+    ],
+    [
+      12535,
+      12551
+    ]
+  ],
+  "phit_update_range": [
+    1573,
+    1702
+  ],
+  "relocation_function_ranges": [
+    [
+      8251,
+      8410
+    ],
+    [
+      16286,
+      16327
+    ],
+    [
+      16327,
+      16374
+    ],
+    [
+      12535,
+      12551
+    ]
+  ],
+  "caller_range": [
+    1702,
+    1707
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "phit_cases_per_build": 144,
+  "relocation_cases_per_build": 252,
+  "composed_cases_per_build": 135,
+  "direct_relocation_updates_per_build": 432,
+  "composed_relocation_updates_per_build": 297,
+  "host_bounds_cases_per_build": 4,
+  "instruction_starts": 143,
+  "visited_instruction_starts": 143,
+  "fixture_projection_sha256": "00e5b370c22122f47794cc88887657f3d550c0c524f6ae1e7a9c55fb31f696ab",
+  "scope": "Post-copy PHIT slice and complete ordinary type-2 allocation HOB relocation, original GetHobList and traversal, bounded synthetic arena and Stage 40 composition; no stack, physical or target runtime migration."
+}

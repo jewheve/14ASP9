@@ -30,7 +30,8 @@
     "models/apob_hob_build.c": "04984262a36864df41d5c9dacb96712471f3e2ce",
     "models/pei_core_hob.c": "1e22e1cc386b7a9d2189d88334f36352e3542d13",
     "models/pei_core_phit.c": "1b01277fd63a602cebff5de62a2862a2c9825d48",
-    "models/pei_core_memory.c": "abef9253894d8509e40350938797ebd9560c37af"
+    "models/pei_core_memory.c": "abef9253894d8509e40350938797ebd9560c37af",
+    "models/pei_core_relocation.c": "84d89f4c90df0410dc239167f86625dfbf0c0e01"
   },
   "records": [
     {
@@ -1652,6 +1653,75 @@
         "cases_per_build": 432,
         "report": "verification/stage40-pei-core-memory.json"
       }
+    },
+    {
+      "symbol": "pei_core_update_phit_model",
+      "source": "models/pei_core_relocation.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 1573,
+      "ranges": [
+        [
+          1573,
+          1702
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE41.md",
+      "scope": "Post-copy PHIT slice and complete ordinary type-2 allocation HOB relocation, original GetHobList and traversal, bounded synthetic arena and Stage 40 composition; no stack, physical or target runtime migration.",
+      "range_sha256s": [
+        "d36bf015160b4ff6f8324e97133c0b994407af6be47efcb41a0501c7d5c362e2"
+      ],
+      "verification": {
+        "cases_per_build": 144,
+        "report": "verification/stage41-pei-core-relocation.json"
+      }
+    },
+    {
+      "symbol": "pei_core_relocate_allocation_hobs_model",
+      "source": "models/pei_core_relocation.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 8251,
+      "ranges": [
+        [
+          8251,
+          8410
+        ],
+        [
+          16286,
+          16327
+        ],
+        [
+          16327,
+          16374
+        ],
+        [
+          12535,
+          12551
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE41.md",
+      "scope": "Post-copy PHIT slice and complete ordinary type-2 allocation HOB relocation, original GetHobList and traversal, bounded synthetic arena and Stage 40 composition; no stack, physical or target runtime migration.",
+      "range_sha256s": [
+        "9bb2e121d7b55dbabce7f68a71a3dfd2a5b87d9f1ccca3747e331dc0e2d7ce6c",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "e28340e4ce565d6ec945b47c9c5c5b3890c21f6df0e95353a3056ac7f44e2d7d",
+        "3409cb761bb986df3664a3f302a556919d7a4b1e34c6ff04c2751c99b7105a17"
+      ],
+      "verification": {
+        "cases_per_build": 252,
+        "report": "verification/stage41-pei-core-relocation.json"
+      }
     }
   ],
   "header_files": {
@@ -1668,6 +1738,7 @@
     "include/apob_hob_build.h": "1a680e7aaf2e92837e6cfe819b3a28935469ecfe",
     "include/pei_core_hob.h": "0b613c0b48d1b0882a3465e625f8b4ef0ae57fbe",
     "include/pei_core_phit.h": "62ec837dcc8b0348549c1e8b7d0f2fdc386e4582",
-    "include/pei_core_memory.h": "2d214562d5d506437ba062692d92d3f644359c3a"
+    "include/pei_core_memory.h": "2d214562d5d506437ba062692d92d3f644359c3a",
+    "include/pei_core_relocation.h": "1ae091abd346b4f01c42b11979d71d70520bca03"
   }
 }

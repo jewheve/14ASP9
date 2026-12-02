@@ -765,5 +765,17 @@
       "verification/stage40-suite.json": "cd4bc7841b0958f7994605e10b920a318712e715a267841896da77fc4778eb3f"
     },
     "scope": "InstallPeiMemory state and ordinary page-copy helper; bounded synthetic PHIT/arena, real original copy wrapper and memmove interpretation, Stage 34 installation call composition. No physical access or stack migration."
+  },
+  "stage41": {
+    "documentation": "docs/STAGE41.md",
+    "generator": "scripts/verify_pei_core_relocation.py",
+    "source": "models/pei_core_relocation.c",
+    "registry_git_blob": "68b2d808c4fdf782d11613fad2ca12e54c7cb64d",
+    "reports": {
+      "verification/stage41-pei-core-relocation.json": "54590c071984dd612e6a7650231fb0c9169f056918d6e80b67a57b16100dfbc6",
+      "verification/stage41-ghidra-audit.json": "a2c78200045317de9f2d001ead4269127a9adc1d4d349ea0cf04bcd74d1ba268",
+      "verification/stage41-suite.json": "cfaea9d22f11c9c6fdd881bd502be82f5c5baf3d7f6fee632dcd4e19ae030341"
+    },
+    "scope": "Post-copy PHIT slice and complete ordinary type-2 allocation HOB relocation, original GetHobList and traversal, bounded synthetic arena and Stage 40 composition; no stack, physical or target runtime migration."
   }
 }

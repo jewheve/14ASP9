@@ -141,3 +141,7 @@ Reconstructed the cold-entry PHIT initialization slice in PeiCore and composed i
 # Stage 40 — main
 
 Recovered the actual table-backed InstallPeiMemory registration leaf and the full ordinary page-copy helper, including two native copy functions. Both strict host builds match 108 direct registration, 12 repeated-registration, 432 PHIT-to-migration and 34 Stage 34 placement-to-native-installation cases. All 126 selected original starts are visited and agree across GNU, LLVM and Ghidra. The unified regression has 40 passes, four skips and zero failures. The registry has 46 host exports, including 28 partial models. See [Stage 40](docs/STAGE40.md).
+
+# Stage 41 — main
+
+Recovered the post-copy PHIT rewrite and the complete ordinary allocation-HOB relocation helper, including its original list wrapper, GetHobList and scanner. Both strict host builds match 144 PHIT, 252 relocation and 135 composed Stage 40 fixtures per build. All 143 selected instruction starts agree between GNU, LLVM and Ghidra and were visited. The unified regression has 41 passes, four skips and zero failures. The registry has 48 host exports, including 30 partial models. See [Stage 41](docs/STAGE41.md).

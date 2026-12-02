@@ -85,3 +85,5 @@ Stage 38: Static PeiCore service identity and the two ordinary HOB leaf implemen
 Stage 39: The initial PHIT construction has a verified bounded projection including the synthetic handoff size carry and exact header/terminator bytes. The surrounding function, actual SEC handoff inputs, permanent-memory migration, full payload copy and target firmware linkage are not validated.
 
 Stage 40: The permanent-memory registration and ordinary page-copy helpers have bounded full-function projections and two-image placement integration. The prior allocated-page fields, other platform services, actual runtime handoff, later relocation/stack transition, complete target linkage and bootability remain unvalidated. No physical memory is accessed.
+
+Stage 41: The post-copy PHIT slice and type-2 allocation-base relocation now have bounded original-instruction projections and Stage 40 integration. Prior heap placement, allocated-page inputs, the preceding general pointer updates, native stack/hardware transition, actual runtime dispatch and firmware target linkage remain unvalidated.

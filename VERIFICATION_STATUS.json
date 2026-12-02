@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 40,
-    "source_files": 29,
-    "exports": 46,
+    "as_of_stage": 41,
+    "source_files": 30,
+    "exports": 48,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 28,
+    "partial_models": 30,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -643,6 +643,35 @@
     "rea_extraction_replays_stage38_identically": true,
     "broader_regression": {
       "pass": 40,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage41": {
+    "instruction_boundaries_crosschecked": 143,
+    "instruction_starts_visited": 143,
+    "phit_cases_per_build": 144,
+    "relocation_cases_per_build": 252,
+    "composed_cases_per_build": 135,
+    "direct_relocation_updates_per_build": 432,
+    "composed_relocation_updates_per_build": 297,
+    "host_bounds_cases_per_build": 4,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "ghidra_functions_decompiled": 4,
+    "ghidra_table_seeded_functions": 1,
+    "scope": "Post-copy PHIT slice and complete ordinary type-2 allocation HOB relocation, original GetHobList and traversal, bounded synthetic arena and Stage 40 composition; no stack, physical or target runtime migration.",
+    "new_complete_function_proofs": 0,
+    "independent_ghidra_replay_identical": true,
+    "rea_extraction_replays_stage38_identically": true,
+    "broader_regression": {
+      "pass": 41,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [
