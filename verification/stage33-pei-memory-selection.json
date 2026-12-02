@@ -1,0 +1,71 @@
+{
+  "image_sha256": "24d3da6e4def856cdd21d9725fa9e5c53685f4cd4c38382013f5c34524ed190f",
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "instruction_boundaries_crosschecked": 266,
+  "instruction_starts_visited": 266,
+  "selection": {
+    "ranges": [
+      [
+        845,
+        1393,
+        "ec5cff65d7a8440d35025c8129969a5a55f6b8baf8040e6e0b133dfbc4544c8f"
+      ],
+      [
+        608,
+        637,
+        "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2"
+      ],
+      [
+        3059,
+        3156,
+        "d5f43fbe379ee601aa79f6e49ec756d1136008ab3cfe5756479f5466eec15bd1"
+      ],
+      [
+        3366,
+        3402,
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+      ]
+    ],
+    "instruction_starts": 231,
+    "visited_instruction_starts": 228,
+    "unvisited_rvas": [
+      3097,
+      3099,
+      3100
+    ],
+    "cases_per_build": 301,
+    "composed_cases_per_build": 85
+  },
+  "budget": {
+    "ranges": [
+      [
+        1636,
+        1739,
+        "3b5294eac7628af65013044f670ea79915d69c989ee2df28656a4fa0cadce9da"
+      ],
+      [
+        3059,
+        3156,
+        "d5f43fbe379ee601aa79f6e49ec756d1136008ab3cfe5756479f5466eec15bd1"
+      ],
+      [
+        3366,
+        3402,
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+      ]
+    ],
+    "instruction_starts": 95,
+    "visited_instruction_starts": 95,
+    "unvisited_rvas": [],
+    "cases_per_build": 96
+  },
+  "static_default_budget_bytes": {
+    "normal": 120127488,
+    "recovery": 153681920
+  },
+  "projection_sha256": "75315878f31903f078215c3e5276b4b15bfd2df140e6a588ae61c5ca5b93b053",
+  "scope": "Complete synthetic map HOBs and terminated memory-type lists; original HOB traversal, range selection and budget slices with simulated PEI services."
+}

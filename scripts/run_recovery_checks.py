@@ -98,6 +98,8 @@ def main():
          expected="0c3f9eae4e5ee1c9dee02b8c9412be1e6468ce962db37f49f7f95d00f9f47e88")
     task("stage32-amd-map-builder", "verify_amd_map_builder.py", [inv, fd],
          expected="95038b6c17a6f138716f97bbcc6e09566896ab94a9e86941ee93daac781ef442")
+    task("stage33-pei-memory-selection", "verify_pei_memory_selection.py", [inv, fd],
+         expected="19a493984de099e320b7e12abd605e4a2602d6ae3a23d2c57d1008dc835012d0")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

@@ -668,5 +668,16 @@
       "verification/stage32-suite.json": "85b755a3a07e40258451ceadc82838a9a57144704d91d6d2a91c160383587eca"
     },
     "scope": "Sorted complete synthetic range maps, mocked PPI/PCD/HOB services, defined payload fields and original return status."
+  },
+  "stage33": {
+    "documentation": "docs/STAGE33.md",
+    "generator": "scripts/verify_pei_memory_selection.py",
+    "source": "models/pei_memory_selection.c",
+    "registry_git_blob": "4b376df7dbff0010a74b44701e0e87bc0de21709",
+    "reports": {
+      "verification/stage33-pei-memory-selection.json": "19a493984de099e320b7e12abd605e4a2602d6ae3a23d2c57d1008dc835012d0",
+      "verification/stage33-suite.json": "711c71500aa9d9688ae8a2565856cdcf1783cf5830bcdd66844b34bcc4bd7bd7"
+    },
+    "scope": "Complete synthetic map HOBs and terminated memory-type lists; original HOB traversal, range selection and budget slices with simulated PEI services."
   }
 }

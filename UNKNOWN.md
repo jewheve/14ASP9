@@ -69,3 +69,5 @@ Stage 30: The static APOB writer and the two declared directory destinations are
 Stage 31: The downstream memory-map PPI has a verified finite host projection with complete synthetic records, HOBs and services. The actual APOB contents and producer, native PEI services, complete range record meanings, map-builder normalization, target linkage and physical memory training remain open. The ten unvisited selected provider instructions and mocked diagnostics are outside the equivalence scope.
 
 Stage 32: The map builder's defined record fields and header now have a finite host projection. Actual normalized physical ranges, runtime PCD overrides, remaining record bytes, native services, firmware linkage and physical memory training remain open.
+
+Stage 33: The consumer's map ordering, range selection and budget slices have finite offline reconstructions. The actual map and memory-type HOBs, later placement branches, remaining native services, platform-specific memory installation and the APOB producer remain unresolved. The synthetic complete-map contract includes category capacities and a terminating memory-type list.

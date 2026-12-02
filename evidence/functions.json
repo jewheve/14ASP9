@@ -22,7 +22,8 @@
     "models/spd_read_request.c": "aaf694ac924a2141c39f1cfc4d6be528ca70ac10",
     "models/apob_hob.c": "72c2c1561e6580fabb28891887333b5931fbc303",
     "models/apob_memory_map.c": "76ab5e9e6221e4ae80b53be1a4644933d939495f",
-    "models/amd_map_builder.c": "1b6feacadd2fa047b2302e3f022ed1332537a592"
+    "models/amd_map_builder.c": "1b6feacadd2fa047b2302e3f022ed1332537a592",
+    "models/pei_memory_selection.c": "3c090313f6f9204171015447dfa6aeaddc573ed1"
   },
   "records": [
     {
@@ -1195,6 +1196,85 @@
         "cases_per_build": 340,
         "report": "verification/stage32-amd-map-builder.json"
       }
+    },
+    {
+      "symbol": "pei_memory_select_model",
+      "source": "models/pei_memory_selection.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "CpuInstallEfiMemoryPei",
+      "original_sha256": "24d3da6e4def856cdd21d9725fa9e5c53685f4cd4c38382013f5c34524ed190f",
+      "coordinate": "pe-file-offset",
+      "entry": 845,
+      "ranges": [
+        [
+          845,
+          1393
+        ],
+        [
+          608,
+          637
+        ],
+        [
+          3059,
+          3156
+        ],
+        [
+          3366,
+          3402
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE33.md",
+      "scope": "Map HOB ordering, low-range maximum, and four output groups under complete synthetic maps with present HOB. Includes composed builder/consumer cases. Native service dispatch and later installation remain outside scope.",
+      "range_sha256s": [
+        "ec5cff65d7a8440d35025c8129969a5a55f6b8baf8040e6e0b133dfbc4544c8f",
+        "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2",
+        "d5f43fbe379ee601aa79f6e49ec756d1136008ab3cfe5756479f5466eec15bd1",
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+      ],
+      "verification": {
+        "cases_per_build": 301,
+        "report": "verification/stage33-pei-memory-selection.json"
+      }
+    },
+    {
+      "symbol": "pei_memory_budget_model",
+      "source": "models/pei_memory_selection.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "CpuInstallEfiMemoryPei",
+      "original_sha256": "24d3da6e4def856cdd21d9725fa9e5c53685f4cd4c38382013f5c34524ed190f",
+      "coordinate": "pe-file-offset",
+      "entry": 1636,
+      "ranges": [
+        [
+          1636,
+          1739
+        ],
+        [
+          3059,
+          3156
+        ],
+        [
+          3366,
+          3402
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE33.md",
+      "scope": "Terminated memory-type HOBs, 32-bit page sum and boot-mode gate under synthetic services. No native memory allocation or installation.",
+      "range_sha256s": [
+        "3b5294eac7628af65013044f670ea79915d69c989ee2df28656a4fa0cadce9da",
+        "d5f43fbe379ee601aa79f6e49ec756d1136008ab3cfe5756479f5466eec15bd1",
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+      ],
+      "verification": {
+        "cases_per_build": 96,
+        "report": "verification/stage33-pei-memory-selection.json"
+      }
     }
   ],
   "header_files": {
@@ -1203,6 +1283,7 @@
     "include/ec_code_access.h": "07dacf80abf8c56a566fe234f92b95f90b0b4cb9",
     "include/apob_hob.h": "44c84671e9e8e7fe90c750c20fe276750e62f3b1",
     "include/apob_memory_map.h": "875ee63865c4a14a61c0d1a95bee5fa9e6da6741",
-    "include/amd_map_builder.h": "24b77e0d83e3ac94e59b9055c6bd149951ef285f"
+    "include/amd_map_builder.h": "24b77e0d83e3ac94e59b9055c6bd149951ef285f",
+    "include/pei_memory_selection.h": "9941cf056753b366761a3d454bc491112edbe62d"
   }
 }

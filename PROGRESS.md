@@ -109,3 +109,7 @@ Repeated the REA extraction of the memory-map provider and matched its PE bytes.
 # Stage 32 — main
 
 Reconstructed the AMD map builder's input-type conversion, gap merging, trailing gap, header packing and HOB request decisions. The two pinned PCD databases agree on the static UMA classification gate. Both C builds matched 340 fixtures, with 520 of 561 selected instruction starts visited. Targeted REA extraction matched the original builder PE. The registry has 34 exports, including 16 partial models. See [Stage 32](docs/STAGE32.md).
+
+# Stage 33 — main
+
+Reconstructed ordering and selection of memory ranges, the four category arrays, and the memory-type page-budget calculation in CpuInstallEfiMemoryPei. Both C builds matched 301 selection cases and 96 budget cases, including 85 composed map-builder/consumer cases. Combined original fixtures visited 266 unique audited instruction starts. Targeted REA extraction matched the pinned PE. The static default table gives budgets of 120,127,488 and 153,681,920 bytes in the normal and recovery fixtures. The registry has 36 exports, including 18 partial models. See [Stage 33](docs/STAGE33.md).

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "reviewed_at_commit": "2e290a92610efd99174f45ed8acc298046637280",
-  "reviewed_registry_git_blob": "998a85d55acaebd2d425fd00c16f098f23a69c32",
+  "reviewed_registry_git_blob": "4b376df7dbff0010a74b44701e0e87bc0de21709",
   "reviewed_status_counts": {
     "TESTED_EQUIVALENT": 18,
-    "PARTIALLY_RECOVERED": 16
+    "PARTIALLY_RECOVERED": 18
   },
   "evidence_git_blobs": {
     "verification/stage2-memory.md": "40c22714cbc84b89ff7943feced82175324b547a",
@@ -35,7 +35,9 @@
     "docs/STAGE31.md": "00e721c3446c6df9c7bf49dd580582229f5998f6",
     "verification/stage31-apob-memory-map.json": "ca055bec13c177cd2bbdfce4c9ea03e37cc06c7e",
     "docs/STAGE32.md": "ff764cb7b179336abc210bdccb1ebd06dd9c4568",
-    "verification/stage32-amd-map-builder.json": "c91cd3bd6197315bd88541c09ef0c26266b9a258"
+    "verification/stage32-amd-map-builder.json": "c91cd3bd6197315bd88541c09ef0c26266b9a258",
+    "docs/STAGE33.md": "4b6073e9eafc2b2f476bad1b195b4cf291dd2811",
+    "verification/stage33-pei-memory-selection.json": "e5bdfe334ba52c95faa642cda40554d1ff9c62d2"
   },
   "scope": "Pins the reviewed metadata and referenced evidence files against silent drift. The gate is not an independent semantic proof and does not authenticate a reviewer. Explicit updates require actual evidence review and tests."
 }

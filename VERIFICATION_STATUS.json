@@ -460,5 +460,23 @@
     "new_complete_function_proofs": 0,
     "scope": "Sorted complete synthetic range maps, mocked PPI/PCD/HOB services, defined payload fields and original return status.",
     "targeted_checks_passed": 5
+  },
+  "stage33": {
+    "rea_targeted_extraction_files_rehashed": 5,
+    "instruction_boundaries_crosschecked": 266,
+    "instruction_starts_visited": 266,
+    "selection_cases_per_build": 301,
+    "composed_cases_per_build": 85,
+    "budget_cases_per_build": 96,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "new_complete_function_proofs": 0,
+    "scope": "Complete synthetic map HOBs and terminated memory-type lists; original HOB traversal, range selection and budget slices with simulated PEI services.",
+    "broader_regression": {
+      "pass": 26,
+      "skipped": 8,
+      "fail": 3,
+      "failure_reason": "Historical checks require the missing llvm-objdump executable."
+    }
   }
 }

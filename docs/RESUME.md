@@ -1,7 +1,11 @@
-# Resume from main (cloud handoff, after stage 32)
+# Resume from main (cloud handoff, after stage 33)
 
 Repository: https://github.com/jewheve/14ASP9
 Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md + docs/STAGE26.md + docs/STAGE27.md + docs/STAGE28.md + docs/STAGE29.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+
+## Stage 33 handoff: PEI range selection and memory budget
+
+Read [Stage 33](STAGE33.md). The consumer traverses the builder's output HOB, chooses the largest available range whose base is below 4 GiB, stores four categories, and derives a memory-type budget using the original boot-mode gate. The composed builder/consumer fixture tests pass. Next trace the remaining placement decisions between the selection slice at RVA `0x571` and the `InstallPeiMemory` call, distinguishing the synthetic service inputs from actual hardware data. The runtime APOB producer and physical memory training remain unresolved.
 
 ## Stage 32 handoff: AMD memory-map HOB builder
 
