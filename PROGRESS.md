@@ -125,3 +125,7 @@ Reconstructed the Stage1 memory-install PPI reservation, CPUID gate, memory-type
 # Stage 36 — main
 
 Recovered the complete APOB writer's ordered service and field projection, including the CPU identity check, existing GUID HOB traversal, sequential length reads, both diagnostics and allocation requests. Both C builds matched 4,480 original fixtures per build; all 256 selected instruction starts agree across GNU, LLVM and Ghidra. Ghidra 12.2 and Temurin 25 were installed from verified upstream artifacts, and the standalone native decompiler completed all seven selected functions. REA's scoped doctor is now healthy; its native bridge is blocked at Unix-domain socket creation by the execution environment. LLVM, Clang and ACPICA tools are also available rootlessly. The unified regression has 36 passes, four skips and zero failures. The registry has 39 exports, including 21 partial models. See [Stage 36](docs/STAGE36.md).
+
+# Stage 37 — main
+
+Recovered the actual APOB GUID and allocation HOB helper behavior, original PEI wrapper calls and clear-field helper. Both strict C builds match 732 direct and 96 composed fixtures per build. All 113 selected original starts are visited and agree across GNU, LLVM and Ghidra; all five functions decompile. REA's native bridge is still socket-restricted after successful auto-analysis. The unified regression has 37 passes, four skips and zero failures. The host registry has 41 exports, including 23 partial models. See [Stage 37](docs/STAGE37.md).

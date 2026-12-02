@@ -716,5 +716,18 @@
       "verification/stage36-suite.json": "47ae6370b94d85997ce05d9478801269c78c62befec719d5d40d1e55117c701e"
     },
     "scope": "Complete writer control flow with original CPU predicate and HOB scan; synthetic CPUID, memory, directory and allocation services, ordered calls and selected fields only."
+  },
+  "stage37": {
+    "documentation": "docs/STAGE37.md",
+    "generator": "scripts/verify_apob_hob_build.py",
+    "source": "models/apob_hob_build.c",
+    "registry_git_blob": "530ad920c5f81c57fcaabd71b9a1b3ca7014cd5b",
+    "reports": {
+      "verification/stage37-apob-hob-build.json": "c20911559db4b4c581b1db80e2fd9facd8708a5a354a9af78809f94b7604b252",
+      "verification/stage37-ghidra-audit.json": "11562c3d0299bb9bfbd7fc4014ccab59c3436092286212c2a354f439c973f18c",
+      "verification/stage37-rea-readiness.json": "a8f827f2fec3d3fa079988dd32d5271f79c6c2777c23ac39c6ef73fdb0b08c88",
+      "verification/stage37-suite.json": "f5eabf242d430158ed90f33e763f7650b9978dc5915dbc63af97000a6af30c65"
+    },
+    "scope": "Synthetic PEI service table and descriptor, exact HOB requests, selected record bytes and canaries; no real physical memory, native allocator or full payload copy."
   }
 }

@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 36,
-    "source_files": 25,
-    "exports": 39,
+    "as_of_stage": 37,
+    "source_files": 26,
+    "exports": 41,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 21,
+    "partial_models": 23,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -532,6 +532,29 @@
     "scope": "Complete writer control flow with original CPU predicate and HOB scan; synthetic CPUID, memory, directory and allocation services, ordered calls and selected fields only.",
     "broader_regression": {
       "pass": 36,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage37": {
+    "instruction_boundaries_crosschecked": 113,
+    "instruction_starts_visited": 113,
+    "direct_cases_per_build": 732,
+    "composed_cases_per_build": 96,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "ghidra_functions_decompiled": 5,
+    "rea_provider_status": "execution_failure (restricted Unix socket)",
+    "new_complete_function_proofs": 0,
+    "scope": "Synthetic PEI service table and descriptor, exact HOB requests, selected record bytes and canaries; no real physical memory, native allocator or full payload copy.",
+    "broader_regression": {
+      "pass": 37,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [

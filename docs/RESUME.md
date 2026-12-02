@@ -116,3 +116,7 @@ Read docs/STAGE25.md. The 29-task unified runner now includes stage24 matching (
 ## Stage 36 continuation
 
 Read `docs/STAGE36.md`, the installer and the pinned manifest `evidence/analysis-tools-stage36.json`. If the workspace persists, reuse the verified extracted tools outside the checkout. Otherwise use `scripts/setup_analysis_tools.py` to restore them rootlessly. Cannot assume `rea doctor` success means the native bridge works: the actual Linux socket creation failed in this executor. Use the ordinary Ghidra batch workflow for native analysis where REA is blocked; preserve all raw listings locally. The complete APOB writer now has a bounded synthetic service projection with 4,480 fixtures per build, and its seven selected functions' boundaries agree with all three disassemblers. Prioritize the upstream APOB producer and remaining native PEI service integration, then target-compatible reconstruction as evidence permits. The recovery registry counts 39 C exports, not 39 complete original functions or target-linkable firmware.
+
+## Stage 37 continuation
+
+Read `docs/STAGE37.md` and `scripts/verify_apob_hob_build.py`. Both original HOB builders, descriptor-based wrappers and the zero helper are now integrated into the offline APOB writer comparison. Reuse Stage 36 tools directly. Pursue the PeiCore GetHobList/CreateHob implementations from its statically verified table, with ordinary bounded synthetic HOB memory. Source registry: 41 host exports, 23 partial models; not a target firmware image.

@@ -26,7 +26,8 @@
     "models/pei_memory_selection.c": "3c090313f6f9204171015447dfa6aeaddc573ed1",
     "models/pei_memory_placement.c": "1db79fbf51c5b11ad588c4c7fa14d5cc8ba0eb98",
     "models/stage1_reservation.c": "db04ff010d562da03b702db9a42f4254b317d388",
-    "models/apob_writer.c": "3080ccdd546644f06e0ed90f7416996a9cbf3e23"
+    "models/apob_writer.c": "3080ccdd546644f06e0ed90f7416996a9cbf3e23",
+    "models/apob_hob_build.c": "04984262a36864df41d5c9dacb96712471f3e2ce"
   },
   "records": [
     {
@@ -1434,6 +1435,75 @@
         "cases_per_build": 4480,
         "report": "verification/stage36-apob-writer.json"
       }
+    },
+    {
+      "symbol": "apob_build_guid_hob_model",
+      "source": "models/apob_hob_build.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 2822,
+      "ranges": [
+        [
+          2822,
+          2872
+        ],
+        [
+          2766,
+          2822
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE37.md",
+      "scope": "Synthetic PEI service table and descriptor, exact HOB requests, selected record bytes and canaries; no real physical memory, native allocator or full payload copy.",
+      "range_sha256s": [
+        "a55c5eafb1fb55ac0f32efa51e2f1c121104a4c95b2b90595c9be9c5e86c2e00",
+        "aeba0b435ff58eed4d57c5f53cb689ba8e89e48bc19418fe9663ff9dc4163373"
+      ],
+      "verification": {
+        "cases_per_build": 144,
+        "report": "verification/stage37-apob-hob-build.json"
+      }
+    },
+    {
+      "symbol": "apob_build_allocation_hob_model",
+      "source": "models/apob_hob_build.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 2872,
+      "ranges": [
+        [
+          2872,
+          2952
+        ],
+        [
+          2766,
+          2822
+        ],
+        [
+          640,
+          669
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE37.md",
+      "scope": "Synthetic PEI service table and descriptor, exact HOB requests, selected record bytes and canaries; no real physical memory, native allocator or full payload copy.",
+      "range_sha256s": [
+        "ee24c14f79579c9ee90d0ccf3e6fda77c708f8b3108379848505e6bf2c309578",
+        "aeba0b435ff58eed4d57c5f53cb689ba8e89e48bc19418fe9663ff9dc4163373",
+        "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2"
+      ],
+      "verification": {
+        "cases_per_build": 588,
+        "report": "verification/stage37-apob-hob-build.json"
+      }
     }
   ],
   "header_files": {
@@ -1446,6 +1516,7 @@
     "include/pei_memory_selection.h": "9941cf056753b366761a3d454bc491112edbe62d",
     "include/pei_memory_placement.h": "d3be9cd8f02fc4b6afb080c31d639a5e47d06902",
     "include/stage1_reservation.h": "71632b795fc2847248d24fd0ab21720f977468a6",
-    "include/apob_writer.h": "94549233fe2f8134aa03f7995d4aef04f53537ee"
+    "include/apob_writer.h": "94549233fe2f8134aa03f7995d4aef04f53537ee",
+    "include/apob_hob_build.h": "1a680e7aaf2e92837e6cfe819b3a28935469ecfe"
   }
 }

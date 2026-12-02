@@ -1,0 +1,11 @@
+{
+  "rea_version": "7.0.0",
+  "doctor_healthy": true,
+  "provider_request_result": "execution_failure",
+  "ghidra_import_and_analysis_succeeded": true,
+  "transport": "unix-socket",
+  "reported_exception": "java.net.SocketException: Operation not permitted",
+  "standalone_ghidra_complete_decompilations": 5,
+  "standalone_instruction_starts_agree": 113,
+  "scope": "Observed provider diagnostics and separate direct Ghidra batch analysis, no transport workaround."
+}

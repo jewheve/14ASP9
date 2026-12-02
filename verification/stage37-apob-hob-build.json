@@ -1,0 +1,28 @@
+{
+  "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "ranges": [
+    [
+      2766,
+      2952
+    ],
+    [
+      640,
+      669
+    ],
+    [
+      2628,
+      2669
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "direct_cases_per_build": 732,
+  "composed_cases_per_build": 96,
+  "instruction_starts": 113,
+  "visited_instruction_starts": 113,
+  "unvisited_rvas": [],
+  "fixture_projection_sha256": "6f82f660a739f33685e04b0d6d17c3d6a46839fe5a3ad77ee9ac59832fa6771b",
+  "scope": "Synthetic PEI service table and descriptor, exact HOB requests, selected record bytes and canaries; no real physical memory, native allocator or full payload copy."
+}
