@@ -117,3 +117,7 @@ Reconstructed ordering and selection of memory ranges, the four category arrays,
 # Stage 34 — main
 
 Connected the placement inputs to PlatformStage1Pei and its delegated ChipsetSvcPei interface. Verified the static 32 MiB reservation calculation when that delegation succeeds. Reconstructed the consumer placement, resource descriptors and recorded installation arguments, composing Stage 33 selection and budget with the new model. Both strict C builds matched 1,202 fixtures, all 418 selected consumer starts, and 9,671 resource requests per build. The registry has 37 exports, including 19 partial models. See [Stage 34](docs/STAGE34.md).
+
+# Stage 35 — main
+
+Reconstructed the Stage1 memory-install PPI reservation, CPUID gate, memory-type variable fallback, terminal record insertion and GUID HOB publication. Both C builds matched 2,880 fixtures plus 30 composed placement cases per build. The original fixtures visited 311 of 318 selected instruction starts. REA's built-in static PE inspections succeeded; doctor and a real function request confirmed the Ghidra provider remains unavailable. The registry has 38 exports, including 20 partial models. See [Stage 35](docs/STAGE35.md).

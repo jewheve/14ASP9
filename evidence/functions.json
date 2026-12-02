@@ -24,7 +24,8 @@
     "models/apob_memory_map.c": "76ab5e9e6221e4ae80b53be1a4644933d939495f",
     "models/amd_map_builder.c": "1b6feacadd2fa047b2302e3f022ed1332537a592",
     "models/pei_memory_selection.c": "3c090313f6f9204171015447dfa6aeaddc573ed1",
-    "models/pei_memory_placement.c": "1db79fbf51c5b11ad588c4c7fa14d5cc8ba0eb98"
+    "models/pei_memory_placement.c": "1db79fbf51c5b11ad588c4c7fa14d5cc8ba0eb98",
+    "models/stage1_reservation.c": "db04ff010d562da03b702db9a42f4254b317d388"
   },
   "records": [
     {
@@ -1323,6 +1324,63 @@
         "cases_per_build": 1202,
         "report": "verification/stage34-pei-memory-placement.json"
       }
+    },
+    {
+      "symbol": "stage1_reservation_model",
+      "source": "models/stage1_reservation.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PlatformStage1Pei",
+      "original_sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+      "coordinate": "pe-file-offset",
+      "entry": 1692,
+      "ranges": [
+        [
+          1544,
+          2019
+        ],
+        [
+          3269,
+          3331
+        ],
+        [
+          5621,
+          5698
+        ],
+        [
+          544,
+          601
+        ],
+        [
+          8810,
+          8839
+        ],
+        [
+          9108,
+          9192
+        ],
+        [
+          9302,
+          9330
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE35.md",
+      "scope": "Complete nonempty MemoryTypeInformation tables, synthetic variable, CPUID, PCD and PEI services; original ordinary helpers, reservation output and requested/created HOB bytes.",
+      "range_sha256s": [
+        "cb72f6c2bf36654cc3e94fef2b40dc6acc4721f6958720ea831ee5df56a0b61c",
+        "3d629b0c9ee4a14b7aedece62e22989a6b7b47f99811f52eafe7bafef79a3b40",
+        "1d0d8a518ea6c2d47aff4bb3008d08b08aa5a326a875a8b35ce220cc50590cc4",
+        "693f7d2f53808910efb069a9436d275a283718e2bedd82f8d4d02ae82f829194",
+        "2e41d2cdc6fdd8c7253202dbfeba40bb0e1d715da08d5c859f190d36564bec7a",
+        "9810dd1594495e94cffb753b1f047a78a472d9ddd7163ec88b16c33e78da3956",
+        "0a53585f4e2284ee1e3b7ae92031d06f62639861f9a7ed46daa0a2e612b1de14"
+      ],
+      "verification": {
+        "cases_per_build": 2880,
+        "report": "verification/stage35-stage1-reservation.json"
+      }
     }
   ],
   "header_files": {
@@ -1333,6 +1391,7 @@
     "include/apob_memory_map.h": "875ee63865c4a14a61c0d1a95bee5fa9e6da6741",
     "include/amd_map_builder.h": "24b77e0d83e3ac94e59b9055c6bd149951ef285f",
     "include/pei_memory_selection.h": "9941cf056753b366761a3d454bc491112edbe62d",
-    "include/pei_memory_placement.h": "d3be9cd8f02fc4b6afb080c31d639a5e47d06902"
+    "include/pei_memory_placement.h": "d3be9cd8f02fc4b6afb080c31d639a5e47d06902",
+    "include/stage1_reservation.h": "71632b795fc2847248d24fd0ab21720f977468a6"
   }
 }

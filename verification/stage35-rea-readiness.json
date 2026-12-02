@@ -1,0 +1,38 @@
+{
+  "rea_version": "7.0.0",
+  "doctor_scope": "explicit ghidra provider and pinned PE target",
+  "doctor_healthy": false,
+  "checks": {
+    "node": true,
+    "host": true,
+    "hopper": false,
+    "ghidra": false,
+    "ida-registration": false,
+    "jadx": false,
+    "kuna-installation": false,
+    "target": true,
+    "skill:identity": false,
+    "registration:codex": false
+  },
+  "native_function_result": "provider_unavailable",
+  "static_pe_parser": {
+    "image_sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+    "bits": 32,
+    "imports": 0,
+    "exports": 0,
+    "coverage": "complete",
+    "independent_inventory_agrees": true
+  },
+  "executables_present": {
+    "analyzeHeadless": false,
+    "ghidra": false,
+    "iasl": false,
+    "acpiexec": false,
+    "llvm-objdump": false,
+    "objdump": true,
+    "gcc": true,
+    "java": true
+  },
+  "llvm_library_sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+  "scope": "Observed local readiness and pinned static parser results; no provider installation or native firmware execution."
+}

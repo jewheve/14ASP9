@@ -1,7 +1,11 @@
-# Resume from main (cloud handoff, after stage 34)
+# Resume from main (cloud handoff, after stage 35)
 
 Repository: https://github.com/jewheve/14ASP9
 Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md + docs/STAGE26.md + docs/STAGE27.md + docs/STAGE28.md + docs/STAGE29.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+
+## Stage 35 handoff: Stage1 reservation and tool readiness
+
+Read [Stage 35](STAGE35.md). The source of the Stage1 memory-install reservation now has an offline C model linked to Stage 34 placement. It uses the pinned memory-type fallback and synthetic CPUID results. Continue the remaining ordinary initialization paths or the still-unresolved APOB producer. The local REA built-in UEFI and PE parsers work; its Ghidra provider is unavailable. See the readiness report before relying on a deep provider. Native service and hardware behavior remain outside the tests.
 
 ## Stage 34 handoff: PEI memory placement
 

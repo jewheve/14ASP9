@@ -1,0 +1,72 @@
+{
+  "image_sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+  "ranges": [
+    [
+      1544,
+      2019,
+      "cb72f6c2bf36654cc3e94fef2b40dc6acc4721f6958720ea831ee5df56a0b61c"
+    ],
+    [
+      3269,
+      3331,
+      "3d629b0c9ee4a14b7aedece62e22989a6b7b47f99811f52eafe7bafef79a3b40"
+    ],
+    [
+      5621,
+      5698,
+      "1d0d8a518ea6c2d47aff4bb3008d08b08aa5a326a875a8b35ce220cc50590cc4"
+    ],
+    [
+      544,
+      601,
+      "693f7d2f53808910efb069a9436d275a283718e2bedd82f8d4d02ae82f829194"
+    ],
+    [
+      8810,
+      8839,
+      "2e41d2cdc6fdd8c7253202dbfeba40bb0e1d715da08d5c859f190d36564bec7a"
+    ],
+    [
+      9108,
+      9192,
+      "9810dd1594495e94cffb753b1f047a78a472d9ddd7163ec88b16c33e78da3956"
+    ],
+    [
+      9302,
+      9330,
+      "0a53585f4e2284ee1e3b7ae92031d06f62639861f9a7ed46daa0a2e612b1de14"
+    ]
+  ],
+  "entry_rva": 1692,
+  "instruction_boundaries_crosschecked": 318,
+  "instruction_starts_visited": 311,
+  "unvisited_rvas": [
+    582,
+    584,
+    588,
+    3308,
+    3316,
+    8836,
+    8838
+  ],
+  "cases_per_build": 2880,
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "composed_placement_cases_per_build": 30,
+  "published_hobs_per_build": 624,
+  "fallback_cases_per_build": 2016,
+  "static_fallback_reservation_bytes": {
+    "feature_set": {
+      "normal": 390598656,
+      "recovery": 323489792
+    },
+    "feature_clear": {
+      "normal": 1464340480,
+      "recovery": 1397231616
+    }
+  },
+  "projection_sha256": "dc2d7c8c586e2b5d213582f773eefbdd9aa9d7a64f96faa756b8c9f0d2d685bb",
+  "scope": "Complete nonempty MemoryTypeInformation tables, synthetic variable, CPUID, PCD and PEI services; original ordinary helpers, reservation output and requested/created HOB bytes."
+}

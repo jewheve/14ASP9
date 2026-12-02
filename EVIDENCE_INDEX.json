@@ -690,5 +690,17 @@
       "verification/stage34-suite.json": "a9d1684938ba8a4a484541aa5204cbfa8da58d07380b64e32d126af02a27a4f4"
     },
     "scope": "Synthetic valid PPI responses, selection and memory-type HOBs, resource HOB writes to ordinary fixture memory and recorded installation arguments."
+  },
+  "stage35": {
+    "documentation": "docs/STAGE35.md",
+    "generator": "scripts/verify_stage1_reservation.py",
+    "source": "models/stage1_reservation.c",
+    "registry_git_blob": "f550e406c21f321b730d3fe7dd4a4000d104587b",
+    "reports": {
+      "verification/stage35-stage1-reservation.json": "925ced0b94a43ffd67080296179bbff7caccb6a8295ff9434a17098a4de43d52",
+      "verification/stage35-rea-readiness.json": "3df02ddf2983e5e14851441b991d784e7d6eec19c40fcbdcbb5192f3bdd2df9d",
+      "verification/stage35-suite.json": "46019a6c1c3c458585bbfaeeb4b415a38044494d428ccffc1ab64fd80494a5c4"
+    },
+    "scope": "Complete nonempty MemoryTypeInformation tables, synthetic variable, CPUID, PCD and PEI services; original ordinary helpers, reservation output and requested/created HOB bytes."
   }
 }

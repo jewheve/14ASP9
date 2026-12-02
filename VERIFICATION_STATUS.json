@@ -497,5 +497,25 @@
       "fail": 3,
       "failure_reason": "Historical checks require the missing llvm-objdump executable."
     }
+  },
+  "stage35": {
+    "rea_static_pe_inspections_passed": 2,
+    "rea_native_provider_status": "provider_unavailable",
+    "instruction_boundaries_crosschecked": 318,
+    "instruction_starts_visited": 311,
+    "cases_per_build": 2880,
+    "composed_placement_cases_per_build": 30,
+    "published_hobs_per_build": 624,
+    "fallback_cases_per_build": 2016,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "new_complete_function_proofs": 0,
+    "scope": "Complete nonempty MemoryTypeInformation tables, synthetic variable, CPUID, PCD and PEI services; original ordinary helpers, reservation output and requested/created HOB bytes.",
+    "broader_regression": {
+      "pass": 28,
+      "skipped": 8,
+      "fail": 3,
+      "failure_reason": "Historical checks require the missing llvm-objdump executable."
+    }
   }
 }
