@@ -14,6 +14,26 @@ Original source identity, unavailable vendor information, unresolved hardware be
 
 All contributors and automated agents must follow AGENTS.md.
 
+## Current status — Stage 45
+
+| Metric | Current verified result |
+| --- | --- |
+| Latest completed stage | [Stage 45](docs/STAGE45.md) |
+| Registered C host exports | 60 |
+| Whole helpers tested within explicit scopes | 18 |
+| Partial behavioral models | 42 |
+| Registered C source files | 34 |
+| Unified offline regression | [45 passed, 4 skipped, 0 failed](verification/stage45-suite.json) |
+| Complete original functions formally proven equivalent | 0 |
+| Whole-firmware functional equivalence | Unknown; no verified denominator |
+| Bootable reconstructed firmware | Not verified |
+
+The latest work reconstructs the ordinary PEI memory services, including page allocation/release, HOB record reuse and merging, pool allocation, and their native runtime wrappers. The models are tested on guarded synthetic memory, not on the physical laptop. The next connected work is the aligned-page allocation caller, followed by GUID HOB search and comparison.
+
+For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
+
+## Stage history
+
 Work directly on `main`. Stage 7: batch structural analysis and handoff prepared for all 489 known PE images, 472 DEPEX sections, 84 ACPI candidates and 41 HII forms candidates. See [HANDOFF.md](docs/HANDOFF.md) and [stage7-summary.json](extraction/stage7-summary.json) for tested reproduction workflow and limitations. Four complete helpers and one SPD selector block tested in defined scopes; one hand-lifted model checked with Z3. Two thermal arithmetic models and one SPD read method partially recovered. No complete function formally proven; no bootable coreboot port. See [PROGRESS.md](PROGRESS.md), [COVERAGE.json](COVERAGE.json), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [UNKNOWN.md](UNKNOWN.md) and [AGENTS.md](AGENTS.md).
 
 Stage 8 extends the dependency and HII string inventories, proves one additional scoped GUID comparison output model, and supplies a tested unified regression harness. See [STAGE8.md](docs/STAGE8.md). Further work is possible in the current environment; full firmware recovery remains incomplete.
@@ -55,3 +75,41 @@ Stage 24 starts target matching: licensed [EDK II memory routines](src/bios/libr
 Stage 25 hardens recovery-claim review, stage19 Ghidra TSV input validation, fail-fast UBSan and the historical SPD HOB regression. The unified runner has 29 tasks; five selected checks passed, 24 unselected. See [STAGE25.md](docs/STAGE25.md). No new recovered source bodies or semantic coverage.
 
 Stage 26 follows the SPD cache read and fallback from the PEI caller. The [offline model](models/spd_cache_read.c) matches the first method's return byte, output buffer and synthetic service trace in 2,593 cases per build. See [STAGE26.md](docs/STAGE26.md) for the verification and remaining memory-init questions.
+
+Stage 27: Reconstructs the PlatformSpdReadPei request callback and composes the two SPD reader models. Both builds match 1,944 direct and 48 composed cases per build. Registry: 31 exports. See [STAGE27.md](docs/STAGE27.md).
+
+Stage 28: Traces the AMD memory-map HOB to CpuInstallEfiMemoryPei and the Stage1 reservation callback. Confirms matching PEI/DXE fallback memory-type tables and 400 selected instruction boundaries. See [STAGE28.md](docs/STAGE28.md).
+
+Stage 29: Traces the AMD memory-map provider upstream through the AmdMemFp8StxPei PPI and APOB HOB. GNU and LLVM agree on 244 selected instruction boundaries. See [STAGE29.md](docs/STAGE29.md).
+
+Stage 30: Runs REA 7.0.0 extraction against all 489 known PE images and 718 FFS records. Models the APOB address publication path with 6,624 comparisons per build. Registry: 32 exports. See [STAGE30.md](docs/STAGE30.md).
+
+Stage 31: Recovers the APOB HOB lookup, instance selection, copies and memory-map provider output projection. Both builds match 3,888 cases per build. Registry: 33 exports. See [STAGE31.md](docs/STAGE31.md).
+
+Stage 32: Recovers memory-map type conversion, gap merging, header packing and HOB requests. Both builds match 340 fixtures per build. Registry: 34 exports. See [STAGE32.md](docs/STAGE32.md).
+
+Stage 33: Recovers memory-range ordering and selection, category arrays and the memory-type page-budget calculations, including composed map-builder/consumer fixtures. Registry: 36 exports. See [STAGE33.md](docs/STAGE33.md).
+
+Stage 34: Recovers memory placement, resource descriptors and installation arguments, including the delegated 32 MiB reservation calculation. Both builds match 1,202 fixtures per build. Registry: 37 exports. See [STAGE34.md](docs/STAGE34.md).
+
+Stage 35: Recovers Stage1 memory reservation, CPU identity gate, memory-type fallback and GUID HOB publication. Both builds match 2,880 direct and 30 composed fixtures per build. Registry: 38 exports. See [STAGE35.md](docs/STAGE35.md).
+
+Stage 36: Recovers the APOB writer's ordered service and field projection. Both builds match 4,480 cases per build. Standalone Ghidra 12.2 works; REA static extraction works, but its native bridge remains socket-restricted. Unified regression: 36 passed, four skipped, zero failed. Registry: 39 exports. See [STAGE36.md](docs/STAGE36.md).
+
+Stage 37: Recovers APOB GUID/allocation HOB helpers and composes the native PEI wrapper and clearing paths. Both builds match 732 direct and 96 composed cases per build. Registry: 41 exports. See [STAGE37.md](docs/STAGE37.md).
+
+Stage 38: Identifies table-backed GetHobList and CreateHob and recovers their ordinary memory behavior in guarded arenas. Both builds match 216 create, five get and 480 composed cases per build. Registry: 43 exports. See [STAGE38.md](docs/STAGE38.md).
+
+Stage 39: Recovers cold-entry PHIT initialization and composes it with the original HOB services and APOB publication path. Registry: 44 exports. See [STAGE39.md](docs/STAGE39.md).
+
+Stage 40: Recovers InstallPeiMemory registration and ordinary page-copy migration, composed with memory-placement models. Registry: 46 exports. See [STAGE40.md](docs/STAGE40.md).
+
+Stage 41: Recovers post-copy PHIT rewriting and allocation-HOB relocation with the native HOB scanner. Both builds match 144 PHIT, 252 relocation and 135 composed cases per build. Registry: 48 exports. See [STAGE41.md](docs/STAGE41.md).
+
+Stage 42: Recovers allocation HOB reuse/creation and range splitting, including native CreateHob effects. Both builds match 192 record and 480 split cases per build. Registry: 50 exports. See [STAGE42.md](docs/STAGE42.md).
+
+Stage 43: Recovers AllocatePages, first-fit fallback and the conventional-HOB merge helper. Both builds match 13 merge, 702 fallback and 462 public-service cases per build. Registry: 53 exports. See [STAGE43.md](docs/STAGE43.md).
+
+Stage 44: Recovers FreePages and top-of-memory reclamation, composed with AllocatePages. Both builds match 276 reclaim, 3,056 free, 259 allocation/release and 189 unsuccessful allocation attempts per build. Registry: 55 exports. See [STAGE44.md](docs/STAGE44.md).
+
+Stage 45: Recovers AllocatePool, raw/zeroed pool helpers and page allocation/release runtime wrappers. Both builds match 4,278 cases per build; all 122 new instruction starts were visited. The unified regression has 45 passes, four skips and zero failures. Registry: 60 exports. See [STAGE45.md](docs/STAGE45.md).
