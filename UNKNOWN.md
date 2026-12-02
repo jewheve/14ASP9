@@ -81,3 +81,5 @@ Stage 36: The complete APOB writer control flow and selected fields have a finit
 Stage 37: The ordinary APOB HOB construction helpers are verified with initialized synthetic service outputs and bounded record bytes. The native PEI allocation service, runtime descriptor and physical payload copy remain unobserved. Ghidra direct native analysis works; REA native bridge remains restricted. No hardware bootability or target linkage.
 
 Stage 38: Static PeiCore service identity and the two ordinary HOB leaf implementations have a verified bounded arena projection linked to Stage 36 and 37. Runtime service table selection, initial PHIT construction, permanent-memory migration and actual memory initialization, full payload copy and native target linkage are still open. REA native socket restriction persists; its static extraction and standalone Ghidra analysis work.
+
+Stage 39: The initial PHIT construction has a verified bounded projection including the synthetic handoff size carry and exact header/terminator bytes. The surrounding function, actual SEC handoff inputs, permanent-memory migration, full payload copy and target firmware linkage are not validated.

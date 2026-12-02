@@ -110,6 +110,8 @@ def main():
          expected="c20911559db4b4c581b1db80e2fd9facd8708a5a354a9af78809f94b7604b252")
     task("stage38-pei-core-hob", "verify_pei_core_hob.py", [inv],
          expected="6be0b2403edaef0a0cc47e5e060696e57abb3a80d86c75f9f2a04c6cb6a07820")
+    task("stage39-pei-core-phit", "verify_pei_core_phit.py", [inv],
+         expected="c9f22084606467708879ebb7f4c5b62251199a155a6254f9690f8df274d94fb6")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

@@ -1,0 +1,18 @@
+# Stage 39 — initial PHIT and composed APOB handoff
+
+The original PeiCore PE has SHA-256 `335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874`. The previously verified Stage 38 REA extraction and independent inventory identify the input. In the cold-entry branch of the containing function (preferred VA `0x09b0167e`), the selected contiguous slice begins at `0x09b019af` and ends before the call at `0x09b01a35`. The branch is conditioned on the zero incoming EBX state. The pointer and size come from offsets 0x14 and 0x18 of the handoff argument referenced through the original frame. These are fixture values here, not observed runtime SEC data.
+
+The slice creates a 56-byte type-1 HOB, version 9, boot mode zero, memory-bottom equal to the supplied base and memory-top equal to base plus size (including the 32-bit addition carry). Free-memory-top equals memory-top, free-memory-bottom is the low address plus 64, and end-of-list is the low address plus 56. It writes an eight-byte type-0xffff marker directly after the PHIT header. Reserved bytes are cleared. The original also writes the list pointer and sets up a private-state services pointer in the stack frame; those effects are checked by the interpreter, not projected as native pointers by the C model.
+
+The new bounded host model, `models/pei_core_phit.c`, writes only these 64 bytes within an explicit arena. Host bounds rejection is not an original firmware status. No physical pointer is dereferenced. Direct cases compare the entire guarded arena, including zero/small synthetic sizes and a 64-bit carry. The subsequent original GetHobList/CreateHob services from Stage 38 are interpreted on the actual initialized bytes and compared to the compiled models. A further composed check enters the Stage 36 writer, Stage 37 wrappers and builders, and Stage 38 services in both PE images, starting with the reconstructed initial PHIT. Like Stage 38, it projects only the established payload fields; it does not execute actual hardware services or the full 4096-byte copy.
+
+Both strict GCC C11 builds (-O0 and -O2 with fail-fast UBSan) match 45 direct cases, 72 service-chain cases and 96 full APOB-chain cases per build. The direct service chain makes 216 service calls per build. A host-only bounds test checks that a short output buffer is unchanged. All 40 original selected instruction starts are visited. Standalone Ghidra 12.2 decompiled the containing function and its selected 40 instruction starts match GNU and LLVM exactly. No claim about the unrelated remainder of the containing function is made. The model report reproduced byte for byte. A fresh standalone Ghidra import independently reproduced the audit. A new targeted REA FFS extraction independently reproduced the pinned Stage 38 section/provenance report.
+
+```fish
+python3 scripts/verify_pei_core_phit.py ../cont-inventory/inventory
+python3 scripts/verify_phit_ghidra.py ../cont-inventory/inventory ../stage39-ghidra.log
+```
+
+Run the Stage 36 read-only Headless workflow using the pinned PeiCore PE and post script `PhitSliceAudit.java` to obtain the local log. Direct Ghidra works; the previously demonstrated REA Linux socket restriction remains a separate unresolved integration issue. The permanent-memory migration path, actual boot-mode/runtime inputs, target linking and bootability remain unverified.
+
+The [unified regression](../verification/stage39-suite.json) completed with 39 passes, four skips and zero failures. The skipped tasks retain the Stage 38 reasons. Both host source-tree builds link all 44 registered exports. No bootable firmware is produced.

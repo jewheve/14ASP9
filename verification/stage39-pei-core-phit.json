@@ -1,0 +1,23 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      1935,
+      2069
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "direct_cases_per_build": 45,
+  "composed_cases_per_build": 72,
+  "composed_service_calls_per_build": 216,
+  "full_apob_chain_cases_per_build": 96,
+  "soc_image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "host_bounds_cases_per_build": 1,
+  "instruction_starts": 40,
+  "visited_instruction_starts": 40,
+  "fixture_projection_sha256": "55b57cd52fa2f09d2b72736af9e936c9c37190f7b9317fde66d802185f5084db",
+  "scope": "Cold-entry PHIT slice only, bounded synthetic SEC handoff and guarded HOB arena; native original get/create instruction interpretation composed with host models."
+}

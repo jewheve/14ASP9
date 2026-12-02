@@ -89,3 +89,5 @@ Stage 36: Verified original Ghidra 12.2 and Temurin 25.0.5.1+2 archives against 
 Stage 37: Reused the Stage 36 verified tool installation, Ghidra 12.2/Temurin 25, GNU objdump 2.44/LLVM 19.1.7 and strict C11 GCC 14.2.0 with fail-fast UBSan. Native standalone Ghidra completed five functions with 113 matching starts. REA 7.0.0 doctor passes; native function bridge failed at the same restricted Unix socket after auto-analysis.
 
 Stage 38: Reused Stage 36/37 tools. REA 7.0.0 selected PeiCore at the pinned FFS offset; all four section files agree with the independent stream. Ghidra 12.2/Temurin 25 completed both native decompilations after one table-verified function discovery, matching all 68 instruction starts with GNU objdump and LLVM; 35 additional table-copy/helper boundaries agree between GNU and LLVM. Strict C11 GCC builds with fail-fast UBSan used synthetic guarded memory.
+
+Stage 39: Reused Ghidra 12.2 and Temurin 25, GNU objdump and LLVM 19.1.7. The direct native decompiler completed the containing PeiCore function and all 40 selected starts agreed. Strict C11 GCC builds with UBSan verified bounded ordinary memory against the pinned instructions.

@@ -133,3 +133,7 @@ Recovered the actual APOB GUID and allocation HOB helper behavior, original PEI 
 # Stage 38 — main
 
 Identified the actual PeiCore HOB service bodies through the static `PEI SERV` table and its copy sites. REA independently extracted the same PE. Reconstructed and tested the original GetHobList/CreateHob ordinary memory behavior; both builds match 216 create, five get and 480 composed writer/builder/Core cases per build. All 68 selected starts were visited and agree with GNU, LLVM and Ghidra. Ghidra completed both decompilations after table-backed discovery of one missed function. The unified regression has 38 passes, four skips and zero failures. The registry has 43 exports, including 25 partial models. See [Stage 38](docs/STAGE38.md).
+
+# Stage 39 — main
+
+Reconstructed the cold-entry PHIT initialization slice in PeiCore and composed its actual guarded bytes with the earlier original GetHobList/CreateHob and APOB publication path. Both builds match 45 direct, 72 service-chain and 96 full-chain cases per build. GNU, LLVM and Ghidra agree on 40 selected original starts, all visited. The unified regression has 39 passes, four skips and zero failures. The registry now has 44 host exports, including 26 partial models. See [Stage 39](docs/STAGE39.md).

@@ -1,0 +1,8 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ghidra_version": "12.2",
+  "containing_function_entry": 1118,
+  "containing_function_decompiled": true,
+  "slice_instruction_boundaries_agree": 40,
+  "scope": "Selected cold-entry slice only, not semantic proof of entire containing function."
+}

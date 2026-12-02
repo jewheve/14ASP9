@@ -28,7 +28,8 @@
     "models/stage1_reservation.c": "db04ff010d562da03b702db9a42f4254b317d388",
     "models/apob_writer.c": "3080ccdd546644f06e0ed90f7416996a9cbf3e23",
     "models/apob_hob_build.c": "04984262a36864df41d5c9dacb96712471f3e2ce",
-    "models/pei_core_hob.c": "1e22e1cc386b7a9d2189d88334f36352e3542d13"
+    "models/pei_core_hob.c": "1e22e1cc386b7a9d2189d88334f36352e3542d13",
+    "models/pei_core_phit.c": "1b01277fd63a602cebff5de62a2862a2c9825d48"
   },
   "records": [
     {
@@ -1559,6 +1560,33 @@
         "cases_per_build": 216,
         "report": "verification/stage38-pei-core-hob.json"
       }
+    },
+    {
+      "symbol": "pei_core_init_phit_model",
+      "source": "models/pei_core_phit.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 1935,
+      "ranges": [
+        [
+          1935,
+          2069
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE39.md",
+      "scope": "Cold-entry PHIT slice only, bounded synthetic SEC handoff and guarded HOB arena; native original get/create instruction interpretation composed with host models.",
+      "range_sha256s": [
+        "24316b99176236d232d2cd7bf84fc8b33cd061d2e238583da5e35b2838202b76"
+      ],
+      "verification": {
+        "cases_per_build": 45,
+        "report": "verification/stage39-pei-core-phit.json"
+      }
     }
   ],
   "header_files": {
@@ -1573,6 +1601,7 @@
     "include/stage1_reservation.h": "71632b795fc2847248d24fd0ab21720f977468a6",
     "include/apob_writer.h": "94549233fe2f8134aa03f7995d4aef04f53537ee",
     "include/apob_hob_build.h": "1a680e7aaf2e92837e6cfe819b3a28935469ecfe",
-    "include/pei_core_hob.h": "0b613c0b48d1b0882a3465e625f8b4ef0ae57fbe"
+    "include/pei_core_hob.h": "0b613c0b48d1b0882a3465e625f8b4ef0ae57fbe",
+    "include/pei_core_phit.h": "62ec837dcc8b0348549c1e8b7d0f2fdc386e4582"
   }
 }

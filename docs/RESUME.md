@@ -124,3 +124,7 @@ Read `docs/STAGE37.md` and `scripts/verify_apob_hob_build.py`. Both original HOB
 ## Stage 38 continuation
 
 Read `docs/STAGE38.md` and its two verification reports. PeiCore's `PEI SERV` table gives the two HOB service addresses and the original code copies the table template. Both service bodies are now linked into the existing synthetic APOB publication check, with exact bounded HOB arena comparisons. Continue original PHIT formation, safe ordinary memory-init integration and target source matching; use static REA extraction and standalone Ghidra, preserving auto-analysis misses and using table-backed discovery only with pinned evidence. The registry records 43 host exports; hardware and target firmware linkage are still open.
+
+## Stage 39 continuation
+
+Read `docs/STAGE39.md`. The cold-entry PHIT slice now initializes the guarded arena used by the prior PeiCore HOB and APOB chain models. Continue ordinary permanent-memory migration and runtime handoff integration from pinned evidence. There are 44 registered host exports; do not equate this count with whole-firmware coverage or target buildability.

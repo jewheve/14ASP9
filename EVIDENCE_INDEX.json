@@ -741,5 +741,17 @@
       "verification/stage38-suite.json": "31b083759b88ef1725aa05312e7fe54b313d33531883455204f914267d79fad9"
     },
     "scope": "Ordinary bounded synthetic PHIT/HOB memory, get/create service status, returned pointer, exact headers and guarded memory; composed caller projection copies only demonstrated payload fields."
+  },
+  "stage39": {
+    "documentation": "docs/STAGE39.md",
+    "generator": "scripts/verify_pei_core_phit.py",
+    "source": "models/pei_core_phit.c",
+    "registry_git_blob": "b134313fe998ca4c89b59a8262e7cbd11f917b47",
+    "reports": {
+      "verification/stage39-pei-core-phit.json": "c9f22084606467708879ebb7f4c5b62251199a155a6254f9690f8df274d94fb6",
+      "verification/stage39-ghidra-audit.json": "134354ec791de448f0f5463fa985d7f26b875267c59ad2a323d4dae0e3cf1e8e",
+      "verification/stage39-suite.json": "4a7f04778b40539ca143a0c4b896c4748628a8a4c67c6e8956f0a3e93f0a44c3"
+    },
+    "scope": "Cold-entry PHIT slice only, bounded synthetic SEC handoff and guarded HOB arena; native original get/create instruction interpretation composed with host models."
   }
 }
