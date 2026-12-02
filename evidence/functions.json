@@ -25,7 +25,8 @@
     "models/amd_map_builder.c": "1b6feacadd2fa047b2302e3f022ed1332537a592",
     "models/pei_memory_selection.c": "3c090313f6f9204171015447dfa6aeaddc573ed1",
     "models/pei_memory_placement.c": "1db79fbf51c5b11ad588c4c7fa14d5cc8ba0eb98",
-    "models/stage1_reservation.c": "db04ff010d562da03b702db9a42f4254b317d388"
+    "models/stage1_reservation.c": "db04ff010d562da03b702db9a42f4254b317d388",
+    "models/apob_writer.c": "3080ccdd546644f06e0ed90f7416996a9cbf3e23"
   },
   "records": [
     {
@@ -1381,6 +1382,58 @@
         "cases_per_build": 2880,
         "report": "verification/stage35-stage1-reservation.json"
       }
+    },
+    {
+      "symbol": "apob_writer_model",
+      "source": "models/apob_writer.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 5252,
+      "ranges": [
+        [
+          5252,
+          5639
+        ],
+        [
+          3142,
+          3189
+        ],
+        [
+          22150,
+          22203
+        ],
+        [
+          4519,
+          4576
+        ],
+        [
+          2669,
+          2766
+        ],
+        [
+          2546,
+          2582
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE36.md",
+      "scope": "Complete writer control flow with original CPU predicate and HOB scan; synthetic CPUID, memory, directory and allocation services, ordered calls and selected fields only.",
+      "range_sha256s": [
+        "4ecbcc65b7452ff665ed03c28ecf001aa38791c8da5549177c54da663565ac55",
+        "9a53985d74198448634e207b504a809d8adf6362b97c314ab9cf13b6ef6149c8",
+        "72991bdbf7da6936bbe3d70e32bc22afa4c46a48508f86737acf844802be2ded",
+        "4f43d102a2719b4b46ed49869b445cd37e03fec85cbe08c5482760aa4a521a47",
+        "ec472b8f1444296fdf2b48be9176ac2a55e6359da047bb970b1635ed52a686cf",
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+      ],
+      "verification": {
+        "cases_per_build": 4480,
+        "report": "verification/stage36-apob-writer.json"
+      }
     }
   ],
   "header_files": {
@@ -1392,6 +1445,7 @@
     "include/amd_map_builder.h": "24b77e0d83e3ac94e59b9055c6bd149951ef285f",
     "include/pei_memory_selection.h": "9941cf056753b366761a3d454bc491112edbe62d",
     "include/pei_memory_placement.h": "d3be9cd8f02fc4b6afb080c31d639a5e47d06902",
-    "include/stage1_reservation.h": "71632b795fc2847248d24fd0ab21720f977468a6"
+    "include/stage1_reservation.h": "71632b795fc2847248d24fd0ab21720f977468a6",
+    "include/apob_writer.h": "94549233fe2f8134aa03f7995d4aef04f53537ee"
   }
 }

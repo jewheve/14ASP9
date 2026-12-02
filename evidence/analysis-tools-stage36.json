@@ -1,0 +1,91 @@
+{
+  "scope": "Pinned Linux x86-64 tool archives, reviewed official release metadata and authenticated Debian trixie package index; not installed vendor firmware.",
+  "ghidra": {
+    "version": "12.2",
+    "name": "ghidra_12.2_PUBLIC_20261016.zip",
+    "url": "https://github.com/NationalSecurityAgency/ghidra/releases/download/Ghidra_12.2_build/ghidra_12.2_PUBLIC_20261016.zip",
+    "size": 569712708,
+    "sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67"
+  },
+  "jdk": {
+    "version": "Temurin 25.0.5.1+2",
+    "name": "OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+    "url": "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz",
+    "size": 141362230,
+    "sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0"
+  },
+  "debian": [
+    {
+      "package": "acpica-tools",
+      "version": "20250404-1",
+      "name": "acpica-tools_20250404-1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/a/acpica-unix/acpica-tools_20250404-1_amd64.deb",
+      "size": 865580,
+      "sha256": "eea598bdb5d10ae51801f7c586a51f33335c60d964f5f18203cdda47fd5ab069"
+    },
+    {
+      "package": "clang-19",
+      "version": "1:19.1.7-3+b1",
+      "name": "clang-19_1%3a19.1.7-3+b1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/clang-19_19.1.7-3+b1_amd64.deb",
+      "size": 116584,
+      "sha256": "bbb74458d782b7792b61b0eed92746df5e6d033778c045cf8c2b3835b7c4efc4"
+    },
+    {
+      "package": "libclang-common-19-dev",
+      "version": "1:19.1.7-3+b1",
+      "name": "libclang-common-19-dev_1%3a19.1.7-3+b1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/libclang-common-19-dev_19.1.7-3+b1_amd64.deb",
+      "size": 739932,
+      "sha256": "4018e40e2d4144fe38c45822e68cca63c1bf6c7872c3073ebb262ad4b2f9b8bc"
+    },
+    {
+      "package": "libclang-cpp19",
+      "version": "1:19.1.7-3+b1",
+      "name": "libclang-cpp19_1%3a19.1.7-3+b1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/libclang-cpp19_19.1.7-3+b1_amd64.deb",
+      "size": 13191148,
+      "sha256": "a7d2b6df51050834f6ea5c0d5e34869c2298b0bcdaa91eff17ba3db2cd545c47"
+    },
+    {
+      "package": "libclang1-19",
+      "version": "1:19.1.7-3+b1",
+      "name": "libclang1-19_1%3a19.1.7-3+b1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/libclang1-19_19.1.7-3+b1_amd64.deb",
+      "size": 7623496,
+      "sha256": "4e7e2a5fe236e280d32fb529350b3c1cfd9410a964629a57ea079a314c45d7a3"
+    },
+    {
+      "package": "llvm-19-linker-tools",
+      "version": "1:19.1.7-3+b1",
+      "name": "llvm-19-linker-tools_1%3a19.1.7-3+b1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/llvm-19-linker-tools_19.1.7-3+b1_amd64.deb",
+      "size": 1263460,
+      "sha256": "874a0a5cde797cda3e94e9310a0a9958608f526f177637414a8ce9620c804818"
+    },
+    {
+      "package": "llvm-19",
+      "version": "1:19.1.7-3+b1",
+      "name": "llvm-19_1%3a19.1.7-3+b1_amd64.deb",
+      "url": "https://deb.debian.org/debian/pool/main/l/llvm-toolchain-19/llvm-19_19.1.7-3+b1_amd64.deb",
+      "size": 16385748,
+      "sha256": "0b1b7263f4f45e261099240fdbf00fc14b42b88410fd829e041bf83ea45866cb"
+    }
+  ],
+  "acpica_upstream": [
+    {
+      "name": "acpiexec",
+      "version": "20260929 (release tag 20260930)",
+      "url": "https://github.com/open-acpica/acpica/releases/download/20260930/acpiexec",
+      "size": 785472,
+      "sha256": "ed34c85d909778c833abed6be817dc3f46cf917b2e11a18bb6f6ec7e04776ad3"
+    },
+    {
+      "name": "iasl",
+      "version": "20260929 (release tag 20260930)",
+      "url": "https://github.com/open-acpica/acpica/releases/download/20260930/iasl",
+      "size": 1553792,
+      "sha256": "f2239c601513fae20b5db321ca046a354e25de43292b44d207a25c43cf826e26"
+    }
+  ]
+}

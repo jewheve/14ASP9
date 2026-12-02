@@ -1,0 +1,54 @@
+{
+  "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "ranges": [
+    [
+      5252,
+      5639
+    ],
+    [
+      3142,
+      3189
+    ],
+    [
+      22150,
+      22203
+    ],
+    [
+      4519,
+      4576
+    ],
+    [
+      2669,
+      2766
+    ],
+    [
+      2546,
+      2582
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": 4480,
+  "instruction_starts": 256,
+  "visited_instruction_starts": 251,
+  "unvisited_rvas": [
+    4526,
+    4531,
+    22180,
+    22188,
+    22195
+  ],
+  "llvm_boundaries_checked": 256,
+  "host_bounds_cases_per_build": 4,
+  "outcomes": {
+    "cpuid_skips": 2240,
+    "existing_hob_skips": 1344,
+    "directory_calls": 896,
+    "guid_requests": 160,
+    "double_diagnostic_cases": 32
+  },
+  "fixture_projection_sha256": "0a6a91a4248014400c12be165a635de362f166de56fbaa8e1098751c997c543e",
+  "scope": "Complete writer control flow with original CPU predicate and HOB scan; synthetic CPUID, memory, directory and allocation services, ordered calls and selected fields only."
+}

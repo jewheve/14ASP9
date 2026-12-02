@@ -702,5 +702,19 @@
       "verification/stage35-suite.json": "46019a6c1c3c458585bbfaeeb4b415a38044494d428ccffc1ab64fd80494a5c4"
     },
     "scope": "Complete nonempty MemoryTypeInformation tables, synthetic variable, CPUID, PCD and PEI services; original ordinary helpers, reservation output and requested/created HOB bytes."
+  },
+  "stage36": {
+    "documentation": "docs/STAGE36.md",
+    "generator": "scripts/verify_apob_writer.py",
+    "source": "models/apob_writer.c",
+    "registry_git_blob": "44edbab95a82b9371cb9ffb30d1b081b7daa578b",
+    "reports": {
+      "verification/stage36-apob-writer.json": "ccada659faedc5c1f44033554cd82bf957ff95c9c056923b92553ad3284f387d",
+      "verification/stage36-ghidra-audit.json": "81a784e6e8115448ebe33af02620d21d66ea5428a91d14332a60f96e2e49dc46",
+      "verification/stage36-rea-readiness.json": "a38e988c609adadea7fd563de87120d6194e7f5e53db6ab0816bb77930b20f71",
+      "evidence/analysis-tools-stage36.json": "c86bba61e73b743710458c3dfed38c5d64695c15f035e87dcb82c6263b2113bd",
+      "verification/stage36-suite.json": "47ae6370b94d85997ce05d9478801269c78c62befec719d5d40d1e55117c701e"
+    },
+    "scope": "Complete writer control flow with original CPU predicate and HOB scan; synthetic CPUID, memory, directory and allocation services, ordered calls and selected fields only."
   }
 }

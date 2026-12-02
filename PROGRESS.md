@@ -121,3 +121,7 @@ Connected the placement inputs to PlatformStage1Pei and its delegated ChipsetSvc
 # Stage 35 — main
 
 Reconstructed the Stage1 memory-install PPI reservation, CPUID gate, memory-type variable fallback, terminal record insertion and GUID HOB publication. Both C builds matched 2,880 fixtures plus 30 composed placement cases per build. The original fixtures visited 311 of 318 selected instruction starts. REA's built-in static PE inspections succeeded; doctor and a real function request confirmed the Ghidra provider remains unavailable. The registry has 38 exports, including 20 partial models. See [Stage 35](docs/STAGE35.md).
+
+# Stage 36 — main
+
+Recovered the complete APOB writer's ordered service and field projection, including the CPU identity check, existing GUID HOB traversal, sequential length reads, both diagnostics and allocation requests. Both C builds matched 4,480 original fixtures per build; all 256 selected instruction starts agree across GNU, LLVM and Ghidra. Ghidra 12.2 and Temurin 25 were installed from verified upstream artifacts, and the standalone native decompiler completed all seven selected functions. REA's scoped doctor is now healthy; its native bridge is blocked at Unix-domain socket creation by the execution environment. LLVM, Clang and ACPICA tools are also available rootlessly. The unified regression has 36 passes, four skips and zero failures. The registry has 39 exports, including 21 partial models. See [Stage 36](docs/STAGE36.md).

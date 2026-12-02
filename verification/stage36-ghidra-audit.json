@@ -1,0 +1,44 @@
+{
+  "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "ghidra_version": "12.2 (observed local install)",
+  "complete_decompilations": 7,
+  "instruction_starts_agree": 256,
+  "functions": [
+    {
+      "entry": 5252,
+      "instruction_starts": 127,
+      "decompiled": true
+    },
+    {
+      "entry": 3142,
+      "instruction_starts": 21,
+      "decompiled": true
+    },
+    {
+      "entry": 22150,
+      "instruction_starts": 27,
+      "decompiled": true
+    },
+    {
+      "entry": 4519,
+      "instruction_starts": 21,
+      "decompiled": true
+    },
+    {
+      "entry": 2669,
+      "instruction_starts": 20,
+      "decompiled": true
+    },
+    {
+      "entry": 2715,
+      "instruction_starts": 24,
+      "decompiled": true
+    },
+    {
+      "entry": 2546,
+      "instruction_starts": 16,
+      "decompiled": true
+    }
+  ],
+  "scope": "Native Ghidra batch audit; function discovery and decompiler completion, not semantic decompiler proof."
+}

@@ -1,0 +1,41 @@
+{
+  "rea_version": "7.0.0",
+  "official_archives": "evidence/analysis-tools-stage36.json",
+  "rootless_installer_replayed": true,
+  "ghidra_version": "12.2",
+  "jdk_version": "Temurin 25.0.5.1+2",
+  "doctor_scope": "explicit Ghidra provider and pinned AmdSocFp8StxKrkPei PE",
+  "doctor_healthy": true,
+  "ghidra_checks_passed": 8,
+  "native_request": {
+    "operation": "analyze_function",
+    "provider": "ghidra",
+    "result": "execution_failure",
+    "ghidra_auto_analysis_succeeded": true,
+    "bridge_transport": "unix-socket",
+    "observed_exception": "java.net.SocketException: Operation not permitted",
+    "exception_origin": "ReaGhidraBridge.serveUnixSocket"
+  },
+  "standalone_ghidra": {
+    "headless_exit_status": 0,
+    "functions_decompiled": 7,
+    "boundaries_agree_with_gnu_and_llvm": 256,
+    "report": "verification/stage36-ghidra-audit.json",
+    "repeat_report_identical": true
+  },
+  "debian_tools": {
+    "llvm_objdump": "19.1.7",
+    "clang": "19.1.7",
+    "clang_i386_coff_compile_smoke": true,
+    "iasl": "20250404",
+    "acpiexec": "20250404"
+  },
+  "scope": "Verified archive digests, isolated extraction, actual tool calls and static PE audit. No vendor binary executed and no restricted socket workaround attempted.",
+  "acpica_upstream": {
+    "release_tag": "20260930",
+    "iasl": "20260929",
+    "acpiexec": "20260929",
+    "historical_stage14_pins_match": true
+  },
+  "rootless_installer_replayed_artifacts": 11
+}
