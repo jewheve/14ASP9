@@ -161,3 +161,7 @@ Recovered ordinary FreePages and top reclamation with original split/native HOB 
 # Stage 45 — main
 
 Recovered ordinary AllocatePool, raw/zeroed pool helpers, and original page allocation/release runtime wrappers. Both strict builds match 546 direct pool, 546 raw, 546 zeroed, 1,200 allocate wrapper and 1,440 release wrapper cases. All 820 selected instruction starts agree across three disassemblers; 818 visited, including all 122 new starts. Fresh Ghidra and REA static replays match. The unified regression has 45 passes, four skips, and zero failures. Registry: 60 host exports, including 42 partial models. See [Stage 45](docs/STAGE45.md).
+
+# Stage 46 — main
+
+Recovered the complete aligned-page caller, preserving rounded page requests, ordered prefix/suffix release, low-word pointer handling and the original ignored release statuses. Both builds match 867 cases per build, visiting all 84 new instruction starts. GNU, LLVM and Ghidra agree on 820 selected starts. Unified regression: 46 passes, four skips, zero failures. Registry: 61 host exports, including 43 partial models. See [Stage 46](docs/STAGE46.md).

@@ -152,3 +152,7 @@ Read `docs/STAGE44.md`. Ordinary FreePages and top reclamation are verified in b
 ## Stage 45 continuation
 
 Read `docs/STAGE45.md`. Ordinary AllocatePool, raw/zeroed pool helpers, and native AllocatePages/FreePages wrappers are composed with original service instructions. Continue the aligned-page allocation caller at 0x09b05055, then the GUID HOB search/comparison path and other PEI runtime interfaces and callers. The registry has 60 host exports, not a whole-firmware equivalence percentage or linked image.
+
+## Stage 46 continuation
+
+Read `docs/STAGE46.md`. Aligned page allocation is composed with the original ordinary allocation and release services. Continue GUID HOB search and comparison. Registry: 61 host exports, not a linked image or whole-firmware equivalence percentage.

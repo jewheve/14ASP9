@@ -35,7 +35,8 @@
     "models/pei_core_allocation.c": "77918ba6cbccb71c62d7dc6d13136b96c70973ee",
     "models/pei_core_pages.c": "ef392084db0484cd32b60392264747c9eb795002",
     "models/pei_core_free.c": "1f39a34fdce42cbb07c7ea41c6252bcd53a44234",
-    "models/pei_core_pool.c": "47be1ec9009c775a28ddfb28ab0c5957c63402b5"
+    "models/pei_core_pool.c": "47be1ec9009c775a28ddfb28ab0c5957c63402b5",
+    "models/pei_core_aligned.c": "0f0f60d4d950bc3bcf0f2b1e96f3a1b39decce7b"
   },
   "records": [
     {
@@ -2465,6 +2466,113 @@
         "cases_per_build": 1440,
         "report": "verification/stage45-pei-core-pool.json"
       }
+    },
+    {
+      "symbol": "pei_core_aligned_pages_model",
+      "source": "models/pei_core_aligned.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 15925,
+      "ranges": [
+        [
+          15925,
+          16121
+        ],
+        [
+          16822,
+          16864
+        ],
+        [
+          16864,
+          16909
+        ],
+        [
+          9359,
+          9484
+        ],
+        [
+          9484,
+          9745
+        ],
+        [
+          8715,
+          8922
+        ],
+        [
+          8922,
+          9125
+        ],
+        [
+          9125,
+          9359
+        ],
+        [
+          8410,
+          8537
+        ],
+        [
+          8537,
+          8715
+        ],
+        [
+          16541,
+          16621
+        ],
+        [
+          16439,
+          16495
+        ],
+        [
+          16286,
+          16327
+        ],
+        [
+          16327,
+          16374
+        ],
+        [
+          12535,
+          12551
+        ],
+        [
+          12551,
+          12713
+        ],
+        [
+          672,
+          701
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE46.md",
+      "scope": "Complete aligned-page caller composed with original ordinary allocation/release services, synthetic guarded state and HOB descriptions only.",
+      "range_sha256s": [
+        "55b8d5a2464669ee4e0d975a1ccaec6dbc2bd162e112c617d3039777f7c4e984",
+        "dd7df3d7101fb95467f74ca957a3e529d2d819f1ff80b771056f9654cc353a7f",
+        "6579c82c6d511dc6ec89506fefc87f9811e9d8945024f6927fd64c67a45be59a",
+        "044d57ba9c62b8b210cf70c301d411fbe6e59f6b31cca265d5f3747630bc7189",
+        "09462ad845e44a3cb9c923a504b9c54b089eb8a7341444a04e7ac989964f0de7",
+        "471ff40f0fc1f78841b0ea31638891a4978529fc74ecfe3767dd2eeb9da2efd4",
+        "0b8ff9e83d7cba3c9458ac355f62800e63ee4ce2eb56364b0762fa37608ba707",
+        "56f7f9a7f060fd3fc1499a983b4f7ec0b577112edfbbaaff2d92f067aa3ae2c8",
+        "874cf2fb71cfba43cbcb90f2f83e039664807570dad2248d1f3a9b4e79b90076",
+        "93f403fe9b090269e0e57cbebfcf55012a3103339217de30bd0e8ad1a5bf6373",
+        "737a371ac175553748d00daeabfc83e9413fb1c29fe1ae70e9cb25235e5394f1",
+        "aeba0b435ff58eed4d57c5f53cb689ba8e89e48bc19418fe9663ff9dc4163373",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "e28340e4ce565d6ec945b47c9c5c5b3890c21f6df0e95353a3056ac7f44e2d7d",
+        "3409cb761bb986df3664a3f302a556919d7a4b1e34c6ff04c2751c99b7105a17",
+        "460a7ce9e6ea01f412e0f694e1c8722b34f73fb904a76f24956f4a82dddbfa3a",
+        "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2"
+      ],
+      "verification": {
+        "cases_per_build": 867,
+        "report": "verification/stage46-pei-core-aligned.json"
+      }
     }
   ],
   "header_files": {
@@ -2486,6 +2594,7 @@
     "include/pei_core_allocation.h": "2b9e1b47d440bd64ce2c91b70fa5a7967f464f3d",
     "include/pei_core_pages.h": "3964f93877800f6857541817df1c5b87a583cf35",
     "include/pei_core_free.h": "f4fab590b839b68bf690976270a606b3d9ef90de",
-    "include/pei_core_pool.h": "65419423d03d27983cba2e452bb288a25ae706f5"
+    "include/pei_core_pool.h": "65419423d03d27983cba2e452bb288a25ae706f5",
+    "include/pei_core_aligned.h": "cf9eddb3da1fb3deeb185c5e58c1d4d3d78e19e4"
   }
 }

@@ -14,21 +14,21 @@ Original source identity, unavailable vendor information, unresolved hardware be
 
 All contributors and automated agents must follow AGENTS.md.
 
-## Current status — Stage 45
+## Current status — Stage 46
 
 | Metric | Current verified result |
 | --- | --- |
-| Latest completed stage | [Stage 45](docs/STAGE45.md) |
-| Registered C host exports | 60 |
+| Latest completed stage | [Stage 46](docs/STAGE46.md) |
+| Registered C host exports | 61 |
 | Whole helpers tested within explicit scopes | 18 |
-| Partial behavioral models | 42 |
-| Registered C source files | 34 |
-| Unified offline regression | [45 passed, 4 skipped, 0 failed](verification/stage45-suite.json) |
+| Partial behavioral models | 43 |
+| Registered C source files | 35 |
+| Unified offline regression | [46 passed, 4 skipped, 0 failed](verification/stage46-suite.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-The latest work reconstructs the ordinary PEI memory services, including page allocation/release, HOB record reuse and merging, pool allocation, and their native runtime wrappers. The models are tested on guarded synthetic memory, not on the physical laptop. The next connected work is the aligned-page allocation caller, followed by GUID HOB search and comparison.
+The latest work recovers aligned-page allocation composed with the ordinary PEI memory services. The models are tested on guarded synthetic memory, not on the physical laptop. Next connected work: GUID HOB search and comparison.
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 
@@ -113,3 +113,5 @@ Stage 43: Recovers AllocatePages, first-fit fallback and the conventional-HOB me
 Stage 44: Recovers FreePages and top-of-memory reclamation, composed with AllocatePages. Both builds match 276 reclaim, 3,056 free, 259 allocation/release and 189 unsuccessful allocation attempts per build. Registry: 55 exports. See [STAGE44.md](docs/STAGE44.md).
 
 Stage 45: Recovers AllocatePool, raw/zeroed pool helpers and page allocation/release runtime wrappers. Both builds match 4,278 cases per build; all 122 new instruction starts were visited. The unified regression has 45 passes, four skips and zero failures. Registry: 60 exports. See [STAGE45.md](docs/STAGE45.md).
+
+Stage 46: Recovers the aligned-page allocation caller using the native allocation/release wrappers, preserving the original request arithmetic and release order. Both builds match 867 cases per build; all 84 new instruction starts visited. Unified regression: 46 passed, four skipped, zero failed. Registry: 61 exports. See [STAGE46.md](docs/STAGE46.md).

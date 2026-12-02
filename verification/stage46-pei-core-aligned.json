@@ -1,0 +1,116 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      15925,
+      16121
+    ],
+    [
+      16822,
+      16864
+    ],
+    [
+      16864,
+      16909
+    ],
+    [
+      9359,
+      9484
+    ],
+    [
+      9484,
+      9745
+    ],
+    [
+      8715,
+      8922
+    ],
+    [
+      8922,
+      9125
+    ],
+    [
+      9125,
+      9359
+    ],
+    [
+      8410,
+      8537
+    ],
+    [
+      8537,
+      8715
+    ],
+    [
+      16541,
+      16621
+    ],
+    [
+      16439,
+      16495
+    ],
+    [
+      16286,
+      16327
+    ],
+    [
+      16327,
+      16374
+    ],
+    [
+      12535,
+      12551
+    ],
+    [
+      12551,
+      12713
+    ],
+    [
+      672,
+      701
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": 867,
+  "allocation_routes": {
+    "False:0x0": 168,
+    "True:0x80000009": 356,
+    "True:0x0": 343
+  },
+  "release_counts": {
+    "0": 614,
+    "2": 174,
+    "1": 79
+  },
+  "new_instruction_starts": 84,
+  "new_instruction_starts_visited": 84,
+  "instruction_starts": 820,
+  "visited_instruction_starts": 800,
+  "unvisited_rvas": [
+    8814,
+    8816,
+    9171,
+    9174,
+    9176,
+    9178,
+    9180,
+    9183,
+    9185,
+    9190,
+    9199,
+    9204,
+    9452,
+    9455,
+    9458,
+    9613,
+    9618,
+    9735,
+    12586,
+    12591
+  ],
+  "fixture_projection_sha256": "1900acaed66e516811863bbd123bd1dab1d26a242a626b59e8d2d715ee654207",
+  "scope": "Complete aligned-page caller composed with original ordinary allocation/release services, synthetic guarded state and HOB descriptions only."
+}

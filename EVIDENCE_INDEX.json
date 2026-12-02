@@ -825,5 +825,17 @@
       "verification/stage45-suite.json": "48fadbd1f2c72745b98825f0e2a59151b4dbb7c046b895abe66d2c1ae7602ead"
     },
     "scope": "Ordinary AllocatePool, raw and zeroed pool helpers, and page allocation/release wrappers through native table-backed services; bounded synthetic arenas and IDT/service table, no physical memory access or firmware execution."
+  },
+  "stage46": {
+    "documentation": "docs/STAGE46.md",
+    "generator": "scripts/verify_pei_core_aligned.py",
+    "source": "models/pei_core_aligned.c",
+    "registry_git_blob": "271e933a42696029bd131b37fa103f220eece14a",
+    "reports": {
+      "verification/stage46-pei-core-aligned.json": "9e2b31ce9330dd5df2d34d004dda3909ee9049465a74b702d56bdb5bcf6a30f7",
+      "verification/stage46-ghidra-audit.json": "5c88e14b718b4b9031b13db0e457f9d8c8e3cbec4a9649a0351d43813691aa34",
+      "verification/stage46-suite.json": "75a720ae3e6f997fe7c4c4c7fff306c1c9f8b8fc9e94c32318046532651d15e1"
+    },
+    "scope": "Complete aligned-page caller composed with original ordinary allocation/release services, synthetic guarded state and HOB descriptions only."
   }
 }

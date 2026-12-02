@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 45,
-    "source_files": 34,
-    "exports": 60,
+    "as_of_stage": 46,
+    "source_files": 35,
+    "exports": 61,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 42,
+    "partial_models": 43,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -846,6 +846,62 @@
     "independent_ghidra_replay_identical": true,
     "broader_regression": {
       "pass": 45,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage46": {
+    "instruction_boundaries_crosschecked": 820,
+    "instruction_starts_visited": 800,
+    "ghidra_functions_decompiled": 17,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_extraction_replays_stage38_identically": true,
+    "new_complete_function_proofs": 0,
+    "cases_per_build": 867,
+    "allocation_routes": {
+      "False:0x0": 168,
+      "True:0x80000009": 356,
+      "True:0x0": 343
+    },
+    "release_counts": {
+      "0": 614,
+      "2": 174,
+      "1": 79
+    },
+    "new_instruction_starts": 84,
+    "new_instruction_starts_visited": 84,
+    "unvisited_rvas": [
+      8814,
+      8816,
+      9171,
+      9174,
+      9176,
+      9178,
+      9180,
+      9183,
+      9185,
+      9190,
+      9199,
+      9204,
+      9452,
+      9455,
+      9458,
+      9613,
+      9618,
+      9735,
+      12586,
+      12591
+    ],
+    "scope": "Complete aligned-page caller composed with original ordinary allocation/release services, synthetic guarded state and HOB descriptions only.",
+    "broader_regression": {
+      "pass": 46,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [
