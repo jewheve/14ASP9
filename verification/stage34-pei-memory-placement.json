@@ -1,0 +1,92 @@
+{
+  "image_sha256": "24d3da6e4def856cdd21d9725fa9e5c53685f4cd4c38382013f5c34524ed190f",
+  "ranges": [
+    [
+      1393,
+      2440,
+      "ad75365f9664df9b4d104a489fefe0bfd71bbacb08162f6bdc286cf202fd3422"
+    ],
+    [
+      3212,
+      3287,
+      "0a96c8506fa7a6c0ba5968cbaa0195642ea5b070f9a9a47e268138ab1ca7224e"
+    ],
+    [
+      608,
+      637,
+      "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2"
+    ],
+    [
+      3059,
+      3156,
+      "d5f43fbe379ee601aa79f6e49ec756d1136008ab3cfe5756479f5466eec15bd1"
+    ],
+    [
+      3366,
+      3402,
+      "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc"
+    ]
+  ],
+  "instruction_boundaries_crosschecked": 418,
+  "instruction_starts_visited": 418,
+  "unvisited_rvas": [],
+  "cases_per_build": 1202,
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "resource_requests_per_build": 9671,
+  "resource_hobs_created_per_build": 7446,
+  "projection_sha256": "ab1bbff2568773479d35118457d68eb88fcea0102a9e2f6ee60b5055d323d6e4",
+  "provider": {
+    "provider_sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+    "platform_guid": "30eb2979-b0f7-4d60-b2dc-1a2c96ceb1f4",
+    "layout_guid": "3acf33ee-d892-40f4-a2fc-3854d2e1323d",
+    "delegated_guid": "544c6934-1616-4ae5-90d0-b1dc3844ba27",
+    "descriptor_offset": 14152,
+    "callback_rva": 1449,
+    "instruction_boundaries_checked": 48,
+    "ranges": [
+      [
+        1286,
+        1297,
+        "1e64d26e7f57ed192c2aa360eb2ee73df35dfc9a10328f13091d3dad21ca276e"
+      ],
+      [
+        1449,
+        1544,
+        "1e66a790ae997022a3b1d7df56432386ea0985231090aa23f4adf9ae3c0013b4"
+      ]
+    ],
+    "chipset": {
+      "sha256": "a895b387165514538b11b12039d05db6f7fa8081f9c72d8847525335909e0ef9",
+      "callback_rva": 4396,
+      "platform_word_when_delegated_from_zero": 2147811585,
+      "derived_size_bytes": 33554432,
+      "instruction_boundaries_checked": 39,
+      "ranges": [
+        [
+          1425,
+          1521,
+          "5f10c96826152d02f6266564fe2884ed4a5e097b713c266d63a9f084ca5164a9"
+        ],
+        [
+          1588,
+          1595,
+          "ca325d807f810d9330b3694c9d09e2cd022fa2819625f52a69a775dd1b3d3183"
+        ],
+        [
+          4396,
+          4409,
+          "70508715da1ec2429788131b442641b426730be7c56d56719a4b92bb71e61e1d"
+        ],
+        [
+          7824,
+          7859,
+          "5e5cb11d24565f403a8c5a5dc15cb2f0e33f130e86b7515a13c8caf4ae7da9b4"
+        ]
+      ]
+    }
+  },
+  "scope": "Synthetic valid PPI responses, selection and memory-type HOBs, resource HOB writes to ordinary fixture memory and recorded installation arguments."
+}

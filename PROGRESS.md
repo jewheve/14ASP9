@@ -113,3 +113,7 @@ Reconstructed the AMD map builder's input-type conversion, gap merging, trailing
 # Stage 33 — main
 
 Reconstructed ordering and selection of memory ranges, the four category arrays, and the memory-type page-budget calculation in CpuInstallEfiMemoryPei. Both C builds matched 301 selection cases and 96 budget cases, including 85 composed map-builder/consumer cases. Combined original fixtures visited 266 unique audited instruction starts. Targeted REA extraction matched the pinned PE. The static default table gives budgets of 120,127,488 and 153,681,920 bytes in the normal and recovery fixtures. The registry has 36 exports, including 18 partial models. See [Stage 33](docs/STAGE33.md).
+
+# Stage 34 — main
+
+Connected the placement inputs to PlatformStage1Pei and its delegated ChipsetSvcPei interface. Verified the static 32 MiB reservation calculation when that delegation succeeds. Reconstructed the consumer placement, resource descriptors and recorded installation arguments, composing Stage 33 selection and budget with the new model. Both strict C builds matched 1,202 fixtures, all 418 selected consumer starts, and 9,671 resource requests per build. The registry has 37 exports, including 19 partial models. See [Stage 34](docs/STAGE34.md).

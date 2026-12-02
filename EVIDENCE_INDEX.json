@@ -679,5 +679,16 @@
       "verification/stage33-suite.json": "711c71500aa9d9688ae8a2565856cdcf1783cf5830bcdd66844b34bcc4bd7bd7"
     },
     "scope": "Complete synthetic map HOBs and terminated memory-type lists; original HOB traversal, range selection and budget slices with simulated PEI services."
+  },
+  "stage34": {
+    "documentation": "docs/STAGE34.md",
+    "generator": "scripts/verify_pei_memory_placement.py",
+    "source": "models/pei_memory_placement.c",
+    "registry_git_blob": "14331e65fa098afdcf9eb267474d6005bda79165",
+    "reports": {
+      "verification/stage34-pei-memory-placement.json": "60c68854d45c90e389fe350318fe5a2d131f08a1f3c0aa1f15e2a1cb025fac7d",
+      "verification/stage34-suite.json": "a9d1684938ba8a4a484541aa5204cbfa8da58d07380b64e32d126af02a27a4f4"
+    },
+    "scope": "Synthetic valid PPI responses, selection and memory-type HOBs, resource HOB writes to ordinary fixture memory and recorded installation arguments."
   }
 }

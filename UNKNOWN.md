@@ -71,3 +71,5 @@ Stage 31: The downstream memory-map PPI has a verified finite host projection wi
 Stage 32: The map builder's defined record fields and header now have a finite host projection. Actual normalized physical ranges, runtime PCD overrides, remaining record bytes, native services, firmware linkage and physical memory training remain open.
 
 Stage 33: The consumer's map ordering, range selection and budget slices have finite offline reconstructions. The actual map and memory-type HOBs, later placement branches, remaining native services, platform-specific memory installation and the APOB producer remain unresolved. The synthetic complete-map contract includes category capacities and a terminating memory-type list.
+
+Stage 34: Placement arithmetic and ordered resource requests now have a finite offline projection. The platform-word provider is statically linked, and its dispatch result has not been observed on hardware. Actual reservation values from native services, complete layout-interface semantics, the post-installation continuation, original APOB producer and physical memory training remain open.

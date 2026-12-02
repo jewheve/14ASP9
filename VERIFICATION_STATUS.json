@@ -478,5 +478,24 @@
       "fail": 3,
       "failure_reason": "Historical checks require the missing llvm-objdump executable."
     }
+  },
+  "stage34": {
+    "rea_targeted_extraction_files_rehashed": 9,
+    "instruction_boundaries_crosschecked": 418,
+    "instruction_starts_visited": 418,
+    "provider_boundaries_crosschecked": 87,
+    "cases_per_build": 1202,
+    "resource_requests_per_build": 9671,
+    "resource_hobs_created_per_build": 7446,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "new_complete_function_proofs": 0,
+    "scope": "Synthetic valid PPI responses, selection and memory-type HOBs, resource HOB writes to ordinary fixture memory and recorded installation arguments.",
+    "broader_regression": {
+      "pass": 27,
+      "skipped": 8,
+      "fail": 3,
+      "failure_reason": "Historical checks require the missing llvm-objdump executable."
+    }
   }
 }

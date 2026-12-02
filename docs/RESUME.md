@@ -1,7 +1,11 @@
-# Resume from main (cloud handoff, after stage 33)
+# Resume from main (cloud handoff, after stage 34)
 
 Repository: https://github.com/jewheve/14ASP9
 Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md + docs/STAGE26.md + docs/STAGE27.md + docs/STAGE28.md + docs/STAGE29.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+
+## Stage 34 handoff: PEI memory placement
+
+Read [Stage 34](STAGE34.md). The consumer placement model composes the selected map with the memory-type budget, observes the exact resource HOB constructor under synthetic allocation, and records the final InstallPeiMemory arguments. The first platform-word PPI is statically registered by Stage1 and delegates to a matching chipset interface. Next examine the ordinary post-installation continuation and its data HOBs, or trace the still-unresolved producer of the APOB buffer. Keep actual platform service behavior, hardware data and bootability distinct from the bounded tests.
 
 ## Stage 33 handoff: PEI range selection and memory budget
 
