@@ -39,3 +39,33 @@ This is a focused offline follow-up, not a numbered stage, hardware experiment, 
 - The exact [Lenovo NCCN30WW update for the sister 14AHP9](https://support.lenovo.com/eg/en/downloads/ds567010-bios-update-for-windows-10-64-bit-yoga-pro-7-14ahp9) is published, matching the field report's BIOS version. Browser requests timed out; it was not downloaded or compared. No new electrical schematic/BOM for 83HN was found.
 
 **Decision:** IT5571 is considerably better supported than IT5570 by the distinguishing GPIO evidence, original 0x557x discriminator, and sister-device report. This strongly favors the model but does not prove the silicon fitted on this owner's board, its E/VG package, flash capacity suffix, silicon revision, or protection/authorization state. Shared firmware and accesses to absent GPIO registers are possible. The 128 KiB update image and board photographs do not prove a full part number. Obtain a readable chip marking or verified board-specific BOM before considering any hardware change. No physical probes, vendor executable launches or hardware writes were performed. Do not use these static findings as a flash-compatibility certificate. Numbered stages, registry, C models and historical regression results remain unchanged.
+
+## Sister platform comparison: verified NCCN30WW extraction — 2026-12-03
+
+Resolved the previous browser-download blocker. Downloaded the official [NCCN30WW updater for Yoga Pro 7 14AHP9](https://support.lenovo.com/eg/en/downloads/ds567010-bios-update-for-windows-10-64-bit-yoga-pro-7-14ahp9) without executing it. Its SHA-256 `43f242c729f220268cdf2fb762223e7a5e3c333bf64cb1b5cf8a4d1b1dcc8102` matches Lenovo's published checksum and its size is 20,292,288 bytes. Bounded libarchive extraction of the single regular named FD member produced `WinNCCN30WW.fd` (35,611,768 bytes, SHA-256 `38e2f8bb8cafb973956b59be24b841200cc049317fc377daa8115008ec8be280`). The candidate 128 KiB NCEC30WW payload begins at FD 0x268370, matching the relative header location, reset-vector layout, bank geometry and internal metadata. Its SHA-256 is `21bab8ff3b1d088e2a5395a561ada45cdad8a8426112cebbda4d0b96e04e65ca`. Unlike PSCN24WW it lacks a preceding contiguous FF fill (the two bytes immediately before this candidate are non-FF); both have 128 KiB of FF padding after the selected image. These are update-image boundaries, not a measured capacity of physical flash. Original firmware and comparison binary data remain local.
+
+| Field | 14ASP9 owner update | 14AHP9 sister update |
+| --- | --- | --- |
+| BIOS | PSCN24WW | NCCN30WW |
+| EC | PSEC24WW | NCEC30WW |
+| Project | NB6767D | NB6767A |
+| SoC | AMD Strix Point | AMD HawkPoint |
+| OEM/customer | HUAQIN / Lenovo | HUAQIN / Lenovo |
+| EC header | ITE EC-V14.4 | ITE EC-V14.4 |
+| Embedded library string | IT557x V1.06 E00 - 20210812 | IT557x V1.06 E00 - 20210812 |
+
+Exact selected-region comparison (EC-image offsets, not a recommended live-access method):
+
+| Region | PSEC offset | NCEC offset | Exact result |
+| --- | --- | --- | --- |
+| Common chip identification routine | 0x2947 | 0x293d | 43/43 bytes equal |
+| Complete GPIO initialization records | 0x4741 | 0x4723 | 336/336 bytes equal; 112/112 records |
+| Selected GPIO B7 read/control instruction sequences | common and third switched bank | corresponding relocated sequences | equal in the checked projections |
+
+Identification routine SHA-256 `af12b4bf1ce51c0c6b3b81dfa9ad7a1f99e11961367558468c73c8f9c93600de`; GPIO table SHA-256 `8f5a0dec74e89efe1a70e7c8f6e956ef387808f5cb085c2afb3a3f4c07deb188`. Ghidra 12.2 independently decoded the sister image's identity routine and 112-record GPIO initialization loop (CODE 0xac15, caller 0x89a8 and indexing helper 0xac47). The selected original-image equivalents were checked in the earlier follow-up. The complete two 128 KiB payloads are different; do not treat them as interchangeable.
+
+The [sister-machine field report](https://github.com/johnfanv2/LenovoLegionLinux/issues/630) explicitly logs 83E3, NCCN30WW, read EC ID 0x5571. Inspected current upstream [kernel_module/legion-laptop.c](https://github.com/johnfanv2/LenovoLegionLinux/blob/main/kernel_module/legion-laptop.c) (blob `b72c86344c59e474200affb3c16d7a14c4836a1c`): `read_ec_id` combines two read results and the logged value is returned by that function rather than the configured expected ID. The current source is not necessarily the exact build used in the report. The log remains a public field observation of a different unit, not a measurement of the owner's 83HN.
+
+Additional exact-83HN searches and official [Lenovo parts catalog](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/yoga-series/yoga-pro-7-14asp9/83hn/parts/display/compatible) inspection yielded no readable complete semiconductor marking or component-level BOM. The 5B21P00775 gallery includes detail and side views; its Specs panel names CPU/GPU/RAM/DPK but not the EC. [Independent replacement-board listing](https://www.dw4it.de/5b21p00774-lenovo-yoga-mainboard-amd-ryzen-ai-9-365-32gb-pro-7-14asp9) corroborates the FRU/model but shows catalog images, not a verified chip marking. No exact schematic or direct 83HN silicon-ID field result was found.
+
+**Conclusion:** the comparison corroborates IT5571 much more strongly than merely comparing model names: the exact official update for the reported 0x5571 sister machine shares both the complete GPIO initialization table and the identity routine with the owner firmware. Nevertheless, firmware reuse and hardware substitutions remain possible. Exact fitted part, package/capacity suffix and revision require a readable marking on the owner's board or a reliable matching component-level BOM. Exact chip identity alone would still not establish alternative-image authorization, compatibility or recovery. No hardware access, flash operation, or vendor executable launch was performed. No numbered-stage/coverage/registry changes or fresh whole-project regression claims.
