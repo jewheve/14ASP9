@@ -109,3 +109,5 @@ Stage 46: Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7, strict GCC C11/UBSan
 Stage 47: Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7, strict GCC C11/UBSan. Five decompiled bodies include the merged search/wrapper tail-call range; all 92 selected starts agree and are visited. Fresh REA extraction matches prior evidence.
 
 Stage 48: Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7, strict GCC C11/UBSan. Fourteen native decompilations across two pinned images; all 365 selected instruction starts agree and are visited. REA verified targeted extraction of both FFS files.
+
+Stage 49: Ghidra 12.2/Temurin 25, GNU objdump and LLVM 19.1.7, strict GCC C11/UBSan. Fifteen native decompilations; 398 starts agree and 383 visited. Fresh REA extraction of both PEs and previous Ghidra rows reproduced. Diagnostic boundary synthetic.

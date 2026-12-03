@@ -861,5 +861,17 @@
       "verification/stage48-suite.json": "8f24b6659f2f4234fe2a8a844791c5ddc3e6a3dbec2508a23642d631e9ba91f1"
     },
     "scope": "Ordinary synthetic heap GUID HOB allocation, find and locate, native SOC builder/copy/fill plus actual PeiCore GetHobList/CreateHob; final guarded memory and calls, not target execution or real stack contents."
+  },
+  "stage49": {
+    "documentation": "docs/STAGE49.md",
+    "generator": "scripts/verify_amd_soc_heap_get.py",
+    "source": "models/amd_soc_heap_get.c",
+    "registry_git_blob": "406b4fdd78ef91299f7a6b110ad363cf8385b26b",
+    "reports": {
+      "verification/stage49-amd-soc-heap-get.json": "8ecdf5a4dafb8feb0958e4b18f5d421719d7d9d03c7f9213f68c9ba0a62fb1c8",
+      "verification/stage49-heap-get-evidence.json": "99e5393b531a312e2bb64d3bc5b3f8c8fbf1f63b92fd5baffae3b369df1cbb22",
+      "verification/stage49-suite.json": "8129dce4c7db45a4600708ef8688c18682f57b04dde10df088c97556ac8d0f96"
+    },
+    "scope": "Complete ordinary get-or-allocate caller composed with native SoC heap and PeiCore services; guarded synthetic state, diagnostic invocation only, no target I/O."
   }
 }

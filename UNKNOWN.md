@@ -101,3 +101,5 @@ Stage 46: Aligned-page allocation has a guarded synthetic projection, including 
 Stage 47: GUID equality and HOB lookup have guarded projections, including the tail-jump wrapper and native GetHobList. GUID HOB publication and actual callers, target linkage, runtime/hardware state and bootability remain unresolved.
 
 Stage 48: Ordinary heap GUID HOB allocation, find and locate have guarded final-state/call projections with original native copy/fill and two actual HOB service bodies. The get-or-allocate caller and other lifetime/consumer behavior, actual stack contents and runtime dependencies, target ABI linkage and bootability remain unverified.
+
+Stage 49: The ordinary get-or-allocate wrapper is composed with the original heap services. Diagnostic callee effects, other ordinary GUID HOB consumers, actual runtime and target linkage remain unresolved.

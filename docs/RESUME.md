@@ -164,3 +164,7 @@ Read `docs/STAGE47.md`. GUID equality, inclusive HOB lookup, and the list-head w
 ## Stage 48 continuation
 
 Read `docs/STAGE48.md`. Ordinary AMD heap GUID HOB allocate/find/locate are verified in bounded fixtures through the original SoC copy/fill and PeiCore service bodies. Continue the connected get-or-allocate caller at 0x09bd4b99 and related ordinary heap lifetime/consumer paths. Registry: 67 host exports, not a linked image or whole-firmware equivalence percentage.
+
+## Stage 49 continuation
+
+Read `docs/STAGE49.md`. The get-or-allocate wrapper has a guarded projection with actual heap service composition. Continue SCI2 ordinary GUID HOB publication and its table index/record processing. Registry: 68 host exports, not a linked image or whole-firmware equivalence percentage.

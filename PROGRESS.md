@@ -173,3 +173,7 @@ Recovered GUID equality, inclusive GUID HOB search and the list-head wrapper com
 # Stage 48 — main
 
 Recovered the AMD heap GUID HOB allocator, find and locate functions. Both strict builds match 45 find, 45 locate, 2,044 allocate and 60 composed allocate/find/locate/duplicate-rejection sequences per build. Original SoC builder/copy/fill and actual cross-image PeiCore HOB services are interpreted; all 365 selected starts agree and are visited. Independent REA/Ghidra and model replays match; unified regression: 48 passes, four skips, zero failures. Registry: 67 host exports, including 49 partial models. See [Stage 48](docs/STAGE48.md).
+
+# Stage 49 — main
+
+Recovered the AMD heap get-or-allocate caller, reusing an existing data address without size comparison or invoking the original allocator with persistence 7. Both builds match 1,019 direct and 36 allocate-then-reuse sequences per build. All 33 new starts visited; 398 selected starts agree, 383 visited. Diagnostic invocation only. Unified regression: 49 passes, four skips, zero failures. Registry: 68 host exports, including 50 partial models. See [Stage 49](docs/STAGE49.md).

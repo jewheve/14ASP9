@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 48,
-    "source_files": 37,
-    "exports": 67,
+    "as_of_stage": 49,
+    "source_files": 38,
+    "exports": 68,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 49,
+    "partial_models": 50,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -984,6 +984,59 @@
     "independent_two_image_evidence_replay_identical": true,
     "broader_regression": {
       "pass": 48,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage49": {
+    "instruction_boundaries_crosschecked": 398,
+    "instruction_starts_visited": 383,
+    "ghidra_functions_decompiled": 15,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_verified_extractions": 2,
+    "new_complete_function_proofs": 0,
+    "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+    "core_image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+    "cases_per_build": 1019,
+    "reuse_sequences_per_build": 36,
+    "routes": {
+      "existing": 171,
+      "created": 422,
+      "failure": 426
+    },
+    "diagnostic_requests_per_build": 426,
+    "new_instruction_starts": 33,
+    "new_instruction_starts_visited": 33,
+    "soc_instruction_starts": 330,
+    "core_instruction_starts": 68,
+    "unvisited_soc_rvas": [
+      598,
+      600,
+      614,
+      616,
+      620,
+      2608,
+      2610,
+      15938,
+      15940,
+      15942,
+      15944,
+      15945,
+      15965,
+      15967,
+      15968
+    ],
+    "unvisited_core_rvas": [],
+    "scope": "Complete ordinary get-or-allocate caller composed with native SoC heap and PeiCore services; guarded synthetic state, diagnostic invocation only, no target I/O.",
+    "broader_regression": {
+      "pass": 49,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [

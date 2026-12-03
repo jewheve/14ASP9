@@ -1,0 +1,106 @@
+{
+  "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "core_image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      16185,
+      16267
+    ],
+    [
+      15897,
+      16077
+    ],
+    [
+      16077,
+      16142
+    ],
+    [
+      16142,
+      16185
+    ],
+    [
+      2822,
+      2872
+    ],
+    [
+      2766,
+      2822
+    ],
+    [
+      2628,
+      2669
+    ],
+    [
+      2669,
+      2715
+    ],
+    [
+      2715,
+      2766
+    ],
+    [
+      2546,
+      2582
+    ],
+    [
+      2582,
+      2611
+    ],
+    [
+      576,
+      633
+    ],
+    [
+      736,
+      757
+    ]
+  ],
+  "core_ranges": [
+    [
+      12535,
+      12551
+    ],
+    [
+      12551,
+      12713
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": 1019,
+  "reuse_sequences_per_build": 36,
+  "routes": {
+    "existing": 171,
+    "created": 422,
+    "failure": 426
+  },
+  "diagnostic_requests_per_build": 426,
+  "new_instruction_starts": 33,
+  "new_instruction_starts_visited": 33,
+  "soc_instruction_starts": 330,
+  "core_instruction_starts": 68,
+  "instruction_starts": 398,
+  "visited_instruction_starts": 383,
+  "unvisited_soc_rvas": [
+    598,
+    600,
+    614,
+    616,
+    620,
+    2608,
+    2610,
+    15938,
+    15940,
+    15942,
+    15944,
+    15945,
+    15965,
+    15967,
+    15968
+  ],
+  "unvisited_core_rvas": [],
+  "fixture_projection_sha256": "8bc8b94e74e6e6601c07f12de722be10be9ced87ebd7f6b36874c939cbcb1fe3",
+  "scope": "Complete ordinary get-or-allocate caller composed with native SoC heap and PeiCore services; guarded synthetic state, diagnostic invocation only, no target I/O."
+}
