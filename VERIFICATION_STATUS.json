@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 50,
-    "source_files": 39,
-    "exports": 72,
+    "as_of_stage": 51,
+    "source_files": 40,
+    "exports": 75,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 54,
+    "partial_models": 57,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -1081,6 +1081,55 @@
     "independent_two_image_evidence_replay_identical": true,
     "broader_regression": {
       "pass": 50,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage51": {
+    "instruction_boundaries_crosschecked": 341,
+    "instruction_starts_visited": 338,
+    "ghidra_functions_decompiled": 8,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_verified_extractions": 2,
+    "new_complete_function_proofs": 0,
+    "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+    "core_image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+    "cases_per_build": {
+      "hob_get": 12,
+      "enumerate": 264,
+      "select": 1056
+    },
+    "status_counts_per_build": {
+      "enumerate": {
+        "0x80000003": 184,
+        "0x8000000e": 64,
+        "0x0": 16
+      },
+      "select": {
+        "0x8000000e": 1036,
+        "0x0": 18,
+        "0x80000003": 2
+      }
+    },
+    "host_bounds_cases_per_build": 2,
+    "soc_instruction_starts": 335,
+    "core_instruction_starts": 6,
+    "unvisited_soc_rvas": [
+      4887,
+      4892,
+      4897
+    ],
+    "unvisited_core_rvas": [],
+    "scope": "Ordinary HOB lookup and APOB forward record enumeration/unique instance selection on bounded synthetic blob; actual GetHobList; diagnostic/log invocation boundary only, no hardware.",
+    "broader_regression": {
+      "pass": 51,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "reviewed_at_commit": "8bebe595fe19f5433cdcce0717418287d42cbac9",
-  "reviewed_registry_git_blob": "eb32f2c61a71547e62e4b085caf7014779cafa77",
+  "reviewed_at_commit": "7e305b63817e2dde0c5a777789a635d73b1a6001",
+  "reviewed_registry_git_blob": "c0152954e41423e191b2422ab589295813f7e805",
   "reviewed_status_counts": {
     "TESTED_EQUIVALENT": 18,
-    "PARTIALLY_RECOVERED": 54
+    "PARTIALLY_RECOVERED": 57
   },
   "evidence_git_blobs": {
     "verification/stage2-memory.md": "40c22714cbc84b89ff7943feced82175324b547a",
@@ -71,7 +71,9 @@
     "docs/STAGE49.md": "8ad3fde4918cab28de58f9208fc85a82603e7a52",
     "verification/stage49-amd-soc-heap-get.json": "dfdb6535fe100e152e4ac44ab6a39e3f18bcf38d",
     "docs/STAGE50.md": "f913233f117c64ac517f48582007e334fc123a71",
-    "verification/stage50-amd-soc-sci2.json": "a1690a56520f821b034bdae437d4f99f56ba6ff3"
+    "verification/stage50-amd-soc-sci2.json": "a1690a56520f821b034bdae437d4f99f56ba6ff3",
+    "docs/STAGE51.md": "171840be2f216b5992e595df90dbc50e8b5a5302",
+    "verification/stage51-amd-soc-apob-query.json": "82b1ec0de3f9d1dac9c5305195cf71de21af49bb"
   },
   "scope": "Pins the reviewed metadata and referenced evidence files against silent drift. The gate is not an independent semantic proof and does not authenticate a reviewer. Explicit updates require actual evidence review and tests."
 }

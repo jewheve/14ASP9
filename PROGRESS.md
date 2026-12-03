@@ -181,3 +181,7 @@ Recovered the AMD heap get-or-allocate caller, reusing an existing data address 
 # Stage 50 — main
 
 Recovered SCI2 GUID HOB initialization, two complete index/address helpers, and the later table processing slice. Both builds match fifteen create, 400 index, 400 address, 504 postprocessing cases and 24 composed sequences per build. Of 473 starts in eight audited bodies, 358 are selected, 356 visited, including all 296 selected SoC starts. The intervening provider path remains explicitly unresolved. Unified regression: 50 passes, four skips, zero failures. Registry: 72 host exports, including 54 partial models. See [Stage 50](docs/STAGE50.md).
+
+# Stage 51 — main
+
+Recovered the ordinary APOB HOB lookup, forward record enumeration and unique instance selection needed by SCI2. Both builds match 12 lookup, 264 enumeration and 1,056 unique selection cases per build. All 341 selected starts agree, 338 visited; the three unvisited zero-stride diagnostic/reread starts are explicitly excluded. Unified regression: 51 passes, four skips, zero failures. Registry: 75 host exports, including 57 partial models. See [Stage 51](docs/STAGE51.md).

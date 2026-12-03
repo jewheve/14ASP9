@@ -1,0 +1,74 @@
+{
+  "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "core_image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      5041,
+      5252
+    ],
+    [
+      4576,
+      5041
+    ],
+    [
+      4519,
+      4576
+    ],
+    [
+      2628,
+      2669
+    ],
+    [
+      2669,
+      2715
+    ],
+    [
+      2715,
+      2766
+    ],
+    [
+      2546,
+      2582
+    ]
+  ],
+  "core_ranges": [
+    [
+      12535,
+      12551
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": {
+    "hob_get": 12,
+    "enumerate": 264,
+    "select": 1056
+  },
+  "status_counts_per_build": {
+    "enumerate": {
+      "0x80000003": 184,
+      "0x8000000e": 64,
+      "0x0": 16
+    },
+    "select": {
+      "0x8000000e": 1036,
+      "0x0": 18,
+      "0x80000003": 2
+    }
+  },
+  "host_bounds_cases_per_build": 2,
+  "soc_instruction_starts": 335,
+  "core_instruction_starts": 6,
+  "instruction_starts": 341,
+  "visited_instruction_starts": 338,
+  "unvisited_soc_rvas": [
+    4887,
+    4892,
+    4897
+  ],
+  "unvisited_core_rvas": [],
+  "fixture_projection_sha256": "6f7a4a28dd26fb29514aa951649f457f6747fa00a9e843971524afdb8908d706",
+  "scope": "Ordinary HOB lookup and APOB forward record enumeration/unique instance selection on bounded synthetic blob; actual GetHobList; diagnostic/log invocation boundary only, no hardware."
+}

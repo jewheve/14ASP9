@@ -134,6 +134,8 @@ def main():
          expected="8ecdf5a4dafb8feb0958e4b18f5d421719d7d9d03c7f9213f68c9ba0a62fb1c8")
     task("stage50-amd-soc-sci2", "verify_amd_soc_sci2.py", [inv],
          expected="b0d057013361432ff3d9c24a087b0ffe4ae4d5c0c04d367450f53312ce2b1aae")
+    task("stage51-amd-soc-apob-query", "verify_amd_soc_apob_query.py", [inv],
+         expected="3fa7ae76356739bd82639806cbe07644182752f549e5a575bbadf10ffdcce878")
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

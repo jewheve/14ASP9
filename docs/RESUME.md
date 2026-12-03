@@ -172,3 +172,7 @@ Read `docs/STAGE49.md`. The get-or-allocate wrapper has a guarded projection wit
 ## Stage 50 continuation
 
 Read `docs/STAGE50.md`. SCI2 ordinary GUID HOB creation and the later table processing slices are tested, with complete native index/address helpers. Continue the unresolved provider path beginning at call 0x09bd138d (callee 0x09bd2011) and subsequent provider responses; do not assume the synthetic input reproduces actual hardware state. Registry: 72 host exports, not a linked image or whole-firmware equivalence percentage.
+
+## Stage 51 continuation
+
+Read `docs/STAGE51.md`. Original APOB HOB lookup, forward record enumeration and unique instance selection are verified in ordinary synthetic memory. Continue the complete SCI2 caller with this recovered selection and explicitly bounded synthetic external provider responses. Registry: 75 host exports, not a linked image or whole-firmware equivalence percentage.
