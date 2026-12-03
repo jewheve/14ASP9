@@ -1,7 +1,17 @@
-# Resume from main (cloud handoff, after stage 35)
+# Resume from main — active firmware-understanding handoff (after Stage 54)
 
 Repository: https://github.com/jewheve/14ASP9
-Work directly on main. Read AGENTS.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and docs/STAGE12.md + docs/STAGE13.md + docs/STAGE14.md + docs/STAGE15.md + docs/STAGE16.md + docs/STAGE17.md + docs/STAGE18.md + docs/STAGE19.md + docs/STAGE20.md + docs/STAGE21.md + docs/STAGE22.md + docs/STAGE23.md + docs/STAGE24.md + docs/STAGE25.md + docs/STAGE26.md + docs/STAGE27.md + docs/STAGE28.md + docs/STAGE29.md before analysis. Respect the latest main HEAD, not a stale commit. Preserve evidence and existing tests.
+Work directly on main. Read [AGENTS.md](../AGENTS.md), [RESEARCH_DIRECTION.md](RESEARCH_DIRECTION.md), [PROGRESS.md](../PROGRESS.md), COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and the reports relevant to the selected subsystem. Respect the latest main HEAD. Preserve evidence, existing code and tests.
+
+## Active handoff: Stage 55
+
+The project owner canceled the coreboot goal after reporting AMD PSB enabled. That report is not an independently verified live policy finding. The main deliverable is now evidence-backed understanding: architecture/control-flow/data-flow diagrams, decision tables, settings research and subsystem explanations. Full BIOS source reconstruction and the 99% equivalence target are retired. Preserve Stage 54 and all earlier technical evidence; add small models only when they help the selected research question.
+
+Begin Stage 55 with the existing HII/IFR inventory and benign SetupUtility configuration path, using the pinned input and Stage 7–8 evidence. Establish a bounded and verified map of settings presentation, dependencies, default/consumer relationships when established, and board applicability. Classify unsupported or unknown paths explicitly; no runtime writes or trust/authorization changes. See [RESEARCH_DIRECTION.md](RESEARCH_DIRECTION.md) for the exact deliverables, priorities, and verification criteria. EC remains a separate conditional track after a supported installation/recovery feasibility assessment.
+
+## Historical handoffs and reproduction instructions
+
+The following technical handoffs record earlier objectives and unresolved paths. Their next-step suggestions are historical, not active instructions; use them when relevant to the current question. Existing extraction and validation commands remain useful.
 
 ## Stage 35 handoff: Stage1 reservation and tool readiness
 
@@ -66,11 +76,11 @@ Use docs/HANDOFF.md for the stage 7 inventory and docs/STAGE8.md for additional 
 
 Keep extracted vendor binaries and generated local-only trees outside Git history. Do not commit private device dumps, proprietary images, secrets or credentials.
 
-## Mandatory continuation priority
+## Historical source reconstruction priority (retired)
 
-This project has progressed beyond initial firmware discovery. The next primary phase is systematic source reconstruction, integration, and verification.
+At this earlier point, the next primary phase was systematic source reconstruction, integration, and verification. The following list records that historical plan; the active handoff above supersedes it.
 
-Before beginning another research stage:
+The former checklist was:
 
 1. Audit the existing reconstructed code and verification scripts.
 2. Create a comprehensive machine-readable function recovery registry.
@@ -83,11 +93,11 @@ Use the known PE inventory, AML inventory, and PSEC24WW EC bank views as reconst
 
 Continue unresolved technical investigations where they directly contribute to source reconstruction.
 
-The main acceptance criterion is verified reconstructed implementation, not the number of reports, extracted modules, or completed research stages.
+The former acceptance criterion was verified reconstructed implementation. The active acceptance gates are now in RESEARCH_DIRECTION.md.
 
 Follow all mandatory requirements in AGENTS.md.
 
-## Next technical work
+## Earlier technical work and unresolved paths
 
 Stage 14 exercised Ghidra 12.2 and iASL on the original inventory. It resolved the static PMF `OPM7` to `APX7` rewrite and verified original AML outputs using AcpiExec with simulated SystemIO. Read `docs/STAGE14.md` for commands and exact evidence. Reuse local exports if available, and regenerate them out of the checkout if a reset cleared them.
 
@@ -95,7 +105,7 @@ Stage 15 linked the PEI and DXE SPD cache consumers and identified the board ID 
 
 ## Stage 20 source reconstruction foundation
 
-Read evidence/functions.json, include/recovered.h and docs/STAGE20.md. The registry covers the 16 C exports known at stage 20 and their binary provenance/scopes; legacy files remain in recovered/ for compatibility. Before further recovery, run scripts/check_source_tree.py and scripts/run_recovery_checks.py using the regenerated inventory and original FD. Use --help and provide pinned tool inputs where available; the runner is only partially exercised (3 selected checks passed). Integrate the remaining historical checks and do not mark skipped ones passed. Extend src/ with complete verified functions and update the registry and declarations. Do not silently promote models. Continue full module/bank analysis with the available tools and preserve detailed metadata. The current goal is source reconstruction, not fan investigation alone.
+Read evidence/functions.json, include/recovered.h and docs/STAGE20.md. The registry covers the 16 C exports known at stage 20 and their binary provenance/scopes; legacy files remain in recovered/ for compatibility. Before further recovery, run scripts/check_source_tree.py and scripts/run_recovery_checks.py using the regenerated inventory and original FD. Use --help and provide pinned tool inputs where available; the runner is only partially exercised (3 selected checks passed). Integrate the remaining historical checks and do not mark skipped ones passed. Extend src/ with complete verified functions and update the registry and declarations. Do not silently promote models. Continue full module/bank analysis with the available tools and preserve detailed metadata. At Stage 20 the goal was source reconstruction, not fan investigation alone; that priority is superseded by the active handoff.
 
 ## Stage 21 common EC helpers
 

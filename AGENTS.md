@@ -1,22 +1,16 @@
-# Firmware Source Reconstruction — Mandatory Project Instructions
+# Firmware Understanding and Customization Research — Mandatory Project Instructions
 
-## 1. Primary objective
+## 1. Active objective (after Stage 54)
 
-Reconstruct the BIOS and EC firmware source code of the Lenovo Yoga Pro 7 14ASP9 from the original PSCN24WW and embedded PSEC24WW firmware images.
+Understand how the BIOS and embedded controller (EC) of the Lenovo Yoga Pro 7 14ASP9 work using the original PSCN24WW and embedded PSEC24WW firmware images. Build an evidence-backed mental model of device-specific decisions, internal interfaces and supported configuration behavior.
 
-The primary deliverable is a coherent, readable, buildable, independently reconstructed firmware source tree that preserves the original implementation as faithfully as the available binary evidence permits.
+The primary BIOS deliverables are readable architecture diagrams, control-flow and data-flow maps, decision tables, subsystem explanations, and a catalog of settings with verified evidence and explicit unknowns. The aim is to understand and safely evaluate customization of the original firmware, not to produce a replacement BIOS.
 
-The target is at least 99% demonstrable functional equivalence across the original firmware, not merely similar high-level behavior.
+The owner reports that AMD Platform Secure Boot (PSB) is enabled on this device. This is owner-reported, not independently verified by the repository's static analysis. The coreboot port is canceled, and whole-BIOS source reconstruction, the 99% equivalence target, target compiler matching and bootable replacement firmware are retired as project-wide objectives. Preserve all historical findings, source, reports and tests.
 
-Firmware extraction, disassembly, decompilation, inventories, reports, and isolated behavioral models are intermediate research artifacts, not the final deliverable.
+An independent open-source EC implementation is a separate conditional research track. Its feasibility and documented authorized update/boot/recovery path must be established first. Do not infer EC write or boot permission from the state of PSB, an extracted EC payload or a working host model.
 
-Recover original algorithms, control flow, data structures, constants, interfaces, dependencies, state transitions, initialization sequences, error handling, side effects, and observable edge cases.
-
-Do not simplify or redesign original behavior merely to produce cleaner code. Preserve verified original quirks and unusual behavior.
-
-Never fabricate original identifiers, comments, file boundaries, types, or implementation details. Clearly identify inferred information.
-
-Exact textual identity with unavailable original source code cannot be established.
+Read [docs/RESEARCH_DIRECTION.md](docs/RESEARCH_DIRECTION.md) for the active priorities, deliverable format and acceptance gates. Historical stage plans do not override these instructions.
 
 ## 2. Repository rules
 
@@ -24,168 +18,105 @@ Work directly on the latest main branch of:
 
 https://github.com/jewheve/14ASP9
 
-Before continuing, read AGENTS.md, docs/RESUME.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json, and relevant previous-stage reports.
+Before continuing, read AGENTS.md, docs/RESEARCH_DIRECTION.md, docs/RESUME.md, PROGRESS.md, COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json, and relevant previous-stage reports.
 
-Preserve existing history, evidence, recovered code, and tests. Do not discard previous work or restart the project unnecessarily.
+Preserve existing history, evidence, recovered code, and tests. Do not discard previous work or restart the project unnecessarily. Keep historical findings distinct from current priorities.
 
 Verify remote changes after committing them.
 
-## 3. Source reconstruction architecture
+## 3. Research organization
 
-Gradually organize the project into clearly separated areas:
+Keep existing files and their references intact. Organize new work by subsystem and original module identity:
 
-- src/bios/: reconstructed BIOS implementation, organized by original module identity and firmware phase.
-- src/ec/: reconstructed EC implementation, including common code, banked code, and verified shared interfaces.
-- include/: recovered types, structures, constants, and interface declarations.
-- models/: partial or simplified behavioral models.
-- analysis/: disassembly metadata, function inventories, cross-references, and dependency graphs.
-- evidence/: binary provenance and verification records.
-- tests/: differential, regression, and equivalence tests.
-- tools/: extraction, analysis, and verification utilities.
-- build/: reproducible build configuration and linker definitions.
+- docs/: architecture, control-flow/data-flow diagrams (prefer Markdown/Mermaid), decision tables, subsystem reports, settings catalog and stage handoffs.
+- evidence/ and extraction/: binary provenance, verified inventories, links to evidence and reproducible report metadata.
+- models/, recovered/, include/ and src/: existing reconstruction and verification references; add new BIOS-specific implementation code only when justified by an analytical or verification need.
+- src/ec/: existing EC models and helpers; an independent implementation is conditional and must have a separate documented feasibility decision.
+- scripts/ and tests/: extraction, analysis and verification utilities, plus reusable offline tests.
 
-Migrate existing files incrementally. Preserve compatibility with existing verification scripts until their replacements have been tested.
+Use existing directory structure where possible. Do not move files gratuitously or claim that inferred names or paths are original vendor identifiers. Preserve the archived coreboot references as history, not an active workstream.
 
-Proposed source organization must not be presented as the original vendor directory structure without evidence.
+## 4. Binary analysis
 
-Keep independent coreboot development separate from original firmware reconstruction.
+Maintain the existing exhaustive inventory of known BIOS modules and EC code regions. Use Ghidra Headless, REA when available, iASL/ACPICA, independent disassemblers, emulators and other appropriate verified tools.
 
-## 4. Complete binary analysis
+Prioritize analysis of connected, device-specific paths that answer the current research questions. Do not spend stages recreating generic services or library code simply to increase a count. Resolve instruction boundaries, function boundaries, indirect calls, cross-references, data structures, configuration consumers and module dependencies where materially relevant.
 
-Maintain an exhaustive inventory of known BIOS modules and EC code regions.
+For EC firmware, account for code banking, interrupt vectors, memory spaces, shared state, and bank-switching behavior whenever analyzing those paths.
 
-Use Ghidra Headless, iASL, independent disassemblers, emulators, and other appropriate verified tools.
+Preserve analyzer disagreements and investigate them. Never assume decompiler output is correct. Record tool versions, configuration, input hashes, output hashes and analysis failures. Keep vendor-derived decompiler listings and extracted binary payloads local.
 
-Analyze all known executable modules, not just a small selection of interesting functions.
+## 5. Primary deliverables: evidence-linked understanding
 
-Resolve instruction boundaries, function boundaries, indirect calls, cross-references, calling conventions, data structures, and module dependencies.
+For each stage, answer a concrete connected research question. A useful subsystem report contains:
 
-For EC firmware, account for code banking, interrupt vectors, memory spaces, shared state, and bank-switching behavior.
+- A readable architecture, call, control-flow or data-flow diagram with direction, boundary conditions and unresolved edges clearly distinguished.
+- Decision tables or state-transition descriptions for meaningful branches: inputs, conditions, outcomes, failure paths and side effects.
+- Source module identity, input SHA-256, coordinate system and relevant half-open ranges, original/inferred names and cross-references for the material claims.
+- A plain-language explanation of what the firmware does, why a decision occurs, and what is known about this board's applicability and runtime behavior.
+- Clear distinctions between static evidence, independently tested behavior, inference, owner reports and unknowns. Do not imply that a static reference proves a runtime call or that a hidden option is necessarily supported or safe.
+- Reproducible checks where feasible and precise unresolved dependencies. Never invent results or silently successful stubs.
 
-Preserve analyzer disagreements and investigate them. Never assume decompiler output is correct.
+For configuration research, connect known HII/IFR presentation, defaults, dependencies and relevant consumers when supported by evidence, and classify applicability and supported customization separately. Never publish credentials, secrets or procedures for defeating trust, authorization or password protections. Do not perform unverified runtime writes.
 
-Record tool versions, configuration, input hashes, output hashes, and analysis failures.
+Use independently written pseudocode or a small runnable model only when a diagram/table cannot capture important arithmetic, state, ordering or a verification boundary. Explain why any new model or supporting script is needed. A complete BIOS module implementation is no longer the default deliverable.
 
-## 5. Function-by-function reconstruction
+## 6. Verification
 
-Maintain a machine-readable registry of original and reconstructed functions.
+Use differential execution, independent emulation, symbolic execution and instruction-level comparison as appropriate to verify material claims. Test relevant normal, error and boundary paths, integer widths, state changes and observable outputs. Preserve verified original quirks. Validate tool assumptions and investigate conflicting results before accepting claims.
 
-Each function record must include, where applicable:
+Use strict compiler warnings and fail-fast sanitizer configurations for any new compiled model. Maintain the existing unified regression system and historical source registry.
 
-- Original module identity and SHA-256.
-- Architecture, bank, address, and instruction ranges.
-- Reconstructed source location.
-- Original and inferred names, clearly distinguished.
-- Calling convention, arguments, return values, and data types.
-- Callers, callees, dependencies, and global state.
-- Memory accesses and observable side effects.
-- Known assumptions and unresolved behavior.
-- Verification method, results, and recovery status.
+Preserve the existing function recovery statuses (IDENTIFIED, DISASSEMBLED, DECOMPILED, PARTIALLY_RECOVERED, RECONSTRUCTED_UNVERIFIED, TESTED_EQUIVALENT, PROVEN_EQUIVALENT), each with its defined scope. A diagram or report does not promote a function's recovery status by itself.
 
-Recover complete functions rather than only extracting their arithmetic expressions or output behavior.
+For new technical stages run relevant reproducible checks and the unified regression before promoting recovery claims. Explicitly distinguish passed, failed, skipped and not-run checks. A documentation-only project change must not be presented as a new technical stage or a fresh verification of historical behavior.
 
-Progressively recover complete modules, including their entry points and integration with other modules.
+## 7. Conditional EC track
 
-Never replace unresolved implementation with invented behavior or silently successful stubs.
+Continue read-only EC architecture, protocol, thermal and fan research as part of understanding the device. Before considering independent EC source implementation for target hardware, establish the exact chip/revision and original firmware identity, published hardware information, compatibility, supported and authorized installation/boot policy, and a reliable recovery route. Treat unconfirmed checks as unknown, not permission.
 
-## 6. Verification and equivalence
-
-Verify reconstructed code against the original machine instructions whenever feasible.
-
-Use differential execution, independent emulation, symbolic execution, formal verification, and instruction-level comparison as appropriate.
-
-Test normal inputs, boundary conditions, error paths, integer widths, overflow, state transitions, memory effects, and calling conventions.
-
-Preserve original behavior even when it appears inefficient or unusual.
-
-Validate emulators and analysis tools against instruction specifications. Investigate conflicting results before accepting equivalence claims.
-
-Use strict compiler warnings and fail-fast sanitizer configurations.
-
-Distinguish clearly between:
-
-- IDENTIFIED
-- DISASSEMBLED
-- DECOMPILED
-- PARTIALLY_RECOVERED
-- RECONSTRUCTED_UNVERIFIED
-- TESTED_EQUIVALENT
-- PROVEN_EQUIVALENT
-
-Every equivalence claim must state its exact scope and assumptions.
-
-Maintain a unified regression system covering all completed stages.
-
-## 7. Buildability and integration
-
-Develop reproducible build configurations for the reconstructed source.
-
-Identify appropriate compiler families, target architectures, ABI requirements, optimization behavior, linker layouts, and firmware packaging requirements.
-
-Track reconstructed modules that can compile, link, and reproduce their verified original behavior.
-
-Compare normalized machine-code output where feasible, accounting for relocations, compiler differences, and other documented transformations.
-
-Do not claim that isolated compilable models constitute a buildable BIOS or EC firmware.
+The repository may contain experimental host-only models while feasibility is unresolved. Do not flash hardware, change trust protections, attempt to defeat authorization or signature checks, or claim a replacement EC is installable or bootable without evidence. Keep a separate decision and acceptance record if the owner later authorizes an independent supported EC implementation. Existing project safety restrictions still apply.
 
 ## 8. Progress measurement
 
-Maintain separate metrics for:
+Track evidence-backed understanding rather than percentage of source rewritten. For each selected subsystem report the number of distinct mapped paths, documented decisions with evidence, verified interfaces, confirmed settings and unresolved dependencies, with explicit scope and deduplication where measurements are available. Distinguish an identified candidate from a validated path or confirmed supported setting.
 
-- Original firmware regions identified.
-- Executable instruction coverage.
-- Function discovery coverage.
-- Source reconstruction coverage.
-- Successfully compiled and linked modules.
-- Differentially tested behavior.
-- Formally verified behavior.
-- Unresolved code and external dependencies.
-
-Never interpret structural coverage, disassembly coverage, decompiled function counts, or test counts as whole-firmware functional equivalence.
-
-A 99% equivalence claim requires a defined denominator, reproducible measurements, explicit assumptions, and documented remaining differences.
-
-Unknown regions must not be silently excluded to inflate progress.
+Keep any new research counts separate from historical structural coverage, function counts, compile/link counts, differential test counts and formal claims. A denominator must be known and reproducible before any percentage is reported. Do not reinterpret the Stage 54 registry or raw-byte coverage as BIOS understanding or whole-firmware equivalence. Unknown regions must not be silently excluded to inflate progress.
 
 ## 9. Work priorities
 
-Prioritize the reconstruction of complete firmware subsystems over repeatedly collecting metadata.
+1. BIOS configuration and setup architecture: HII/IFR inventory, benign option visibility and defaults, dependencies, supported configuration behavior and confirmed consumer paths.
+2. Device-specific power, thermal and fan policy: the OEM and AMD interactions, ACPI interfaces, EC communication and telemetry, with board applicability and runtime evidence distinguished.
+3. EC understanding and conditional feasibility assessment: known PSEC24WW banked firmware, state/decision maps, protocols, exact hardware identity, supported update/recovery prerequisites.
+4. Remaining relevant BIOS subsystems: memory, initialization, platform services and hardware dependencies to the extent they answer a concrete device-behavior research question.
 
-Choose one connected firmware path as the primary reconstruction deliverable for each stage. Trace its entry point, callers, dependencies, failure paths, and observable side effects. Reconstruct the behavior supported by the original instructions in readable source and preserve verified quirks. Compare the reconstruction with the original offline wherever feasible, and record the inputs, observed state and effects, emulated dependencies, and behavior that still requires hardware evidence. Document any unresolved parts before claiming the path is complete. The 99% target remains a research objective until the full scope is defined and equivalence can be measured reproducibly.
-
-Continue the board-specific fan RPM investigation, but do not allow this single subsystem to replace the broader BIOS and EC reconstruction objective.
-
-Cover initialization, memory configuration, platform services, ACPI, device communication, EC scheduling, thermal behavior, and other firmware subsystems systematically.
-
-At each stage, prioritize work that materially increases verified source reconstruction.
+Choose a connected path as the primary research deliverable for each stage. Prioritize depth and verified decision flow over number of standalone functions, disconnected diagrams or metadata records. Continue the fan RPM investigation without allowing that one subsystem to replace the broader understanding objective.
 
 ## 10. Safety, provenance, and publication
 
 Preserve original firmware images and record stream-specific offsets and hashes.
 
-Do not launch supplied vendor executables, install unreviewed dependencies, flash hardware, alter trust protections, or perform unverified hardware writes.
+Do not launch supplied vendor executables, install unreviewed dependencies, flash hardware, alter trust protections, or perform unverified hardware writes. Any supported runtime customization needs a separately authorized and validated scope, compatibility evidence, backup/recovery prerequisites and protection-preserving method; do not treat static analysis as authorization to modify a device.
 
-Keep extracted proprietary binaries and vendor-derived decompiler listings local.
+Keep extracted proprietary binaries and vendor-derived decompiler listings local. Publish original research diagrams, summaries, code and other material only when redistribution rights permit it. Maintain clear provenance and licensing boundaries. Never imply that recovered code originated from private vendor servers.
 
-Publish reconstructed material only when its redistribution rights permit it. Maintain clear provenance and licensing boundaries. Never imply that recovered code originated from private vendor servers.
-
-Do not upload device secrets, credentials, or private hardware dumps.
+Do not upload device secrets, credentials, personal identifiers, or private hardware dumps.
 
 ## 11. Continuation requirements
 
-Perform actual analysis, reconstruction, compilation, and verification rather than merely proposing plans.
+Perform actual analysis and verification, not merely propose plans. Deliver evidence-linked diagrams, explanations and decision tables for the next selected research path, and add code only where justified by section 5 or the separately approved EC track.
 
-Use available tools effectively and continue productive work within the available execution session.
+Use available tools effectively and continue productive work within the authorized scope. When work is blocked, document the specific blocker and distinguish completed work from remaining work.
 
-When work is blocked, document the specific blocker and distinguish completed work from remaining work.
-
-Update the function registry, build status, evidence, coverage, verification status, unknowns, progress, and resume documentation after each stage.
+For each technical stage update stage documentation, progress, unknowns, evidence index, verification status and resume instructions; update coverage and the function registry only when their evidence or claims actually change. Keep README synchronized. Preserve the historical metrics and reports.
 
 Do not declare the project complete merely because a research stage has finished.
 
-## 12. Mandatory source-matching track
+## 12. Historical source-matching reference
 
-Keep host-side CPU/state models as verification references, not target source. Identify compiler-generated/runtime/library code separately from vendor-specific application logic. Prefer original-compatible licensed source when its compiled instruction bodies match, preserve exact upstream provenance and license, and record unmatched variants as references only. Recover original compiler/ABI/options and build for each original target; compare exact bytes and separately normalized instructions with explicit relocation assumptions. Maintain a distinct matching register/index for every occurrence, not inflated unique function or semantic coverage counts. Preserve original and inferred identifiers separately. Prioritize connected module entry points, callers, types, global data, error paths and linkage. Do not replace unresolved code with silently successful stubs or treat host models, counts of tests, or matching library copies as complete original source. Preserve full historical verification and require appropriate evidence for all recovery-status promotions.
+The old source-matching workstream is retained as historical evidence; it is no longer mandatory for future BIOS analysis. Keep host-side CPU/state models as verification references, not target source. Identify compiler-generated/runtime/library code separately from vendor-specific logic where relevant. Preserve source provenance and licensing. Inspect matched library implementations only when they materially help interpret a selected path.
+
+Do not substitute invented behavior or infer original function names without evidence. Preserve the historical matching index, exact prior comparisons and evidence. Target build and byte-for-byte matching may be relevant only for a later separately approved EC implementation; do not resume a BIOS replacement project.
 
 ## 13. Claim review gate
 

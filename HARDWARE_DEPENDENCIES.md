@@ -1,2 +1,6 @@
 # Hardware dependencies
 HARDWARE_VALIDATION_REQUIRED: exact board revision, installed BIOS and EC version, runtime ACPI tables, memory training, GPIO, USB-C/PD, power/thermal policy, SPI layout and recovery. Do not flash or probe EC registers. Acquire runtime ACPI tables and allowlisted device model/version first. No serials, UUIDs, secrets or raw live SPI image in repository. A live SPI read requires separately agreed secure acquisition and local handling.
+
+## Active research scope (after Stage 54)
+
+The BIOS replacement goal is retired. Runtime evidence is still required before interpreting static configuration behavior as applicable to this particular device. The owner reports PSB enabled; its exact live scope is not independently verified. EC understanding continues, but an independent implementation is conditional on exact EC identity and compatibility, documented authorized installation and boot policy, and a reliable supported recovery route. No replacement or write feasibility is established. Keep acquisition allowlisted, read-only and locally handled unless separately authorized; do not alter protections or perform unverified hardware writes. See [active research direction](docs/RESEARCH_DIRECTION.md).

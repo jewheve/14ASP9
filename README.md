@@ -1,20 +1,18 @@
 # Yoga-Pro-7-14ASP9-Firmware
 
-## Project objective
+## Project objective — firmware understanding
 
-The primary goal is to understand how the BIOS and EC firmware of the Lenovo Yoga Pro 7 14ASP9 work and determine which behavior and settings can be customized. The project reconstructs readable source from the original firmware binaries and verifies the recovered behavior. The findings may inform a separate coreboot project in the future.
+Understand how the original BIOS and embedded controller (EC) firmware of the Lenovo Yoga Pro 7 14ASP9 work, especially device-specific configuration, decision paths, power/thermal/fan policy, and communication between subsystems. The primary deliverables are evidence-linked architecture and flow diagrams, decision tables, settings research, and clear subsystem explanations.
 
-The intended result is a coherent, readable, buildable source implementation with the highest demonstrable fidelity to the original firmware.
+The owner reports AMD Platform Secure Boot (PSB) enabled on this device; the live policy and its scope have not been independently verified here. Coreboot development is canceled. The former whole-BIOS source-reconstruction and 99% equivalence objectives are retired. All previously recovered source, models, tests and evidence are retained as useful verification references; write new BIOS code only where it materially helps understanding or verification.
 
-The target is 99% or greater verified functional equivalence. This is a research objective, not a currently established result.
+An independent open-source EC firmware is a separate conditional possibility, subject to verified hardware compatibility, authorization and a documented supported installation/recovery path. Do not infer EC feasibility from PSB or from static extraction alone. No hardware writes or alteration of trust protections are part of the research.
 
-Disassembly, decompilation, structural inventories, and behavioral models are supporting artifacts. They must not be confused with complete source reconstruction.
+**Active priorities and deliverables:** [Research direction](docs/RESEARCH_DIRECTION.md). Start with HII/IFR and SetupUtility configuration architecture, followed by device-specific power/thermal/fan policy and EC understanding.
 
-Original source identity, unavailable vendor information, unresolved hardware behavior, and external dependencies are explicitly tracked.
+All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Historical stage plans are retained for provenance and do not override the active research direction.
 
-All contributors and automated agents must follow AGENTS.md.
-
-## Current status — Stage 54
+## Current status — Stage 54 (last completed technical stage)
 
 | Metric | Current verified result |
 | --- | --- |
@@ -28,7 +26,7 @@ All contributors and automated agents must follow AGENTS.md.
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-The latest work recovers the original PEI lookup service and composes it with the recovered CCX consumers using synthetic descriptor lists. The actual provider installation and runtime hardware responses remain unverified.
+The last technical stage recovers the original PEI lookup service and composes it with the recovered CCX consumers using synthetic descriptor lists. The actual provider installation and runtime hardware responses remain unverified. These historical reconstruction counts are preserved; they are not a measure of BIOS understanding or a project-wide source target. The next technical work is Stage 55 under the new research direction.
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 
