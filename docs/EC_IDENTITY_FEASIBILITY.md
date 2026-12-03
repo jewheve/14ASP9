@@ -69,3 +69,56 @@ The [sister-machine field report](https://github.com/johnfanv2/LenovoLegionLinux
 Additional exact-83HN searches and official [Lenovo parts catalog](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/yoga-series/yoga-pro-7-14asp9/83hn/parts/display/compatible) inspection yielded no readable complete semiconductor marking or component-level BOM. The 5B21P00775 gallery includes detail and side views; its Specs panel names CPU/GPU/RAM/DPK but not the EC. [Independent replacement-board listing](https://www.dw4it.de/5b21p00774-lenovo-yoga-mainboard-amd-ryzen-ai-9-365-32gb-pro-7-14asp9) corroborates the FRU/model but shows catalog images, not a verified chip marking. No exact schematic or direct 83HN silicon-ID field result was found.
 
 **Conclusion:** the comparison corroborates IT5571 much more strongly than merely comparing model names: the exact official update for the reported 0x5571 sister machine shares both the complete GPIO initialization table and the identity routine with the owner firmware. Nevertheless, firmware reuse and hardware substitutions remain possible. Exact fitted part, package/capacity suffix and revision require a readable marking on the owner's board or a reliable matching component-level BOM. Exact chip identity alone would still not establish alternative-image authorization, compatibility or recovery. No hardware access, flash operation, or vendor executable launch was performed. No numbered-stage/coverage/registry changes or fresh whole-project regression claims.
+
+
+## Three-way EC firmware comparison — 2026-12-04
+
+The additional candidate was selected because the related 14-inch 2024 Hawk Point board photos have the same dual NB6766A_MB_V4 / NB6767A_MB_V4 PCB legends. This does not imply identical populated boards. The additional [Lenovo IdeaPad Pro 5 14AHP9 BIOS package (NBCN32WW, DS566992)](https://support.lenovo.com/ng/en/downloads/ds566992-bios-update-for-windows-11-64-bit-ideapad-pro-5-14ahp9) and the NCCN30WW package were downloaded again directly from Lenovo's download CDN, without running them. Both updater SHA-256 values matched Lenovo's published checksums, as did the owner's supplied PSCN24WW. The official support page returned a maintenance error in the browser; the CDN download succeeded and the official indexed checksum was available.
+
+### Provenance and layout
+
+| Platform | Yoga Pro 7 14ASP9 (83HN) | Yoga Pro 7 14AHP9 (83E3) | IdeaPad Pro 5 14AHP9 (83D3) |
+| --- | --- | --- | --- |
+| BIOS | PSCN24WW | NCCN30WW | NBCN32WW |
+| EC | PSEC24WW | NCEC30WW | NBEC32WW |
+| EC version | 01.24.00.00 | 01.30.00.00 | 01.32.00.00 |
+| EC project | NB6767D | NB6767A | NB6766A |
+| SoC | AMD Strix Point | AMD HawkPoint | AMD HawkPoint |
+| OEM/customer | HUAQIN/Lenovo | HUAQIN/Lenovo | HUAQIN/Lenovo |
+| Header/library | ITE EC-V14.4 / IT557x V1.06 E00 - 20210812 | same | same |
+| Selected update payload | 131,072 bytes | 131,072 bytes | 131,072 bytes |
+
+New provenance: [nbcn32ww.exe](https://download.lenovo.com/consumer/mobiles/nbcn32ww.exe) is 19,658,432 bytes, SHA-256 `c92a9540bddeb833c4acc1851b19ef8570297896c326d93558fb3ae8df847bf4`. The embedded 7z archive runs from file offset 0x3c106d to exclusive 0x12bcd64; both start-header and next-header CRCs match. The single regular named WinNBCN32WW.fd member extracted with bounded libarchive reads is 35,611,768 bytes, SHA-256 `ab30522a321649ce4b2838f589cf11995b1dd8cc0e439f269524dcce84832a1f`. The candidate NBEC32WW EC payload SHA-256 is `d942718a5edbf1c6686e0db1333dd05a9523c1376c2b251539e9e65c5fdc30c4`. Re-extracted [NCCN30WW](https://download.lenovo.com/consumer/mobiles/nccn30ww.exe) and matched its preceding documented updater, FD and EC SHA-256 values exactly. The source binaries, bank views and disassembly remain local.
+
+All three have a unique ITE header marker 0x50 bytes after the candidate start, the identical FD interval [0x268370, 0x288370), valid seven common-bank vector slots, coherent metadata and 128 KiB of following FF padding. The two Hawk Point builds have two non-FF bytes immediately before the start and FF in the preceding 4094 bytes; this is not claimed to be identical prefix padding. These are candidate update payloads, not physical flash dumps or capacity measurements.
+
+### Full-image versus selected-region comparison
+
+| Pair | Equal byte positions out of 131,072 | Different byte positions | Exact positional equality |
+| --- | ---: | ---: | ---: |
+| PSEC24WW / NCEC30WW | 41,621 | 89,451 | 31.7543% |
+| PSEC24WW / NBEC32WW | 40,387 | 90,685 | 30.8128% |
+| NCEC30WW / NBEC32WW | 78,758 | 52,314 | 60.0876% |
+
+All three complete SHA-256 hashes differ. Positional equality includes padding and is sensitive to relocation; it is not a measure of semantic equivalence or hardware compatibility.
+
+A second relocation-tolerant projection marks the union of bytes covered by equal 32-byte sliding windows, unique in both corresponding 32 KiB banks and not constant-byte windows. The covered byte counts in each respective image were PSEC/NCEC 50,991/50,995; PSEC/NBEC 50,459/50,463; NCEC/NBEC 74,433/74,434. This is a bounded exact-substring statistic; it excludes repeated windows, misses relocated references, includes some data/padding near matched windows, and does not prove code or functional coverage.
+
+| Selected region | PSEC24WW offset | NCEC30WW offset | NBEC32WW offset | Result |
+| --- | --- | --- | --- | --- |
+| Common chip-family identification routine | 0x2947 | 0x293d | 0x293d | 43/43 identical in all three |
+| Complete GPIO initialization table | 0x4741 | 0x4723 | 0x4717 | 336/336 identical; 112/112 records |
+| First switched-bank table consumer | 0xac11 | 0xac15 | 0xac15 | same record traversal; relocated table/indexer references |
+| Selected direct GPIO B7 read/control sequences | common/third switched bank | relocated equivalents | relocated equivalents | identical checked subsequences |
+
+Each identification routine and GPIO table occurs exactly once in each EC payload, and their hashes match the preceding comparison. Ghidra 12.2 (8051:BE:16:default, first common + switched-bank view) independently decoded the NBEC32WW identity routine and the GPIO loop/call/indexer: the actual loop accesses all 112 three-byte records and has a caller. Index 40 is identical and corresponds to GPCRB7 according to the previously checked reference map. For NCEC/NBEC, the table-consumer loop region including its initial return is 31 bytes, with only the two low-byte table address operands differing. The multiplication/address helper also matches in the selected bytes after relocation. The checked GPIO B7 common-bank read and third-bank set/clear subsequences also match. This confirms that the table is not simply an unreferenced literal found by string matching; it does not establish full dynamic reachability.
+
+### Physical-photo follow-up
+
+- The [83E3 Lenovo compatible parts gallery](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/yoga-series/yoga-pro-7-14ahp9/83e3/parts/display/compatible) lists six system-board FRUs. Original 2400x1600 rear JPEGs of 5B21M50992, 5B21M50993, 5B21M50994 and 5B21M50995 show the ITE-looking package in the corresponding location; 5B21N84723 and 5B21N84724 had no photos. The chip marking cannot be read at native resolution.
+- The [83D3 Lenovo parts gallery](https://pcsupport.lenovo.com/us/en/products/laptops-and-netbooks/5-series/ideapad-pro-5-14ahp9/83d3/parts) lists 17 system-board entries; eight had 2400x1600 rear photographs (5B21M64687, 5B21M64688, 5B21M64685, 5B21M64686, 5B21M50996, 5B21M50997, 5B21M50998, 5B21M64684). All eight were inspected. The most informative original images are [64685 rear](https://download.lenovo.com/Images/Parts/5B21M64685/5B21M64685_B.jpg), [64686 rear](https://download.lenovo.com/Images/Parts/5B21M64686/5B21M64686_B.jpg) and [50997 rear](https://download.lenovo.com/Images/Parts/5B21M50997/5B21M50997_B.jpg). Their SHA-256 values at inspection were respectively `f69b5ff19d0c1889c8ca15c71da196fdfb1e56bd6784742c0c7dea7b99a1fef2`, `22185f1ec493b10e35df2414c710bd01135d739244d5384974bc71475bf6616e`, `8ef40d86e0c43dd3fff0c89a957d539158e6cd829b4ede5eb3177cbbe03e6b90`. The marking is too few native pixels for a reproducible complete reading; conventional crop/contrast and OCR did not recover a consistent full part number. No generative image enhancement was used.
+- An [independently photographed NB6766A_MB_V4 board](https://khomainlaptop.vn/main-lenovo-xiaoxin-pro-14ahp9-nb6766a-mb-v4) (FRU 5B21N98676, identified as 83D3 through a separate parts listing) shows the dual NB6766A_MB_V4 / NB6767A_MB_V4 silk and an ITE logo at the corresponding location. The native rear photo is 1339x1006; chip text is unreadable. The [independent used 5B21M50992 listing](https://prom.ua/ua/m8546710783540310406-nerabochaya-materinskaya-plata.html?p=3270582212) has distinct repair-shop photos; silk corroborates the shared PCB design, but chip marking is again unreadable. These are separate units, not the owner's board.
+- The StoneTaskin 5B21M50992 supplier image and an eBay 5B21M50995 image were copies/re-encodings of catalog photos, not independent chip evidence. The generic 83HN self-repair guide motherboard photo was excluded: its silk read NB6767C_MB_V4 and the pictured populated board differs from the exact 83HN parts gallery.
+- Targeted searches for NB6766A/NB6767A and IT5571, and for 83D3/83HN and 0x5571, did not reveal an additional direct hardware-ID observation or a readable exact target marking. A shared PCB silk can be used to select a firmware comparison candidate but cannot establish that the populated EC is the same.
+
+**Decision:** the new third image strengthens shared IT557x firmware and the use of the IT5571-associated GPIO B7 considerably. It does not add an independent hardware read of model 0x5571; that evidence is still the 83E3 field report only. IT5571 is the strongest model candidate for 83HN. The exact fitted part/package/capacity/revision and replacement feasibility are still unresolved, including hardware protection, authorization and recovery. Different firmware images must not be treated as interchangeable. No real device, updater execution, protection change or firmware installation was involved. No numbered stages, recovery models, registry or coverage claims were altered.
