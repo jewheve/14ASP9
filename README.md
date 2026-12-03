@@ -14,21 +14,21 @@ Original source identity, unavailable vendor information, unresolved hardware be
 
 All contributors and automated agents must follow AGENTS.md.
 
-## Current status — Stage 49
+## Current status — Stage 50
 
 | Metric | Current verified result |
 | --- | --- |
-| Latest completed stage | [Stage 49](docs/STAGE49.md) |
-| Registered C host exports | 68 |
+| Latest completed stage | [Stage 50](docs/STAGE50.md) |
+| Registered C host exports | 72 |
 | Whole helpers tested within explicit scopes | 18 |
-| Partial behavioral models | 50 |
-| Registered C source files | 38 |
-| Unified offline regression | [49 passed, 4 skipped, 0 failed](verification/stage49-suite.json) |
+| Partial behavioral models | 54 |
+| Registered C source files | 39 |
+| Unified offline regression | [50 passed, 4 skipped, 0 failed](verification/stage50-suite.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-The latest work recovers the AMD heap get-or-allocate caller with real native allocation/lookup dependencies and a synthetic diagnostic boundary. The models are tested on guarded synthetic memory, not on the physical laptop. Next connected work: SCI2 GUID HOB publication and record processing.
+The latest work recovers SCI2 GUID HOB initialization, numeric index/address helpers and ordinary record processing, with an explicitly unresolved provider-query middle path. The models are tested on guarded synthetic memory, not on the physical laptop. Next connected work: trace the SCI2 provider request and returned bitmap/topology fields.
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 
@@ -121,3 +121,5 @@ Stage 47: Recovers GUID equality, inclusive HOB search and the list-head wrapper
 Stage 48: Recovers AMD heap GUID HOB allocate/find/locate, exercising the original SoC copy/fill and Core service bodies. Both builds match 2,134 direct cases and 60 composed sequences per build; all 365 selected starts visited. Unified regression: 48 passed, four skipped, zero failed. Registry: 67 exports. See [STAGE48.md](docs/STAGE48.md).
 
 Stage 49: Recovers the real heap get-or-allocate caller, preserving existing pointer reuse, fixed persistence and failure output/diagnostic request. Both builds match 1,019 direct and 36 reuse sequences per build; all 33 new starts visited. Unified regression: 49 passed, four skipped, zero failed. Registry: 68 exports. See [STAGE49.md](docs/STAGE49.md).
+
+Stage 50: Recovers SCI2 creation and postprocessing slices plus index/address helpers. Both builds match 1,319 direct cases and 24 composed sequences per build. The provider-query middle path remains unresolved. Unified regression: 50 passed, four skipped, zero failed. Registry: 72 exports. See [STAGE50.md](docs/STAGE50.md).

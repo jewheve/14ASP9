@@ -1,0 +1,76 @@
+{
+  "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "core_image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      1712,
+      1837
+    ],
+    [
+      2145,
+      2538
+    ],
+    [
+      2539,
+      2546
+    ],
+    [
+      15778,
+      15830
+    ],
+    [
+      15830,
+      15870
+    ],
+    [
+      2822,
+      2872
+    ],
+    [
+      2766,
+      2822
+    ],
+    [
+      2611,
+      2628
+    ],
+    [
+      640,
+      669
+    ]
+  ],
+  "core_ranges": [
+    [
+      12551,
+      12713
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": {
+    "create": 15,
+    "index": 400,
+    "record": 400,
+    "apply": 504
+  },
+  "create_status_counts_per_build": {
+    "0x80000009": 6,
+    "0x0": 9
+  },
+  "create_apply_sequences_per_build": 24,
+  "zero_dependency_cases": 9,
+  "host_bounds_cases_per_build": 2,
+  "soc_instruction_starts": 296,
+  "core_instruction_starts": 62,
+  "instruction_starts": 358,
+  "visited_instruction_starts": 356,
+  "unvisited_soc_rvas": [],
+  "unvisited_core_rvas": [
+    12586,
+    12591
+  ],
+  "fixture_projection_sha256": "96023b11f1d9c9a3ab0446561fb08994a2c7a6aaad48365170dab4a8d8318203",
+  "scope": "SCI2 GUID HOB initialization up to first provider query, original index/address helpers, and later ordinary table processing slice with explicitly supplied synthetic provider data; no hardware or unresolved middle path."
+}

@@ -873,5 +873,17 @@
       "verification/stage49-suite.json": "8129dce4c7db45a4600708ef8688c18682f57b04dde10df088c97556ac8d0f96"
     },
     "scope": "Complete ordinary get-or-allocate caller composed with native SoC heap and PeiCore services; guarded synthetic state, diagnostic invocation only, no target I/O."
+  },
+  "stage50": {
+    "documentation": "docs/STAGE50.md",
+    "generator": "scripts/verify_amd_soc_sci2.py",
+    "source": "models/amd_soc_sci2.c",
+    "registry_git_blob": "eb32f2c61a71547e62e4b085caf7014779cafa77",
+    "reports": {
+      "verification/stage50-amd-soc-sci2.json": "b0d057013361432ff3d9c24a087b0ffe4ae4d5c0c04d367450f53312ce2b1aae",
+      "verification/stage50-sci2-evidence.json": "227b85dd7df735117841d3fc493a2a53838e6882991cb02f4f81b96e332d5785",
+      "verification/stage50-suite.json": "23e0444d86f2ea44baffbfb56e408bd9ba36a42ccb237fb31f6ac38051358c83"
+    },
+    "scope": "SCI2 GUID HOB initialization up to first provider query, original index/address helpers, and later ordinary table processing slice with explicitly supplied synthetic provider data; no hardware or unresolved middle path."
   }
 }

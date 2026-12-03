@@ -177,3 +177,7 @@ Recovered the AMD heap GUID HOB allocator, find and locate functions. Both stric
 # Stage 49 — main
 
 Recovered the AMD heap get-or-allocate caller, reusing an existing data address without size comparison or invoking the original allocator with persistence 7. Both builds match 1,019 direct and 36 allocate-then-reuse sequences per build. All 33 new starts visited; 398 selected starts agree, 383 visited. Diagnostic invocation only. Unified regression: 49 passes, four skips, zero failures. Registry: 68 host exports, including 50 partial models. See [Stage 49](docs/STAGE49.md).
+
+# Stage 50 — main
+
+Recovered SCI2 GUID HOB initialization, two complete index/address helpers, and the later table processing slice. Both builds match fifteen create, 400 index, 400 address, 504 postprocessing cases and 24 composed sequences per build. Of 473 starts in eight audited bodies, 358 are selected, 356 visited, including all 296 selected SoC starts. The intervening provider path remains explicitly unresolved. Unified regression: 50 passes, four skips, zero failures. Registry: 72 host exports, including 54 partial models. See [Stage 50](docs/STAGE50.md).

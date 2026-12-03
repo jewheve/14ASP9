@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 49,
-    "source_files": 38,
-    "exports": 68,
+    "as_of_stage": 50,
+    "source_files": 39,
+    "exports": 72,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 50,
+    "partial_models": 54,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -1037,6 +1037,50 @@
     "scope": "Complete ordinary get-or-allocate caller composed with native SoC heap and PeiCore services; guarded synthetic state, diagnostic invocation only, no target I/O.",
     "broader_regression": {
       "pass": 49,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage50": {
+    "instruction_boundaries_crosschecked": 358,
+    "instruction_starts_visited": 356,
+    "ghidra_functions_decompiled": 8,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_verified_extractions": 2,
+    "new_complete_function_proofs": 0,
+    "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+    "core_image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+    "cases_per_build": {
+      "create": 15,
+      "index": 400,
+      "record": 400,
+      "apply": 504
+    },
+    "create_status_counts_per_build": {
+      "0x80000009": 6,
+      "0x0": 9
+    },
+    "create_apply_sequences_per_build": 24,
+    "zero_dependency_cases": 9,
+    "host_bounds_cases_per_build": 2,
+    "soc_instruction_starts": 296,
+    "core_instruction_starts": 62,
+    "unvisited_soc_rvas": [],
+    "unvisited_core_rvas": [
+      12586,
+      12591
+    ],
+    "scope": "SCI2 GUID HOB initialization up to first provider query, original index/address helpers, and later ordinary table processing slice with explicitly supplied synthetic provider data; no hardware or unresolved middle path.",
+    "independent_two_image_evidence_replay_identical": true,
+    "broader_regression": {
+      "pass": 50,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [

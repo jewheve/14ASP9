@@ -39,7 +39,8 @@
     "models/pei_core_aligned.c": "0f0f60d4d950bc3bcf0f2b1e96f3a1b39decce7b",
     "models/pei_core_guid.c": "7a22375c15b79320a4d91253a87beccdc6880b6e",
     "models/amd_soc_heap.c": "7b1c713bc8373ac6e2eee1c39c05fc186f360e32",
-    "models/amd_soc_heap_get.c": "14d0aad62b8761705cf6202ea94c78b576ebe8d3"
+    "models/amd_soc_heap_get.c": "14d0aad62b8761705cf6202ea94c78b576ebe8d3",
+    "models/amd_soc_sci2.c": "ed833b96d7bdedf42be3bbf0a0d56472832c9ddd"
   },
   "records": [
     {
@@ -3023,6 +3024,173 @@
         "cases_per_build": 1019,
         "report": "verification/stage49-amd-soc-heap-get.json"
       }
+    },
+    {
+      "symbol": "amd_soc_sci2_create_model",
+      "source": "models/amd_soc_sci2.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 1712,
+      "ranges": [
+        [
+          1712,
+          1837
+        ],
+        [
+          2539,
+          2546
+        ],
+        [
+          2822,
+          2872
+        ],
+        [
+          2766,
+          2822
+        ],
+        [
+          2611,
+          2628
+        ],
+        [
+          640,
+          669
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE50.md",
+      "scope": "SCI2 initialization and failure epilogue; native builder and zeroing, actual Core create; no provider execution.",
+      "original_calling_convention": "Containing native ECX service context; slice stops at provider query or failure return",
+      "cross_image_dependencies": [
+        {
+          "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+          "ranges": [
+            [
+              12551,
+              12713
+            ]
+          ],
+          "evidence": "verification/stage50-sci2-evidence.json"
+        }
+      ],
+      "range_sha256s": [
+        "d6efac03b9705f54d77a915138e6b0c2af344b663bee4742801871d7bbdddac2",
+        "9163f7607634e04355f0691fc90b1f9a967bcda3e06a4a72da6877e951c390a1",
+        "a55c5eafb1fb55ac0f32efa51e2f1c121104a4c95b2b90595c9be9c5e86c2e00",
+        "aeba0b435ff58eed4d57c5f53cb689ba8e89e48bc19418fe9663ff9dc4163373",
+        "7cb621721b04e4ea9fe5a965505c94e0b9c2cb70192d6eb1254a0893646fd1d8",
+        "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2"
+      ],
+      "verification": {
+        "cases_per_build": 15,
+        "report": "verification/stage50-amd-soc-sci2.json"
+      }
+    },
+    {
+      "symbol": "amd_soc_sci2_index_model",
+      "source": "models/amd_soc_sci2.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 15778,
+      "ranges": [
+        [
+          15778,
+          15830
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE50.md",
+      "scope": "Complete numeric index helper with 32-bit arithmetic, synthetic table header.",
+      "original_calling_convention": "ECX table, EDX first index, stack second and third; EAX index or sentinel",
+      "cross_image_dependencies": [],
+      "range_sha256s": [
+        "2f5ee7c9b0c685d8ded0d3c8fda5c3665e4f313a491d79dbbae12f331ea8901a"
+      ],
+      "verification": {
+        "cases_per_build": 400,
+        "report": "verification/stage50-amd-soc-sci2.json"
+      }
+    },
+    {
+      "symbol": "amd_soc_sci2_record_model",
+      "source": "models/amd_soc_sci2.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 15830,
+      "ranges": [
+        [
+          15830,
+          15870
+        ],
+        [
+          15778,
+          15830
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE50.md",
+      "scope": "Complete numeric record helper and original index, no arbitrary dereference.",
+      "original_calling_convention": "Same arguments as original index; EAX numeric address or null",
+      "cross_image_dependencies": [],
+      "range_sha256s": [
+        "52c5860840b319afd10837ae8950aceb2e1e3440624193aa3425f68ed5cc3cb1",
+        "2f5ee7c9b0c685d8ded0d3c8fda5c3665e4f313a491d79dbbae12f331ea8901a"
+      ],
+      "verification": {
+        "cases_per_build": 400,
+        "report": "verification/stage50-amd-soc-sci2.json"
+      }
+    },
+    {
+      "symbol": "amd_soc_sci2_apply_model",
+      "source": "models/amd_soc_sci2.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 2145,
+      "ranges": [
+        [
+          2145,
+          2538
+        ],
+        [
+          15778,
+          15830
+        ],
+        [
+          15830,
+          15870
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE50.md",
+      "scope": "Later bounded table processing slice; exact record writes from explicit synthetic provider input, unresolved middle excluded.",
+      "original_calling_convention": "Original slice ESI table, provider pointer at ESP+0x2c; stop before epilogue",
+      "cross_image_dependencies": [],
+      "range_sha256s": [
+        "0a2327e1c58b48f1df5b37b1b30e49aaac09382311e0f5515b47bbae956bc440",
+        "2f5ee7c9b0c685d8ded0d3c8fda5c3665e4f313a491d79dbbae12f331ea8901a",
+        "52c5860840b319afd10837ae8950aceb2e1e3440624193aa3425f68ed5cc3cb1"
+      ],
+      "verification": {
+        "cases_per_build": 504,
+        "report": "verification/stage50-amd-soc-sci2.json"
+      }
     }
   ],
   "header_files": {
@@ -3048,6 +3216,7 @@
     "include/pei_core_aligned.h": "cf9eddb3da1fb3deeb185c5e58c1d4d3d78e19e4",
     "include/pei_core_guid.h": "45c56d47a1ee9c805312b3d85a727c672b5b6051",
     "include/amd_soc_heap.h": "57ad19b0df6af0f2998ecac5c41b3486e2ffb424",
-    "include/amd_soc_heap_get.h": "4b441ff24544dfb369c291b52ed99c6a85253dc0"
+    "include/amd_soc_heap_get.h": "4b441ff24544dfb369c291b52ed99c6a85253dc0",
+    "include/amd_soc_sci2.h": "f923a0898f5d7e9a562a9faf59eb2d6eea3b36e2"
   }
 }
