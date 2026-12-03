@@ -897,5 +897,17 @@
       "verification/stage51-suite.json": "4a3ca61fb610ea9ab815a5a7389545a9e5b60b6695258335f5e32ef70965b7e9"
     },
     "scope": "Ordinary HOB lookup and APOB forward record enumeration/unique instance selection on bounded synthetic blob; actual GetHobList; diagnostic/log invocation boundary only, no hardware."
+  },
+  "stage52": {
+    "documentation": "docs/STAGE52.md",
+    "generator": "scripts/verify_amd_soc_sci2_full.py",
+    "source": "models/amd_soc_sci2_full.c",
+    "registry_git_blob": "4148c826991c3ae149abfc15b88219ecb8377cdd",
+    "reports": {
+      "verification/stage52-amd-soc-sci2-full.json": "c3aef2203e0f59d6789c18e84ff47d01fb3884ced9413ca6090c34cef0387445",
+      "verification/stage52-sci2-full-evidence.json": "35cda74b66330b127bd2775bcd09fb762fd2206f92448773721e4de1085a84e6",
+      "verification/stage52-suite.json": "b04f3b440351462e92f700aaf81409db01d65300c0fe2384eabebcecff424e78"
+    },
+    "scope": "Complete ordinary SCI2 caller with native APOB selection, HOB services, copy/zero and index dependencies; external provider/diagnostic responses synthetic, no hardware or target execution."
   }
 }

@@ -185,3 +185,7 @@ Recovered SCI2 GUID HOB initialization, two complete index/address helpers, and 
 # Stage 51 — main
 
 Recovered the ordinary APOB HOB lookup, forward record enumeration and unique instance selection needed by SCI2. Both builds match 12 lookup, 264 enumeration and 1,056 unique selection cases per build. All 341 selected starts agree, 338 visited; the three unvisited zero-stride diagnostic/reread starts are explicitly excluded. Unified regression: 51 passes, four skips, zero failures. Registry: 75 host exports, including 57 partial models. See [Stage 51](docs/STAGE51.md).
+
+# Stage 52 — main
+
+Composed the complete ordinary SCI2 caller with actual HOB services and APOB selection, preserving primary/legacy provider invocation, return handling and bitmap/record effects at a synthetic external response boundary. Both builds match 760 fixtures per build; 832 of 851 selected starts visited, including 296 of 301 caller starts. A pinned 489-image scan identifies two CCX consumer calls but no verified provider installation. Unified regression: 52 passes, four skips, zero failures. Registry: 76 host exports, including 58 partial models. See [Stage 52](docs/STAGE52.md).

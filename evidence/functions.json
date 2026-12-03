@@ -41,7 +41,8 @@
     "models/amd_soc_heap.c": "7b1c713bc8373ac6e2eee1c39c05fc186f360e32",
     "models/amd_soc_heap_get.c": "14d0aad62b8761705cf6202ea94c78b576ebe8d3",
     "models/amd_soc_sci2.c": "ed833b96d7bdedf42be3bbf0a0d56472832c9ddd",
-    "models/amd_soc_apob_query.c": "9c203612f9d79e88c5f9e01b6d57179e0654b658"
+    "models/amd_soc_apob_query.c": "9c203612f9d79e88c5f9e01b6d57179e0654b658",
+    "models/amd_soc_sci2_full.c": "475f19d89ca465a6eda336be89fc6de039de8db5"
   },
   "records": [
     {
@@ -3387,6 +3388,125 @@
         "cases_per_build": 1056,
         "report": "verification/stage51-amd-soc-apob-query.json"
       }
+    },
+    {
+      "symbol": "amd_soc_sci2_full_model",
+      "source": "models/amd_soc_sci2_full.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdSocFp8StxKrkPei",
+      "original_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "coordinate": "pe-file-offset",
+      "entry": 1712,
+      "ranges": [
+        [
+          1712,
+          2546
+        ],
+        [
+          15778,
+          15830
+        ],
+        [
+          15830,
+          15870
+        ],
+        [
+          2822,
+          2872
+        ],
+        [
+          2766,
+          2822
+        ],
+        [
+          2611,
+          2628
+        ],
+        [
+          640,
+          669
+        ],
+        [
+          5041,
+          5252
+        ],
+        [
+          4576,
+          5041
+        ],
+        [
+          4519,
+          4576
+        ],
+        [
+          2628,
+          2669
+        ],
+        [
+          2669,
+          2715
+        ],
+        [
+          2715,
+          2766
+        ],
+        [
+          2546,
+          2582
+        ],
+        [
+          2582,
+          2611
+        ],
+        [
+          576,
+          633
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE52.md",
+      "scope": "Complete ordinary SCI2 caller with native APOB selection, HOB services, copy/zero and index dependencies; external provider/diagnostic responses synthetic, no hardware or target execution.",
+      "original_calling_convention": "ECX native PEI context; EAX EFI status; original provider slot responses explicitly synthetic",
+      "cross_image_dependencies": [
+        {
+          "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+          "ranges": [
+            [
+              12535,
+              12551
+            ],
+            [
+              12551,
+              12713
+            ]
+          ],
+          "evidence": "verification/stage52-sci2-full-evidence.json"
+        }
+      ],
+      "range_sha256s": [
+        "43cae53b4a841dfc60b80a19c3a53ba2f11ce4363fd868b6ab3163174366b074",
+        "2f5ee7c9b0c685d8ded0d3c8fda5c3665e4f313a491d79dbbae12f331ea8901a",
+        "52c5860840b319afd10837ae8950aceb2e1e3440624193aa3425f68ed5cc3cb1",
+        "a55c5eafb1fb55ac0f32efa51e2f1c121104a4c95b2b90595c9be9c5e86c2e00",
+        "aeba0b435ff58eed4d57c5f53cb689ba8e89e48bc19418fe9663ff9dc4163373",
+        "7cb621721b04e4ea9fe5a965505c94e0b9c2cb70192d6eb1254a0893646fd1d8",
+        "1262d49457e2b93601b85e1029ac0499f9708b0a7cd52f7b589e456ab933e2b2",
+        "a27fd7a6f439ce15771021765527b62f31e7c0d799daaf3584ab9494733858c7",
+        "6720795819653bf62d422f8a0d8ab77476e80117f4d0b3311e94a4c294b3299a",
+        "4f43d102a2719b4b46ed49869b445cd37e03fec85cbe08c5482760aa4a521a47",
+        "903abb9285746069bb01b498725a3d455f46bad4d99ad411e9f0b978adb4e575",
+        "a4055e46b1a8defe5fa6b173334620fef40b36fad37eedefff5df7c7bfc50d26",
+        "cc0f4d637949bbd57c44ce4946e00cd516a7572d5dc25f8d9c4a8f315fa4e440",
+        "7b320e7f65cade22ba41a64da6459e33ed4921f7351f4465639d853895ff66bc",
+        "92f991a2e703878bee46d1799d4b31b214a2cbf217228dcd3698d863194a9d9f",
+        "693f7d2f53808910efb069a9436d275a283718e2bedd82f8d4d02ae82f829194"
+      ],
+      "verification": {
+        "cases_per_build": 760,
+        "report": "verification/stage52-amd-soc-sci2-full.json"
+      }
     }
   ],
   "header_files": {
@@ -3414,6 +3534,7 @@
     "include/amd_soc_heap.h": "57ad19b0df6af0f2998ecac5c41b3486e2ffb424",
     "include/amd_soc_heap_get.h": "4b441ff24544dfb369c291b52ed99c6a85253dc0",
     "include/amd_soc_sci2.h": "f923a0898f5d7e9a562a9faf59eb2d6eea3b36e2",
-    "include/amd_soc_apob_query.h": "ff72010d97891fb29d98186a7f7366f1b7076594"
+    "include/amd_soc_apob_query.h": "ff72010d97891fb29d98186a7f7366f1b7076594",
+    "include/amd_soc_sci2_full.h": "a25cb874efb478aadf2074f4aa2f10c5c5eafedf"
   }
 }

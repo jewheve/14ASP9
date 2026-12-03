@@ -1,0 +1,163 @@
+{
+  "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+  "core_image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ranges": [
+    [
+      1712,
+      2546
+    ],
+    [
+      15778,
+      15830
+    ],
+    [
+      15830,
+      15870
+    ],
+    [
+      2822,
+      2872
+    ],
+    [
+      2766,
+      2822
+    ],
+    [
+      2611,
+      2628
+    ],
+    [
+      640,
+      669
+    ],
+    [
+      5041,
+      5252
+    ],
+    [
+      4576,
+      5041
+    ],
+    [
+      4519,
+      4576
+    ],
+    [
+      2628,
+      2669
+    ],
+    [
+      2669,
+      2715
+    ],
+    [
+      2715,
+      2766
+    ],
+    [
+      2546,
+      2582
+    ],
+    [
+      2582,
+      2611
+    ],
+    [
+      576,
+      633
+    ]
+  ],
+  "core_ranges": [
+    [
+      12535,
+      12551
+    ],
+    [
+      12551,
+      12713
+    ]
+  ],
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "cases_per_build": 760,
+  "status_counts_per_build": {
+    "0x0": 528,
+    "0x80000007": 48,
+    "0x8000000e": 160,
+    "0x80000009": 24
+  },
+  "provider_routes_per_build": {
+    "create_failure": 24,
+    "locate_failure": 160,
+    "extended": 432,
+    "legacy": 96,
+    "legacy_failure": 48
+  },
+  "host_bounds_cases_per_build": 3,
+  "soc_instruction_starts": 783,
+  "core_instruction_starts": 68,
+  "instruction_starts": 851,
+  "visited_instruction_starts": 832,
+  "caller_instruction_starts": 301,
+  "caller_visited_instruction_starts": 296,
+  "unvisited_caller_rvas": [
+    2073,
+    2178,
+    2183,
+    2285,
+    2287
+  ],
+  "unvisited_soc_rvas": [
+    598,
+    600,
+    614,
+    616,
+    620,
+    2073,
+    2178,
+    2183,
+    2285,
+    2287,
+    2615,
+    2617,
+    4526,
+    4531,
+    4887,
+    4892,
+    4897
+  ],
+  "unvisited_core_rvas": [
+    12586,
+    12591
+  ],
+  "fixture_projection_sha256": "e7af22e6a88a4c20c57fda8c2e2486ecc8a4ee79b20ccdadac30fdfcd1d56be1",
+  "provider_reference_scan": {
+    "inventory_images": 489,
+    "inventory_sha256": "e8ff8bb588a9502713d3802ce3b1802d238d890d65becda73ee31f2c02f52546",
+    "guid_matches": [
+      {
+        "name": "AmdSocFp8StxKrkPei",
+        "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+        "offsets": [
+          35872
+        ]
+      },
+      {
+        "name": "AmdCcxZen5Pei",
+        "image_sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351",
+        "offsets": [
+          30288
+        ]
+      }
+    ],
+    "ccx_locate_ppi_call_rvas": [
+      2485,
+      8446
+    ],
+    "ccx_instruction_starts_crosschecked": 16,
+    "scope": "Known pinned PE byte matches and two CCX LocatePpi consumers. No provider installation or runtime response identified."
+  },
+  "scope": "Complete ordinary SCI2 caller with native APOB selection, HOB services, copy/zero and index dependencies; external provider/diagnostic responses synthetic, no hardware or target execution."
+}

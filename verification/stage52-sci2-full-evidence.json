@@ -1,0 +1,183 @@
+{
+  "rea_version": "7.0.0",
+  "amd_stream_sha256": "24ad83fe94b86283b917349434117a39951413c7952398fad7666116cdc4d302",
+  "rea_extractions": [
+    {
+      "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "ffs_offset": 855016,
+      "ffs_length": 43186,
+      "ffs_sha256": "6f7405da9d990feaeaf4c35009ee3f3caee97ce3e6fc560e027c1ba35b396d05",
+      "ffs_guid": "eaf18db2-fbfd-4e50-8e77-aac8191628b5",
+      "files": [
+        {
+          "offset": 855044,
+          "length": 72,
+          "sha256": "d78b34250c9dc4ca6f144c248d4c172a326329a9f969f008b0331b8e57d0c6fc"
+        },
+        {
+          "offset": 855120,
+          "length": 12,
+          "sha256": "15ec7bf0b50732b49f8228e07d24365338f9e3ab994b00af08e5a3bffe55fd8b"
+        },
+        {
+          "offset": 855136,
+          "length": 43008,
+          "sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa"
+        },
+        {
+          "offset": 898148,
+          "length": 38,
+          "sha256": "1583d2ef7fd9a9a4a8ecc04e6e5d69bd982a3eb459ada2ebac33f70f6304247f"
+        },
+        {
+          "offset": 898194,
+          "length": 8,
+          "sha256": "d698e77c4a4c35c4a8a5a4633613d5d07319b67c5c9d4f6d792aab6e06eeb8d9"
+        }
+      ]
+    },
+    {
+      "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "ffs_offset": 4584,
+      "ffs_length": 23098,
+      "ffs_sha256": "394e98ec34d3cca75fa3ab1fbbc986abfce16c28ad2f30da35f3d049e230b416",
+      "ffs_guid": "52c05b14-0b98-496c-bc3b-04b50211d680",
+      "files": [
+        {
+          "offset": 4612,
+          "length": 24,
+          "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+        },
+        {
+          "offset": 4640,
+          "length": 23008,
+          "sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874"
+        },
+        {
+          "offset": 27652,
+          "length": 16,
+          "sha256": "ef5c1192b425a487c72b3414e75625c1c35709d5a4328cc6c73a1c1bc14fb794"
+        },
+        {
+          "offset": 27674,
+          "length": 8,
+          "sha256": "d698e77c4a4c35c4a8a5a4633613d5d07319b67c5c9d4f6d792aab6e06eeb8d9"
+        }
+      ]
+    }
+  ],
+  "soc_audit": {
+    "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+    "ghidra_version": "12.2",
+    "complete_decompilations": 16,
+    "instruction_starts_agree_gnu_llvm_ghidra": 783,
+    "functions": [
+      {
+        "entry": 1712,
+        "instruction_starts": 301,
+        "decompiled": true
+      },
+      {
+        "entry": 15778,
+        "instruction_starts": 20,
+        "decompiled": true
+      },
+      {
+        "entry": 15830,
+        "instruction_starts": 15,
+        "decompiled": true
+      },
+      {
+        "entry": 2822,
+        "instruction_starts": 22,
+        "decompiled": true
+      },
+      {
+        "entry": 2766,
+        "instruction_starts": 29,
+        "decompiled": true
+      },
+      {
+        "entry": 2611,
+        "instruction_starts": 10,
+        "decompiled": true
+      },
+      {
+        "entry": 640,
+        "instruction_starts": 14,
+        "decompiled": true
+      },
+      {
+        "entry": 5041,
+        "instruction_starts": 80,
+        "decompiled": true
+      },
+      {
+        "entry": 4576,
+        "instruction_starts": 155,
+        "decompiled": true
+      },
+      {
+        "entry": 4519,
+        "instruction_starts": 21,
+        "decompiled": true
+      },
+      {
+        "entry": 2628,
+        "instruction_starts": 19,
+        "decompiled": true
+      },
+      {
+        "entry": 2669,
+        "instruction_starts": 20,
+        "decompiled": true
+      },
+      {
+        "entry": 2715,
+        "instruction_starts": 24,
+        "decompiled": true
+      },
+      {
+        "entry": 2546,
+        "instruction_starts": 16,
+        "decompiled": true
+      },
+      {
+        "entry": 2582,
+        "instruction_starts": 12,
+        "decompiled": true
+      },
+      {
+        "entry": 576,
+        "instruction_starts": 25,
+        "decompiled": true
+      }
+    ],
+    "scope": "Native decompiler completion and exact function instruction boundaries; not pseudocode semantic proof."
+  },
+  "core_audit": {
+    "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+    "ghidra_version": "12.2",
+    "complete_decompilations": 2,
+    "instruction_starts_agree_gnu_llvm_ghidra": 68,
+    "functions": [
+      {
+        "entry": 12535,
+        "instruction_starts": 6,
+        "decompiled": true
+      },
+      {
+        "entry": 12551,
+        "instruction_starts": 62,
+        "decompiled": true
+      }
+    ],
+    "scope": "Native decompiler completion and exact function instruction boundaries; not pseudocode semantic proof."
+  },
+  "table_seeded_core_entries": [
+    12535
+  ],
+  "complete_decompilations": 18,
+  "instruction_starts_agree_gnu_llvm_ghidra": 851,
+  "scope": "Static two-PE audit of the complete SCI2 caller and dependencies; diagnostic and external provider bodies excluded."
+}

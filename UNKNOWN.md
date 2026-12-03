@@ -107,3 +107,5 @@ Stage 49: The ordinary get-or-allocate wrapper is composed with the original hea
 Stage 50: SCI2 initial publication, index/address helpers and later table flags have bounded projections. The intervening provider query at 0x09bd2011 and its returned bytes, other native provider calls, actual hardware state, target ABI/linkage and bootability remain unresolved.
 
 Stage 51: Ordinary APOB lookup, bounded record enumeration and unique selection are composed with native GetHobList. Zero-stride behavior beyond the diagnostic, actual runtime blob and external provider/diagnostic effects, target linkage and bootability remain unverified.
+
+Stage 52: The complete ordinary SCI2 caller has a bounded composed projection; actual provider installation/method bodies and real provider/topology responses, diagnostic external behavior, unsupported malformed data paths, physical state, target linkage and bootability remain unresolved.

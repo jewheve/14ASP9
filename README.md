@@ -14,21 +14,21 @@ Original source identity, unavailable vendor information, unresolved hardware be
 
 All contributors and automated agents must follow AGENTS.md.
 
-## Current status — Stage 51
+## Current status — Stage 52
 
 | Metric | Current verified result |
 | --- | --- |
-| Latest completed stage | [Stage 51](docs/STAGE51.md) |
-| Registered C host exports | 75 |
+| Latest completed stage | [Stage 52](docs/STAGE52.md) |
+| Registered C host exports | 76 |
 | Whole helpers tested within explicit scopes | 18 |
-| Partial behavioral models | 57 |
-| Registered C source files | 40 |
-| Unified offline regression | [51 passed, 4 skipped, 0 failed](verification/stage51-suite.json) |
+| Partial behavioral models | 58 |
+| Registered C source files | 41 |
+| Unified offline regression | [52 passed, 4 skipped, 0 failed](verification/stage52-suite.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-The latest work recovers the ordinary APOB GUID HOB lookup, forward record enumeration and unique instance selection. These are guarded synthetic memory models, not physical firmware execution. Next connected work: compose SCI2 with the recovered selection and explicit provider fixtures.
+The latest work composes the entire ordinary SCI2 caller with native APOB selection, HOB services and explicit synthetic provider responses. The actual external provider implementation and physical hardware responses remain unresolved. Next connected work: identify the provider installation and concrete methods.
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 
@@ -125,3 +125,5 @@ Stage 49: Recovers the real heap get-or-allocate caller, preserving existing poi
 Stage 50: Recovers SCI2 creation and postprocessing slices plus index/address helpers. Both builds match 1,319 direct cases and 24 composed sequences per build. The provider-query middle path remains unresolved. Unified regression: 50 passed, four skipped, zero failed. Registry: 72 exports. See [STAGE50.md](docs/STAGE50.md).
 
 Stage 51: Recovers APOB HOB lookup, forward record enumeration and unique selection. Both builds match 1,332 direct cases each; 338 of 341 selected starts were visited. Unified regression: 51 passed, four skipped, zero failed. Registry: 75 exports. See [STAGE51.md](docs/STAGE51.md).
+
+Stage 52: Composes the complete ordinary SCI2 caller and recovered dependencies; both builds match 760 fixtures per build, including primary/legacy provider routes and guarded failure cases. External provider responses remain synthetic. Unified regression: 52 passed, four skipped, zero failed. Registry: 76 exports. See [STAGE52.md](docs/STAGE52.md).

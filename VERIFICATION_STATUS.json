@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 51,
-    "source_files": 40,
-    "exports": 75,
+    "as_of_stage": 52,
+    "source_files": 41,
+    "exports": 76,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 57,
+    "partial_models": 58,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -1130,6 +1130,105 @@
     "scope": "Ordinary HOB lookup and APOB forward record enumeration/unique instance selection on bounded synthetic blob; actual GetHobList; diagnostic/log invocation boundary only, no hardware.",
     "broader_regression": {
       "pass": 51,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    }
+  },
+  "stage52": {
+    "instruction_boundaries_crosschecked": 851,
+    "instruction_starts_visited": 832,
+    "ghidra_functions_decompiled": 18,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_verified_extractions": 2,
+    "new_complete_function_proofs": 0,
+    "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+    "core_image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+    "cases_per_build": 760,
+    "status_counts_per_build": {
+      "0x0": 528,
+      "0x80000007": 48,
+      "0x8000000e": 160,
+      "0x80000009": 24
+    },
+    "provider_routes_per_build": {
+      "create_failure": 24,
+      "locate_failure": 160,
+      "extended": 432,
+      "legacy": 96,
+      "legacy_failure": 48
+    },
+    "host_bounds_cases_per_build": 3,
+    "soc_instruction_starts": 783,
+    "core_instruction_starts": 68,
+    "caller_instruction_starts": 301,
+    "caller_visited_instruction_starts": 296,
+    "unvisited_caller_rvas": [
+      2073,
+      2178,
+      2183,
+      2285,
+      2287
+    ],
+    "unvisited_soc_rvas": [
+      598,
+      600,
+      614,
+      616,
+      620,
+      2073,
+      2178,
+      2183,
+      2285,
+      2287,
+      2615,
+      2617,
+      4526,
+      4531,
+      4887,
+      4892,
+      4897
+    ],
+    "unvisited_core_rvas": [
+      12586,
+      12591
+    ],
+    "provider_reference_scan": {
+      "inventory_images": 489,
+      "inventory_sha256": "e8ff8bb588a9502713d3802ce3b1802d238d890d65becda73ee31f2c02f52546",
+      "guid_matches": [
+        {
+          "name": "AmdSocFp8StxKrkPei",
+          "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+          "offsets": [
+            35872
+          ]
+        },
+        {
+          "name": "AmdCcxZen5Pei",
+          "image_sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351",
+          "offsets": [
+            30288
+          ]
+        }
+      ],
+      "ccx_locate_ppi_call_rvas": [
+        2485,
+        8446
+      ],
+      "ccx_instruction_starts_crosschecked": 16,
+      "scope": "Known pinned PE byte matches and two CCX LocatePpi consumers. No provider installation or runtime response identified."
+    },
+    "scope": "Complete ordinary SCI2 caller with native APOB selection, HOB services, copy/zero and index dependencies; external provider/diagnostic responses synthetic, no hardware or target execution.",
+    "independent_two_image_evidence_replay_identical": true,
+    "broader_regression": {
+      "pass": 52,
       "skipped": 4,
       "fail": 0,
       "skipped_tasks": [

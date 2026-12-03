@@ -176,3 +176,7 @@ Read `docs/STAGE50.md`. SCI2 ordinary GUID HOB creation and the later table proc
 ## Stage 51 continuation
 
 Read `docs/STAGE51.md`. Original APOB HOB lookup, forward record enumeration and unique instance selection are verified in ordinary synthetic memory. Continue the complete SCI2 caller with this recovered selection and explicitly bounded synthetic external provider responses. Registry: 75 host exports, not a linked image or whole-firmware equivalence percentage.
+
+## Stage 52 continuation
+
+Read `docs/STAGE52.md`. The complete SCI2 caller is composed with actual ordinary APOB and HOB services and explicit synthetic provider responses. Trace the actual provider interface installation and methods: the pinned 489-image scan finds the same GUID in AmdSocFp8StxKrkPei and AmdCcxZen5Pei, with two additional verified LocatePpi consumers, not a provider installation. Registry: 76 host exports, not a linked image or whole-firmware equivalence percentage.
