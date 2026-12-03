@@ -42,7 +42,8 @@
     "models/amd_soc_heap_get.c": "14d0aad62b8761705cf6202ea94c78b576ebe8d3",
     "models/amd_soc_sci2.c": "ed833b96d7bdedf42be3bbf0a0d56472832c9ddd",
     "models/amd_soc_apob_query.c": "9c203612f9d79e88c5f9e01b6d57179e0654b658",
-    "models/amd_soc_sci2_full.c": "475f19d89ca465a6eda336be89fc6de039de8db5"
+    "models/amd_soc_sci2_full.c": "475f19d89ca465a6eda336be89fc6de039de8db5",
+    "models/amd_ccx_provider.c": "fb1aabf2fbfbaf3d2eb19f4d6c9c79f6a551b250"
   },
   "records": [
     {
@@ -3507,6 +3508,64 @@
         "cases_per_build": 760,
         "report": "verification/stage52-amd-soc-sci2-full.json"
       }
+    },
+    {
+      "symbol": "amd_ccx_accumulate_lookup_model",
+      "source": "models/amd_ccx_provider.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdCcxZen5Pei",
+      "original_sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351",
+      "coordinate": "pe-file-offset",
+      "entry": 2468,
+      "ranges": [
+        [
+          2468,
+          2517
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE53.md",
+      "scope": "Bounded lookup, diagnostic invocation and unsigned status accumulator; service response synthetic.",
+      "original_calling_convention": "Native IA-32 stack-frame slice; no independent native function entry; caller context and service response explicit",
+      "cross_image_dependencies": [],
+      "range_sha256s": [
+        "a3638252c4f1705bff3e2db689264aa501cee5e03297322e819a8c92b8ae11f0"
+      ],
+      "verification": {
+        "cases_per_build": 98,
+        "report": "verification/stage53-amd-ccx-provider.json"
+      }
+    },
+    {
+      "symbol": "amd_ccx_pair_lookup_model",
+      "source": "models/amd_ccx_provider.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "AmdCcxZen5Pei",
+      "original_sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351",
+      "coordinate": "pe-file-offset",
+      "entry": 8431,
+      "ranges": [
+        [
+          8431,
+          8489
+        ]
+      ],
+      "status": "PARTIALLY_RECOVERED",
+      "kind": "partial_model",
+      "evidence": "docs/STAGE53.md",
+      "scope": "Bounded paired instance-zero lookups and error-bit branch; service outputs synthetic, subsequent body excluded.",
+      "original_calling_convention": "Native IA-32 stack-frame slice; no independent native function entry; caller context and service response explicit",
+      "cross_image_dependencies": [],
+      "range_sha256s": [
+        "5d45685ebb4807180db22446c3a6ee17e1e321c60a0b0103221a907df416d390"
+      ],
+      "verification": {
+        "cases_per_build": 196,
+        "report": "verification/stage53-amd-ccx-provider.json"
+      }
     }
   ],
   "header_files": {
@@ -3535,6 +3594,7 @@
     "include/amd_soc_heap_get.h": "4b441ff24544dfb369c291b52ed99c6a85253dc0",
     "include/amd_soc_sci2.h": "f923a0898f5d7e9a562a9faf59eb2d6eea3b36e2",
     "include/amd_soc_apob_query.h": "ff72010d97891fb29d98186a7f7366f1b7076594",
-    "include/amd_soc_sci2_full.h": "a25cb874efb478aadf2074f4aa2f10c5c5eafedf"
+    "include/amd_soc_sci2_full.h": "a25cb874efb478aadf2074f4aa2f10c5c5eafedf",
+    "include/amd_ccx_provider.h": "9d0e18ea0b1191928ba601e5d6c8ac2d8b2c5da2"
   }
 }

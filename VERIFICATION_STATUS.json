@@ -254,11 +254,11 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 52,
-    "source_files": 41,
-    "exports": 76,
+    "as_of_stage": 53,
+    "source_files": 42,
+    "exports": 78,
     "whole_helper_scoped_tested": 18,
-    "partial_models": 58,
+    "partial_models": 60,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
     "note": "Historical functions object retains earlier scope; registry is authoritative for known reconstructed exports, not whole firmware."
@@ -1238,5 +1238,58 @@
         "stage24-match-negative"
       ]
     }
+  },
+  "stage53": {
+    "instruction_boundaries_crosschecked": 40,
+    "instruction_starts_visited": 40,
+    "ghidra_functions_decompiled": 2,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_verified_extractions": 1,
+    "new_complete_function_proofs": 0,
+    "image_sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351",
+    "cases_per_build": 294,
+    "accumulator_cases_per_build": 98,
+    "paired_cases_per_build": 196,
+    "host_guard_cases_per_build": 2,
+    "references": {
+      "inventory_images": 489,
+      "inventory_sha256": "e8ff8bb588a9502713d3802ce3b1802d238d890d65becda73ee31f2c02f52546",
+      "guid_matches": [
+        {
+          "name": "AmdSocFp8StxKrkPei",
+          "image_sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+          "offsets": [
+            35872
+          ]
+        },
+        {
+          "name": "AmdCcxZen5Pei",
+          "image_sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351",
+          "offsets": [
+            30288
+          ]
+        }
+      ],
+      "ccx_locate_ppi_call_rvas": [
+        2485,
+        8446
+      ],
+      "ccx_instruction_starts_crosschecked": 16,
+      "scope": "Known pinned PE byte matches and two CCX LocatePpi consumers. No provider installation or runtime response identified."
+    },
+    "scope": "Two ordinary CCX lookup/status slices with synthetic replies; no provider implementation or later hardware operations.",
+    "broader_regression": {
+      "pass": 53,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    },
+    "static_instruction_starts_crosschecked": 53
   }
 }

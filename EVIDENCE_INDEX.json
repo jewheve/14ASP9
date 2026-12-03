@@ -909,5 +909,17 @@
       "verification/stage52-suite.json": "b04f3b440351462e92f700aaf81409db01d65300c0fe2384eabebcecff424e78"
     },
     "scope": "Complete ordinary SCI2 caller with native APOB selection, HOB services, copy/zero and index dependencies; external provider/diagnostic responses synthetic, no hardware or target execution."
+  },
+  "stage53": {
+    "documentation": "docs/STAGE53.md",
+    "generator": "scripts/verify_amd_ccx_provider.py",
+    "source": "models/amd_ccx_provider.c",
+    "registry_git_blob": "2d27fdece6beb4b12a7468a4c5e67139ff43b544",
+    "reports": {
+      "verification/stage53-amd-ccx-provider.json": "2d033a9ea5fc11375b8dc7cb5c96c16945decb6d60b88a625f3e1a845ff13dae",
+      "verification/stage53-ccx-provider-evidence.json": "c6ee392e192bbe22c14357223312fd5950257a48f3771387b1a7249bb69d8d5f",
+      "verification/stage53-suite.json": "b285baeb2fb6c8db347a85a41023b9276f337fe40a13863519504e93415f975c"
+    },
+    "scope": "Two ordinary CCX lookup/status slices with synthetic replies; no provider implementation or later hardware operations."
   }
 }

@@ -1,0 +1,81 @@
+{
+  "rea_version": "7.0.0",
+  "rea_extractions": [
+    {
+      "image_sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351",
+      "ffs_offset": 1068776,
+      "ffs_length": 38310,
+      "ffs_sha256": "14c9512cb00801c7a735ce2dfd59d87d6af7cca41349cd4cc21694a727394681",
+      "ffs_guid": "a2aa0a8f-43d5-4b21-a26b-5d02476ad457",
+      "files": [
+        {
+          "offset": 1068804,
+          "length": 216,
+          "sha256": "6753e5387561ecb1683a9faf11c1dbeca509c4010fe4dcda9050222b29fe3450"
+        },
+        {
+          "offset": 1069024,
+          "length": 38016,
+          "sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351"
+        },
+        {
+          "offset": 1107044,
+          "length": 28,
+          "sha256": "36fb36d5e8cca32671087831d4b77c0eb90cbf695b14374191b47ad29603b887"
+        },
+        {
+          "offset": 1107078,
+          "length": 8,
+          "sha256": "d698e77c4a4c35c4a8a5a4633613d5d07319b67c5c9d4f6d792aab6e06eeb8d9"
+        }
+      ]
+    }
+  ],
+  "amd_stream_sha256": "24ad83fe94b86283b917349434117a39951413c7952398fad7666116cdc4d302",
+  "literal_guid_offsets": {
+    "FD": [],
+    "decoded-main": [],
+    "amd-pei": [
+      891008,
+      1068890,
+      1099312
+    ]
+  },
+  "depex": {
+    "offset": 1068804,
+    "length": 216,
+    "sha256": "6753e5387561ecb1683a9faf11c1dbeca509c4010fe4dcda9050222b29fe3450",
+    "required_guid": "6ecf3bff-9436-49e3-b333-74dfcac7b904",
+    "guid_count": 12,
+    "operator": "AND"
+  },
+  "complete_decompilations": 2,
+  "instruction_starts_agree_gnu_llvm_ghidra": 53,
+  "slices": [
+    {
+      "range": [
+        2468,
+        2517
+      ],
+      "containing_entry": 1317,
+      "starts": 18
+    },
+    {
+      "range": [
+        8431,
+        8489
+      ],
+      "containing_entry": 8286,
+      "starts": 22
+    },
+    {
+      "range": [
+        8603,
+        8637
+      ],
+      "containing_entry": 8286,
+      "starts": 13
+    }
+  ],
+  "scope": "Bounded literal search and dependency evidence, verified static consumer slices; no installed provider or method implementation established."
+}

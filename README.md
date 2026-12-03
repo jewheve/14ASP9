@@ -14,21 +14,21 @@ Original source identity, unavailable vendor information, unresolved hardware be
 
 All contributors and automated agents must follow AGENTS.md.
 
-## Current status — Stage 52
+## Current status — Stage 53
 
 | Metric | Current verified result |
 | --- | --- |
-| Latest completed stage | [Stage 52](docs/STAGE52.md) |
-| Registered C host exports | 76 |
+| Latest completed stage | [Stage 53](docs/STAGE53.md) |
+| Registered C host exports | 78 |
 | Whole helpers tested within explicit scopes | 18 |
-| Partial behavioral models | 58 |
-| Registered C source files | 41 |
-| Unified offline regression | [52 passed, 4 skipped, 0 failed](verification/stage52-suite.json) |
+| Partial behavioral models | 60 |
+| Registered C source files | 42 |
+| Unified offline regression | [53 passed, 4 skipped, 0 failed](verification/stage53-suite.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-The latest work composes the entire ordinary SCI2 caller with native APOB selection, HOB services and explicit synthetic provider responses. The actual external provider implementation and physical hardware responses remain unresolved. Next connected work: identify the provider installation and concrete methods.
+The latest work independently verifies the CCX provider dependency and reconstructs two ordinary lookup/status slices. The provider body remains unknown. Next: compose the native PEI service with the CCX consumers using bounded descriptor lists.
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 
@@ -127,3 +127,5 @@ Stage 50: Recovers SCI2 creation and postprocessing slices plus index/address he
 Stage 51: Recovers APOB HOB lookup, forward record enumeration and unique selection. Both builds match 1,332 direct cases each; 338 of 341 selected starts were visited. Unified regression: 51 passed, four skipped, zero failed. Registry: 75 exports. See [STAGE51.md](docs/STAGE51.md).
 
 Stage 52: Composes the complete ordinary SCI2 caller and recovered dependencies; both builds match 760 fixtures per build, including primary/legacy provider routes and guarded failure cases. External provider responses remain synthetic. Unified regression: 52 passed, four skipped, zero failed. Registry: 76 exports. See [STAGE52.md](docs/STAGE52.md).
+
+Stage 53: Identifies the required CCX DEPEX dependency and tests two ordinary lookup/status slices in 294 fixtures per build. All 40 differential starts visited; 53 starts independently crosschecked. Unified regression: 53 passed, four skipped, zero failed. Registry: 78 exports. See [STAGE53.md](docs/STAGE53.md).

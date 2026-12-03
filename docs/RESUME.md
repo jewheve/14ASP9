@@ -180,3 +180,7 @@ Read `docs/STAGE51.md`. Original APOB HOB lookup, forward record enumeration and
 ## Stage 52 continuation
 
 Read `docs/STAGE52.md`. The complete SCI2 caller is composed with actual ordinary APOB and HOB services and explicit synthetic provider responses. Trace the actual provider interface installation and methods: the pinned 489-image scan finds the same GUID in AmdSocFp8StxKrkPei and AmdCcxZen5Pei, with two additional verified LocatePpi consumers, not a provider installation. Registry: 76 host exports, not a linked image or whole-firmware equivalence percentage.
+
+## Stage 53 continuation
+
+Read `docs/STAGE53.md`. The same PPI GUID is a required CCX DEPEX dependency and both additional CCX LocatePpi control-flow slices are tested. The actual external provider remains unidentified; continue with the original PEI core lookup service and a synthetic descriptor-list composition. Registry: 78 host exports, not a linked image or whole-firmware equivalence percentage.

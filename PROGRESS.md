@@ -189,3 +189,7 @@ Recovered the ordinary APOB HOB lookup, forward record enumeration and unique in
 # Stage 52 — main
 
 Composed the complete ordinary SCI2 caller with actual HOB services and APOB selection, preserving primary/legacy provider invocation, return handling and bitmap/record effects at a synthetic external response boundary. Both builds match 760 fixtures per build; 832 of 851 selected starts visited, including 296 of 301 caller starts. A pinned 489-image scan identifies two CCX consumer calls but no verified provider installation. Unified regression: 52 passes, four skips, zero failures. Registry: 76 host exports, including 58 partial models. See [Stage 52](docs/STAGE52.md).
+
+# Stage 53 — main
+
+Independently extracted the CCX FFS with REA and identified the provider GUID as one of twelve required DEPEX GUIDs. Recovered two ordinary CCX lookup/status slices; 294 fixtures per build and all 40 selected starts visited; 53 starts crosschecked across GNU, LLVM and Ghidra. Unified regression: 53 passes, four skips, zero failures. Registry: 78 host exports, including 60 partial models. See [Stage 53](docs/STAGE53.md).
