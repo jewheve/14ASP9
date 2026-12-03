@@ -193,3 +193,7 @@ Composed the complete ordinary SCI2 caller with actual HOB services and APOB sel
 # Stage 53 — main
 
 Independently extracted the CCX FFS with REA and identified the provider GUID as one of twelve required DEPEX GUIDs. Recovered two ordinary CCX lookup/status slices; 294 fixtures per build and all 40 selected starts visited; 53 starts crosschecked across GNU, LLVM and Ghidra. Unified regression: 53 passes, four skips, zero failures. Registry: 78 host exports, including 60 partial models. See [Stage 53](docs/STAGE53.md).
+
+# Stage 54 — main
+
+Recovered the ordinary complete native PEI LocatePpi leaf and composed it with both CCX consumer slices. 6,000 direct and 192 composed cases per build, all 98 starts visited. A fresh independent REA core extraction and 58-start Ghidra/GNU/LLVM function audit agree. Unified regression: 54 passes, four skips, zero failures. Registry: 79 host exports, including 60 partial models and 19 whole helpers tested within explicit scopes. See [Stage 54](docs/STAGE54.md).

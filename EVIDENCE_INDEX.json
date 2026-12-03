@@ -921,5 +921,17 @@
       "verification/stage53-suite.json": "b285baeb2fb6c8db347a85a41023b9276f337fe40a13863519504e93415f975c"
     },
     "scope": "Two ordinary CCX lookup/status slices with synthetic replies; no provider implementation or later hardware operations."
+  },
+  "stage54": {
+    "documentation": "docs/STAGE54.md",
+    "generator": "scripts/verify_pei_core_ppi.py",
+    "source": "models/pei_core_ppi.c",
+    "registry_git_blob": "ba09185346d0ab85693c781650b365fffab9153c",
+    "reports": {
+      "verification/stage54-pei-core-ppi.json": "12060b1c682d68f2bd3211db5efcab88f958ca4dbcbcb46f370e7e2082c6b3fb",
+      "verification/stage54-pei-ppi-evidence.json": "a88d6c40bd489fdd13b600991d7bfe7ca420e5821218cf4d8488955be134bc81",
+      "verification/stage54-suite.json": "465370681bf14f793b33aa1a22a08c2261957d1deda8b2393176337f1fb9ecba"
+    },
+    "scope": "Whole original LocatePpi ordinary lookup leaf, optional and aliased outputs, descriptor order, and two CCX caller slices using native service; synthetic descriptor contents only, no provider implementation or hardware."
   }
 }

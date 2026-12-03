@@ -254,10 +254,10 @@
     "new_formal_proofs": 0
   },
   "current_source_registry": {
-    "as_of_stage": 53,
-    "source_files": 42,
-    "exports": 78,
-    "whole_helper_scoped_tested": 18,
+    "as_of_stage": 54,
+    "source_files": 43,
+    "exports": 79,
+    "whole_helper_scoped_tested": 19,
     "partial_models": 60,
     "complete_functions_proven_equivalent": 0,
     "original_function_denominator": "unknown",
@@ -1291,5 +1291,48 @@
       ]
     },
     "static_instruction_starts_crosschecked": 53
+  },
+  "stage54": {
+    "instruction_boundaries_crosschecked": 98,
+    "instruction_starts_visited": 98,
+    "ghidra_functions_decompiled": 1,
+    "builds_passed": 2,
+    "repeat_report_identical": true,
+    "rea_verified_extractions": 1,
+    "new_complete_function_proofs": 0,
+    "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+    "ccx_image_sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351",
+    "ccx_ranges": [
+      [
+        2468,
+        2517
+      ],
+      [
+        8431,
+        8489
+      ]
+    ],
+    "table_offset": 22096,
+    "slot": "0x20",
+    "direct_cases_per_build": 6000,
+    "composed_cases_per_build": 192,
+    "cases_per_build": 6192,
+    "host_guard_and_empty_cases_per_build": 3,
+    "core_instruction_starts": 58,
+    "ccx_instruction_starts": 40,
+    "scope": "Whole original LocatePpi ordinary lookup leaf, optional and aliased outputs, descriptor order, and two CCX caller slices using native service; synthetic descriptor contents only, no provider implementation or hardware.",
+    "broader_regression": {
+      "pass": 54,
+      "skipped": 4,
+      "fail": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    },
+    "fresh_static_instruction_starts_crosschecked": 58,
+    "previously_audited_ccx_instruction_starts": 40
   }
 }

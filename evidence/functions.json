@@ -43,7 +43,8 @@
     "models/amd_soc_sci2.c": "ed833b96d7bdedf42be3bbf0a0d56472832c9ddd",
     "models/amd_soc_apob_query.c": "9c203612f9d79e88c5f9e01b6d57179e0654b658",
     "models/amd_soc_sci2_full.c": "475f19d89ca465a6eda336be89fc6de039de8db5",
-    "models/amd_ccx_provider.c": "fb1aabf2fbfbaf3d2eb19f4d6c9c79f6a551b250"
+    "models/amd_ccx_provider.c": "fb1aabf2fbfbaf3d2eb19f4d6c9c79f6a551b250",
+    "models/pei_core_ppi.c": "e3d57340bbdc63136edd7ad74a22aa14115ab499"
   },
   "records": [
     {
@@ -3566,6 +3567,35 @@
         "cases_per_build": 196,
         "report": "verification/stage53-amd-ccx-provider.json"
       }
+    },
+    {
+      "symbol": "pei_core_locate_ppi_model",
+      "source": "models/pei_core_ppi.c",
+      "original_name": null,
+      "architecture": "IA-32",
+      "module": "PeiCore",
+      "original_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "coordinate": "pe-file-offset",
+      "entry": 13381,
+      "ranges": [
+        [
+          13381,
+          13519
+        ]
+      ],
+      "status": "TESTED_EQUIVALENT",
+      "kind": "whole_helper",
+      "evidence": "docs/STAGE54.md",
+      "scope": "Complete native ordinary lookup leaf tested in finite bounded synthetic descriptor-list memory; output order, explicit optional/aliased outputs, status and input preservation. No full CPU proof, malformed pointers, installed provider, target binary or hardware execution.",
+      "original_calling_convention": "IA-32 stack arguments: PEI service context, GUID, matching instance, optional descriptor and interface destinations; EAX EFI status",
+      "cross_image_dependencies": [],
+      "range_sha256s": [
+        "985c6fd627d2e85acb873fec2b2d2682dc7f94035bc5c5978263194af58f30e5"
+      ],
+      "verification": {
+        "cases_per_build": 6000,
+        "report": "verification/stage54-pei-core-ppi.json"
+      }
     }
   ],
   "header_files": {
@@ -3595,6 +3625,7 @@
     "include/amd_soc_sci2.h": "f923a0898f5d7e9a562a9faf59eb2d6eea3b36e2",
     "include/amd_soc_apob_query.h": "ff72010d97891fb29d98186a7f7366f1b7076594",
     "include/amd_soc_sci2_full.h": "a25cb874efb478aadf2074f4aa2f10c5c5eafedf",
-    "include/amd_ccx_provider.h": "9d0e18ea0b1191928ba601e5d6c8ac2d8b2c5da2"
+    "include/amd_ccx_provider.h": "9d0e18ea0b1191928ba601e5d6c8ac2d8b2c5da2",
+    "include/pei_core_ppi.h": "24628a68721f75aa6c20e46408a58989050350b2"
   }
 }

@@ -119,3 +119,5 @@ Stage 51: Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7 and strict GCC C11/UB
 Stage 52: Ghidra 12.2/Temurin 25, GNU objdump, LLVM 19.1.7 and strict GCC C11/UBSan. Eighteen decompiled bodies, 851 agreeing starts and 832 visited; sixteen additional CCX consumer starts agree between GNU and LLVM. Static REA two-FFS re-extraction matches prior evidence.
 
 Stage 53: REA 7.0.0 targeted CCX FFS extraction (four verified sections), Ghidra 12.2/Temurin 25, GNU objdump and LLVM 19.1.7 (53 selected starts agree), strict GCC C11/UBSan at -O0/-O2 (40 differential starts visited).
+
+Stage 54: REA 7.0.0 fresh PeiCore FFS extraction (four verified sections), Ghidra 12.2/Temurin 25, GNU objdump and LLVM 19.1.7 (58 full core starts agree; 40 caller starts previously audited), strict GCC C11/UBSan (-O0/-O2, all 98 selected starts visited).

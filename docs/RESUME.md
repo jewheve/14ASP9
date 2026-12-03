@@ -184,3 +184,7 @@ Read `docs/STAGE52.md`. The complete SCI2 caller is composed with actual ordinar
 ## Stage 53 continuation
 
 Read `docs/STAGE53.md`. The same PPI GUID is a required CCX DEPEX dependency and both additional CCX LocatePpi control-flow slices are tested. The actual external provider remains unidentified; continue with the original PEI core lookup service and a synthetic descriptor-list composition. Registry: 78 host exports, not a linked image or whole-firmware equivalence percentage.
+
+## Stage 54 continuation
+
+Read `docs/STAGE54.md`. The actual core LocatePpi service at slot +0x20 is identified and tested, including composition with both CCX callers. Continue ordinary provider-consumer analysis and trace descriptor-list provenance with explicit runtime-data unknowns; no actual provider installation has been found. Registry: 79 host exports (19 scoped whole helpers and 60 partial models), not a linked image or whole-firmware equivalence percentage.

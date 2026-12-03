@@ -1,0 +1,53 @@
+{
+  "rea_version": "7.0.0",
+  "amd_stream_sha256": "24ad83fe94b86283b917349434117a39951413c7952398fad7666116cdc4d302",
+  "rea_extractions": [
+    {
+      "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "ffs_offset": 4584,
+      "ffs_length": 23098,
+      "ffs_sha256": "394e98ec34d3cca75fa3ab1fbbc986abfce16c28ad2f30da35f3d049e230b416",
+      "ffs_guid": "52c05b14-0b98-496c-bc3b-04b50211d680",
+      "files": [
+        {
+          "offset": 4612,
+          "length": 24,
+          "sha256": "9d908ecfb6b256def8b49a7c504e6c889c4b0e41fe6ce3e01863dd7b61a20aa0"
+        },
+        {
+          "offset": 4640,
+          "length": 23008,
+          "sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874"
+        },
+        {
+          "offset": 27652,
+          "length": 16,
+          "sha256": "ef5c1192b425a487c72b3414e75625c1c35709d5a4328cc6c73a1c1bc14fb794"
+        },
+        {
+          "offset": 27674,
+          "length": 8,
+          "sha256": "d698e77c4a4c35c4a8a5a4633613d5d07319b67c5c9d4f6d792aab6e06eeb8d9"
+        }
+      ]
+    }
+  ],
+  "core_audit": {
+    "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+    "ghidra_version": "12.2",
+    "complete_decompilations": 1,
+    "instruction_starts_agree_gnu_llvm_ghidra": 58,
+    "functions": [
+      {
+        "entry": 13381,
+        "instruction_starts": 58,
+        "decompiled": true
+      }
+    ],
+    "scope": "Native decompiler completion and exact function instruction boundaries; not pseudocode semantic proof."
+  },
+  "table_seeded_entries": [],
+  "complete_decompilations": 1,
+  "instruction_starts_agree_gnu_llvm_ghidra": 58,
+  "scope": "Fresh independent original core FFS extraction and Ghidra full-function boundary audit; CCX consumer audit recorded separately in Stage 53."
+}

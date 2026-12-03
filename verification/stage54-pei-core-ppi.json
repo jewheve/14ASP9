@@ -1,0 +1,36 @@
+{
+  "image_sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+  "ccx_image_sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351",
+  "ranges": [
+    [
+      13381,
+      13519
+    ]
+  ],
+  "ccx_ranges": [
+    [
+      2468,
+      2517
+    ],
+    [
+      8431,
+      8489
+    ]
+  ],
+  "table_offset": 22096,
+  "slot": "0x20",
+  "builds": [
+    "-O0",
+    "-O2"
+  ],
+  "direct_cases_per_build": 6000,
+  "composed_cases_per_build": 192,
+  "cases_per_build": 6192,
+  "host_guard_and_empty_cases_per_build": 3,
+  "instruction_starts": 98,
+  "visited_instruction_starts": 98,
+  "core_instruction_starts": 58,
+  "ccx_instruction_starts": 40,
+  "fixture_projection_sha256": "fa414e9d71f18686f2714067af13cd34c6f01d4c536c5fbdd2dd8132a92321c5",
+  "scope": "Whole original LocatePpi ordinary lookup leaf, optional and aliased outputs, descriptor order, and two CCX caller slices using native service; synthetic descriptor contents only, no provider implementation or hardware."
+}
