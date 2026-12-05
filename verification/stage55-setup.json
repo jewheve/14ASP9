@@ -1,0 +1,1241 @@
+{
+  "status": "OFFLINE_TESTED",
+  "tables": {
+    "modules": 489,
+    "ffs": 718,
+    "depex": 472,
+    "packages": 188,
+    "formsets": 41,
+    "forms": 330,
+    "questions": 2339,
+    "varstores": 47,
+    "conditions": 1852,
+    "ifr-extensions": 744,
+    "hii-containers": 115,
+    "xrefs": 1412,
+    "paths": 28,
+    "interfaces": 57,
+    "runtime-variables": 6,
+    "activation-tables": 2,
+    "unknowns": 11
+  },
+  "independent_ifr": {
+    "exports": 2993,
+    "distinct_forms_packages": 41,
+    "opcode_ranges": 19025
+  },
+  "profile_tables": [
+    {
+      "table": "TAB55-CRB-FULL",
+      "rows": 10,
+      "enabled_rows": 10
+    },
+    {
+      "table": "TAB55-CRB-LIMITED",
+      "rows": 10,
+      "enabled_rows": 5
+    }
+  ],
+  "path_audit": [
+    {
+      "id": "S55-BDS-APP",
+      "locations": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "module_sha256": "b50f6f6e5c36b2834ef8adb74dbef060b7ce06d81c3e9d0efefd36f651eacb18",
+          "ranges": [
+            {
+              "rva": [
+                119924,
+                120144
+              ],
+              "pe_offset": 119924,
+              "sha256": "bb4bfb8381a9e200875e878c71020bbd2f19b4395c2f2898a8c2c8a66174029f",
+              "instruction_count": 48
+            },
+            {
+              "rva": [
+                120144,
+                120354
+              ],
+              "pe_offset": 120144,
+              "sha256": "466fa5843823b6ac3766e3502b8de9a46c52ec33acd7349ef17404fe5621e470",
+              "instruction_count": 51
+            },
+            {
+              "rva": [
+                177233,
+                177246
+              ],
+              "pe_offset": 177233,
+              "sha256": "639e370ad75eb445923074600bdc306c23694fccabdb7b6b28c81116fad5f155",
+              "instruction_count": 4
+            },
+            {
+              "rva": [
+                181646,
+                181658
+              ],
+              "pe_offset": 181646,
+              "sha256": "30ab79abae03590a424531213e46b99a6d5ce3f2f79a8758b099a5a184f4ee99",
+              "instruction_count": 3
+            },
+            {
+              "rva": [
+                120428,
+                120492
+              ],
+              "pe_offset": 120428,
+              "sha256": "5f5b50e5a5c563a52712b32b75abbc304f2fa14540057f8b46bb5c3368468029",
+              "instruction_count": 18
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-BDS-OS",
+      "locations": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "module_sha256": "b50f6f6e5c36b2834ef8adb74dbef060b7ce06d81c3e9d0efefd36f651eacb18",
+          "ranges": [
+            {
+              "rva": [
+                39752,
+                39864
+              ],
+              "pe_offset": 39752,
+              "sha256": "5e2339824f4e60c47754db4aeabba7e5816cdc0454f475ecb01d0709bd89fae6",
+              "instruction_count": 25
+            },
+            {
+              "rva": [
+                48648,
+                48813
+              ],
+              "pe_offset": 48648,
+              "sha256": "13cb988fcfe044b373ea6d7a572e7af7097612d157dc10ba0e3175f3be170860",
+              "instruction_count": 38
+            },
+            {
+              "rva": [
+                162821,
+                162987
+              ],
+              "pe_offset": 162821,
+              "sha256": "783a88fde489c808c1678170d4ac5f200a65ce1d90fc1ad1e8a360b82ad92622",
+              "instruction_count": 39
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:1199ee4",
+          "module_sha256": "e5119cd98aaad08d7aac0886ec95d959ca63604954268b87a43b896a6f20e4c8",
+          "ranges": [
+            {
+              "rva": [
+                6880,
+                6951
+              ],
+              "pe_offset": 6880,
+              "sha256": "906fe3cf8c56db9ca614e8ffd4662d1ecfd7f50186185151bca302f23fb39981",
+              "instruction_count": 15
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-APP-SENDFORM",
+      "locations": [
+        {
+          "module": "PE:decoded-main:3c96fc",
+          "module_sha256": "7ab59115c5fee7a75d5b8c71fd69fe67944eff0c829def3834a0df8d1823374f",
+          "ranges": [
+            {
+              "rva": [
+                736,
+                769
+              ],
+              "pe_offset": 736,
+              "sha256": "c97145cc89a185816e84bbeb6b896e9836dc3230653195040dadbc33c633698d",
+              "instruction_count": 10
+            },
+            {
+              "rva": [
+                2788,
+                2957
+              ],
+              "pe_offset": 2788,
+              "sha256": "1b22964bfeb1036413be9da71525cacc69df3b4768017170f705eb049882083d",
+              "instruction_count": 51
+            },
+            {
+              "rva": [
+                4368,
+                4557
+              ],
+              "pe_offset": 4368,
+              "sha256": "5a08629cea032a9d703ac452172dfc84bb6b5c7e3ff97239ffd2ec8873db8376",
+              "instruction_count": 47
+            },
+            {
+              "rva": [
+                4576,
+                4679
+              ],
+              "pe_offset": 4576,
+              "sha256": "cbe9a0d772421fd22d34e5f2ba44b41bf7865a5c33cf3928d44a7fbca7af30c2",
+              "instruction_count": 22
+            },
+            {
+              "rva": [
+                4791,
+                4933
+              ],
+              "pe_offset": 4791,
+              "sha256": "de7134ae1334d2fb99e6b76499ec1d2fcb538d5ced1201da3d01d900f187ce00",
+              "instruction_count": 36
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-BROWSER-PROFILE",
+      "locations": [
+        {
+          "module": "PE:decoded-main:87d168",
+          "module_sha256": "c8413a1ba49906770137b32e430bd6f8a6408754fea414487e396437657ff989",
+          "ranges": [
+            {
+              "rva": [
+                4745,
+                4781
+              ],
+              "pe_offset": 4745,
+              "sha256": "de0390ed70e10291d05bd93abf898da15f008e5d4fd9b76c97d6b906faa0a7d7",
+              "instruction_count": 9
+            },
+            {
+              "rva": [
+                203736,
+                204092
+              ],
+              "pe_offset": 203736,
+              "sha256": "4efb92f52a5cb0200f7950bac67c5311e6d97447168ed63ed4dedb406c89ec47",
+              "instruction_count": 98
+            },
+            {
+              "rva": [
+                204092,
+                204620
+              ],
+              "pe_offset": 204092,
+              "sha256": "cb777e7b3a737b9b9dad0ab01de99ca29e830d0e598802b59a37ae7f4adbcaa8",
+              "instruction_count": 137
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-SMM-MODES",
+      "locations": [
+        {
+          "module": "PE:decoded-main:186d560",
+          "module_sha256": "66a7c2a5a4e5481dc559fa0398da80fa8dd59955fc34bcce001ce1c2398277e6",
+          "ranges": [
+            {
+              "rva": [
+                6311,
+                6338
+              ],
+              "pe_offset": 3239,
+              "sha256": "ea37a1fa541c10e35e9d05667a81f22e137920d7270fd595f39ff6215db54c76",
+              "instruction_count": 5
+            },
+            {
+              "rva": [
+                6796,
+                6908
+              ],
+              "pe_offset": 3724,
+              "sha256": "cec6b25250f259571574f2b89890426c7d8eb32ba478ba8e91dfc5f6e5d5e906",
+              "instruction_count": 27
+            },
+            {
+              "rva": [
+                7149,
+                7185
+              ],
+              "pe_offset": 4077,
+              "sha256": "f83129b83e1de7560375cff2abfc97b5c23479d17bd944e74f8617f125e85fcc",
+              "instruction_count": 8
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:135ac44",
+          "module_sha256": "8ecf63f39ff1e0d3e71aeee014770c4d615fbd1e8c8bf17c04eaaa850058ec75",
+          "ranges": [
+            {
+              "rva": [
+                17468,
+                17533
+              ],
+              "pe_offset": 14396,
+              "sha256": "7302027fe986f2f5efaee0ce26c9e0ae04071313585aa9065dc0a43747cfeb49",
+              "instruction_count": 16
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-SETUP-REGISTER",
+      "locations": [
+        {
+          "module": "PE:decoded-main:e95074",
+          "module_sha256": "8944684132d408caa11bc75451e4874d4985efd05afbde7a1d5b3ebc76a310f4",
+          "ranges": [
+            {
+              "rva": [
+                8848,
+                9307
+              ],
+              "pe_offset": 8848,
+              "sha256": "35bc802b5711a30737d1c284c40b82cd0da978b66e36181b8d22f30f512efe79",
+              "instruction_count": 93
+            },
+            {
+              "rva": [
+                49396,
+                49720
+              ],
+              "pe_offset": 49396,
+              "sha256": "8a84137a1bd19db78a6eb7d71a77769897987bb31ae6ca542011e9ae69387b06",
+              "instruction_count": 98
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-SETUP-SAVE",
+      "locations": [
+        {
+          "module": "PE:decoded-main:e95074",
+          "module_sha256": "8944684132d408caa11bc75451e4874d4985efd05afbde7a1d5b3ebc76a310f4",
+          "ranges": [
+            {
+              "rva": [
+                38033,
+                38351
+              ],
+              "pe_offset": 38033,
+              "sha256": "3fc112643cdbfb45e82eee432ab3c4177842275628751acca48021cf84e69cda",
+              "instruction_count": 67
+            },
+            {
+              "rva": [
+                65888,
+                66031
+              ],
+              "pe_offset": 65888,
+              "sha256": "1322f9f13d9df9745267b883ad93d5b553e5d23e3d1c0523fcf826f56d832e4e",
+              "instruction_count": 34
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-FRONT",
+      "locations": [
+        {
+          "module": "PE:decoded-main:f14c28",
+          "module_sha256": "19454454f647cb1682b4944240b859e4f0d07c1d4934da06eafe49f4db8ff093",
+          "ranges": [
+            {
+              "rva": [
+                1316,
+                1379
+              ],
+              "pe_offset": 1316,
+              "sha256": "f7ae7440880bd7ad694432478e6f1b8422bcd59216e5d6a90901787151d3cf55",
+              "instruction_count": 10
+            },
+            {
+              "rva": [
+                5603,
+                5655
+              ],
+              "pe_offset": 5603,
+              "sha256": "3dfab8ad456587c93b0c7524d0d1697e00d31e8123fb42215ceff37470b12929",
+              "instruction_count": 9
+            },
+            {
+              "rva": [
+                7632,
+                7688
+              ],
+              "pe_offset": 7632,
+              "sha256": "d3710d58c4136524955dc98e87a24547e16c26d51804ad0d1fc969452f765e00",
+              "instruction_count": 11
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-DEVICE",
+      "locations": [
+        {
+          "module": "PE:decoded-main:4680dc",
+          "module_sha256": "7208a846435b8b1bbc7c855686e4b88acac3e2fa754d6a7f352a448cb1880529",
+          "ranges": [
+            {
+              "rva": [
+                1297,
+                1341
+              ],
+              "pe_offset": 1297,
+              "sha256": "2834772a22626106b1d69e1a606956e3864d1ddc10d13098a1e23905e69e2423",
+              "instruction_count": 7
+            },
+            {
+              "rva": [
+                4300,
+                4350
+              ],
+              "pe_offset": 4300,
+              "sha256": "5fc9afe5df19c55d61b7acde2ec5e1fa40108a2dda0d7168f99ea4e00135abb2",
+              "instruction_count": 8
+            },
+            {
+              "rva": [
+                5363,
+                5418
+              ],
+              "pe_offset": 5363,
+              "sha256": "66dbe2165a2d290209b3e080bd25acf2220b23083aeb04f85f4943621e23192b",
+              "instruction_count": 12
+            },
+            {
+              "rva": [
+                22475,
+                22589
+              ],
+              "pe_offset": 22475,
+              "sha256": "759ea6f87b5026988c9681931ac87036db599594e1080e5c35648cae5de9bc4d",
+              "instruction_count": 31
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-BOOTMAINT",
+      "locations": [
+        {
+          "module": "PE:decoded-main:3edda0",
+          "module_sha256": "8c19dcccf9ae374035552a52f7ca5abfa0b80a60e03e0b277d43867e88470f4a",
+          "ranges": [
+            {
+              "rva": [
+                11863,
+                11966
+              ],
+              "pe_offset": 11863,
+              "sha256": "65753bf871b024df0b7ae85a5ab70ee6993963df799869c40fe4084c7fd23515",
+              "instruction_count": 17
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-NOVO",
+      "locations": [
+        {
+          "module": "PE:decoded-main:1199ee4",
+          "module_sha256": "e5119cd98aaad08d7aac0886ec95d959ca63604954268b87a43b896a6f20e4c8",
+          "ranges": [
+            {
+              "rva": [
+                8964,
+                9081
+              ],
+              "pe_offset": 8964,
+              "sha256": "32b8d066b70ab45186bde516c7caeb83f649a87bd2fbd7328c95d23a8b084776",
+              "instruction_count": 20
+            },
+            {
+              "rva": [
+                9180,
+                9295
+              ],
+              "pe_offset": 9180,
+              "sha256": "1d109b074de3e26a4baa71e05fc1a9b993b2e7f8b8ca69da52deaadb91a18547",
+              "instruction_count": 31
+            },
+            {
+              "rva": [
+                9394,
+                9444
+              ],
+              "pe_offset": 9394,
+              "sha256": "9944efaed624417aa3452f588ee48b7ebf793047ab069f178e80b89e6ed26407",
+              "instruction_count": 11
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-AMD-CBS",
+      "locations": [
+        {
+          "module": "PE:decoded-main:1abe314",
+          "module_sha256": "2980f65cdb879f78925bec2e369ca33417be238c7a325f7d07887c1d7f0a8339",
+          "ranges": [
+            {
+              "rva": [
+                6420,
+                6560
+              ],
+              "pe_offset": 6420,
+              "sha256": "bdbbd9dda63c35196f62ad09df59533a6bdee5010eb44f9ff7d56bcb2584dc81",
+              "instruction_count": 25
+            }
+          ]
+        },
+        {
+          "module": "PE:amd-pei:117420",
+          "module_sha256": "5f60e507d5c589960301e64c87c78f5364bf99f15b2dc014431bda66c86ff8f5",
+          "ranges": [
+            {
+              "rva": [
+                1008,
+                1108
+              ],
+              "pe_offset": 1008,
+              "sha256": "6a65626129b02fe0fe472c482284bf4c4bd99af3460d8087b171317fedebd985",
+              "instruction_count": 37
+            },
+            {
+              "rva": [
+                3637,
+                3661
+              ],
+              "pe_offset": 3637,
+              "sha256": "46e87bbd765518d3c8d148fec1ee88cbeb142cc67fc61bf8acd39b50fae0177f",
+              "instruction_count": 4
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-AMD-PBS",
+      "locations": [
+        {
+          "module": "PE:decoded-main:d88694",
+          "module_sha256": "a322c0a64bee94ec932e1daa67d18e4f08d1f4d6372f5963e5c7baea1d4a9c61",
+          "ranges": [
+            {
+              "rva": [
+                11042,
+                11146
+              ],
+              "pe_offset": 11042,
+              "sha256": "73fe31fb623a3a07f9eaa22260c808a1ca5475df17b610e00347236a2774994b",
+              "instruction_count": 21
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-AOD-REGISTER",
+      "locations": [
+        {
+          "module": "PE:decoded-main:dca124",
+          "module_sha256": "4cbd5af1c4ccdc6f26f88b6b170bdf346d322f10e73c3baea4d39a4a70770f79",
+          "ranges": [
+            {
+              "rva": [
+                7482,
+                7541
+              ],
+              "pe_offset": 7482,
+              "sha256": "cdf3434edd3d4bdcfa529934a56004b21e72fec297357dd652b0ce69806d6f51",
+              "instruction_count": 12
+            },
+            {
+              "rva": [
+                35259,
+                35326
+              ],
+              "pe_offset": 35259,
+              "sha256": "074441a3d08f7a7d2b3c85d623facd8728bd83ba6839849aff9bb376d045744f",
+              "instruction_count": 13
+            },
+            {
+              "rva": [
+                29437,
+                29507
+              ],
+              "pe_offset": 29437,
+              "sha256": "cf38c5d60f632728d437d7de6f7ce8bb2e3fa81caf012dece32cbbb6dc220b86",
+              "instruction_count": 14
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-AOD-PCD",
+      "locations": [
+        {
+          "module": "PE:amd-pei:6a140",
+          "module_sha256": "f596595c890533aecb01e93f8e911c37d6e6d672b2936e684d5a9f41da31e7ea",
+          "ranges": [
+            {
+              "rva": [
+                1136,
+                1322
+              ],
+              "pe_offset": 1136,
+              "sha256": "3428859af3664387a84dfe3184eab23526a03e10cb289cf39a310d5d85a4f3a5",
+              "instruction_count": 75
+            },
+            {
+              "rva": [
+                3303,
+                3347
+              ],
+              "pe_offset": 3303,
+              "sha256": "3b4e2eb9ccec4e1f24a0051c74d1251acdb70a420ebfb096d2199bd96c5fd353",
+              "instruction_count": 16
+            },
+            {
+              "rva": [
+                4375,
+                4425
+              ],
+              "pe_offset": 4375,
+              "sha256": "6fb8c1ad4bd74406c711dd4dae736d06e5a88134a14b1d272d8e9543e6ae9433",
+              "instruction_count": 13
+            },
+            {
+              "rva": [
+                5329,
+                5355
+              ],
+              "pe_offset": 5329,
+              "sha256": "92943474fae0abcb78aac0e0e65540c943055059ebf53907c1d1a6ac5b7686bc",
+              "instruction_count": 13
+            },
+            {
+              "rva": [
+                3452,
+                3503
+              ],
+              "pe_offset": 3452,
+              "sha256": "16369ca0382a4489bf956d7a0a00e4659ecd16ed4411b8398e0a1dae681a16ba",
+              "instruction_count": 16
+            },
+            {
+              "rva": [
+                3570,
+                3598
+              ],
+              "pe_offset": 3570,
+              "sha256": "abf2913638d7b6bf5661b40d20f449b1e24d94037b9ce3b9d3e4d9ea34e7b4c2",
+              "instruction_count": 8
+            }
+          ]
+        }
+      ],
+      "data_checks": [
+        {
+          "module": "PE:amd-pei:6a140",
+          "rva": 8944,
+          "guid": "7788adf0-9788-4a3f-83fa-cb512e7cf8dd",
+          "pe_offset": 8944,
+          "length": 16,
+          "sha256": "cf4fe79727683f485e2de235d131cb4a00c136ed20adc32829a4768bc57cab3c"
+        }
+      ]
+    },
+    {
+      "id": "S55-NBIO-SMU",
+      "locations": [
+        {
+          "module": "PE:amd-pei:ef820",
+          "module_sha256": "f6a5d1ddc0695fa1c714c29dc55bfe8e30478bfe11a358c2183ab3c0dc2d2674",
+          "ranges": [
+            {
+              "rva": [
+                18494,
+                18499
+              ],
+              "pe_offset": 18494,
+              "sha256": "b3e38c1c33adbb3e23bd05b6aab6537fd8ac70ccc51ea7c095eaa28a111a1058",
+              "instruction_count": 1
+            },
+            {
+              "rva": [
+                18878,
+                18918
+              ],
+              "pe_offset": 18878,
+              "sha256": "34554c6e0eec8fada2540d1475e27da44d1e6d2b61bbf88050e52c68f7728c45",
+              "instruction_count": 15
+            },
+            {
+              "rva": [
+                19943,
+                19990
+              ],
+              "pe_offset": 19943,
+              "sha256": "b484728b3c461b2fee4e6e083d0e907f98739909b5009f9fc23e4a024b904741",
+              "instruction_count": 19
+            },
+            {
+              "rva": [
+                34763,
+                34859
+              ],
+              "pe_offset": 34763,
+              "sha256": "bf05037762ea411b09d6f0d49bc2191d45e4b45683250b99e22833a2c1859425",
+              "instruction_count": 41
+            },
+            {
+              "rva": [
+                53459,
+                53581
+              ],
+              "pe_offset": 53459,
+              "sha256": "26674e56a4fd832a90a1cc8e76592252ff91c9484014b049c148f48b62b2d018",
+              "instruction_count": 42
+            },
+            {
+              "rva": [
+                41029,
+                41055
+              ],
+              "pe_offset": 41029,
+              "sha256": "00fd553052b400c2f7fb8efd0dac4fc11415e1fcce6c129afa487b221193761c",
+              "instruction_count": 13
+            }
+          ]
+        }
+      ],
+      "data_checks": [
+        {
+          "module": "PE:amd-pei:ef820",
+          "rva": 72272,
+          "guid": "7788adf0-9788-4a3f-83fa-cb512e7cf8dd",
+          "pe_offset": 72272,
+          "length": 16,
+          "sha256": "cf4fe79727683f485e2de235d131cb4a00c136ed20adc32829a4768bc57cab3c"
+        }
+      ]
+    },
+    {
+      "id": "S55-PMF-REGISTER",
+      "locations": [
+        {
+          "module": "PE:decoded-main:db20d8",
+          "module_sha256": "37a7a348119804a37e73081e3cb4737cbec809f392e64f5f009326cd86089e4a",
+          "ranges": [
+            {
+              "rva": [
+                3068,
+                3171
+              ],
+              "pe_offset": 3068,
+              "sha256": "0cb3a5c1fdf27e69499ee198d3082022c54d402ec3c044160a8235298445b71f",
+              "instruction_count": 23
+            },
+            {
+              "rva": [
+                3222,
+                3662
+              ],
+              "pe_offset": 3222,
+              "sha256": "5d108c56248f6a64802df69a410be204f592b14b2eaf214792ba4fff22de8208",
+              "instruction_count": 93
+            },
+            {
+              "rva": [
+                2293,
+                2344
+              ],
+              "pe_offset": 2293,
+              "sha256": "47f178446594e5a88ab325fa14314669e596c26d5f53a4f1f00a263564640d1b",
+              "instruction_count": 13
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-PMF-APPLY",
+      "locations": [
+        {
+          "module": "PE:amd-pei:56440",
+          "module_sha256": "64341e37a999966bdb8fe00f0d69cfc705980381fb20d3f4e2e4d0b437370b3f",
+          "ranges": [
+            {
+              "rva": [
+                553,
+                715
+              ],
+              "pe_offset": 553,
+              "sha256": "45a15207b37a21c390d251d8d58d375fb180f823b5c21d9d7e55b032d73eb320",
+              "instruction_count": 60
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:db20d8",
+          "module_sha256": "37a7a348119804a37e73081e3cb4737cbec809f392e64f5f009326cd86089e4a",
+          "ranges": [
+            {
+              "rva": [
+                2344,
+                2434
+              ],
+              "pe_offset": 2344,
+              "sha256": "633dcef7f513a8a3441e48d64d8b5880305b302411d4c8bff4556f47bfce1f2c",
+              "instruction_count": 20
+            },
+            {
+              "rva": [
+                2436,
+                2661
+              ],
+              "pe_offset": 2436,
+              "sha256": "8ab9df17bfd6fc45097590e7372a81d78a740e17769a84dd3709acdc84fabd71",
+              "instruction_count": 54
+            },
+            {
+              "rva": [
+                2883,
+                3046
+              ],
+              "pe_offset": 2883,
+              "sha256": "51d727c259165df6d03918036e104e095534621390a9a39f440b10295646e9f9",
+              "instruction_count": 40
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-CBS-THERMAL-DEFAULTS",
+      "locations": [
+        {
+          "module": "PE:amd-pei:117420",
+          "module_sha256": "5f60e507d5c589960301e64c87c78f5364bf99f15b2dc014431bda66c86ff8f5",
+          "ranges": [
+            {
+              "rva": [
+                3637,
+                3649
+              ],
+              "pe_offset": 3637,
+              "sha256": "1d78aa3ce6cd22e9cdd0d9e7503587a23e4696000789b0c6f9b31a1a4154ac68",
+              "instruction_count": 2
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:1ae9e0c",
+          "module_sha256": "7d6f716b1ef1cff0487d9590ee5e103d524a01a687bd9d44dbb327def953da22",
+          "ranges": [
+            {
+              "rva": [
+                4238,
+                4252
+              ],
+              "pe_offset": 4238,
+              "sha256": "f25e0783d2ee4c587a6e05c626d7d201685a6972258340e05bcf2c04f8c93e7d",
+              "instruction_count": 2
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:1abe314",
+          "module_sha256": "2980f65cdb879f78925bec2e369ca33417be238c7a325f7d07887c1d7f0a8339",
+          "ranges": [
+            {
+              "rva": [
+                33150,
+                33164
+              ],
+              "pe_offset": 33150,
+              "sha256": "f25e0783d2ee4c587a6e05c626d7d201685a6972258340e05bcf2c04f8c93e7d",
+              "instruction_count": 2
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-BOOTMANAGER",
+      "locations": [
+        {
+          "module": "PE:decoded-main:3cc210",
+          "module_sha256": "5a36412fddd3c2805080beb12ed79de9db3e078f692dd612f2b6cb77c8381597",
+          "ranges": [
+            {
+              "rva": [
+                9447,
+                9505
+              ],
+              "pe_offset": 9447,
+              "sha256": "00cfb77d645f6ecc78920f2374e36fff07a8b3a0903884c6baf2c3324e17ae48",
+              "instruction_count": 9
+            },
+            {
+              "rva": [
+                27449,
+                27557
+              ],
+              "pe_offset": 27449,
+              "sha256": "4ea1723a5fa002ca5ddc7d09fab1d16faf3ff51a7aa90fb201fdbec088ec96a0",
+              "instruction_count": 31
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-DRIVERHEALTH",
+      "locations": [
+        {
+          "module": "PE:decoded-main:4cc850",
+          "module_sha256": "ffcde14807265f08dc05ccbbad512ce2743023ebf533175cdc9c5f48cd0d1d87",
+          "ranges": [
+            {
+              "rva": [
+                1681,
+                1769
+              ],
+              "pe_offset": 1681,
+              "sha256": "f07ee5643951e5d0a2801a7a172807bfede8f0cbaf2ade7f69fc8c93a70f099c",
+              "instruction_count": 14
+            },
+            {
+              "rva": [
+                13490,
+                13598
+              ],
+              "pe_offset": 13490,
+              "sha256": "699434a2bd16e8992db5d7a0eadc528427603149ea34638e7badd005c43e17e1",
+              "instruction_count": 31
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-RAMDISK",
+      "locations": [
+        {
+          "module": "PE:decoded-main:d0ac50",
+          "module_sha256": "b9c99429cef6b7b28574cb3b414d00d28bd28c0a675f313a2445792bb4fed7a0",
+          "ranges": [
+            {
+              "rva": [
+                1983,
+                2022
+              ],
+              "pe_offset": 1983,
+              "sha256": "695bb03185973f1499890049475af791deef2b53aae9c44234d80346bf2df5eb",
+              "instruction_count": 6
+            },
+            {
+              "rva": [
+                5568,
+                5650
+              ],
+              "pe_offset": 5568,
+              "sha256": "3c6fecde2a4d0513359701280d1cbe48aa8b8d9150dbf452ee5ccad15f633a59",
+              "instruction_count": 16
+            },
+            {
+              "rva": [
+                20118,
+                20240
+              ],
+              "pe_offset": 20118,
+              "sha256": "24093e2ffa7f3bd8eb43dc7ac2f8d4347aa320463a02f57420cc360e7295929b",
+              "instruction_count": 34
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-RAIDXPERT",
+      "locations": [
+        {
+          "module": "PE:decoded-main:e06440",
+          "module_sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+          "ranges": [
+            {
+              "rva": [
+                1197,
+                1243
+              ],
+              "pe_offset": 1197,
+              "sha256": "acf7058a0ff068b76c378f113ed64b95f9dd657c187b7dc781b9e49124c05eb7",
+              "instruction_count": 7
+            },
+            {
+              "rva": [
+                112177,
+                112241
+              ],
+              "pe_offset": 112177,
+              "sha256": "8f77041114593bfa2c1e43e74902219c3a94f6006cef3c56d660288801f7e73a",
+              "instruction_count": 12
+            },
+            {
+              "rva": [
+                212606,
+                212691
+              ],
+              "pe_offset": 212606,
+              "sha256": "33512f9c13749d7cee65fb76f3949a177ac9c8be8d500f21588a6bdaff1f68a0",
+              "instruction_count": 23
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-FORMDIALOG",
+      "locations": [
+        {
+          "module": "PE:decoded-main:b27264",
+          "module_sha256": "5e9f86f0aad8df8e9420ff1cbe89b97e6e13fcbcec0b80553777e028d6d381ff",
+          "ranges": [
+            {
+              "rva": [
+                2284,
+                2696
+              ],
+              "pe_offset": 2284,
+              "sha256": "8c87cb8d76815f6bb6f00f92edccc2fc7636156ea8a2f448fce312af20c9778a",
+              "instruction_count": 68
+            },
+            {
+              "rva": [
+                2696,
+                2989
+              ],
+              "pe_offset": 2696,
+              "sha256": "4581aca09a5d507d9b198b8e4039bca81f7bcc9844df72f85fd3f5694e6c75ac",
+              "instruction_count": 68
+            },
+            {
+              "rva": [
+                2908,
+                3010
+              ],
+              "pe_offset": 2908,
+              "sha256": "7b65899e2e2535ec803ac040ad1468a6523d31971621afbf9c9a6305e6acbc1e",
+              "instruction_count": 25
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-NETWORK-HII",
+      "locations": [
+        {
+          "module": "PE:decoded-main:b588c0",
+          "module_sha256": "9da097b6a59fbaf0e8af1302cb519d9da40fedbe9cc5bcde18e05a93c406e575",
+          "ranges": [
+            {
+              "rva": [
+                42625,
+                42685
+              ],
+              "pe_offset": 42625,
+              "sha256": "d8aea042762315b4b0a077a8d355cfef95a28350e4094b33ccfb7a1d1db25e20",
+              "instruction_count": 11
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:b880a8",
+          "module_sha256": "79bf5d981ed92aa25156196dee68566105e32b4c0eec73baf85ba1eb01bc6f3a",
+          "ranges": [
+            {
+              "rva": [
+                63721,
+                63790
+              ],
+              "pe_offset": 63721,
+              "sha256": "c002f305b3d15e56857fdbb9393c23de88e5ab4092e65637276a530152e34621",
+              "instruction_count": 13
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:be6c98",
+          "module_sha256": "12ef4f7c294bcae0d5616b63457d9d3dabee5a1d81991b93360228ae47f5829c",
+          "ranges": [
+            {
+              "rva": [
+                7622,
+                7690
+              ],
+              "pe_offset": 7622,
+              "sha256": "aca94858fa2f13ffdbb01d028d401a46825eb76e08f7db2e23730ed41acf6375",
+              "instruction_count": 14
+            },
+            {
+              "rva": [
+                20511,
+                20583
+              ],
+              "pe_offset": 20511,
+              "sha256": "f0b89dcc5b7b37198a6b24201d38ae6fedf2bb81abfdb3122757c69462172ff4",
+              "instruction_count": 14
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:c06b68",
+          "module_sha256": "0bcfd7df490620efe578d2e0db1fef92921896d6713a3b7436fd1a2a9af58c00",
+          "ranges": [
+            {
+              "rva": [
+                18199,
+                18268
+              ],
+              "pe_offset": 18199,
+              "sha256": "da279a7ce9d86128557aa999a0c0ea7dc91974aeef371c27880af7ef401db325",
+              "instruction_count": 16
+            },
+            {
+              "rva": [
+                36803,
+                36945
+              ],
+              "pe_offset": 36803,
+              "sha256": "255f6ea6d467ede9b7e3d16da859a12813d0d5b7b6f801cc5671d2c4b08f2208",
+              "instruction_count": 40
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-SECUREBOOT-HII",
+      "locations": [
+        {
+          "module": "PE:decoded-main:4d1c38",
+          "module_sha256": "354d4a87a0a161b7754f5133908065cc789b229f338de821071d0454bca6f803",
+          "ranges": [
+            {
+              "rva": [
+                9605,
+                9662
+              ],
+              "pe_offset": 9605,
+              "sha256": "ed6f4712d7a4b6436ca6208264f9a2df581e65ceea77414dd8faee797d06cf8f",
+              "instruction_count": 10
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-REALTEK-HII",
+      "locations": [
+        {
+          "module": "PE:decoded-main:1b40940",
+          "module_sha256": "6e2dd29f159edf01187fb6b518dbafa388c2c0512f4beeb1c25d2f5613b4ea75",
+          "ranges": [
+            {
+              "rva": [
+                15200,
+                15274
+              ],
+              "pe_offset": 15200,
+              "sha256": "d72181795fac8867e982596da40844bc259cdc6a32047c675e01ac8369b3c32e",
+              "instruction_count": 16
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    },
+    {
+      "id": "S55-BROADCOM-HII",
+      "locations": [
+        {
+          "module": "PE:decoded-main:1af45c0",
+          "module_sha256": "eb5a0eb1d80388a8cd7c559741a4325f6ad58a4ed5cdb64d2e8b0a9d4b7209d8",
+          "ranges": [
+            {
+              "rva": [
+                171007,
+                171311
+              ],
+              "pe_offset": 171007,
+              "sha256": "8777376baf1205fad2a6a8572772ac77c138055edc05cbff7e14916459bf1b3c",
+              "instruction_count": 53
+            },
+            {
+              "rva": [
+                171319,
+                171540
+              ],
+              "pe_offset": 171319,
+              "sha256": "c1f1fa823782d9c2c2faf42d192ed14516e49c0c9a6d90e88d8705ad52ca883e",
+              "instruction_count": 42
+            }
+          ]
+        }
+      ],
+      "data_checks": []
+    }
+  ]
+}

@@ -1,3 +1,7 @@
+# Stage 55 — in progress
+
+Reproduced 41 static forms packages in the pinned PSCN24WW image. The central reference contains 330 forms, 2,339 questions, 47 VarStore declarations, 1,852 conditions or rules, and 28 reviewed native paths. The all-PE probe covers 489 original PEs. Independent IFR extraction matched 19,025 opcode ranges. The current unified suite recorded 53 passes, five skips, and zero failures. Continue the unresolved registration, engineering entry, persistence and power/thermal dependencies inside Stage 55. See [Stage 55](docs/STAGE55.md), the [database](evidence/setup/README.md), and the [open findings](docs/setup/UNKNOWN.md).
+
 # Research direction change — 2026-12-03 (after Stage 54)
 
 The owner reports that AMD PSB is enabled on the device; its live policy and scope are not independently verified in this repository. Coreboot development and the whole-BIOS source reconstruction / 99% equivalence goals are retired. The new primary deliverables are evidence-linked subsystem and decision diagrams, decision tables, configuration research and plain-language explanations, with focused models only where useful. EC understanding continues; a separate independent implementation is conditional on documented compatibility, authorized installation/boot policy and recovery feasibility. All previous code, evidence and tests are retained.

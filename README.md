@@ -12,10 +12,11 @@ An independent open-source EC firmware is a separate conditional possibility, su
 
 All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Historical stage plans are retained for provenance and do not override the active research direction.
 
-## Current status — Stage 54 (last completed technical stage)
+## Current status — Stage 55 in progress
 
 | Metric | Current verified result |
 | --- | --- |
+| Active stage | [Stage 55 setup reference](docs/STAGE55.md) |
 | Latest completed stage | [Stage 54](docs/STAGE54.md) |
 | Registered C host exports | 79 |
 | Whole helpers tested within explicit scopes | 19 |
@@ -26,7 +27,7 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-The last technical stage recovers the original PEI lookup service and composes it with the recovered CCX consumers using synthetic descriptor lists. The actual provider installation and runtime hardware responses remain unverified. These historical reconstruction counts are preserved; they are not a measure of BIOS understanding or a project-wide source target. The next technical work is Stage 55 under the new research direction.
+The last technical stage recovers the original PEI lookup service and composes it with the recovered CCX consumers using synthetic descriptor lists. The actual provider installation and runtime hardware responses remain unverified. These historical reconstruction counts are preserved; they are not a measure of BIOS understanding or a project-wide source target. Stage 55 publishes the [setup maps](docs/STAGE55.md) and [evidence database](evidence/setup/README.md). The original static catalog and selected entry, activation, persistence and hardware-consumer paths are verified. Full runtime and engineering coverage remains open in Stage 55.
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 

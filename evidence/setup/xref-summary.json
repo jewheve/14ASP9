@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "images": 489,
+    "images_with_hits": 321,
+    "occurrences": 1412,
+    "images_with_instruction_hits": 316,
+    "unique_instruction_ranges": 2600,
+    "llvm_agrees": 2600
+  },
+  "llvm_sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+  "disagreements": [],
+  "protocol_guids": {
+    "HiiDatabase": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+    "HiiString": "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+    "HiiConfigAccess": "330d4706-f2a0-4e4f-a369-b66fa8d54385",
+    "HiiConfigRouting": "587e72d7-cc50-4f79-8209-ca291fc1a10f",
+    "HiiPackageList": "6a1ee763-d47a-43b4-aabe-ef1de2ab56fc",
+    "FormBrowser2": "b9d4c360-bcfb-4f9b-9298-53c136982258",
+    "LoadFile": "56ec3091-954c-11d2-8e3f-00a0c969723b",
+    "LoadFile2": "4006c0c1-fcb3-403e-996d-4a6c8724e06d",
+    "ReadyToBoot": "7ce88fb3-4bd7-4679-87a8-a8d8dee50d2b",
+    "EndOfDxe": "02ce967a-dd7e-4ffc-9ee7-810cf0470880",
+    "DriverHealth": "2a534210-9280-41d8-ae79-cada01a2b127",
+    "SimpleTextInputEx": "dd9e7534-7762-4698-8c14-f58517a625aa",
+    "PeiReadOnlyVariable2": "2ab86ef5-ecb5-4134-b556-3854ca1fe1b4",
+    "SmmVariable": "ed32d533-99e6-4209-9cc0-2d72cdd998a7"
+  },
+  "scope": "All known PE images searched for selected exact bytes, then mapped operands from GNU linear disassembly where a match exists. LLVM checks lengths at the same starts. An operand can occur in dead code, embedded data, or unrelated IA-32 immediates. No interprocedural propagation or run-time reachability is implied."
+}

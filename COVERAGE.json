@@ -611,5 +611,36 @@
     "note": "Whole original LocatePpi ordinary lookup leaf, optional and aliased outputs, descriptor order, and two CCX caller slices using native service; synthetic descriptor contents only, no provider implementation or hardware.",
     "fresh_static_instruction_starts_crosschecked": 58,
     "previously_audited_ccx_instruction_starts": 40
+  },
+  "stage55": {
+    "state": "IN_PROGRESS",
+    "scope": "Static catalog and selected firmware setup behavior, not full execution coverage",
+    "input_commit": "0b4be734e1b4be6735ee1f56228a15c3fa2d7d19",
+    "streams_screened": 15,
+    "counts": {
+      "modules": 489,
+      "ffs": 718,
+      "depex": 472,
+      "packages": 188,
+      "formsets": 41,
+      "forms": 330,
+      "questions": 2339,
+      "varstores": 47,
+      "conditions": 1852,
+      "ifr-extensions": 744,
+      "hii-containers": 115
+    },
+    "xref_coverage": {
+      "images": 489,
+      "images_with_hits": 321,
+      "occurrences": 1412,
+      "images_with_instruction_hits": 316,
+      "unique_instruction_ranges": 2600,
+      "llvm_agrees": 2600
+    },
+    "reviewed_paths": 28,
+    "known_unresolved_topics": 11,
+    "whole_firmware_semantic_coverage": null,
+    "formsets_with_reviewed_registration": 41
   }
 }

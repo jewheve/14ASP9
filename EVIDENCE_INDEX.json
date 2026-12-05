@@ -933,5 +933,36 @@
       "verification/stage54-suite.json": "465370681bf14f793b33aa1a22a08c2261957d1deda8b2393176337f1fb9ecba"
     },
     "scope": "Whole original LocatePpi ordinary lookup leaf, optional and aliased outputs, descriptor order, and two CCX caller slices using native service; synthetic descriptor contents only, no provider implementation or hardware."
+  },
+  "stage55": {
+    "state": "IN_PROGRESS",
+    "report": "docs/STAGE55.md",
+    "database": "evidence/setup/README.md",
+    "input_commit": "0b4be734e1b4be6735ee1f56228a15c3fa2d7d19",
+    "artifacts": {
+      "evidence/setup/activation-tables.json": "efa622a81207779ebe2a0a50fb339a474887febab82a0b0f0449df5c928dc354",
+      "evidence/setup/conditions.json": "04a430a9067f092a8323b38747e57b3efa8b7c93487c03aba189e7ebd2bb9758",
+      "evidence/setup/depex.json": "c2b7fecdf6531f796566f5a61a352d283a2aeac7f1b9dc40540b9229ebcc852f",
+      "evidence/setup/ffs.json": "12323c5de7dd89487d06c22e273a2520d5a6fe065aa79634e45f89a14d495e37",
+      "evidence/setup/forms.json": "2d4afe97baa3382b7158e8555d57757705057590d7e7d121929f514b5c97abc7",
+      "evidence/setup/formsets.json": "bdf821fa59c10aca3dd746195b4a9cd7211f8afcafe6c779373eddd99d57ed66",
+      "evidence/setup/hii-containers.json": "5226a1f181a29d20f41ea17f3ebd62c691346b743a4380725f8bfab22ddd2c7e",
+      "evidence/setup/ifr-extensions.json": "626509c50183e2213c51707ae5c498e0c0fc02528958cdd4ee13a08d85b338b8",
+      "evidence/setup/interfaces.json": "6c94626114a2ddc4a6e36a3086a4ba9f4391f709d7183f3098c1940b983e2931",
+      "evidence/setup/inventory.json": "b24c20507dd770f1ae08d28579b686b39d351b70bf88ab4eac121a40edf817de",
+      "evidence/setup/modules.json": "c7dbd747e6a412f81910e30c01adacfceb4c9ecd22b9f665c2da782e269a9ad6",
+      "evidence/setup/packages.json": "6469dcc2facbb16cd41b21b47171aa16ec9afe3eef7de9d46326e9a8a89ee2ba",
+      "evidence/setup/paths.json": "55b95019db4638274b5bcbd01e4436209f8bb6adb8822d8d54530f929635dfe1",
+      "evidence/setup/questions.json": "625a4aeef9e3b0a1d9b8facfc748e1d86feb5f419b72c993fc299f9f63e20cd2",
+      "evidence/setup/runtime-variables.json": "a0488eb93e640be3a0e94fcd26844368140509f1688e9ed1368af7803c3c23b7",
+      "evidence/setup/unknowns.json": "5075b05f1da81de930ed2b8c3ba1313ad6dc959efd84523bd13cb8027dea64d1",
+      "evidence/setup/varstores.json": "6790db1bbf98cf2ef7cb6cc6a2a9bd932ec30cec2538f255726c92c263f53436",
+      "evidence/setup/xref-summary.json": "1df5b60ecfbadc1b16dada4fe3133b4a998890f5f45fca813a1acc24786269a1",
+      "evidence/setup/xrefs.json": "f20ddbd22ee30ab13c3e5deef6f40a2653b7c5f93a76dba24b968ff3db565742"
+    },
+    "verification": {
+      "verification/stage55-setup.json": "633b89e4c2d287f6ac0402947b8a26dcb92bcc6b6b7a475f6dcef5c6e19d9079",
+      "verification/stage55-suite.json": "5ccebfa897eee8458bd4bc93869656a4dc0eba02d3e0fcc155f2a4436a7bbd64"
+    }
   }
 }

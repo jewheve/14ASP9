@@ -1,10 +1,10 @@
 # Unknowns
 
-## Current research scope (after Stage 54)
+## Current research scope (Stage 55 in progress)
 
 - Owner reports AMD PSB enabled; the live policy, applicable trust boundaries and any board-specific scope are not independently verified here. Coreboot is canceled, not an active blocker or workstream.
 - Live firmware versions, actual board revision, runtime ACPI installation, physical address mapping and supported configuration interfaces remain unverified.
-- HII/IFR candidate identity, actual linked configuration consumers, defaults and conditions, board applicability and supported customization behavior remain incomplete. Hidden presentation alone is not evidence of safe or supported configuration.
+- [Stage 55 open findings](docs/setup/UNKNOWN.md) track remaining setup registration, supported entry, runtime conditions, field-level consumers, trust boundaries and hardware-policy dependencies. The static IFR inventory and the reviewed native slices use scoped identities and hashes.
 - PSEC24WW has been identified in the updater; the exact physical EC model/revision, live firmware identity, update/boot authorization policy, documented supported alternate firmware route and safe recovery remain unverified. EC replacement feasibility is unknown.
 - Runtime thermal/fan calibration and physical channel mapping, memory training, AMD PSP/SMU/AGESA dependencies and external service behavior remain incomplete.
 - Historical whole-firmware equivalence has no verified denominator. Existing source counts and historical regression results are preserved rather than interpreted as understanding coverage.

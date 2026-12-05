@@ -1334,5 +1334,32 @@
     },
     "fresh_static_instruction_starts_crosschecked": 58,
     "previously_audited_ccx_instruction_starts": 40
+  },
+  "stage55": {
+    "state": "IN_PROGRESS",
+    "static_research": "docs/STAGE55.md",
+    "independent_ifr": {
+      "exports": 2993,
+      "distinct_forms_packages": 41,
+      "opcode_ranges": 19025
+    },
+    "gnu_llvm_xref_instruction_ranges": 2600,
+    "reviewed_instruction_counts_sum_with_overlaps": 2446,
+    "regression": {
+      "passed": 53,
+      "skipped": 5,
+      "failed": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative",
+        "stage30-rea"
+      ]
+    },
+    "report": "verification/stage55-setup.json",
+    "unified_report": "verification/stage55-suite.json",
+    "source_registry_promotions": 0,
+    "hardware_tests": 0
   }
 }

@@ -1,0 +1,130 @@
+{
+  "status": "STATIC_VERIFIED",
+  "streams": {
+    "FD": {
+      "size": 35611176,
+      "sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff"
+    },
+    "decoded-main": {
+      "size": 36573184,
+      "sha256": "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a"
+    },
+    "amd-pei": {
+      "size": 3145728,
+      "sha256": "24ad83fe94b86283b917349434117a39951413c7952398fad7666116cdc4d302"
+    },
+    "amd-pei-2fd38": {
+      "size": 196736,
+      "sha256": "a5e4db38db009a98238c4d551a9720f0a8a0c3231d7fd03097792bf053398f01"
+    },
+    "amd-pei-2fd38-15158": {
+      "size": 25082,
+      "sha256": "0448bf30624313b809bce32959d62542858b09845c8c4ff27519f6ebb7b9b0ee"
+    },
+    "amd-pei-2fd38-18b34": {
+      "size": 14126,
+      "sha256": "5d5660456abb6cdf51491ff303d1f37626e4b97ee4e1a507bcf96f8b2441f550"
+    },
+    "amd-pei-2fd38-1ad74": {
+      "size": 10194,
+      "sha256": "832bd999ae85ae1a893e2a1681cb3874a66648db77e7c1d604b27fbc13b2f805"
+    },
+    "amd-pei-2fd38-1c75c": {
+      "size": 5574,
+      "sha256": "d969a274592fd52da8d4c03e0f9550037dc07e68767132240615b68ee12fc01f"
+    },
+    "amd-pei-2fd38-1d5bc": {
+      "size": 3890,
+      "sha256": "1df3866acfa8297719a1301253d5257e991c1eac7f6f96598c9816ff77bce377"
+    },
+    "amd-pei-2fd38-1dfe8": {
+      "size": 2666,
+      "sha256": "5b62abdaef49c095bd85d3e05e2f47ecead74f974a1a80d896f7e44a9480cbd9"
+    },
+    "amd-pei-2fd38-1e618": {
+      "size": 6886,
+      "sha256": "c22b70fdb10ab569438e3d4ab6d742d2a253cdee58e2d262a69508b54fb03326"
+    },
+    "amd-pei-2fd38-1f728": {
+      "size": 14886,
+      "sha256": "c1482ff76ad5a9f5acdfad5440b4fab355ca741cd269115dc399d1bbb2d0a9b4"
+    },
+    "amd-pei-2fd38-21b6c": {
+      "size": 6282,
+      "sha256": "28f339c84491a8739fc43e9d9c9ecd2c4049f37469a7004e1d8ab48882aaa0f2"
+    },
+    "amd-pei-2fd38-229a8": {
+      "size": 5434,
+      "sha256": "f11658a156af04b418c4c0389d837cabdca632f092508e1e524a2332b765b27a"
+    },
+    "amd-pei-4adac": {
+      "size": 8118,
+      "sha256": "649e054cb9c9992bfc151370c3e9e1fff763fb9e29e74441bbbef19c21661df8"
+    }
+  },
+  "form_packages": {
+    "FD": 0,
+    "decoded-main": 41,
+    "amd-pei": 0,
+    "amd-pei-2fd38": 0,
+    "amd-pei-2fd38-15158": 0,
+    "amd-pei-2fd38-18b34": 0,
+    "amd-pei-2fd38-1ad74": 0,
+    "amd-pei-2fd38-1c75c": 0,
+    "amd-pei-2fd38-1d5bc": 0,
+    "amd-pei-2fd38-1dfe8": 0,
+    "amd-pei-2fd38-1e618": 0,
+    "amd-pei-2fd38-1f728": 0,
+    "amd-pei-2fd38-21b6c": 0,
+    "amd-pei-2fd38-229a8": 0,
+    "amd-pei-4adac": 0
+  },
+  "string_packages": {
+    "FD": 0,
+    "decoded-main": 142,
+    "amd-pei": 0,
+    "amd-pei-2fd38": 0,
+    "amd-pei-2fd38-15158": 0,
+    "amd-pei-2fd38-18b34": 0,
+    "amd-pei-2fd38-1ad74": 0,
+    "amd-pei-2fd38-1c75c": 0,
+    "amd-pei-2fd38-1d5bc": 0,
+    "amd-pei-2fd38-1dfe8": 0,
+    "amd-pei-2fd38-1e618": 0,
+    "amd-pei-2fd38-1f728": 0,
+    "amd-pei-2fd38-21b6c": 0,
+    "amd-pei-2fd38-229a8": 0,
+    "amd-pei-4adac": 0
+  },
+  "counts": {
+    "modules": 489,
+    "ffs": 718,
+    "depex": 472,
+    "packages": 188,
+    "formsets": 41,
+    "forms": 330,
+    "questions": 2339,
+    "varstores": 47,
+    "conditions": 1852,
+    "ifr-extensions": 744,
+    "hii-containers": 115
+  },
+  "question_kinds": {
+    "Action": 62,
+    "CheckBox": 494,
+    "Date": 2,
+    "Numeric": 592,
+    "OneOf": 762,
+    "Password": 7,
+    "Ref": 312,
+    "String": 105,
+    "Time": 3
+  },
+  "packages_by_type": {
+    "strings": 143,
+    "forms": 41,
+    "images": 3,
+    "end": 1
+  },
+  "text_resolution": "Contract-compatible same-FFS en-US candidates; never establishes registration."
+}

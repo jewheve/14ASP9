@@ -1,0 +1,57 @@
+# Stage 55 evidence database
+
+The root narrative is [Stage 55](../../docs/STAGE55.md). The files here provide machine-readable joins. Each record has a stable ID scoped to the pinned input. Offsets in IDs are hexadecimal and numeric fields in JSON use decimal. The Markdown maps reference these IDs. If a record has no individual status, its schema and the scope below determine what was verified.
+
+| File | Identity and joins |
+| --- | --- |
+| `inventory.json`, `modules.json`, `ffs.json`, `depex.json` | Stream identities, PE and FFS SHA-256, PE sections, entry coordinates, DEPEX expressions. A module's `depex` references its candidate dispatch expressions. |
+| `packages.json`, `hii-containers.json` | Framed forms, strings and additional HII packages. Generated array and PE resource membership, package offsets, associated form sets and English string evidence. |
+| `formsets.json`, `forms.json`, `questions.json`, `varstores.json` | Structural IFR identities and containing package. Form and question IDs can repeat in different contexts. `reference` contains possible static targets. A null or absent target can be supplied by a callback or a later package. |
+| `conditions.json`, `ifr-extensions.json` | Condition and rule expressions, with native offsets, target links, REF inputs, and unresolved extension context. The expression rows are in source order. Scope delimiters are retained. |
+| `interfaces.json`, `paths.json`, `activation-tables.json`, `runtime-variables.json`, `unknowns.json` | Reviewed hypotheses and verified relationships, path windows, variables, table rows, and non-IFR interface roles. Runtime reachability and support are independent fields. |
+| `xrefs.json`, `xref-summary.json` | Exact literal matches and operand evidence. Each instruction row is `[start_rva, end_rva, interpretation]`. Preferred VA in IA-32 is heuristic. An occurrence by itself does not identify an executed reader or writer. |
+| [stage55-setup.json](../../verification/stage55-setup.json) | Hashes and coordinates for all reviewed native windows, independent IFR check, and structural assertions. |
+
+Coordinates differ by layer. A record with `stream` and `offset` addresses the named original stream. A PE offset is relative to the PE's first byte in its stream. An RVA is relative to the preferred image base and maps through that image's section headers. `locations[].windows` are requested half-open PE RVA windows, and the verification report gives each bounded original instruction range and its PE file coordinate. The SHA-256 field in that report hashes the mapped contiguous bytes. The associated module record supplies its FFS GUID and PE hash.
+
+The question `range` stores integer minimum, maximum and step in that order. A OneOf's valid choices are the option records and their conditions. Buffer offsets are bytes unless `bit_offset` is explicit. For a name/value VarStore the numeric field references a string ID. String sources have `[package_id, stream_offset, byte_length, encoding, sha256]`. The repository retains exact original help locators and hashes without redistributing the vendor's full help prose. The SCSU decoder resolves its invariant ASCII subset. Whole-language translations and dynamically installed strings require further evidence.
+
+## Query examples
+
+Find the thermal-limit question, resolve its storage, and list the reviewed paths that reference it. From the repository root, this example uses existing JSON files.
+
+```fish
+jq -rs '
+  .[0][] as $q |
+  select($q.prompt == "Platform Thermal Throttle Limit") |
+  {
+    question: $q.id,
+    form: $q.form,
+    question_id: $q.question_id,
+    varstore: (.[1][] | select(.id == $q.varstore) | {name,guid,size}),
+    conditions: $q.conditions,
+    paths: [.[2][] | select(.records | index($q.id)) | .id]
+  }
+' evidence/setup/questions.json evidence/setup/varstores.json evidence/setup/paths.json
+```
+
+To query a profile, use its ID in `activation-tables.json`, then join each `rows[].formset` into `formsets.json`. Join a FormSet into its package owner and module to retrieve FFS identity and image hash. For reviewed executable behavior continue through `interfaces.json` and `paths.json`, then `verification/stage55-setup.json` for the exact ranges.
+
+## Reproduce
+
+The parsers and checker work on the pinned PSCN24WW image with Python 3.12. All output paths below are new scratch paths. The first two commands produce local firmware bytes, which stay local.
+
+```fish
+python3 scripts/extract_fd.py pscn24ww.exe ../WinPSCN24WW.fd
+python3 scripts/prepare_handoff.py ../WinPSCN24WW.fd ../stage55-input
+python3 scripts/setup_ifr_map.py ../stage55-input ../WinPSCN24WW.fd ../stage55-replay
+python3 scripts/setup_code_xrefs.py ../stage55-input ../stage55-replay /lib/x86_64-linux-gnu/libLLVM.so.19.1
+```
+
+For the independent check, use the reviewed [IFRExtractor-RS v1.6.1](https://github.com/LongSoft/IFRExtractor-RS/releases/tag/v1.6.1) Linux archive. Its published SHA-256 is `5a18e253e560270387657d0165f317d7319cf6296cd5e58b1f13074557514c57`. In a separate directory, run `ifrextractor decoded-main.bin verbose` on the local decoded-main stream or a link to it. This produces local-only vendor-derived text. The verifier reads those verbose files as a second parser result.
+
+```fish
+python3 scripts/verify_setup_map.py ../stage55-input evidence/setup /lib/x86_64-linux-gnu/libLLVM.so.19.1 ../ifr-export ../stage55-verified.json
+```
+
+`setup_ifr_map.py` also compares the earlier scanner and pinned forms candidates in decoded-main. Do not use the English label printed by an arbitrary reference-decoder pairing as proof of correct registration. Earlier stages and replay artifacts remain scoped as described in [Stage 55](../../docs/STAGE55.md).

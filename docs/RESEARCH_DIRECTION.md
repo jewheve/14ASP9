@@ -35,7 +35,7 @@ These priorities are not evidence of runtime support or permission to write sett
 
 ### First active technical stage (55)
 
-Start from the existing pinned HII forms and string candidate inventories (Stages 7–8), relevant SetupUtility evidence and available extraction tools. Reconcile candidate identities and parse/resolve a bounded, benign settings group with reliable provenance. Produce a subsystem/relationship diagram and a decision table explaining the evidence for visibility, defaults, dependencies and actual consumers where resolvable. Mark unexplained or unsupported candidates separately; do not infer that the hardware implements every menu item, or that a hidden setting is supported for modification. Keep configuration assessment read-only. Do not continue Stage 54's PEI provider path merely because it was the old next step; use the completed models if relevant to a later question.
+Stage 55 covers the complete original PSCN24WW setup architecture for the 14ASP9, including static and dynamic interfaces, activation, boot and internal entries, variable values and settings, and Lenovo/AMD hardware consumers. Use the [central report](STAGE55.md) and [linked evidence database](../evidence/setup/README.md). Reconcile previous evidence and close documented gaps using original instructions and independent checks. Keep unresolved parts within Stage 55 and retain its in-progress status until the acceptance gates are satisfied. The analysis remains read-only.
 
 ## Per-stage acceptance checklist
 
