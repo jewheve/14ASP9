@@ -948,21 +948,24 @@
       "evidence/setup/formsets.json": "bdf821fa59c10aca3dd746195b4a9cd7211f8afcafe6c779373eddd99d57ed66",
       "evidence/setup/hii-containers.json": "5226a1f181a29d20f41ea17f3ebd62c691346b743a4380725f8bfab22ddd2c7e",
       "evidence/setup/ifr-extensions.json": "626509c50183e2213c51707ae5c498e0c0fc02528958cdd4ee13a08d85b338b8",
-      "evidence/setup/interfaces.json": "6c94626114a2ddc4a6e36a3086a4ba9f4391f709d7183f3098c1940b983e2931",
+      "evidence/setup/interfaces.json": "635b87f5d0070bf0fef58b437430b0bc8014912b7d3db157d67bc4d3f4c9faae",
       "evidence/setup/inventory.json": "b24c20507dd770f1ae08d28579b686b39d351b70bf88ab4eac121a40edf817de",
       "evidence/setup/modules.json": "c7dbd747e6a412f81910e30c01adacfceb4c9ecd22b9f665c2da782e269a9ad6",
+      "evidence/setup/observations.json": "ffb5575008d8a847892100eb5737e9a6eacfc74b5b83495bea223036904c00d5",
       "evidence/setup/packages.json": "6469dcc2facbb16cd41b21b47171aa16ec9afe3eef7de9d46326e9a8a89ee2ba",
-      "evidence/setup/paths.json": "55b95019db4638274b5bcbd01e4436209f8bb6adb8822d8d54530f929635dfe1",
+      "evidence/setup/paths.json": "cbbdc2c29d24644c34dedaf1f8d7a5c0c278d7c2d37028e5014fae6ee04e6c0e",
       "evidence/setup/questions.json": "625a4aeef9e3b0a1d9b8facfc748e1d86feb5f419b72c993fc299f9f63e20cd2",
-      "evidence/setup/runtime-variables.json": "a0488eb93e640be3a0e94fcd26844368140509f1688e9ed1368af7803c3c23b7",
-      "evidence/setup/unknowns.json": "5075b05f1da81de930ed2b8c3ba1313ad6dc959efd84523bd13cb8027dea64d1",
+      "evidence/setup/runtime-variables.json": "245d84d9e1546da1b1c3c503028bb4660fac1e25677b329c957f397865fa63d4",
+      "evidence/setup/unknowns.json": "0433fd51f1e1dda811cd4d717d8e44f6aa6d8fd9e6a454c1733afaace97356cb",
       "evidence/setup/varstores.json": "6790db1bbf98cf2ef7cb6cc6a2a9bd932ec30cec2538f255726c92c263f53436",
       "evidence/setup/xref-summary.json": "1df5b60ecfbadc1b16dada4fe3133b4a998890f5f45fca813a1acc24786269a1",
       "evidence/setup/xrefs.json": "f20ddbd22ee30ab13c3e5deef6f40a2653b7c5f93a76dba24b968ff3db565742"
     },
     "verification": {
-      "verification/stage55-setup.json": "633b89e4c2d287f6ac0402947b8a26dcb92bcc6b6b7a475f6dcef5c6e19d9079",
-      "verification/stage55-suite.json": "5ccebfa897eee8458bd4bc93869656a4dc0eba02d3e0fcc155f2a4436a7bbd64"
-    }
+      "verification/stage55-setup.json": "96d70f11660fb3ca1adfde4bf908c912e86f0403dd8ae3ac0378c6770f59cbad",
+      "verification/stage55-suite.json": "465370681bf14f793b33aa1a22a08c2261957d1deda8b2393176337f1fb9ecba",
+      "verification/stage55-tools.json": "78e48f700a15304455ceef287a4d779c5acc059cf0142e96a152379fc838d42b"
+    },
+    "continuation_input_commit": "7a2f87cb5015697fe27be684c4435f4c0066fa2f"
   }
 }

@@ -17,7 +17,7 @@ flowchart TD
 
 The diagram maps the verified producers and relevant grouping. Device-class FormSets have class GUID `93039971-8545-4b04-b45e-32eb8326040e`. DeviceManager's membership check is in `S55-DEVICE`. It examines present HII form sets in that route. Each device driver must first register a usable package for the filter to see it. The separate SetupUtilityApp profile selector is `S55-BROWSER-PROFILE`.
 
-Two FormSets share the File Explorer GUID `fe561596-e6bf-41a6-8376-c72b719874d0` in the RAIDXpert2 and RAM Disk images. Preserve those rows separately because ownership, callbacks and HII handles differ. BootMaintDxe's File Explorer uses its own GUID. Main, Advanced, and Advance are three different FormSets. The catalog does not equate a parent in the forms graph with a top-level browser entry.
+Two FormSets share the File Explorer GUID `fe561596-e6bf-41a6-8376-c72b719874d0` in the RAIDXpert2 and RAM Disk images. Preserve those rows separately because ownership, callbacks and HII handles differ. BootMaintDxe's File Explorer uses its own GUID. Main, Advanced, and Advance are three different FormSets. Advance has an audited SetupUtility registration row and the Insyde System Setup class. It has no row in either CrbItem profile. AMD Overclocking has a conditional removal path, and PMF has its own post-registration validation and cleanup. See `S55-BROWSER-CONTEXT`, `S55-AOD-REMOVE` and `S55-PMF-REGISTER-DECISIONS`. Appearance through a different supported context remains open for these three menus.
 
 ## All static FormSet instances
 

@@ -246,7 +246,7 @@
     "container_uniform_or_identified_ec_union_bytes": 26548367,
     "remaining_without_description": 9062809,
     "whole_firmware_semantic_coverage": "unknown",
-    "note": "Historical top-level fields/ranges are stage10 and stage11 summaries; current union includes stage17 EC without double counting. No new raw FD classification in stages20\u201354."
+    "note": "Historical top-level fields/ranges are stage10 and stage11 summaries; current union includes stage17 EC without double counting. No new raw FD classification in stages20–54."
   },
   "stage20": {
     "registered_c_exports": 16,
@@ -614,7 +614,7 @@
   },
   "stage55": {
     "state": "IN_PROGRESS",
-    "scope": "Static catalog and selected firmware setup behavior, not full execution coverage",
+    "scope": "Static catalog and reviewed firmware setup decision paths",
     "input_commit": "0b4be734e1b4be6735ee1f56228a15c3fa2d7d19",
     "streams_screened": 15,
     "counts": {
@@ -638,9 +638,11 @@
       "unique_instruction_ranges": 2600,
       "llvm_agrees": 2600
     },
-    "reviewed_paths": 28,
+    "reviewed_paths": 42,
     "known_unresolved_topics": 11,
     "whole_firmware_semantic_coverage": null,
-    "formsets_with_reviewed_registration": 41
+    "formsets_with_reviewed_registration": 41,
+    "continuation_input_commit": "7a2f87cb5015697fe27be684c4435f4c0066fa2f",
+    "owner_observations": 3
   }
 }

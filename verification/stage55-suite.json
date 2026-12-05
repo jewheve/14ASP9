@@ -172,10 +172,9 @@
       "pinned_reports_checked": 1
     },
     "stage30-rea": {
-      "status": "SKIPPED",
-      "missing": [
-        "--rea-evidence"
-      ]
+      "status": "PASS",
+      "stdout_sha256": "97f0493b49e8ddf7e407783fd755d4bfabff80a302218642256338a1c19cad6e",
+      "pinned_reports_checked": 1
     },
     "stage31-apob-memory-map": {
       "status": "PASS",

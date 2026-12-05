@@ -93,11 +93,26 @@ def decode_windows(work, paths, modules, library):
         data_checks = []
         for anchor in item.get("data_checks", []):
             module, binary, _ = selected[anchor["module"]]
-            offset = rva_to_file(module, anchor["rva"], 16)
-            raw = binary[offset:offset + 16]
-            require(raw == UUID(anchor["guid"]).bytes_le, "original GUID operand disagreement")
-            data_checks.append(dict(anchor, pe_offset=offset, length=16, sha256=sha(raw)))
-        reports.append({"id": item["id"], "locations": locations, "data_checks": data_checks})
+            if "guid" in anchor:
+                expected = UUID(anchor["guid"]).bytes_le
+            else:
+                expected = anchor["value"].to_bytes(anchor["width"], "little")
+            offset = rva_to_file(module, anchor["rva"], len(expected))
+            raw = binary[offset:offset + len(expected)]
+            require(raw == expected, f"original data operand disagreement in {item['id']}")
+            data_checks.append(dict(anchor, pe_offset=offset, length=len(raw), sha256=sha(raw)))
+        call_checks = []
+        for edge in item.get("call_checks", []):
+            module, binary, code = selected[edge["module"]]
+            start = edge["rva"]
+            offset = rva_to_file(module, start, 5)
+            raw = binary[offset:offset + 5]
+            require((start, start + 5, raw) in code, f"missing direct call in {item['id']}")
+            require(raw[0] == 0xe8 and start + 5 + int.from_bytes(raw[1:], "little", signed=True) == edge["target_rva"],
+                    f"original direct call target disagreement in {item['id']}")
+            call_checks.append(dict(edge, pe_offset=offset, sha256=sha(raw)))
+        reports.append({"id": item["id"], "locations": locations, "data_checks": data_checks,
+                        **({"call_checks": call_checks} if call_checks else {})})
     return reports
 
 
@@ -105,7 +120,7 @@ def check_database(db):
     records, tables = {}, {}
     for name in ("modules", "ffs", "depex", "packages", "formsets", "forms", "questions",
                  "varstores", "conditions", "ifr-extensions", "hii-containers", "xrefs",
-                 "paths", "interfaces", "runtime-variables", "activation-tables", "unknowns"):
+                 "paths", "interfaces", "runtime-variables", "activation-tables", "observations", "unknowns"):
         tables[name] = read(db / f"{name}.json")
         for row in tables[name]:
             require(row["id"] not in records, f"duplicate key {row['id']}")
@@ -127,6 +142,11 @@ def check_database(db):
         require(q["form"] in records and q["formset"] == records[q["form"]]["formset"], "wrong parent form")
         if "varstore" in q:
             require(q["varstore_id"] == records[q["varstore"]]["varstore_id"], "wrong varstore join")
+    for observation in tables["observations"]:
+        require(observation["status"] == "OWNER_REPORTED", "unexpected owner observation status")
+    for row in tables["paths"] + tables["observations"]:
+        for key in ("records", "related", "open", "observations"):
+            require(all(identifier in records for identifier in row.get(key, [])), f"unresolved {key} in {row['id']}")
     return tables, records
 
 

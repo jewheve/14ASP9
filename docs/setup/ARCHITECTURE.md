@@ -21,7 +21,8 @@ flowchart TD
 | --- | --- |
 | FFS dispatch dependencies | Individual expressions in [depex.json](../../evidence/setup/depex.json). Dispatch success and callback results remain runtime state. |
 | SetupUtility and PMF → HII database | `S55-SETUP-REGISTER` constructs a list from generated arrays. `S55-PMF-REGISTER` passes a PE HII resource list through the HII Package List protocol. |
-| BDS and SetupUtilityApp → browser | `S55-BDS-APP` and `S55-APP-SENDFORM`. Front Page, Device Manager and Novo have independent paths. |
+| BDS and SetupUtilityApp → browser | `S55-BDS-FWUI` and `S55-NOVO-BDS` reach the FV loader audited under `S55-BDS-APP`. `S55-APP-SENDFORM` enters the browser with form ID 1. Front Page and Device Manager have independent installed LoadFile handlers. |
+| HII Database → browser navigation | In `S55-BROWSER-CONTEXT`, SendForm materializes missing parsed FormSets and conditionally builds a filtered navigation index while retaining the original handle array. |
 | Browser → persistence | `S55-SETUP-SAVE`. SystemConfig header and routing are semantically distinct from the backend variable. |
 | Persistence → AMD policy | `S55-AOD-PCD`, `S55-NBIO-SMU` and `S55-PMF-APPLY`. |
 
@@ -41,7 +42,7 @@ flowchart TD
     INIT -->|"Rejected"| CLEAN
 ```
 
-The diagram shows the PMF board DXE branches covered by `S55-PMF-REGISTER`. Initialization can include a variable read-back. Resource-open, interface-install and NewPackageList failures can return before variable processing.
+The diagram shows the principal PMF board DXE branches covered by `S55-PMF-REGISTER-DECISIONS`. Initialization can include a variable read-back. Resource-open, interface-install and NewPackageList failures can return before variable processing. The final re-read and policy-application errors return without taking the validation cleanup branch.
 
 ## Configuration data flow
 
@@ -73,4 +74,4 @@ stateDiagram-v2
     Candidate --> Registered: filtered from current view
 ```
 
-`S55-PMF-REGISTER` provides a concrete cleanup path returning a failed initialization from Registered to Removed. `S55-BROWSER-PROFILE` implements the Candidate-to-Registered edge for its input list. The filter neither publishes a missing handle nor deletes its package list. `S55-SETUP-SAVE` establishes one persistent variable route. An observed store descriptor or a default is insufficient to prove any later transition.
+`S55-PMF-REGISTER-DECISIONS` and `S55-AOD-REMOVE` provide concrete removal paths. `S55-BROWSER-CONTEXT` implements a view-level transition using a navigation index over HII handles that remain registered. `S55-SETUP-SAVE` establishes a persistent Setup route. The AOD initialization route additionally documents capability recalculation, callback handling and persistence of the rebuilt buffer.

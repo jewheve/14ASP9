@@ -22,12 +22,12 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Whole helpers tested within explicit scopes | 19 |
 | Partial behavioral models | 60 |
 | Registered C source files | 43 |
-| Unified offline regression | [54 passed, 4 skipped, 0 failed](verification/stage54-suite.json) |
+| Unified offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-The last technical stage recovers the original PEI lookup service and composes it with the recovered CCX consumers using synthetic descriptor lists. The actual provider installation and runtime hardware responses remain unverified. These historical reconstruction counts are preserved; they are not a measure of BIOS understanding or a project-wide source target. Stage 55 publishes the [setup maps](docs/STAGE55.md) and [evidence database](evidence/setup/README.md). The original static catalog and selected entry, activation, persistence and hardware-consumer paths are verified. Full runtime and engineering coverage remains open in Stage 55.
+Stage 54 recovered the original PEI lookup service and composed it with the recovered CCX consumers using synthetic descriptor lists. The [Stage 55 setup reference](docs/STAGE55.md) now links the original catalog to executable browser context, AOD PBO capability, OS and Novo dispatch, and shared AOD/CBS power-policy paths. The [evidence database](evidence/setup/README.md) includes branch and original-byte records plus separately scoped owner observations. Full runtime and engineering coverage remains open in Stage 55.
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 

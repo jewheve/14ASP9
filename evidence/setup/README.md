@@ -9,10 +9,14 @@ The root narrative is [Stage 55](../../docs/STAGE55.md). The files here provide 
 | `formsets.json`, `forms.json`, `questions.json`, `varstores.json` | Structural IFR identities and containing package. Form and question IDs can repeat in different contexts. `reference` contains possible static targets. A null or absent target can be supplied by a callback or a later package. |
 | `conditions.json`, `ifr-extensions.json` | Condition and rule expressions, with native offsets, target links, REF inputs, and unresolved extension context. The expression rows are in source order. Scope delimiters are retained. |
 | `interfaces.json`, `paths.json`, `activation-tables.json`, `runtime-variables.json`, `unknowns.json` | Reviewed hypotheses and verified relationships, path windows, variables, table rows, and non-IFR interface roles. Runtime reachability and support are independent fields. |
+| `observations.json` | Board-specific owner observations with their own IDs and edges into executable/store evidence. |
 | `xrefs.json`, `xref-summary.json` | Exact literal matches and operand evidence. Each instruction row is `[start_rva, end_rva, interpretation]`. Preferred VA in IA-32 is heuristic. An occurrence by itself does not identify an executed reader or writer. |
 | [stage55-setup.json](../../verification/stage55-setup.json) | Hashes and coordinates for all reviewed native windows, independent IFR check, and structural assertions. |
+| [stage55-tools.json](../../verification/stage55-tools.json) | Pinned REA, Kuna and Ghidra identities, native decoder comparisons and bridge limitations. |
 
 Coordinates differ by layer. A record with `stream` and `offset` addresses the named original stream. A PE offset is relative to the PE's first byte in its stream. An RVA is relative to the preferred image base and maps through that image's section headers. `locations[].windows` are requested half-open PE RVA windows, and the verification report gives each bounded original instruction range and its PE file coordinate. The SHA-256 field in that report hashes the mapped contiguous bytes. The associated module record supplies its FFS GUID and PE hash.
+
+On a reviewed path, `decisions` holds tested predicates and their effects in the original control flow. `data_checks` binds a GUID or little-endian integer to a data RVA. `call_checks` preserves a decoded direct call's originating and target RVAs. The verifier checks the original bytes, required offsets and signed relative target. For an indirect call, follow the protocol GUID and member-pointer evidence recorded for its consumer and provider. `counterevidence` records a concrete difference that changes a previous interpretation.
 
 The question `range` stores integer minimum, maximum and step in that order. A OneOf's valid choices are the option records and their conditions. Buffer offsets are bytes unless `bit_offset` is explicit. For a name/value VarStore the numeric field references a string ID. String sources have `[package_id, stream_offset, byte_length, encoding, sha256]`. The repository retains exact original help locators and hashes without redistributing the vendor's full help prose. The SCSU decoder resolves its invariant ASCII subset. Whole-language translations and dynamically installed strings require further evidence.
 
@@ -55,3 +59,25 @@ python3 scripts/verify_setup_map.py ../stage55-input evidence/setup /lib/x86_64-
 ```
 
 `setup_ifr_map.py` also compares the earlier scanner and pinned forms candidates in decoded-main. Do not use the English label printed by an arbitrary reference-decoder pairing as proof of correct registration. Earlier stages and replay artifacts remain scoped as described in [Stage 55](../../docs/STAGE55.md).
+
+### Alternate analysis engines
+
+Use the pinned REA launcher, Kuna binary and Ghidra Headless installation described in [Stage 55](../../docs/STAGE55.md). Set `rea`, `rea_source`, `kuna`, `headless`, `aod_pe`, `browser_pe` and `scratch` to absolute local paths. The two PE paths must match the digests in the module records. For Ghidra, select the pinned JDK in the local analysis environment.
+
+```fish
+node "$rea" extract-uefi-firmware ../stage55-input/decoded-main.bin "$scratch/aod-rea" --file-offset 14458976 --json
+node "$rea" mcp doctor --json
+begin
+    set -lx TMPDIR "$scratch"
+    set -lx REA_KUNA_COMMAND "$kuna"
+    node "$rea" function "$browser_pe" 0x20f0 --provider kuna --json
+end
+"$kuna" raw-pcode "$aod_pe" 0xf567-0xf599 --json
+printf '0xf3d8\tfunction\n' > "$scratch/aod-seeds.tsv"
+"$headless" "$scratch" stage55-aod -import "$aod_pe" -readOnly \
+    -scriptPath "$rea_source/bridge/ghidra;$PWD/scripts" \
+    -preScript ReaGhidraApplySeeds.java "$scratch/aod-seeds.tsv" \
+    -postScript ApobWriterAudit.java f3d8 6cf8 6d58 aa9c
+```
+
+The seed comes from the original operation-6 descriptor in `S55-AOD-DISPATCH`. The output is local instruction-start and decompiler evidence. Compare the starts against GNU and LLVM, then review the original instruction bytes, branch targets and call/data checks. The verified report preserves only scoped coordinates, counts and hashes.

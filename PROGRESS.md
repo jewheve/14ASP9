@@ -1,6 +1,6 @@
 # Stage 55 — in progress
 
-Reproduced 41 static forms packages in the pinned PSCN24WW image. The central reference contains 330 forms, 2,339 questions, 47 VarStore declarations, 1,852 conditions or rules, and 28 reviewed native paths. The all-PE probe covers 489 original PEs. Independent IFR extraction matched 19,025 opcode ranges. The current unified suite recorded 53 passes, five skips, and zero failures. Continue the unresolved registration, engineering entry, persistence and power/thermal dependencies inside Stage 55. See [Stage 55](docs/STAGE55.md), the [database](evidence/setup/README.md), and the [open findings](docs/setup/UNKNOWN.md).
+The static catalog still contains 41 forms packages, 330 forms, 2,339 questions, 47 VarStore declarations and 1,852 conditions or rules. The continuation expands the reviewed native evidence from 28 to 42 path records. It resolves the H2O first-class predicate, AOD capability projection and removal, the BDS firmware-UI request and Novo dispatch, and selected CBS/AOD token and SMU order. Original-byte and independent analysis checks passed. The unified suite recorded 54 passes, four skips and zero failures after restoring and replaying REA. The firmware and engineering paths that need board evidence remain in Stage 55. See [Stage 55](docs/STAGE55.md), the [database](evidence/setup/README.md), and the [open findings](docs/setup/UNKNOWN.md).
 
 # Research direction change — 2026-12-03 (after Stage 54)
 

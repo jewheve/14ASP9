@@ -1,0 +1,159 @@
+{
+  "status": "OFFLINE_TESTED",
+  "input_modules": {
+    "AodDxe": "PE:decoded-main:dca124",
+    "H2OFormBrowserDxe": "PE:decoded-main:87d168",
+    "AmdCpmPmfBoardDxe": "PE:decoded-main:db20d8"
+  },
+  "versions": {
+    "rea": "7.0.0",
+    "node": "24.22.3",
+    "npm": "11.19.1",
+    "kuna": "1.1000",
+    "ghidra": "12.2",
+    "java": "Temurin 25.0.5.1+2"
+  },
+  "rea_commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+  "rea_npm_sha256": "a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea",
+  "kuna_commit": "a42c0364798cec80c4363fee0519f0f65b86d5e1",
+  "kuna_archive_sha256": "21655687410a8e5782ac0c28b38417406127286b4dd49b35b9f109d85b621099",
+  "kuna_binary_sha256": "be2664ed0a727fdef33300706aec1a1bd73b1f1cd58de094bcb8e29bf6576530",
+  "mcp_stdio": {
+    "inventory": {
+      "tools": {
+        "expected": 274,
+        "observed": 274,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": []
+      },
+      "prompts": {
+        "expected": 6,
+        "observed": 6,
+        "missing": [],
+        "unexpected": [],
+        "duplicates": []
+      }
+    },
+    "request": {
+      "tool": "binary_session",
+      "ok": true
+    },
+    "catalog_digest": "982808a2c693f75dcd9dcad9bd78a1384c4320648272550e85226f6f6309fa75",
+    "pe_resource_call": {
+      "operation": "inspect_pe_resources",
+      "payload_sha256": "c18357c33422c81c458e345b615055bfca494ecd0390e8ba4afd91aae0ecd030",
+      "same_payload_as_cli": true,
+      "local_response_sha256": "fa9623a492790852edbb81d8e92bfdb668cf0fa96df08b59c9fcd0d612b8c6dc"
+    }
+  },
+  "rea_aod_ffs": {
+    "offset": 14458976,
+    "file_count": 5,
+    "pe_sha256": "4cbd5af1c4ccdc6f26f88b6b170bdf346d322f10e73c3baea4d39a4a70770f79"
+  },
+  "rea_pmf_resource": {
+    "rva": 20064,
+    "location": {
+      "offset": 20064,
+      "bytes": 13240
+    },
+    "sha256": "c18357c33422c81c458e345b615055bfca494ecd0390e8ba4afd91aae0ecd030"
+  },
+  "rea_bridge": {
+    "doctor": "healthy",
+    "function": "failed",
+    "os_probe": "AF_UNIX bind returned EPERM",
+    "source": "src/ghidra/GhidraProviderClient.ts",
+    "project_reuse": {
+      "program": "AodDxe.efi",
+      "result": "opened existing project, then socket EPERM",
+      "local_response_sha256": "c95bf0b14ddcd739b1e39ebf3389e9c55b0dd6c42fdd9f1ef881f86696cbe688"
+    }
+  },
+  "ghidra_direct": {
+    "seed_sha256": "8c137c81593a37981e9806b466931ea7f5add552b7928947b967fcd84bedfd2e",
+    "results": [
+      {
+        "rva": [
+          62424,
+          63337
+        ],
+        "instruction_starts": 209
+      },
+      {
+        "rva": [
+          27896,
+          27990
+        ],
+        "instruction_starts": 25
+      },
+      {
+        "rva": [
+          27992,
+          28086
+        ],
+        "instruction_starts": 25
+      },
+      {
+        "rva": [
+          43676,
+          43745
+        ],
+        "instruction_starts": 19
+      }
+    ],
+    "verification": "Ghidra instruction starts and GNU byte widths independently matched LLVM",
+    "report_sha256": "3a6524c2ede316686471d26bc33ebaec6f198ffa83a8a59b20feee03942f6401"
+  },
+  "kuna_direct": {
+    "functions": 1,
+    "raw_pcode_rva": [
+      62823,
+      62873
+    ],
+    "original_instruction_starts": 13,
+    "output_sha256": "c86223fa984859745dc428f49ab80d3d9fe0ed070daa06097fc8fc24896f91dd"
+  },
+  "rea_kuna": {
+    "h2o_entry": "0x20f0",
+    "available": {
+      "pseudocode": {
+        "available": true
+      },
+      "assembly": {
+        "available": true
+      },
+      "comments": {
+        "available": false,
+        "reason": "Kuna exports no analyst comments."
+      },
+      "callers": {
+        "available": true
+      },
+      "callees": {
+        "available": true
+      },
+      "references": {
+        "available": false,
+        "reason": "This provider does not report typed references."
+      },
+      "strings_names": {
+        "available": false,
+        "reason": "This provider does not report function-referenced strings and names."
+      },
+      "cfg": {
+        "available": false,
+        "reason": "Kuna exports no basic blocks."
+      }
+    },
+    "trace_matches": 1,
+    "trace_references": 0,
+    "incorrect_negative_reference": {
+      "caller_rva": 4763,
+      "target_rva": 204092
+    },
+    "trace_output_sha256": "d4b3d3f9253b60c8dad6faeb436b927eb807cbcf93daa3593c69a38cf4d9095c"
+  },
+  "scope": "Offline analysis and byte/instruction agreement on the listed inputs. No vendor code executed. No full live or native runtime coverage."
+}

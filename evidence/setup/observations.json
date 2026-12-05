@@ -1,0 +1,5 @@
+[
+{"id":"O55-CRB","status":"OWNER_REPORTED","claim":"CrbItem 0x16 displayed the advanced menus on the owner's 14ASP9.","scope":"Owner observation on their device; exact displayed FormSets and route were not supplied.","related":["V55-CRB","S55-BROWSER-PROFILE","S55-BROWSER-CONTEXT"]},
+{"id":"O55-AOD-BYTE4","status":"OWNER_REPORTED","claim":"Reading AodSetupStx at data offset 0x04 returned 1.","scope":"Owner read of the setup variable payload; no provenance for that boot's value or SMU reply was supplied.","related":["V55-AOD-SUPPORT","S55-AOD-CAPABILITY"]},
+{"id":"O55-NO-BOOT-ENTRIES","status":"OWNER_REPORTED","claim":"The owner's efibootmgr inspection showed no pre-existing Front Page or Device Manager boot entries.","scope":"Observed registered options on that inspection, independent of firmware-internal protocol handles.","related":["S55-LOADFILE-HANDLERS","S55-BDS-FWUI"]}
+]
