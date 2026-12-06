@@ -23,3 +23,11 @@ The CBS entry filters the processor signature before its PPI and notification re
 The native analysis followed 27 selected CPU and chipset fields into the correct DynamicEx token namespaces. Core Performance Boost and both L2 prefetch controls reach distinct CCX update predicates. NB Azalia reaches an additional zero-gated NBIO update. USB0 and USB1 populate independent FCH controls. Four I3C controller choices feed a staged mask, and the separate mode setters have controller-dependent gates. Mode consumption and effective hardware state remain open.
 
 The unified offline run passed 56 checks with four historical skips. It ran 6,943 original-instruction fixtures across 33 scopes. The research database now associates 104 questions with scoped behavior, including 90 with verified field reads and 92 with identified consumers. The tested boundaries cover configuration paths and arguments, with device acceptance and persistence still open.
+
+## CBS DXE and USB4 handoff
+
+The CBS DXE base can use the PEI HOB as its configuration cache. The setup driver's separate initializer and Config Access route can both submit `AmdSetup` variable writes. The setup initializer accepts one additional byte at the upper edge of the old-payload interval. The browser route preserves the variable service result independently of its subsequent communication branch.
+
+Five CBS USB4 fields reach scoped policy consumers. The USB4 pre-connection-manager control changes policy selection in PEI and gates a later initialization group in DXE. On the observed ordinary dispatch route, CBS can issue two router policy writes before the PBS/FCH override path. The separate platform policy sampler has an additional ordering question.
+
+The unified offline run passed 56 checks with four historical skips. It ran 7,093 bounded original-instruction fixtures across 40 scopes. The research database now links 109 questions to scoped evidence, including 95 verified field reads and 97 identified consumers. Two router questions have conditional overwrite evidence. Hardware application and persistence remain open.
