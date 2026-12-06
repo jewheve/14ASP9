@@ -119,6 +119,10 @@
         "condition": "PCD returns zero and either field differs from 1",
         "effect": "This path skips those two calls. The two IFR views at +0x39 only declare AHCI value 2."
       }
+    ],
+    "subsystems": [
+      "Storage",
+      "Boot"
     ]
   },
   {
@@ -225,6 +229,10 @@
         "condition": "Setup +0x79 differs from 1",
         "effect": "DxePlatform attempts to install the marker. Runtime installation and the remaining DEPEX must be established separately."
       }
+    ],
+    "subsystems": [
+      "Storage",
+      "Boot"
     ]
   },
   {
@@ -354,7 +362,11 @@
       "caller_read_rva": 2437,
       "caller_read_stack_displacement": 290,
       "verified_variable_byte_offset": 226
-    }
+    },
+    "subsystems": [
+      "Storage",
+      "Boot"
+    ]
   },
   {
     "id": "S56-RAID-CONFIG",
@@ -436,6 +448,10 @@
         "condition": "Question 0x3416 receives Callback action RETRIEVE",
         "effect": "Returns EFI_UNSUPPORTED in this handler. The browser buffer and the controller operation have separate paths."
       }
+    ],
+    "subsystems": [
+      "Storage",
+      "RAID"
     ]
   },
   {
@@ -586,6 +602,10 @@
         "condition": "Other final selector",
         "effect": "No action from this dispatch slice. The Front Page endpoint uses another device path and still needs a proved root producer."
       }
+    ],
+    "subsystems": [
+      "Boot",
+      "Interfaces"
     ]
   },
   {
@@ -733,6 +753,10 @@
         "condition": "Fallback initializer reports success",
         "effect": "Force +0x33 to 1 and, if +0x86 equals 0xff, store zero. The decoded initializer already sets +0x86 to zero at 0x3015a. The tested sentinel branch does not transform a value received from the successful native variable copy."
       }
+    ],
+    "subsystems": [
+      "Platform Management",
+      "Boot"
     ]
   },
   {
@@ -807,6 +831,10 @@
         "condition": "LoadImage succeeds",
         "effect": "If there is optional load context, populate the Loaded Image fields after retrieving the protocol. Request StartImage at 0xc06a. Image authorization and any later effect remain separate."
       }
+    ],
+    "subsystems": [
+      "Boot",
+      "Maintenance"
     ]
   },
   {
@@ -1024,6 +1052,10 @@
         "condition": "UI helper prepares the recovery title",
         "effect": "The title bytes flow through the local text helpers to SystemTable->ConOut slot +8 OutputString. The renderer also calls SetCursorPosition and EnableCursor on the same interface. This title path uses the text protocol even though initialization probes HII Database."
       }
+    ],
+    "subsystems": [
+      "Interfaces",
+      "Recovery"
     ]
   },
   {
@@ -1118,7 +1150,10 @@
         "effect": "The initializer itself writes RAM byte +0x33 to 1 and +0x86 to zero. The wrapper then sets +0x33 to 1 and has a 255-to-zero branch for +0x86, which the audited initializer leaves ineligible."
       }
     ],
-    "buffer_reader_rva": 1232
+    "buffer_reader_rva": 1232,
+    "subsystems": [
+      "Audio"
+    ]
   },
   {
     "id": "S56-PBS-WWAN",
@@ -1178,7 +1213,11 @@
         "effect": "Submit CPM member +0x420 with an address-taken callback and its context. Values 3 through 255 bypass submission."
       }
     ],
-    "buffer_reader_rva": 2304
+    "buffer_reader_rva": 2304,
+    "subsystems": [
+      "Networking",
+      "ACPI"
+    ]
   },
   {
     "id": "S56-PBS-CAMERA",
@@ -1261,7 +1300,10 @@
         "effect": "Map 1 through 11 to CAM1 through CAM11 in RBX. Zero and 12 through 255 produce a zero selector. Later table processing is separate."
       }
     ],
-    "buffer_reader_rva": 3252
+    "buffer_reader_rva": 3252,
+    "subsystems": [
+      "Camera"
+    ]
   },
   {
     "id": "S56-PBS-EDP",
@@ -1325,7 +1367,11 @@
         "effect": "Leave this list ordering alone on the selected path."
       }
     ],
-    "buffer_reader_rva": 3320
+    "buffer_reader_rva": 3320,
+    "subsystems": [
+      "Graphics",
+      "Display"
+    ]
   },
   {
     "id": "S56-PBS-LID",
@@ -1409,7 +1455,11 @@
         "effect": "Skip both registration calls on this path."
       }
     ],
-    "buffer_reader_rva": 808
+    "buffer_reader_rva": 808,
+    "subsystems": [
+      "Platform Management",
+      "Resume"
+    ]
   },
   {
     "id": "S56-PBS-D3COLD",
@@ -1496,7 +1546,14 @@
         "effect": "Write only its low byte at tag pointer +5. An unmatching tag, zero corresponding value or wrong preceding byte skips that field patch."
       }
     ],
-    "buffer_reader_rva": 9684
+    "buffer_reader_rva": 9684,
+    "subsystems": [
+      "ACPI",
+      "Resume",
+      "Storage",
+      "Networking",
+      "PCIe"
+    ]
   },
   {
     "id": "S56-PBS-PEI-SHAPE",
@@ -1641,6 +1698,9 @@
         "condition": "Variable PPI lookup fails",
         "effect": "Early return before the reader prepares its working data."
       }
+    ],
+    "subsystems": [
+      "Platform Management"
     ]
   },
   {
@@ -1765,6 +1825,10 @@
         "condition": "Later 0x8bc policy builder executes",
         "effect": "Copy the two Boolean reads into +0x1bb and +0x1db. Bitwise invert the UINT8 reads into +0x1bc and +0x1dc. Later anchored branches read the projected bytes, subject to their own gates."
       }
+    ],
+    "subsystems": [
+      "USB",
+      "Security Policy"
     ]
   },
   {
@@ -1826,6 +1890,10 @@
         "condition": "Nonzero EFI status or exact zero with device byte 1 to 255",
         "effect": "Attempt the same table-add operation. The code clears EAX after the call."
       }
+    ],
+    "subsystems": [
+      "Platform Management",
+      "Power"
     ]
   },
   {
@@ -1886,6 +1954,667 @@
       {
         "condition": "Pool allocation returns null",
         "effect": "Return EFI_OUT_OF_RESOURCES and write a null output pointer."
+      }
+    ],
+    "subsystems": [
+      "CPU"
+    ]
+  },
+  {
+    "id": "S56-CAMERA-SSDT",
+    "kind": "application",
+    "status": "STATIC_VERIFIED",
+    "summary": "The camera selector dispatch joins the original AmdIspCamera FFS RAW section and the ACPI table protocol. It selects by the 8-byte OEM table ID and passes the original decoded payload and length to InstallAcpiTable.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:e6d708",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1976,
+            2551
+          ],
+          [
+            3060,
+            3249
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:d98929",
+      "Q:decoded-main:d9ae57",
+      "S56-PBS-CAMERA",
+      "FFS:decoded-main:e6d6b0"
+    ],
+    "open": [
+      "U56-CAMERA-LIVE"
+    ],
+    "subsystems": [
+      "Camera",
+      "ACPI"
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 1976,
+        "description": "Camera SSDT callback"
+      },
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 3116,
+        "description": "Camera FFS RAW reader"
+      }
+    ],
+    "protocols": [
+      "220e73b6-6bdb-4413-8405-b974b108619a",
+      "ffe06bdd-6107-46a6-7bb2-5a9c7ec5275c",
+      "FirmwareVolume2",
+      "AcpiTable"
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 4416,
+        "guid": "220e73b6-6bdb-4413-8405-b974b108619a"
+      },
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 4480,
+        "guid": "ffe06bdd-6107-46a6-7bb2-5a9c7ec5275c"
+      },
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 4544,
+        "guid": "20ea66ca-17c3-4dd4-a51f-956cc9e4fc26"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 2044,
+        "target_rva": 3252
+      },
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 2218,
+        "target_rva": 3060
+      },
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 2254,
+        "target_rva": 3116
+      },
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 2382,
+        "target_rva": 3116
+      }
+    ],
+    "decisions": [
+      {
+        "condition": "ACPI protocol and PBS reader are nonnegative",
+        "effect": "Map 1\u201311 to CAM1\u2013CAM11. Other bytes yield OEM ID zero, which has no match among the pinned file sections."
+      },
+      {
+        "condition": "Owner FV2 section read fails",
+        "effect": "Try the available FV2 handles, skipping the original handle, for the same GUID and RAW index."
+      },
+      {
+        "condition": "Matching OEM ID at header +0x10",
+        "effect": "Attempt InstallAcpiTable with the returned buffer and length. Nonnegative installation status takes the local free branch."
+      },
+      {
+        "condition": "No match through index 11",
+        "effect": "Exit without an install call on this invocation. There are 11 RAW SSDTs in the unique pinned file."
+      }
+    ]
+  },
+  {
+    "id": "S56-D3-UPEP",
+    "kind": "application",
+    "status": "STATIC_VERIFIED",
+    "summary": "The Modern Standby table attempt reaches the CPM provider that loads the UPEP SSDT, optionally patches its AML and calls InstallAcpiTable. The client once flag records completion of the call site without inspecting its result.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:dab324",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            4269,
+            4338
+          ],
+          [
+            4804,
+            4890
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:d1da8c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            2473,
+            2501
+          ],
+          [
+            2565,
+            2604
+          ],
+          [
+            7400,
+            8425
+          ],
+          [
+            22444,
+            22473
+          ],
+          [
+            23798,
+            23812
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "S56-PBS-D3COLD",
+      "FFS:decoded-main:da84c0",
+      "Q:decoded-main:d993f2",
+      "Q:decoded-main:d99042",
+      "Q:decoded-main:d990f3",
+      "Q:decoded-main:d99114"
+    ],
+    "open": [
+      "U56-UPEP-LIVE"
+    ],
+    "subsystems": [
+      "ACPI",
+      "Resume",
+      "Storage",
+      "Networking",
+      "PCIe"
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:dab324",
+        "rva": 4252,
+        "description": "Modern Standby table dispatch"
+      },
+      {
+        "module": "PE:decoded-main:d1da8c",
+        "rva": 7400,
+        "description": "CPM RAW SSDT installer"
+      }
+    ],
+    "protocols": [
+      "3724cf01-00c2-9762-11b3-0ea8aa897200",
+      "220e73b6-6bdb-4413-8405-b974b108619a",
+      "ffe06bdd-6107-46a6-7bb2-5a9c7ec5275c",
+      "AcpiTable",
+      "FirmwareVolume2"
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:dab324",
+        "rva": 13856,
+        "guid": "3724cf01-00c2-9762-11b3-0ea8aa897200"
+      },
+      {
+        "module": "PE:decoded-main:dab324",
+        "rva": 13952,
+        "guid": "2d799fea-7998-4c23-b078-97be01282da2"
+      },
+      {
+        "module": "PE:decoded-main:d1da8c",
+        "rva": 40880,
+        "guid": "3724cf01-00c2-9762-11b3-0ea8aa897200"
+      },
+      {
+        "module": "PE:decoded-main:d1da8c",
+        "rva": 40720,
+        "guid": "220e73b6-6bdb-4413-8405-b974b108619a"
+      },
+      {
+        "module": "PE:decoded-main:d1da8c",
+        "rva": 40784,
+        "guid": "ffe06bdd-6107-46a6-7bb2-5a9c7ec5275c"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:dab324",
+        "rva": 4324,
+        "target_rva": 9684
+      },
+      {
+        "module": "PE:decoded-main:d1da8c",
+        "rva": 22452,
+        "target_rva": 19648
+      }
+    ],
+    "decisions": [
+      {
+        "condition": "CPM mode byte is 7",
+        "effect": "Return EFI_UNSUPPORTED before file enumeration. Mode getter reads +8 of its selected table, or returns 255 on null."
+      },
+      {
+        "condition": "FV read and SSDT checks pass",
+        "effect": "Client supplies no OEM table ID filter. Provider passes each selected native cursor and context to the callback; nonzero callback result ends the scan."
+      },
+      {
+        "condition": "ACPI protocol is available and table buffer remains non-null",
+        "effect": "Submit InstallAcpiTable at provider RVA 0x20be, then free the input at 0x20cb. The client sets its once flag for all provider returns."
+      },
+      {
+        "condition": "Original UPEP RAW section is selected",
+        "effect": "The four unique declarations selected by the callback have initial byte 0x55. Other textual matches are excluded by their preceding opcode."
+      }
+    ]
+  },
+  {
+    "id": "S56-IP4-ROUTE",
+    "kind": "config_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "The installed IPv4 RouteConfig requires a matching routing header and a two-call ConfigToBlock shape before converting the 608-byte form. The DHCP byte enters the DHCP policy setter only when exactly 1 in the audited branch.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:b588c0",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            42479,
+            42574
+          ],
+          [
+            41256,
+            41521
+          ],
+          [
+            39284,
+            39405
+          ],
+          [
+            39480,
+            39656
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:b68e25",
+      "Q:decoded-main:b68e58",
+      "Q:decoded-main:b68e70"
+    ],
+    "open": [
+      "U56-IP4-DELIVERY"
+    ],
+    "subsystems": [
+      "Networking"
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:b588c0",
+        "rva": 41256,
+        "description": "IPv4 RouteConfig"
+      },
+      {
+        "module": "PE:decoded-main:b588c0",
+        "rva": 39284,
+        "description": "IPv4 form converter"
+      }
+    ],
+    "protocols": [
+      "330d4706-f2a0-4e4f-a369-b66fa8d54385",
+      "HiiConfigAccess",
+      "HiiConfigRouting",
+      "Ip4Config2"
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:b588c0",
+        "rva": 64624,
+        "guid": "330d4706-f2a0-4e4f-a369-b66fa8d54385"
+      },
+      {
+        "module": "PE:decoded-main:b588c0",
+        "rva": 66768,
+        "utf16": "IP4_CONFIG2_IFR_NVDATA"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:b588c0",
+        "rva": 41313,
+        "target_rva": 61876
+      },
+      {
+        "module": "PE:decoded-main:b588c0",
+        "rva": 41452,
+        "target_rva": 39284
+      }
+    ],
+    "decisions": [
+      {
+        "condition": "Invalid required pointer or header mismatch",
+        "effect": "Return EFI_INVALID_PARAMETER or EFI_NOT_FOUND, respectively."
+      },
+      {
+        "condition": "First conversion status is EFI_BUFFER_TOO_SMALL and second is nonnegative",
+        "effect": "Call the form converter. Any other first status is propagated without conversion."
+      },
+      {
+        "condition": "Configured-state gates reach DHCP comparison",
+        "effect": "Byte 1 equal to 1 sends DHCP policy value 1 through a four-byte SetData argument. Other byte values take the static construction path, subject to later address validation."
+      }
+    ]
+  },
+  {
+    "id": "S56-IP6-ROUTE",
+    "kind": "config_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "The installed IPv6 RouteConfig checks its routing header and stores Progress. A matching header returns zero without converting the submitted form body or applying any field.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            63575,
+            63670
+          ],
+          [
+            60908,
+            61033
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:b9f383",
+      "Q:decoded-main:b9f4ac",
+      "Q:decoded-main:b9f4be",
+      "Q:decoded-main:b9f4da",
+      "Q:decoded-main:b9f54e",
+      "Q:decoded-main:b9f560",
+      "Q:decoded-main:b9f572"
+    ],
+    "open": [
+      "U56-IP6-CALLBACK"
+    ],
+    "subsystems": [
+      "Networking"
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 60908,
+        "description": "IPv6 RouteConfig"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 62460,
+        "description": "IPv6 browser callback"
+      }
+    ],
+    "protocols": [
+      "330d4706-f2a0-4e4f-a369-b66fa8d54385",
+      "HiiConfigAccess"
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 94256,
+        "guid": "330d4706-f2a0-4e4f-a369-b66fa8d54385"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 94832,
+        "utf16": "IP6_CONFIG_IFR_NVDATA"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 60949,
+        "target_rva": 84820
+      }
+    ],
+    "decisions": [
+      {
+        "condition": "Null context, Configuration or Progress pointer",
+        "effect": "Return EFI_INVALID_PARAMETER."
+      },
+      {
+        "condition": "Routing header mismatches",
+        "effect": "Return EFI_NOT_FOUND and put the start of the input into Progress."
+      },
+      {
+        "condition": "Routing header matches",
+        "effect": "Return success and advance Progress to the UTF-16 terminator. There is no field conversion or dispatch in this member."
+      }
+    ]
+  },
+  {
+    "id": "S56-HTTP-ROUTE",
+    "kind": "config_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "The original HTTP Boot RouteConfig parses its form, skips an empty URI, and invokes the option helper for a nonempty URI. The route returns success independently of the option helper result.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:be6c98",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            20424,
+            20529
+          ],
+          [
+            14268,
+            14544
+          ],
+          [
+            11965,
+            12208
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:bf6a43",
+      "Q:decoded-main:bf6aaa",
+      "Q:decoded-main:bf6ac6",
+      "Q:decoded-main:bf6af3",
+      "Q:decoded-main:bf6b0f",
+      "V56-HTTP-URI-LIST"
+    ],
+    "open": [
+      "U56-HTTP-OPTIONS"
+    ],
+    "subsystems": [
+      "Networking",
+      "Boot"
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 14268,
+        "description": "HTTP Boot RouteConfig"
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 11888,
+        "description": "HTTP URI list and child option helper"
+      }
+    ],
+    "protocols": [
+      "330d4706-f2a0-4e4f-a369-b66fa8d54385",
+      "HiiConfigAccess",
+      "HiiConfigRouting"
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 64144,
+        "guid": "330d4706-f2a0-4e4f-a369-b66fa8d54385"
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 61840,
+        "guid": "4d20583a-7765-4e7a-8a67-dcde74ee3ec5"
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 66880,
+        "utf16": "http://"
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 66896,
+        "utf16": "https://"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 14359,
+        "target_rva": 53956
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 14475,
+        "target_rva": 11888
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 14486,
+        "target_rva": 14840
+      }
+    ],
+    "decisions": [
+      {
+        "condition": "Negative conversion status",
+        "effect": "Return the converter status."
+      },
+      {
+        "condition": "Nonnegative conversion and empty URI",
+        "effect": "Return success without submitting an option."
+      },
+      {
+        "condition": "Nonnegative conversion and nonempty URI",
+        "effect": "Pass description and URI, with IPv6 true exactly for protocol byte 1. The add helper and following refresh call results are not returned to the configuration caller."
+      },
+      {
+        "condition": "Option helper examines the URI",
+        "effect": "Lowercase ASCII letters in the scheme portion before the colon, check the selected HTTP/HTTPS prefixes, and return EFI_INVALID_PARAMETER for a nonempty mismatch."
+      }
+    ]
+  },
+  {
+    "id": "S56-HTTP-URI-LIST",
+    "kind": "persistence",
+    "status": "STATIC_VERIFIED",
+    "summary": "The HTTP Boot helper reads and extends a named URI list, attempts a variable write, then conditionally reaches device-path and LoadFile handle publication.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:be6c98",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            12425,
+            12488
+          ],
+          [
+            12943,
+            13102
+          ],
+          [
+            13600,
+            13663
+          ],
+          [
+            48198,
+            48343
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:bf6a43",
+      "V56-HTTP-URI-LIST",
+      "S56-HTTP-ROUTE"
+    ],
+    "open": [
+      "U56-HTTP-OPTIONS"
+    ],
+    "subsystems": [
+      "Networking",
+      "Boot"
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 11888,
+        "description": "HTTP URI list and child option helper"
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 48512,
+        "description": "HTTP named-variable reader"
+      }
+    ],
+    "protocols": [
+      "ed32d533-99e6-4209-9cc0-2d72cdd998a7",
+      "SmmVariable",
+      "LoadFile",
+      "DevicePath"
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 65656,
+        "utf16": "HTTP_BOOT_URI_LIST"
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 62176,
+        "guid": "e2b436a0-02b1-4e14-a393-e8d9780e5eb4"
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 61872,
+        "guid": "ed32d533-99e6-4209-9cc0-2d72cdd998a7"
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 61792,
+        "guid": "56ec3091-954c-11d2-8e3f-00a0c969723b"
+      },
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 61904,
+        "guid": "09576e91-6d3f-11d2-8e39-00a0c969723b"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:be6c98",
+        "rva": 12456,
+        "target_rva": 48512
+      }
+    ],
+    "decisions": [
+      {
+        "condition": "Reader and local list construction reach the writer",
+        "effect": "Increment the list count and submit name and GUID with attributes 3 through the runtime or located SMM variable method."
+      },
+      {
+        "condition": "Writer status is negative",
+        "effect": "Leave through the error branch before installing a child handle."
+      },
+      {
+        "condition": "Writer succeeds and remaining hardware/provider predicates pass",
+        "effect": "The helper may publish a device-path and LoadFile pair at 0x3553. This configuration is not established as an EFI Boot#### write."
       }
     ]
   }

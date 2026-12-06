@@ -19,10 +19,13 @@ Run from the repository root. The query returns the original question, FormSet a
 ```fish
 python3 scripts/verify_stage56_setup.py --question Q:decoded-main:e59ba9
 python3 scripts/verify_stage56_setup.py --metrics
+python3 scripts/verify_stage56_setup.py --breakdown
 python3 scripts/verify_stage56_setup.py --lookup variable Setup
 python3 scripts/verify_stage56_setup.py --lookup consumer 'GOP mode list'
 python3 scripts/verify_stage56_setup.py --lookup module AmdCpmModernStandbyInitDxe
 python3 scripts/verify_stage56_setup.py --lookup pcd 7788adf0-9788-4a3f-83fa-cb512e7cf8dd:0x41284
+python3 scripts/verify_stage56_setup.py --lookup function PE:decoded-main:d1da8c@0x1ce8
+python3 scripts/verify_stage56_setup.py --lookup protocol AcpiTable
 ```
 
 For a field lookup, pass the `declared_coordinate` returned by a question query to `--lookup field`. The key carries storage kind, GUID, name and declared size plus unit, start and width. Internal field IDs also work. Names, IDs and the qualified PCD key are compared exactly aside from case. A numeric PCD token without a namespace can group evidence with unresolved identity. Variable lookup can return several declaration IDs and a runtime link. A module lookup separates its IFR ownership from reviewed consumption in its code. Literal candidates are indexed independently.
@@ -63,6 +66,8 @@ Include the ordinary runner options and omit `--only` for the full regression. W
 The 2,339 IFR records give 1,952 questions with mapped byte-buffer coordinates. The 1,635 distinct declared coordinates group by store kind, GUID, name, declared size, starting byte and width. Field overlaps, actions, name/value IDs and aliases across runtime stores are separate cases. The full unique setting denominator and live interface denominator remain unknown.
 
 Count each IFR record, declared coordinate and internal field once per axis. A single decision can contain several questions and a question may have several decisions. Report visibility, editing, value acceptance, persistence, initialization, whole-store copies, field reads, consumer dispatch, actual application, documented ignores, unsupported cases and value overrides independently. A record with only unknown outcomes contributes zero. Questions with some scoped evidence can still contain many unresolved outcomes. Scope reported numerators to context. A scoped `IGNORED` callback contributes to callback coverage only.
+
+`--breakdown` reports all 47 declaration IDs and the explicitly tagged native subsystems. Counts are deduplicated within each row. A question or path can participate in several subsystems. The subsystem grouping describes reviewed paths, and its full denominators remain unknown. The new query axes include exact question, FormSet GUID or ID, function key as `PE-ID@RVA`, and typed protocol, HOB and hardware-endpoint labels when present in the evidence.
 
 ## Board evidence boundaries
 

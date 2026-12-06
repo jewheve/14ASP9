@@ -26,13 +26,7 @@ def field_key(coordinate):
     return f"{kind}:{guid}:{name}:{size:#x}:{unit}:{offset:#x}:{width:#x}"
 
 
-def metrics(tables, records, lifecycle):
-    questions = {q["id"]: q for q in tables["questions"]}
-    coordinates = {key: field_coordinate(q, records) for key, q in questions.items()}
-    byte_fields = [c for c in coordinates.values() if c and c[4] == "byte"]
-    bit_fields = [c for c in coordinates.values() if c and c[4] == "bit"]
-    decisions = [r for r in lifecycle["decisions"] if r["status"] in REVIEWED]
-
+def axis_sets(lifecycle):
     def fact(row, point, state="VERIFIED"):
         return any(f["checkpoint"] == point and f["state"] == state for f in row["facts"])
 
@@ -48,6 +42,8 @@ def metrics(tables, records, lifecycle):
         "scoped_editability": lambda r: fact(r, "editability"),
         "full_value_domain_acceptance": lambda r: r.get("value_domain_resolved") is True
         and r.get("value_state") == "ACCEPTED" and fact(r, "validation", "ACCEPTED"),
+        "scoped_validation_acceptance": lambda r: r.get("value_state") == "ACCEPTED"
+        and fact(r, "validation", "ACCEPTED"),
         "verified_save_route": lambda r: fact(r, "save") or fact(r, "save", "ATTEMPTED"),
         "verified_reboot_retention": lambda r: fact(r, "retention"),
         "verified_field_read": lambda r: read_scope(r, "FIELD"),
@@ -59,6 +55,8 @@ def metrics(tables, records, lifecycle):
         and r.get("application_state") == "APPLIED" and fact(r, "consumer_acceptance"),
         "scoped_callback_ignore": lambda r: r.get("application_state") == "IGNORED"
         and fact(r, "application_gate"),
+        "scoped_ignored_value": lambda r: r.get("application_state") == "IGNORED"
+        and (fact(r, "application_gate") or fact(r, "continuing_effect")),
         "scoped_route_rejection": lambda r: r.get("value_state") == "REJECTED"
         and fact(r, "validation", "REJECTED"),
         "overwrite_evidence": lambda r: (r.get("value_state") == "OVERWRITTEN" or
@@ -69,13 +67,25 @@ def metrics(tables, records, lifecycle):
         and r.get("application_state") == "UNSUPPORTED_ON_BOARD" and fact(r, "application_gate"),
         "with_scoped_lifecycle_evidence": substantive,
     }
-    q_counts, field_counts, internal_counts = {}, {}, {}
+    decisions = [r for r in lifecycle["decisions"] if r["status"] in REVIEWED]
+    axes = {}
     for label, predicate in tests.items():
         subset = [r for r in decisions if predicate(r)]
-        question_ids = {q for row in subset for q in row["questions"]}
+        axes[label] = ({q for row in subset for q in row["questions"]},
+                       {f for row in subset for f in row["fields"]})
+    return axes
+
+
+def metrics(tables, records, lifecycle):
+    questions = {q["id"]: q for q in tables["questions"]}
+    coordinates = {key: field_coordinate(q, records) for key, q in questions.items()}
+    byte_fields = [c for c in coordinates.values() if c and c[4] == "byte"]
+    bit_fields = [c for c in coordinates.values() if c and c[4] == "bit"]
+    q_counts, field_counts, internal_counts = {}, {}, {}
+    for label, (question_ids, internal_ids) in axis_sets(lifecycle).items():
         q_counts[f"questions_{label}" if label.startswith("with_") else f"questions_with_{label}"] = len(question_ids)
         field_counts[label] = len({coordinates[q] for q in question_ids if coordinates[q] is not None})
-        internal_counts[label] = len({f for row in subset for f in row["fields"]})
+        internal_counts[label] = len(internal_ids)
 
     inherited = {key for row in tables["paths"] for key in row.get("records", []) if key in questions}
     represented = {q for row in lifecycle["decisions"] for q in row["questions"]}
@@ -105,6 +115,58 @@ def metrics(tables, records, lifecycle):
         "distinct_declared_coordinate_counts": field_counts,
         "internal_field_counts": internal_counts,
     }
+
+
+def breakdown(tables, records, lifecycle, paths):
+    questions = {q["id"]: q for q in tables["questions"]}
+    coords = {i: field_coordinate(q, records) for i, q in questions.items()}
+    axes = axis_sets(lifecycle)
+
+    def summarize(question_ids, internal_ids, open_ids, scope_axes=axes):
+        def fields(ids):
+            return len({coords[q] for q in ids if coords[q] is not None})
+
+        return {
+            "question_records": len(question_ids),
+            "distinct_declared_coordinates": fields(question_ids),
+            "runtime_unique_settings": None,
+            "question_records_without_scoped_evidence": len(question_ids - scope_axes["with_scoped_lifecycle_evidence"][0]),
+            "open_record_ids": sorted(open_ids),
+            "questions_by_axis": {label: len(question_ids & q) for label, (q, _) in scope_axes.items()},
+            "coordinates_by_axis": {label: fields(question_ids & q) for label, (q, _) in scope_axes.items()},
+            "internal_fields_by_axis": {label: len(internal_ids & f) for label, (_, f) in scope_axes.items()},
+        }
+
+    def related_open(evidence):
+        return {item["id"] for item in tables["unknowns"] + lifecycle["open"]
+                if evidence.intersection(item.get("related", []))} | {
+                    issue for key in evidence for issue in records[key].get("open", [])}
+
+    stores = {}
+    for store in tables["varstores"]:
+        identifier = store["id"]
+        ids = {q for q, row in questions.items() if row.get("varstore") == identifier}
+        internals = {f["id"] for f in lifecycle["internal_fields"] if f.get("variable") == identifier
+                     and f.get("status") != "SUPERSEDED"}
+        relevant = {p["id"] for p in paths if {identifier, *ids}.intersection(p.get("records", []))}
+        stores[identifier] = {"name": store.get("name"), "guid": store["guid"],
+                              **summarize(ids, internals, related_open({identifier, *relevant, *ids}))}
+
+    subsystems = defaultdict(set)
+    for path in paths:
+        for tag in path.get("subsystems", []):
+            subsystems[tag].add(path["id"])
+    groups = {}
+    for tag, ids in sorted(subsystems.items()):
+        scoped = [r for r in lifecycle["decisions"] if ids.intersection(r["evidence"])]
+        q_ids = {q for p in ids for q in records[p].get("records", []) if q in questions}
+        q_ids.update(q for row in scoped for q in row["questions"])
+        internal_ids = {f for row in scoped for f in row["fields"]}
+        groups[tag] = {"paths": sorted(ids), **summarize(q_ids, internal_ids, related_open(ids | q_ids),
+                                                        axis_sets({"decisions": scoped}))}
+    return {"by_varstore_declaration": stores,
+            "by_tagged_path_subsystem": groups,
+            "subsystem_scope": "Questions linked to explicitly tagged paths. Sections can overlap. Whole subsystem denominators are unknown."}
 
 
 def related_paths(item, tables, paths, decisions):
@@ -232,19 +294,32 @@ def reverse_lookup(kind, key, tables, records, lifecycle, paths):
     elif kind == "pcd":
         matched.update(r["id"] for r in tables["runtime-variables"] if "token" in r and
                        wanted in {r["id"].casefold(), f'{r["guid"]}:{r["token"]:#x}'})
+    elif kind == "formset":
+        matched.update(r["id"] for r in tables["formsets"] if wanted in {r["id"].casefold(), r["guid"]})
+        declared.update(q["id"] for q in tables["questions"] if q.get("formset") in matched)
+    elif kind == "question" and key in questions:
+        declared.add(key)
+        matched.add(key)
 
     path_ids = {r["id"] for r in paths if matched.intersection(r.get("records", []))
                 or (kind == "module" and any(p["module"] in matched for p in r["locations"]))}
+    if kind in {"protocol", "hob", "endpoint"}:
+        field = {"protocol": "protocols", "hob": "hobs", "endpoint": "hardware_endpoints"}[kind]
+        path_ids.update(r["id"] for r in paths if any(tag.casefold() == wanted for tag in r.get(field, [])))
+    elif kind == "function":
+        path_ids.update(r["id"] for r in paths if any(
+            f'{f["module"]}@{f["rva"]:#x}'.casefold() == wanted for f in r.get("functions", [])))
     for identifier in matched:
         path_ids.update(key for column in ("known_readers", "known_writers")
                         for key in records[identifier].get(column, []))
     for row in lifecycle["decisions"]:
         labels = row.get("consumers" if kind == "consumer" else "pcds", []) if kind in {"consumer", "pcd"} else []
-        if kind == "field" and declared.intersection(row["questions"]):
+        if kind in {"field", "formset", "question"} and declared.intersection(row["questions"]):
             scoped.update(declared.intersection(row["questions"]))
         elif not (any(label.casefold() == wanted for label in labels) or
                   matched.intersection(row["fields"]) or
-                  path_ids.intersection(row["evidence"]) and kind in {"module", "variable", "pcd"}):
+                  path_ids.intersection(row["evidence"]) and kind in {
+                      "module", "variable", "pcd", "function", "protocol", "hob", "endpoint"}):
             continue
         else:
             scoped.update(row["questions"])

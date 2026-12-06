@@ -1,0 +1,32 @@
+{
+  "scope": "Current Stage 56 checkpoint artifact checksums. Historical evidence remains indexed in EVIDENCE_INDEX.json.",
+  "input_commit": "9aacf244dc27c51078514371bd63dce18b953a44",
+  "artifacts": {
+    "docs/setup/LIFECYCLE.md": "bcc65669edad5590bfdb69dfb16dd032df8cd66874a5ecfb4fce1d90368c66a9",
+    "evidence/setup/lifecycle.json": "e82d769e65ae8f39572bf1ce3ffd9e0f227e2153812fc6954fcc0b010e0ee0f8",
+    "evidence/setup/paths-stage56.json": "339cb12106da76482dc1d7ffd231f6c58b59dcff285f13b13b62c8e4a91e82ca",
+    "verification/stage56-setup.json": "37b7b8b4db68ae444234f6643b640f044c308a94160ae95242746043eef49f1d",
+    "verification/stage56-tools.json": "dfe1c0d0e90a5f985c0792fca48a8edab6ed989e53197e9c1c1567b3423f3601",
+    "verification/stage56-suite.json": "987b0bee3789e75995004bfcc12884e55d581abd7a6635cf5db4167b96a6111d",
+    "scripts/Stage56DecisionAudit.java": "6718c14062bbe8e6e15b93e5bb3e8d4887bcd001037b6163b0a6546702de3ec1",
+    "scripts/verify_stage56_setup.py": "20b87f814e641e38b14b8dcac28b5cf1c83edeb540d9e5026cf3430f04a60f89",
+    "evidence/setup/app-interfaces.json": "5d485533823f8fdf7ddacbd4aead765def86b4f6bdf39ea21f2a677131679822",
+    "scripts/setup_field_candidates.py": "14f6d632dec3e970179f160e96b84f176c4413110d9a6cec810c19d9d47fbfc4",
+    "scripts/setup_lifecycle.py": "b53348c9abeeaa41e14becbb004e0d1ad7331b6ffa8373618b8128c723be275f",
+    "verification/stage56-checkpoint3-setup.json": "cdbe150b9d17739c977ddf9860b9afd718a8968ff87c62445a5a3ade4e1841cf",
+    "verification/stage56-checkpoint3-suite.json": "955906a4a46a03360c6d9506a7bbf8e7cf7d314b9584def42862310d745e64fc",
+    "verification/stage56-checkpoint3-tools.json": "75b79feaaf8e8967d3f72c29536b1e8f302066ec9063a271ad6df948339da90b",
+    "scripts/SetupPcodeExport.java": "593e837a916eb6b3704250c305b9ab766a94cd1486759ce6e6d0c43bce40fe5c",
+    "scripts/setup_pcode_flow.py": "16c98a3681670a4632998fb704f77b16b6804e5f740c4d162e4720e149a6020f",
+    "scripts/setup_store_inventory.py": "1f2af2bc1df516a2ed518420cbae712e6f0f59d9b83c78ac63d7b082d070bf00",
+    "tests/test_setup_pcode_flow.py": "f811cea838ca3d077aa6ab24ffafbc608fd159b61f16b74e6cf419745e120da1",
+    "verification/stage56-checkpoint4-setup.json": "ab08051fc8a3234c74a49ade8f7e7f917df15d360c5bf931dad9c42fd64859c6",
+    "verification/stage56-checkpoint4-tools.json": "faadc5b873ee8eb0cea6fa30370f8da3c84f796a3a3d66280f9fb5b9ad3ae922",
+    "verification/stage56-checkpoint4-suite.json": "006e70477cfcc605483d171ce8ab83a1c42965e5b511546236a9f4be65499ba9",
+    "verification/stage56-checkpoint5-setup.json": "1b7a708e0864f666d012627348a7ee352ddbdd3a32e316a49e00e67a99c0bb64",
+    "verification/stage56-checkpoint5-tools.json": "24e9b02edf83464be6ac720077a71725f1d1baa7c56698cce75dc844be416e9b",
+    "verification/stage56-checkpoint5-suite.json": "cf92767d1aab1e9fb4c6ac7516e7f4ab71b6946d14076aa06c93221e1a082e5c",
+    "evidence/setup/runtime-variables.json": "d31e561f42871c4d3fb3015cf2474c57589521f3a15a2da11a775dbf90433ca8",
+    "scripts/verify_setup_map.py": "c8f8ccaeac2ebb2555836aea6d4ad5b753b9bc162f39ecfa9d79ed198fb213fa"
+  }
+}

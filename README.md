@@ -34,6 +34,8 @@ Stage 56 traces storage and boot gates, internal application routes, and six AMD
 
 PEI analysis now covers PBS working-buffer migration, the FCH Type-C policy projection, the exact-success PMF branch and AOD buffer validation. The native replay also corrects the Setup coordinate of Power Up In Standby Support in the delayed RAID driver. [Checkpoint 4](docs/STAGE56.md#checkpoint-4--pei-migration-type-c-policy-and-storage-correction)
 
+The camera and Modern Standby paths now reach original SSDT selection and submission. The IPv4, IPv6 and HTTP Boot route handlers have separate validation, delivery and save evidence. [Checkpoint 5](docs/STAGE56.md#checkpoint-5--acpi-delivery-and-network-setup-routes)
+
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 
 ## Stage history

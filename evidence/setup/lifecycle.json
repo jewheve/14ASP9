@@ -1405,6 +1405,200 @@
       ],
       "board_applicability": "UNKNOWN",
       "value_state": "REJECTED"
+    },
+    {
+      "id": "L56-CAMERA-SSDT",
+      "questions": [
+        "Q:decoded-main:d9ae57"
+      ],
+      "fields": [],
+      "scope": "Camera event, FFS and ACPI publication",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-CAMERA-SSDT"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The callback re-reads effective PBS +0xd3."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Match a selected CAM1\u2013CAM11 table header; no zero OEM ID in the pinned file."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "Submit the matching SSDT bytes and FV2 size to InstallAcpiTable."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "AcpiTable InstallAcpiTable",
+        "Camera SSDT OEM selector"
+      ]
+    },
+    {
+      "id": "L56-D3-UPEP",
+      "questions": [
+        "Q:decoded-main:d993f2",
+        "Q:decoded-main:d99042",
+        "Q:decoded-main:d990f3",
+        "Q:decoded-main:d99114"
+      ],
+      "fields": [],
+      "scope": "CPM provider for the four audited D3 selectors",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-D3-UPEP"
+      ],
+      "facts": [
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "Native CPM provider searches the RAW SSDT and may submit the patched UPEP table to the ACPI protocol."
+        },
+        {
+          "checkpoint": "continuing_effect",
+          "state": "VERIFIED",
+          "detail": "The producer sets a one-shot flag regardless of the provider call result."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "CPM RAW SSDT installer",
+        "AcpiTable InstallAcpiTable"
+      ]
+    },
+    {
+      "id": "L56-IP4-ROUTE",
+      "questions": [
+        "Q:decoded-main:b68e58",
+        "Q:decoded-main:b68e70"
+      ],
+      "fields": [],
+      "scope": "IPv4 installed Config Access form conversion and DHCP policy branch",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-IP4-ROUTE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Configured byte 0 and DHCP byte 1 are read from the local 608-byte form."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "A matching header and two-stage conversion reach the local converter. DHCP compares exactly to 1."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "DHCP policy request sends a four-byte 1 through Ip4Config2.SetData."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "Ip4Config2 SetData"
+      ]
+    },
+    {
+      "id": "L56-IP6-ROUTE",
+      "questions": [
+        "Q:decoded-main:b9f4ac",
+        "Q:decoded-main:b9f4be",
+        "Q:decoded-main:b9f4da",
+        "Q:decoded-main:b9f54e",
+        "Q:decoded-main:b9f560",
+        "Q:decoded-main:b9f572"
+      ],
+      "fields": [],
+      "scope": "Matching header on the installed IPv6 RouteConfig member",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-IP6-ROUTE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "continuing_effect",
+          "state": "VERIFIED",
+          "detail": "Returns success and advances Progress without applying any submitted field."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "application_state": "IGNORED"
+    },
+    {
+      "id": "L56-HTTP-ROUTE",
+      "questions": [
+        "Q:decoded-main:bf6aaa",
+        "Q:decoded-main:bf6ac6",
+        "Q:decoded-main:bf6af3",
+        "Q:decoded-main:bf6b0f"
+      ],
+      "fields": [],
+      "scope": "HTTP Boot Config Access block conversion and local option helper",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-HTTP-ROUTE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Reads protocol byte and URI; description is consumed by the invoked helper."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "A nonempty URI after nonnegative conversion reaches the helper. Only byte 1 selects IPv6."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "Pass description and URI to the helper, whose result is not returned."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "HTTP URI list and child option helper"
+      ]
+    },
+    {
+      "id": "L56-HTTP-URI-LIST",
+      "questions": [
+        "Q:decoded-main:bf6aaa",
+        "Q:decoded-main:bf6ac6",
+        "Q:decoded-main:bf6af3",
+        "Q:decoded-main:bf6b0f"
+      ],
+      "fields": [],
+      "scope": "HTTP Boot option helper variable submission and later handle publication",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-HTTP-URI-LIST"
+      ],
+      "facts": [
+        {
+          "checkpoint": "save",
+          "state": "ATTEMPTED",
+          "detail": "Submit HTTP_BOOT_URI_LIST write on the selected variable route."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "A variable-write error skips the later child-handle publication route."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "HTTP URI list variable setter",
+        "HTTP LoadFile child publisher"
+      ]
     }
   ],
   "dependencies": [
@@ -1529,6 +1723,62 @@
       "last_verified": "0x518 publishes the selected pointer and returns the service status.",
       "missing": "Per-caller field coverage beyond the minimum accepted header-sized image, and the producers of the live header.",
       "evidence_needed": "Trace callers and their preconditions alongside the AOD DXE initialization and persistence path in the pinned PE images."
+    },
+    {
+      "id": "U56-CAMERA-LIVE",
+      "status": "UNKNOWN",
+      "related": [
+        "S56-CAMERA-SSDT"
+      ],
+      "question": "Which camera SSDT and sensors are enumerated on 14ASP9?",
+      "last_verified": "AmdIspCamera 0x9c8 submits the chosen matching table.",
+      "missing": "Runtime FV2 enumeration, actual consumer status and selected camera hardware.",
+      "evidence_needed": "Correlate read-only installed ACPI table headers and device identities to the original 11 assets and the selected platform policy."
+    },
+    {
+      "id": "U56-UPEP-LIVE",
+      "status": "UNKNOWN",
+      "related": [
+        "S56-D3-UPEP"
+      ],
+      "question": "Which final UPEP buffer is installed and consumed on cold boot and resume?",
+      "last_verified": "CPM InstallAcpiTable at 0x20be and unconditional client attempt flag update at 0x130a.",
+      "missing": "Board mode selector, live read/install result, installed AML and OS policy outcome.",
+      "evidence_needed": "Trace the table provider mode and compare a read-only installed ACPI UPEP header and declarations against the pinned payload."
+    },
+    {
+      "id": "U56-IP4-DELIVERY",
+      "status": "UNKNOWN",
+      "related": [
+        "S56-IP4-ROUTE"
+      ],
+      "question": "How do IPv4 manual values validate and persist after form conversion?",
+      "last_verified": "0x9a53 submits DHCP policy; the adjacent static path parses network arguments.",
+      "missing": "Full static address/DNS class validation and actual SetData persistence on an active NIC.",
+      "evidence_needed": "Follow the original SetData implementations for policy, gateway, station address and DNS to their persistence and media prerequisites."
+    },
+    {
+      "id": "U56-IP6-CALLBACK",
+      "status": "UNKNOWN",
+      "related": [
+        "S56-IP6-ROUTE"
+      ],
+      "question": "Which browser callbacks apply IPv6 edits and when?",
+      "last_verified": "0xedec only checks routing and adjusts Progress. Callback is separately installed at 0xf3fc.",
+      "missing": "Which IPv6 settings are consumed by callback actions, their validation and actual save ordering.",
+      "evidence_needed": "Continue from the installed callback and protocol-specific SetData handlers, including browser validation and failed assignment."
+    },
+    {
+      "id": "U56-HTTP-OPTIONS",
+      "status": "UNKNOWN",
+      "related": [
+        "S56-HTTP-ROUTE",
+        "S56-HTTP-URI-LIST"
+      ],
+      "question": "When does a saved HTTP URI become a selectable boot option?",
+      "last_verified": "The helper writes its URI list before the conditional LoadFile child publication.",
+      "missing": "Actual variable acceptance, dynamic BDS enumeration, and the list reader on a subsequent boot.",
+      "evidence_needed": "Trace the list load and child handles to BDS eligibility and boot-option reconstruction; ordinary read-only menu observation can corroborate actual visibility."
     }
   ]
 }

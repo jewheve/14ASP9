@@ -37,6 +37,12 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "pbs_typec" -> pbsTypeC(emu);
                 case "pmf_pei" -> pmfPei(emu);
                 case "aod_shape" -> aodShape(emu);
+                case "camera_install" -> cameraInstall(emu);
+                case "ip4_route" -> ip4Route(emu);
+                case "ip6_route" -> ip6Route(emu);
+                case "http_route" -> httpRoute(emu);
+                case "d3_provider" -> d3Provider(emu);
+                case "d3_once" -> d3Once(emu);
                 default -> throw new IllegalArgumentException("unknown scope");
             };
             println("STAGE56_DECISIONS " + args[0] + " " + count);
@@ -536,6 +542,203 @@ public class Stage56DecisionAudit extends GhidraScript {
                     checked++;
                 }
             }
+        }
+        return checked;
+    }
+
+    private int cameraInstall(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int selector = 0; selector < 256; selector++) {
+            emu.writeRegister("RBP", BUFFER);
+            putByte(emu, BUFFER + 0x23, selector);
+            stepTo(emu, 0x80a, rva(0x8a0));
+            long tag = emu.readRegister("RBX").longValue();
+            for (int selected : new int[] {1, 5, 10, 11}) {
+                long header = 0x4d4143 | ((long) ('0' + (selected > 9 ? 1 : selected)) << 24);
+                if (selected > 9) {
+                    header |= (long) ('0' + selected % 10) << 32;
+                }
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("RDI", 11);
+                put64(emu, BUFFER + 0x110, BUFFER + 0x200);
+                put64(emu, BUFFER + 0x210, header);
+                put64(emu, STACK + 0x38, 0x612);
+                put64(emu, STACK + 0x48, BUFFER + 0x400);
+                long end = stepTo(emu, 0x994, rva(0x9c8), rva(0x9e0));
+                require(end == rva(selector == selected ? 0x9c8 : 0x9e0), "camera selector and OEM table ID");
+                if (selector == selected) {
+                    require(emu.readRegister("RCX").longValue() == BUFFER + 0x400
+                            && emu.readRegister("RDX").longValue() == BUFFER + 0x200
+                            && emu.readRegister("R8").longValue() == 0x612
+                            && emu.readRegister("R9").longValue() == STACK + 0x40,
+                            "camera InstallAcpiTable arguments");
+                }
+                require(emu.readRegister("RBX").longValue() == tag, "camera table selector preserved");
+                checked++;
+            }
+        }
+        for (long index : new long[] {0, 10, 11}) {
+            emu.writeRegister("RDI", index);
+            long end = stepTo(emu, 0x9a1, rva(0x8aa), rva(0x9e0));
+            require(end == rva(index < 11 ? 0x8aa : 0x9e0), "camera RAW section iteration bound");
+            checked++;
+        }
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            emu.writeRegister("RAX", status);
+            long end = stepTo(emu, 0x9ca, rva(0x9dd), rva(0x9e0));
+            require(end == rva(status < 0 ? 0x9e0 : 0x9dd), "camera successful-install free branch");
+            checked++;
+        }
+        return checked;
+    }
+
+    private int ip4Route(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        long bufferTooSmall = 0x8000000000000005L;
+        for (long status : new long[] {0, 1, bufferTooSmall, NOT_FOUND, INVALID_PARAMETER}) {
+            emu.writeRegister("RAX", status);
+            emu.writeRegister("RSP", STACK);
+            long end = stepTo(emu, 0xa1b2, rva(0xa1c1), rva(0xa21c));
+            require(end == rva(status == bufferTooSmall ? 0xa1c1 : 0xa21c), "IPv4 first ConfigToBlock gate");
+            emu.writeRegister("RAX", status);
+            emu.writeRegister("RBX", BUFFER);
+            emu.writeRegister("RBP", BUFFER + 0x400);
+            end = stepTo(emu, 0xa1de, rva(0xa1ec), rva(0xa1f4));
+            require(end == rva(status < 0 ? 0xa1f4 : 0xa1ec), "IPv4 second ConfigToBlock gate");
+            checked += 2;
+        }
+        for (int value = 0; value < 256; value++) {
+            emu.writeRegister("RDI", BUFFER);
+            emu.writeRegister("RBX", BUFFER + 0x400);
+            emu.writeRegister("RSI", BUFFER + 0x500);
+            putByte(emu, BUFFER + 1, value);
+            long end = stepTo(emu, 0x9a38, rva(0x9a53), rva(0x9a66));
+            require(end == rva(value == 1 ? 0x9a53 : 0x9a66), "IPv4 DHCP exact-one predicate");
+            if (value == 1) {
+                require(read32(emu, BUFFER + 0x400) == 1 && emu.readRegister("RDX").longValue() == 1
+                        && emu.readRegister("R8").longValue() == 4, "IPv4 DHCP SetData arguments");
+            }
+            checked++;
+        }
+        return checked;
+    }
+
+    private int ip6Route(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int match : new int[] {0, 1}) {
+            for (String request : new String[] {"", "A", "X=Y", "VALUE=00&WIDTH=01"}) {
+                emu.writeRegister("RAX", match);
+                emu.writeRegister("RBX", BUFFER);
+                emu.writeRegister("RSI", 0);
+                emu.writeRegister("RDI", BUFFER + 0x200);
+                emu.writeMemory(absolute(BUFFER), (request + '\0').getBytes(java.nio.charset.StandardCharsets.UTF_16LE));
+                stepTo(emu, 0xee1a, rva(0xee59));
+                require(emu.readRegister("RAX").longValue() == (match != 0 ? 0 : NOT_FOUND), "IPv6 RouteConfig result");
+                require(get64(emu, BUFFER + 0x200) == BUFFER + (match != 0 ? request.length() * 2L : 0),
+                        "IPv6 RouteConfig progress pointer");
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int httpRoute(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            for (int hasUri : new int[] {0, 1}) {
+                for (int protocol = 0; protocol < 256; protocol++) {
+                    emu.writeRegister("RAX", status);
+                    emu.writeRegister("RBP", BUFFER + 0x600);
+                    emu.writeRegister("RBX", BUFFER);
+                    emu.writeRegister("R14", BUFFER + 0x40);
+                    emu.writeRegister("R15", 0);
+                    putByte(emu, BUFFER + 0x40, protocol);
+                    put32(emu, BUFFER + 0x10a, hasUri == 0 ? 0 : 'h');
+                    long end = stepTo(emu, 0x3853, rva(0x388b), rva(0x389b), rva(0x38b5));
+                    require(end == rva(status < 0 ? 0x38b5 : hasUri == 0 ? 0x389b : 0x388b),
+                            "HTTP route conversion and nonempty URI gate");
+                    if (status >= 0 && hasUri != 0) {
+                        require((emu.readRegister("RDX").intValue() & 255) == (protocol == 1 ? 1 : 0)
+                                && emu.readRegister("R8").longValue() == BUFFER + 0x42
+                                && emu.readRegister("R9").longValue() == BUFFER + 0x10a,
+                                "HTTP route protocol, description and URI arguments");
+                        emu.writeRegister("RAX", NOT_FOUND);
+                        stepTo(emu, 0x3890, rva(0x3896));
+                        stepTo(emu, 0x389b, rva(0x38b5));
+                    }
+                    else if (status >= 0) {
+                        stepTo(emu, 0x389b, rva(0x38b5));
+                    }
+                    require(emu.readRegister("RAX").longValue() == (status < 0 ? status : 0),
+                            "HTTP route return at local boundary");
+                    checked++;
+                }
+            }
+        }
+        return checked;
+    }
+
+    private int d3Provider(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int mode : new int[] {0, 6, 7, 8, 255}) {
+            emu.writeRegister("RAX", mode);
+            long end = stepTo(emu, 0x1d29, rva(0x1d3c), rva(0x20ce));
+            require(end == rva(mode == 7 ? 0x20ce : 0x1d3c), "CPM provider mode gate");
+            checked++;
+        }
+        for (int signature : new int[] {0x54445353, 0x54445344}) {
+            for (int filter : new int[] {0, 1, 2}) {
+                emu.writeRegister("RCX", BUFFER);
+                emu.writeRegister("RSI", filter == 0 ? 0 : BUFFER + 0x200);
+                put32(emu, BUFFER, signature);
+                put64(emu, BUFFER + 0x10, 0x50455055);
+                put64(emu, BUFFER + 0x200, filter == 1 ? 0x50455055 : 0);
+                long end = stepTo(emu, 0x1ec9, rva(0x1eeb), rva(0x1edf));
+                require(end == rva(signature == 0x54445353 && filter != 2 ? 0x1eeb : 0x1edf),
+                        "CPM raw table signature and optional OEM filter");
+                checked++;
+            }
+        }
+        for (int callback : new int[] {0, 1}) {
+            for (int length : new int[] {0, 4, 11, 12, 13, 255}) {
+                emu.writeRegister("RCX", BUFFER);
+                emu.writeRegister("RBP", STACK);
+                emu.writeRegister("R14", BUFFER + 0x800);
+                emu.writeRegister("R15", callback == 0 ? 0 : BUFFER + 0x400);
+                put64(emu, STACK - 0x41, BUFFER);
+                put64(emu, STACK - 0x29, length);
+                put64(emu, STACK + 0x7f, BUFFER + 0x600);
+                long end = stepTo(emu, 0x1eeb, rva(0x1f14), rva(0x1f2f));
+                require(end == rva(callback == 1 && length >= 12 ? 0x1f14 : 0x1f2f), "CPM callback start bound");
+                if (end == rva(0x1f14)) {
+                    require(emu.readRegister("RDX").longValue() == BUFFER + 8
+                            && emu.readRegister("R8").longValue() == BUFFER + 0x600,
+                            "CPM callback pointer and context");
+                    for (int result : new int[] {0, 1}) {
+                        emu.writeRegister("RBX", BUFFER + 8);
+                        emu.writeRegister("RAX", result);
+                        long next = stepTo(emu, 0x1f17, rva(0x1f14), rva(0x1f2f));
+                        require(next == rva(result == 0 && length > 12 ? 0x1f14 : 0x1f2f),
+                                "CPM callback iteration/early stop");
+                        checked++;
+                    }
+                }
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int d3Once(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            emu.writeRegister("RAX", status);
+            putByte(emu, rva(0x3da6), 0);
+            stepTo(emu, 0x130a, rva(0x1311));
+            require(readByte(emu, rva(0x3da6)) == 1, "D3 callback marks attempted dispatch regardless of result");
+            require(stepTo(emu, 0x10ad, rva(0x130a), rva(0x10ba)) == rva(0x130a),
+                    "D3 subsequent invocation skips protocol and table call");
+            checked++;
         }
         return checked;
     }

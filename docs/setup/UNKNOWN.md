@@ -58,3 +58,13 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 | `U56-PBS-PEI-SHAPE` | Agesa, FCH and NBIO loaders branch on the working marker and request their final copy. | Trace the persist-side marker writer and the individual downstream fields after any default overlay. |
 | `U56-FCH-TYPEC` | FCH dispatches four DynamicEx requests and later projects the read results into its object. | Join the consuming branches to board port presence, effective service results and final controller state. |
 | `U56-AOD-PEI-SHAPE` | AodPei `0x518` publishes the pointer after the second-read size checks. | Trace the header's writer and the effective buffer requirements for each caller. |
+
+## Checkpoint 5
+
+| Record | Last verified | Missing evidence |
+| --- | --- | --- |
+| `U56-CAMERA-LIVE` | `AmdIspCamera+0x9c8` submits the matching original CAM SSDT. | Selected FV handle, install result and sensor identity on 14ASP9. |
+| `U56-UPEP-LIVE` | CPM `0x20be` submits UPEP; client `0x130a` sets the attempt flag after the provider call. | Effective board mode and final installed UPEP after cold boot and resume. |
+| `U56-IP4-DELIVERY` | The installed route converts the 608-byte form and compares the DHCP byte precisely. | Static address, gateway and DNS validation and what the enabled NIC actually persists. |
+| `U56-IP6-CALLBACK` | `RouteConfig` acknowledges matching requests; the installed callback begins at `0xf3fc`. | Which actions apply browser edits and the effective validation and save behavior. |
+| `U56-HTTP-OPTIONS` | The helper attempts the URI-list write before optionally installing a LoadFile child. | Exact BDS rules for a selectable entry and the list-to-child path on a subsequent boot. |

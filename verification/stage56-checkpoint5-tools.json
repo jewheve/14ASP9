@@ -1,0 +1,48 @@
+{
+  "input_commit": "9aacf244dc27c51078514371bd63dce18b953a44",
+  "scope": "Offline original instruction replay, independent FFS extraction and AML disassembly, and pinned source comparison.",
+  "previous_tool_identities": "verification/stage56-checkpoint4-tools.json",
+  "rea": {
+    "version": "7.0.0",
+    "source_commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+    "camera_raw_assets_matched_by_range_and_sha256": 11,
+    "upep_raw_assets_matched_by_range_and_sha256": 1
+  },
+  "acpica": {
+    "iasl_sha256": "f2239c601513fae20b5db321ca046a354e25de43292b44d207a25c43cf826e26",
+    "separately_disassembled_camera_input_sha256": {
+      "CAM1": "5af851228dd15f16d0f8ce22f4c2a55fa57c22b94c8de07ac1bc48b703e68562",
+      "CAM10": "266372bfb2bdccc5e7d2ebb4762f67f27496cff91d23a3a1b3771a151f3fbd67",
+      "CAM11": "eb2c20505610e607e43923822c53854a0977c0f9db5b205040cbfc666de659c2",
+      "CAM2": "0073d725b09db6436131465d64fec2ceb25c2bb8e32d94f1af9f8256cdda2b21",
+      "CAM3": "4afbed88c3b9ab445de14648b9fbf15a39f9b4b784c5ac9beb0f8881cffaa52a",
+      "CAM4": "e074b6eb677a36e6f751bf70b5efc142bfd46a43643bce40508eb6f7d83c3d66",
+      "CAM5": "19d229d66517f914ebec03ed5a91c2e23bb1074c4f60694618e4ea28541f1851",
+      "CAM6": "db73cd6108493d5318c5a879cad48642dd82607572afc1d774a6e5f12a219eca",
+      "CAM7": "e451841a31add21b4f272528612e47fe1bbf42d116617a1a4230892dc6a27452",
+      "CAM8": "26c7f06f02ed23949fc03f85bbc0de36e7736aa5ca93aad7d87f08220ea1b453",
+      "CAM9": "d1a9ef8f00cb901460d081ccdfea8cd506d3ba38acb113d9f23467447e53a540"
+    },
+    "upep_input_sha256": "ec7ca5717d3be7b04b9c95734fb43c54bb93e13f2e1997740651d3498fbd7d20",
+    "named_initial_bytes": {
+      "SLX4": 85,
+      "NVD3": 85,
+      "LOD3": 85,
+      "SDD3": 85
+    }
+  },
+  "ghidra": {
+    "version": "12.2",
+    "bounded_fixtures": 5089,
+    "scopes": 20
+  },
+  "upstream_comparison": {
+    "repository": "https://github.com/tianocore/edk2",
+    "commit": "d46aa46c8361194521391aa581593e556c707c6e",
+    "source_sha256": {
+      "NetworkPkg/Ip4Dxe/Ip4Config2Nv.c": "93af44a26c178898590b262bd18448e8604d5a27a7e8c7b291f2c69a25a1f15b",
+      "NetworkPkg/Ip6Dxe/Ip6ConfigNv.c": "1c4a381e94710c4fb0a8df42bd2daeed0c49cf0297e431455429089690c42d12",
+      "NetworkPkg/HttpBootDxe/HttpBootConfig.c": "578fd74316e982d12e26de5c758d5b491d66abe356eb02974a6418851ed0fd7d"
+    }
+  }
+}

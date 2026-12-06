@@ -7,10 +7,11 @@ import re
 import subprocess
 from uuid import UUID
 
+from extract_amd_pei import sections
 from pcd_inventory import amd_stream, parse as parse_pcd
 from setup_field_candidates import build_report
 from setup_ifr_map import read, sha, write
-from setup_lifecycle import metrics, query, reverse_lookup
+from setup_lifecycle import breakdown, metrics, query, reverse_lookup
 from setup_pcode_flow import analyze as trace_pcode, load_pcode
 from setup_store_inventory import survey
 from setup_code_xrefs import LengthChecker
@@ -35,6 +36,12 @@ FIXTURES = {
     "pbs_typec": ("PE:amd-pei:df800", 768),
     "pmf_pei": ("PE:amd-pei:56440", 768),
     "aod_shape": ("PE:amd-pei:6a140", 216),
+    "camera_install": ("PE:decoded-main:e6d708", 1030),
+    "ip4_route": ("PE:decoded-main:b588c0", 266),
+    "ip6_route": ("PE:decoded-main:b880a8", 8),
+    "http_route": ("PE:decoded-main:be6c98", 1536),
+    "d3_provider": ("PE:decoded-main:d1da8c", 29),
+    "d3_once": ("PE:decoded-main:dab324", 3),
 }
 
 FCH_PCD = {
@@ -69,6 +76,56 @@ def fch_pcd_defaults(main, fd, inventory):
         require(len(rows) == len(FCH_PCD), "missing FCH Type-C PCDs")
         results[stream] = {"database_sha256": database["sha256"], "tokens": rows}
     return {"scope": "Static database defaults and storage types", "namespace": namespace, "streams": results}
+
+
+def camera_tables(main, records, work):
+    ffs = records["FFS:decoded-main:e6d6b0"]
+    start, end = ffs["offset"], ffs["offset"] + ffs["length"]
+    require(sha(main[start:end]) == ffs["sha256"], "wrong AmdIspCamera FFS")
+    require(main[start:start + 16] == UUID(ffs["guid"]).bytes_le
+            and int.from_bytes(main[start + 20:start + 23], "little") == ffs["length"],
+            "camera FFS layout disagrees")
+    assets = []
+    for row in sections(main, start + 24, end):
+        if row["type"] != 0x19:
+            continue
+        offset = row["offset"] + 4
+        raw = main[offset:row["offset"] + row["length"]]
+        require(len(raw) >= 36 and raw[:4] == b"SSDT" and sum(raw) % 256 == 0
+                and int.from_bytes(raw[4:8], "little") == len(raw), "camera SSDT header mismatch")
+        assets.append({"raw_section_instance": len(assets), "oem_table_id": raw[16:24].rstrip(b"\0").decode("ascii"),
+                       "stream_offset": offset, "length": len(raw), "sha256": sha(raw)})
+    require({row["oem_table_id"] for row in assets} == {f"CAM{i}" for i in range(1, 12)}
+            and len(assets) == 11, "camera alternatives differ")
+    expected = {(r["offset"], r["length"], r["oem_table_id"], r["sha256"])
+                for r in read(work / "inventory/acpi.json") if r.get("ffs_guid") == ffs["guid"]}
+    require({(r["stream_offset"], r["length"], r["oem_table_id"], r["sha256"]) for r in assets} == expected,
+            "camera layout differs from independent ACPI inventory")
+    return {"scope": "Original SSDTs in RAW-section order of the pinned AmdIspCamera FFS",
+            "ffs": ffs["id"], "guid": ffs["guid"], "ffs_sha256": ffs["sha256"], "assets": assets}
+
+
+def upep_table(main, records):
+    ffs = records["FFS:decoded-main:da84c0"]
+    start, end = ffs["offset"], ffs["offset"] + ffs["length"]
+    require(sha(main[start:end]) == ffs["sha256"], "wrong UPEP FFS")
+    rows = sections(main, start + 24, end)
+    require(len(rows) == 1 and rows[0]["type"] == 0x19, "UPEP RAW section framing")
+    offset = rows[0]["offset"] + 4
+    raw = main[offset:offset + rows[0]["length"] - 4]
+    require(raw[:4] == b"SSDT" and raw[16:24] == b"UPEP\0\0\0\0" and sum(raw) % 256 == 0
+            and int.from_bytes(raw[4:8], "little") == len(raw), "UPEP ACPI identity")
+    tags = {}
+    for tag in (b"SLX4", b"NVD3", b"LOD3", b"SDD3"):
+        hits = [i for i in range(8, len(raw) - 5) if raw[i:i + 4] == tag]
+        matches = [i for i in hits if raw[i - 1] == 0x08]
+        require(len(matches) == 1 and raw[matches[0] + 4:matches[0] + 6] == b"\x0a\x55",
+                f"UPEP {tag!r} original NameOp/BytePrefix literal disagrees")
+        tags[tag.decode()] = {"literal_tag_offsets": hits, "name_tag_offset": matches[0],
+                              "original_byte": raw[matches[0] + 5]}
+    return {"scope": "SSDT-relative offsets of original AML NameOp/BytePrefix pairs",
+            "ffs": ffs["id"], "ffs_sha256": ffs["sha256"], "stream_offset": offset,
+            "length": len(raw), "sha256": sha(raw), "tags": tags}
 
 PBS = "VS:decoded-main:d98929"
 FLOW_SCOPES = {
@@ -186,6 +243,17 @@ def check_query_joins(tables, records, lifecycle, paths):
     result = reverse_lookup("pcd", "7788adf0-9788-4a3f-83fa-cb512e7cf8dd:0x41284",
                             tables, records, lifecycle, all_paths)
     require("Q:decoded-main:df4fa8" in result["reviewed_path_question_ids"], "PCD reverse join")
+    result = reverse_lookup("function", "PE:decoded-main:d1da8c@0x1ce8", tables, records,
+                            lifecycle, all_paths)
+    require(result["related_path_ids"] == ["S56-D3-UPEP"]
+            and len(result["reviewed_path_question_ids"]) == 4, "CPM function reverse join")
+    result = reverse_lookup("protocol", "AcpiTable", tables, records, lifecycle, all_paths)
+    require({"S56-CAMERA-SSDT", "S56-D3-UPEP"} <= set(result["related_path_ids"]), "ACPI protocol join")
+    details = breakdown(tables, records, lifecycle, all_paths)
+    require(set(details["by_varstore_declaration"]) == {r["id"] for r in tables["varstores"]},
+            "per-declaration breakdown lost a VarStore")
+    require(details["by_varstore_declaration"]["VS:decoded-main:b9f383"]["questions_by_axis"]
+            ["scoped_ignored_value"] == 6, "IPv6 ignored field scope lost")
     return "PASS"
 
 
@@ -316,8 +384,9 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--question", help="exact IFR question or internal field ID")
     mode.add_argument("--metrics", action="store_true")
+    mode.add_argument("--breakdown", action="store_true", help="deduplicated coverage by store and tagged subsystem")
     mode.add_argument("--lookup", nargs=2, metavar=("KIND", "KEY"),
-                      help="reverse join by variable, field, pcd, consumer, or module")
+                      help="reverse join by variable, field, question, formset, module, function, pcd, protocol, hob, consumer, or endpoint")
     parser.add_argument("--work", type=Path)
     parser.add_argument("--fd", type=Path)
     parser.add_argument("--llvm-library", type=Path)
@@ -332,9 +401,13 @@ def main():
         return
     if args.lookup:
         kind, key = args.lookup
-        if kind not in {"variable", "field", "pcd", "consumer", "module"}:
-            parser.error("lookup kind must be variable, field, pcd, consumer, or module")
+        if kind not in {"variable", "field", "question", "formset", "module", "function",
+                        "pcd", "protocol", "hob", "consumer", "endpoint"}:
+            parser.error("unknown lookup kind")
         print(json.dumps(reverse_lookup(kind, key, tables, records, lifecycle, all_paths), indent=2))
+        return
+    if args.breakdown:
+        print(json.dumps(breakdown(tables, records, lifecycle, all_paths), indent=2))
         return
     counts = metrics(tables, records, lifecycle)
     if args.metrics:
@@ -357,6 +430,8 @@ def main():
               "bounded_pcode": {"status": "NOT_RUN"}}
     report["fch_pcd_defaults"] = (fch_pcd_defaults(main_bytes, args.fd.read_bytes(), inventory)
                                   if args.fd else {"status": "NOT_RUN"})
+    report["camera_tables"] = camera_tables(main_bytes, records, work)
+    report["upep_table"] = upep_table(main_bytes, records)
     store_survey = survey(work, tables)
     report["store_literal_survey"] = {
         "status": store_survey["status"], "scope": store_survey["scope"],

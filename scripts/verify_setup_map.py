@@ -95,6 +95,8 @@ def decode_windows(work, paths, modules, library):
             module, binary, _ = selected[anchor["module"]]
             if "guid" in anchor:
                 expected = UUID(anchor["guid"]).bytes_le
+            elif "utf16" in anchor:
+                expected = anchor["utf16"].encode("utf-16le") + b"\0\0"
             else:
                 expected = anchor["value"].to_bytes(anchor["width"], "little")
             offset = rva_to_file(module, anchor["rva"], len(expected))
