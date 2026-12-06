@@ -1,6 +1,8 @@
 # Stage 56 — in progress
 
-Checkpoint 7 adds five paths for Cloud Recovery and the IPv6 callback. Scoped evidence now covers 220 of 2,339 IFR questions, including 196 with field reads and 201 with identified native consumers. Cloud Recovery remains conditional at runtime on 14ASP9. [Checkpoint 7](docs/setup/STAGE56_BATCH7.md)
+Checkpoint 8 joins the Cloud confirmation provider to the BDS launch gate. It corrects the IPv6 dynamic variable name and verifies the startup reader. AOD adds two field consumers and conditional primary and snapshot writes. Scoped lifecycle coverage is 221 questions, including 197 with field reads and 202 with identified consumers. [Checkpoint 8](docs/setup/STAGE56_BATCH8.md)
+
+Checkpoint 7 added five paths for Cloud Recovery and the IPv6 callback. At that checkpoint scoped evidence covered 220 of 2,339 IFR questions, including 196 with field reads and 201 with identified native consumers. Cloud Recovery remains conditional at runtime on 14ASP9. [Checkpoint 7](docs/setup/STAGE56_BATCH7.md)
 
 Checkpoint 6 added eight original paths across PMF, CPM UMA and PBS, H2O dialog configuration, and PXE replay. At that checkpoint the database linked 215 IFR questions to scoped evidence, including 189 field reads and 190 identified consumers. The 193 raw p-code call candidates retain their own status. [Checkpoint 6](docs/STAGE56.md#checkpoint-6--variable-call-discovery-and-new-consumers)
 

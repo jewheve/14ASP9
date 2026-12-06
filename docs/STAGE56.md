@@ -159,3 +159,7 @@ GNU and LLVM checked 141 windows across 32 Stage 56 paths. The unified replay pa
 ## Checkpoint 7 — Cloud Recovery and IPv6 callback
 
 Three native producers in BdsDxe, BootManagerDxe and BootMaintDxe assemble the CbmrApp file GUID and check the browser setting `Setup +0x293`. BDS can reach the option writer and has a separate conditional LoadImage to StartImage fallback. IPv6 general Save consumes policy, DAD count and the interface ID in order. The native handler results and variable write result have separate lifecycles. The manual list routes are scoped to their current evidence. [Decision tables and original edges](setup/STAGE56_BATCH7.md) · [Replay](../verification/stage56-checkpoint7-setup.json)
+
+## Checkpoint 8 — confirmation, IPv6 readback and AOD persistence
+
+The native Cloud consent handoff, the IPv6 allocating reader and two AOD DXE field consumers extend the reviewed lifecycle records. The IPv6 variable identity is bound through its shared controller-derived name pointer. The AOD primary and optional snapshot writers use the same staged bytes. Actual service acceptance and reboot retention remain open. [Native decisions](setup/STAGE56_BATCH8.md) · [Unified replay](../verification/stage56-checkpoint8-suite.json)

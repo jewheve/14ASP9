@@ -8,9 +8,10 @@ import subprocess
 from uuid import UUID
 
 from extract_amd_pei import sections
+from hii_string_inventory import scan as scan_hii_strings
 from pcd_inventory import amd_stream, parse as parse_pcd
 from setup_field_candidates import build_report
-from setup_ifr_map import read, sha, write
+from setup_ifr_map import read, sha, string_value, write
 from setup_lifecycle import breakdown, metrics, query, reverse_lookup
 from setup_pcode_flow import analyze as trace_pcode, load_pcode
 from setup_store_inventory import survey
@@ -40,6 +41,7 @@ FIXTURES = {
     "ip4_route": ("PE:decoded-main:b588c0", 266),
     "ip6_route": ("PE:decoded-main:b880a8", 8),
     "ip6_callback": ("PE:decoded-main:b880a8", 43),
+    "ip6_restore": ("PE:decoded-main:b880a8", 12),
     "http_route": ("PE:decoded-main:be6c98", 1536),
     "d3_provider": ("PE:decoded-main:d1da8c", 29),
     "d3_once": ("PE:decoded-main:dab324", 3),
@@ -50,6 +52,8 @@ FIXTURES = {
     "cloud_bds": ("PE:decoded-main:13ac30", 18),
     "cloud_manager": ("PE:decoded-main:3cc210", 12),
     "cloud_maint": ("PE:decoded-main:3edda0", 12),
+    "cloud_confirm": ("PE:decoded-main:87d168", 10),
+    "aod_dxe_routes": ("PE:decoded-main:dca124", 16),
 }
 
 FCH_PCD = {
@@ -163,6 +167,13 @@ FLOW_SCOPES = {
         "readers": {"0x6624": {"argument": 3, "size": 64, "store": "V56-HTTP-URI-LIST",
                                "output": "allocated_pointer"}},
         "expected": {"0x1eef": (0x1f4b, "V56-HTTP-URI-LIST", 0, 2)},
+    },
+    "aod_dxe_routes": {
+        "windows": ["9dc9:9e06", "9e55:9e92"], "entries": {"0x9dc9": 0x90, "0x9e55": 0x90},
+        "readers": {"0x6ae0": {"argument": 1, "size": 0x312, "store": "VS:decoded-main:df3009",
+                               "output": "allocated_pointer"}},
+        "expected": {"0x9dc9": (0x9dfd, "VS:decoded-main:df3009", 0x38, 1),
+                     "0x9e55": (0x9e89, "VS:decoded-main:df3009", 0x39, 1)},
     },
 }
 
@@ -280,10 +291,14 @@ def check_query_joins(tables, records, lifecycle, paths):
     cloud = query("Q:decoded-main:ed62c1", tables, records, lifecycle, all_paths)
     require({"S56-CBMR-PRODUCERS", "S56-CBMR-OPTION-WRITE"} <= cloud["evidence"].keys()
             and cloud["unscoped_checkpoints"]["retention"] == "UNKNOWN", "Cloud producer scope")
-    for name, rva in [("Boot%04x", 0x1cb44), ("BootOrder", 0x1cd0f), ("eth%d", 0x79f2)]:
+    for name, rva in [("Boot%04x", 0x1cb44), ("BootOrder", 0x1cd0f)]:
         result = reverse_lookup("variable", name, tables, records, lifecycle, all_paths)
         require({(r["operation"], r["rva"]) for r in result["verified_variable_access"]} == {("write", rva)},
                 "named or generated variable write join")
+    ip6 = reverse_lookup("variable", "V56-IP6-INTERFACE-CONFIG", tables, records, lifecycle, all_paths)
+    require({(r["operation"], r["rva"]) for r in ip6["verified_variable_access"]}
+            == {("write", 0x79f2), ("probe", 0x76f5), ("read", 0x7748), ("write", 0x786a)},
+            "IPv6 dynamic variable identity lost")
     details = breakdown(tables, records, lifecycle, all_paths)
     require(set(details["by_varstore_declaration"]) == {r["id"] for r in tables["varstores"]},
             "per-declaration breakdown lost a VarStore")
@@ -353,6 +368,28 @@ def interface_literal_audit(work, tables, records):
                 f"interface literal inventory changed for {key}")
     return {"scope": "Exact on-disk PE literal search; assembled paths and other dispatch roots remain open.",
             "images": len(tables["modules"]), "hits": found}
+
+
+def check_hii_tokens(paths, records, work):
+    checked = []
+    packages = {}
+    for path in paths:
+        for anchor in path.get("hii_token_checks", []):
+            key = anchor["module"]
+            if key not in packages:
+                module = records[key]
+                raw = (work / "inventory/local-only/pe" / (module["sha256"] + ".efi")).read_bytes()
+                require(sha(raw) == module["sha256"], "wrong HII token input")
+                packages[key] = raw, {(pkg["offset"], pkg.get("language")): tokens
+                                      for pkg, tokens in scan_hii_strings(raw) if tokens}
+            raw, by_location = packages[key]
+            tokens = by_location[anchor["package_pe_offset"], anchor["language"]]
+            offset, width, encoding = tokens[anchor["token"]]
+            require(string_value(raw, (offset, width, encoding)) == anchor["text"],
+                    f"original HII token disagreement in {path['id']}")
+            checked.append(dict(anchor, path=path["id"], pe_offset=offset, length=width,
+                                sha256=sha(raw[offset:offset + width])))
+    return checked
 
 
 def flow_audit(scope, module, binary, export, checker):
@@ -460,6 +497,7 @@ def main():
     audit = decode_windows(work, paths, records, args.llvm_library.resolve())
     report = {"status": "OFFLINE_TESTED", "path_audit": audit, "metrics": counts,
               "query_join_checks": check_query_joins(tables, records, lifecycle, paths),
+              "hii_token_audit": check_hii_tokens(paths, records, work),
               "field_candidates": candidate_audit(work, tables, records, paths),
               "interface_literals": interface_literal_audit(work, tables, records),
               "bounded_pcode": {"status": "NOT_RUN"}}

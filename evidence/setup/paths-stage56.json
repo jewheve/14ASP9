@@ -4505,7 +4505,7 @@
       },
       {
         "condition": "Serialization produces the output block",
-        "effect": "Submit the generated name eth%d with EFI_IP6_CONFIG_PROTOCOL GUID and attributes 3. The serializer returns SetVariable status after freeing its buffer. Its SetData caller ignores that return value. A nonnegative result locating the optional protocol bypasses local serialization."
+        "effect": "Submit the dynamic address-derived name with EFI_IP6_CONFIG_PROTOCOL GUID and attributes 3. S56-IP6-RESTORE verifies the exact shared name pointer. The serializer returns SetVariable status after freeing its buffer. Its SetData caller ignores that return value. A nonnegative result locating the optional protocol bypasses local serialization."
       }
     ],
     "functions": [
@@ -4548,6 +4548,533 @@
         "service": "EFI_RUNTIME_SERVICES",
         "buffer": "serialized_interface_config",
         "attributes": 3
+      }
+    ]
+  },
+  {
+    "id": "S56-CBMR-CONFIRMATION",
+    "kind": "entry",
+    "status": "STATIC_VERIFIED",
+    "summary": "The BDS Cloud fallback is gated by the approved return of the installed H2O confirmation dialog.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            12195,
+            12239
+          ],
+          [
+            38151,
+            38378
+          ],
+          [
+            38453,
+            38515
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            13277,
+            13475
+          ],
+          [
+            79660,
+            79808
+          ],
+          [
+            80136,
+            80367
+          ],
+          [
+            80751,
+            80926
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "IF56-CbmrApp",
+      "S56-CBMR-BDS-FALLBACK"
+    ],
+    "open": [
+      "U56-APP-ENTRY"
+    ],
+    "subsystems": [
+      "Boot",
+      "Interfaces",
+      "Recovery"
+    ],
+    "decisions": [
+      {
+        "condition": "The Cloud BDS path reaches the confirmation call",
+        "effect": "Locate the H2O protocol installed by H2OFormBrowserDxe and pass its first member mode 11. The fifth argument points to a local EFI_INPUT_KEY-shaped output. The four request text tokens come from the BDS recovery string package."
+      },
+      {
+        "condition": "The installed first member uses dialog type 11",
+        "effect": "It provides Agree and Cancel controls. A nonnegative dialog result with control index zero writes scan 0 and Unicode 0x000d. A different index or negative status writes scan 0x17 and Unicode zero."
+      },
+      {
+        "condition": "The BDS consumer reads the dialog output",
+        "effect": "The branch to CbmrApp volume enumeration requires a nonnegative call result and the standardized Enter character. The proved join still begins at the BDS Cloud dispatch context."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 206816,
+        "guid": "3634b8f9-d032-4f21-a989-31adf05f0012"
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 225480,
+        "guid": "3634b8f9-d032-4f21-a989-31adf05f0012"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 12219,
+        "target_rva": 90800
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 80810,
+        "target_rva": 150008
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 79660,
+        "description": "H2O dialogue result adapter"
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 150008,
+        "description": "Internal dialogue delivery"
+      }
+    ],
+    "protocols": [
+      "3634b8f9-d032-4f21-a989-31adf05f0012",
+      "H2O confirmation dialogue"
+    ],
+    "hii_token_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "package_pe_offset": 200116,
+        "language": "en-US",
+        "token": 2,
+        "text": "Privacy Notice:"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "package_pe_offset": 200116,
+        "language": "en-US",
+        "token": 4,
+        "text": "Data Wipe Warning:"
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "package_pe_offset": 206724,
+        "language": "en-US",
+        "token": 55,
+        "text": "Agree"
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "package_pe_offset": 206724,
+        "language": "en-US",
+        "token": 7,
+        "text": "Cancel"
+      }
+    ]
+  },
+  {
+    "id": "S56-IP6-RESTORE",
+    "kind": "variable_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "The IPv6 instance reads the same dynamically named variable family used by its writer and validates its serialized configuration before restoring the working data.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            4870,
+            4941
+          ],
+          [
+            5267,
+            5292
+          ],
+          [
+            38235,
+            38349
+          ],
+          [
+            78367,
+            78632
+          ],
+          [
+            30384,
+            30869
+          ],
+          [
+            36820,
+            36835
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "V56-IP6-INTERFACE-CONFIG",
+      "S56-IP6-CONFIG-WRITE",
+      "Q:decoded-main:b9f4ac",
+      "Q:decoded-main:b9f4be",
+      "Q:decoded-main:b9f4da"
+    ],
+    "open": [
+      "U56-IP6-CALLBACK"
+    ],
+    "subsystems": [
+      "Networking"
+    ],
+    "decisions": [
+      {
+        "condition": "Network controller initialization succeeds",
+        "effect": "Name constructor 0x130e8 writes parent object +0x1050. Its UTF-16 output encodes controller address bytes and adds a VLAN suffix when present. That pointer equals IPv6 instance +0x468. The eth%d format populates the display-name buffer at instance +0x20."
+      },
+      {
+        "condition": "Zero-size GetVariable exactly returns EFI_BUFFER_TOO_SMALL",
+        "effect": "Allocate the reported size and call the same name and GUID with the buffer. Other statuses return without that allocation."
+      },
+      {
+        "condition": "Second result is nonnegative and the original checksum check passes",
+        "effect": "Restore a working IAID and eligible serialized items. Policy, DAD and interface-ID entries are in the shared initialized per-type data table."
+      },
+      {
+        "condition": "The second read or validation takes the cleanup path",
+        "effect": "Free the temporary buffer and attempt to remove this variable with a null buffer and zero size. The reader returns EFI_NOT_FOUND independently of the delete status."
+      },
+      {
+        "condition": "Initial read returns EFI_NOT_FOUND",
+        "effect": "The configuration initializer generates a local initial IAID and can invoke the serializer before installing the interface members."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 89712,
+        "guid": "937fe521-95ae-4d1a-8929-48bcd90ad31a"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 95864,
+        "utf16": "eth%d"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 4887,
+        "target_rva": 78056
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 4936,
+        "target_rva": 37656
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 5281,
+        "target_rva": 30384
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 38245,
+        "target_rva": 30384
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 38342,
+        "target_rva": 30872
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 30554,
+        "target_rva": 82292
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 36830,
+        "target_rva": 30872
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 78056,
+        "description": "Network variable name constructor"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 30384,
+        "description": "IPv6 serialized configuration read"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 37656,
+        "description": "IPv6 configuration initialization"
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 30453,
+        "store": "V56-IP6-INTERFACE-CONFIG",
+        "operation": "probe",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "null"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 30536,
+        "store": "V56-IP6-INTERFACE-CONFIG",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "allocated"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 30826,
+        "store": "V56-IP6-INTERFACE-CONFIG",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "null",
+        "requested_bytes": 0,
+        "attributes": 3,
+        "operation_detail": "delete attempt"
+      }
+    ]
+  },
+  {
+    "id": "S56-AOD-DXE-PERSISTENCE",
+    "kind": "variable_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "AodDxe allocates and validates an AodSetupStx read and has a separate primary and optional snapshot write in the same namespace.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:dca124",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1135,
+            1211
+          ],
+          [
+            27360,
+            27672
+          ],
+          [
+            27672,
+            27893
+          ],
+          [
+            58628,
+            58772
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:df3009",
+      "V56-AOD-SETUP-LAST"
+    ],
+    "open": [
+      "U55-AOD",
+      "U56-AOD-PEI-SHAPE",
+      "U55-PERSIST"
+    ],
+    "subsystems": [
+      "AMD CBS / AOD"
+    ],
+    "decisions": [
+      {
+        "condition": "The size probe returns EFI_BUFFER_TOO_SMALL",
+        "effect": "Allocate the requested size, then use the original name and GUID in an allocating reader."
+      },
+      {
+        "condition": "The second read returns a nonnegative status",
+        "effect": "Publish the buffer only after the reviewed header and returned-size checks. The routine returns the nonnegative service status. A rejected size or negative second result reaches EFI_NOT_FOUND and clears the output."
+      },
+      {
+        "condition": "AodDxe e504 modifies the working object and reaches the write helper",
+        "effect": "The primary submit uses AodSetupStx and attributes 7. When the primary result is nonnegative and the caller enabled the second writer, submit the same bytes and size under AodSetupStxLast. The helper returns the primary status."
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 27360,
+        "description": "Allocating AOD DXE reader"
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 27672,
+        "description": "Primary and snapshot writer"
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 58628,
+        "description": "AOD working buffer update"
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 182984,
+        "utf16": "AodSetupStx"
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 77440,
+        "guid": "5ed15dc0-edef-4161-9151-6014c4cc630c"
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 181296,
+        "utf16": "%sLast"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 58678,
+        "target_rva": 27360
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 58721,
+        "target_rva": 58092
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 58752,
+        "target_rva": 27672
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 27812,
+        "target_rva": 13124
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 27438,
+        "store": "VS:decoded-main:df3009",
+        "operation": "probe",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "null"
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 27578,
+        "store": "VS:decoded-main:df3009",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "allocated"
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 27759,
+        "store": "VS:decoded-main:df3009",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "working_aod",
+        "attributes": 7
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 27848,
+        "store": "V56-AOD-SETUP-LAST",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "same_as_primary",
+        "attributes": 7
+      }
+    ]
+  },
+  {
+    "id": "S56-AOD-DXE-FALLBACK-FIELDS",
+    "kind": "settings_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "Two AOD DXE fallback branches consume distinct fields from the allocating reader.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:dca124",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            40319,
+            40454
+          ],
+          [
+            40459,
+            40594
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:df3009",
+      "Q:decoded-main:df5773",
+      "S56-AOD-DXE-PERSISTENCE"
+    ],
+    "open": [
+      "U55-AOD"
+    ],
+    "subsystems": [
+      "AMD CBS / AOD"
+    ],
+    "decisions": [
+      {
+        "condition": "Primary policy service is unavailable or returns an error",
+        "effect": "Both branches fall back to the allocating AodSetupStx reader. A nonnegative read is next gated by the nonnull returned pointer."
+      },
+      {
+        "condition": "Local size-valid AOD settings reach the field branch",
+        "effect": "The reviewed paths zero-extend distinct bytes +0x38 and +0x39. +0x38 matches declared question 0xa4. A matching declared coordinate for +0x39 was not found."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 182984,
+        "utf16": "AodSetupStx"
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 77440,
+        "guid": "5ed15dc0-edef-4161-9151-6014c4cc630c"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 40408,
+        "target_rva": 27360
+      },
+      {
+        "module": "PE:decoded-main:dca124",
+        "rva": 40548,
+        "target_rva": 27360
       }
     ]
   }

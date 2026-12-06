@@ -51,7 +51,8 @@
       "S56-CBMR-INTERFACE",
       "S56-CBMR-PRODUCERS",
       "S56-CBMR-OPTION-WRITE",
-      "S56-CBMR-BDS-FALLBACK"
+      "S56-CBMR-BDS-FALLBACK",
+      "S56-CBMR-CONFIRMATION"
     ],
     "open": [
       "U56-APP-ENTRY"

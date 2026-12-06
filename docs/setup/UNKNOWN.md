@@ -85,3 +85,11 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 | `U56-APP-ENTRY` | Three callers build the CBMR FV-file name. BDS attempts the boot option writes and has a separate conditional StartImage path. | Service word at `0x95d9`, option dispatch and supported visibility on this board. |
 | `U56-IP6-CALLBACK` | General Save uses three separate consumers, advanced edit actions stage the lists, and SetData can attempt a generated variable write. | Complete advanced-list validation, startup readback, writer acceptance and network adapter behavior. |
 | `U55-DYNAMIC` | Prior Front Page provider, classifier and downstream internal Device Manager association. | The request producer for the Front Page root. |
+
+## Checkpoint 8
+
+| Record | Last verified | Missing evidence |
+| --- | --- | --- |
+| `U56-APP-ENTRY` | H2OFormBrowserDxe produces the key result used by BDS after its recovery confirmation. | Selection of the serialized Boot#### entry and actual 14ASP9 menu availability. |
+| `U56-IP6-CALLBACK` | The writer and startup reader share the address-derived variable name. The original reader validates the serialized value. | Advanced-list save, later policy restoration for real interfaces and any observed reboot retention. |
+| `U55-AOD`, `U56-AOD-PEI-SHAPE` | AodDxe publishes two new field reads and a conditional `AodSetupStxLast` write. | Source of the valid PEI header beyond the traced DXE paths, snapshot reader, SMM consumer and board policy. |

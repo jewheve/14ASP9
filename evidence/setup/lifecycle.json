@@ -2140,6 +2140,63 @@
       "consumers": [
         "IPv6 browser action dispatcher (PE:decoded-main:b880a8@0xf3fc)"
       ]
+    },
+    {
+      "id": "L56-AOD-DXE-SELECTOR",
+      "questions": [
+        "Q:decoded-main:df5773"
+      ],
+      "fields": [],
+      "scope": "Scoped byte read after valid AodSetupStx fallback",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-AOD-DXE-PERSISTENCE",
+        "S56-AOD-DXE-FALLBACK-FIELDS"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "AodDxe 0x9dfd consumes byte +0x38 from the allocated buffer and returns it zero-extended."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "The primary decision service must be absent or return an error to use this fallback."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "AOD DXE fallback dispatch"
+      ]
+    },
+    {
+      "id": "L56-IP6-BOOT-READBACK",
+      "questions": [
+        "Q:decoded-main:b9f4da",
+        "Q:decoded-main:b9f4be",
+        "Q:decoded-main:b9f4ac"
+      ],
+      "fields": [],
+      "scope": "Shared variable-name and original offline startup read",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-IP6-RESTORE",
+        "S56-IP6-CONFIG-WRITE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "initialization",
+          "state": "VERIFIED",
+          "detail": "A startup reader and the reviewed writer receive the same controller-address-derived name pointer."
+        },
+        {
+          "checkpoint": "retention",
+          "state": "UNKNOWN",
+          "detail": "Nonvolatile attributes and the native startup reader show a route capable of readback. No relevant board reboot or actual underlying storage result was observed."
+        }
+      ],
+      "board_applicability": "UNKNOWN"
     }
   ],
   "dependencies": [
@@ -2216,7 +2273,7 @@
         "S56-CBMR-OPTION-WRITE",
         "S56-CBMR-BDS-FALLBACK"
       ],
-      "evidence_needed": "Prove which supported 14ASP9 context renders the boot option, the source of the BDS vendor service word consumed at 0x963e, the joins to the installed CbmrDriver and text renderer, actual option persistence, and the separate capsule route. Record menu presence only for any authorized board observation.",
+      "evidence_needed": "Prove which supported 14ASP9 context renders and dispatches the saved Boot#### option, the joins to the installed CbmrDriver and text renderer, actual option persistence, and the separate capsule route. S56-CBMR-CONFIRMATION proves the source of the earlier vendor service word. Record menu presence only for any authorized board observation.",
       "last_verified": "Three original producers consume the Setup gate and construct the FV-file name. BDS has a separate conditional StartImage path."
     },
     {
@@ -2313,7 +2370,7 @@
       "question": "Which browser callbacks apply IPv6 edits and when?",
       "last_verified": "The installed callback applies the three general fields in order. Separate question actions stage manual lists, and successful SetData can attempt per-interface persistence.",
       "missing": "Advanced list value and save semantics, writer status, reboot retention and effective adapter policy.",
-      "evidence_needed": "Independently verify the advanced converter at 0xe958, validation and complete value domains, actual writer acceptance, subsequent readers and restoration, and live network applicability."
+      "evidence_needed": "Independently verify the advanced converter at 0xe958, validation and complete value domains, actual writer acceptance, the concrete configuration behavior of the restored items and live network applicability."
     },
     {
       "id": "U56-HTTP-OPTIONS",

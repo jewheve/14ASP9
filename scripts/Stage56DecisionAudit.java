@@ -50,6 +50,9 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "pxe_uri_gate" -> pxeUriGate(emu);
                 case "dialog_callback" -> dialogCallback(emu);
                 case "uma_sync" -> umaSync(emu);
+                case "aod_dxe_routes" -> aodDxeRoutes(emu);
+                case "cloud_confirm" -> cloudConfirm(emu);
+                case "ip6_restore" -> ip6Restore(emu);
                 case "cloud_bds" -> cloudProducer(emu, new CloudProducer(
                     0x233f4, 0x23434, 0x23439, 0x23453, 0x23458, 0x23463, 0x23610, 0x35c18, 0x32760))
                     + cloudFileNode(emu);
@@ -1034,6 +1037,140 @@ public class Stage56DecisionAudit extends GhidraScript {
                 require(readByte(emu, BUFFER + 0x610) == (matches ? 1 : 2)
                         && read32(emu, STACK + 0x34) == (matches ? size : -1),
                         "UMA mismatch fallback staging");
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int cloudConfirm(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        emu.writeRegister("RBX", 11);
+        emu.writeRegister("RDI", 1);
+        stepTo(emu, 0x137a3, rva(0x1398b));
+        require(emu.readRegister("R12").longValue() == 13, "Cloud confirmation initializes Enter character");
+        checked++;
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            for (int choice : new int[] {0, 1, 2}) {
+                emu.writeRegister("RBX", 11);
+                emu.writeRegister("RAX", status);
+                emu.writeRegister("RBP", BUFFER);
+                emu.writeRegister("RSI", BUFFER + 0x200);
+                emu.writeRegister("R12", 13);
+                putByte(emu, BUFFER + 0xb2, choice);
+                put32(emu, BUFFER + 0x200, -1);
+                stepTo(emu, 0x13baf, rva(0x13c0d));
+                require(read32(emu, BUFFER + 0x200) == (status >= 0 && choice == 0 ? 0x000d0000 : 0x17),
+                        "Cloud dialog returns Enter only on its accepted control path");
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int ip6Restore(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        long tooSmall = 0x8000000000000005L;
+        emu.writeRegister("RSP", STACK);
+        emu.writeRegister("RCX", BUFFER);
+        emu.writeRegister("RDX", BUFFER + 0x800);
+        stepTo(emu, 0x76b0, rva(0x76f5));
+        long frame = emu.readRegister("RBP").longValue();
+        long frameStack = emu.readRegister("RSP").longValue();
+        require(emu.readRegister("RCX").longValue() == BUFFER
+                && emu.readRegister("RDX").longValue() == rva(0x15e70)
+                && emu.readRegister("R8").longValue() == 0
+                && emu.readRegister("R9").longValue() == frame + 0x40
+                && get64(emu, frame + 0x40) == 0 && get64(emu, frameStack + 0x20) == 0,
+                "IPv6 startup variable probe tuple");
+        checked++;
+        for (long status : new long[] {0, 1, NOT_FOUND, tooSmall, INVALID_PARAMETER}) {
+            emu.writeRegister("RAX", status);
+            long end = stepTo(emu, 0x76f8, rva(0x770b), rva(0x7877));
+            require(end == rva(status == tooSmall ? 0x770b : 0x7877), "IPv6 restore exact probe status");
+            if (status != tooSmall) {
+                require(emu.readRegister("RAX").longValue() == status, "IPv6 nonallocating early return status");
+            }
+            checked++;
+        }
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            emu.writeRegister("RAX", status);
+            emu.writeRegister("RBP", frame);
+            emu.writeRegister("RBX", BUFFER + 0xa00);
+            put64(emu, frame + 0x40, 128);
+            long end = stepTo(emu, 0x774b, rva(0x775a), rva(0x7840));
+            require(end == rva(status >= 0 ? 0x775a : 0x7840), "IPv6 second read status gate");
+            if (status >= 0) {
+                require(emu.readRegister("RCX").longValue() == BUFFER + 0xa00
+                        && emu.readRegister("RDX").longValue() == 128, "IPv6 checksum uses returned size");
+            }
+            checked++;
+        }
+        for (int checksum : new int[] {0, 1, 0xffff}) {
+            emu.writeRegister("RAX", checksum);
+            require(stepTo(emu, 0x775f, rva(0x776b), rva(0x7840))
+                    == rva(checksum == 0xffff ? 0x776b : 0x7840), "IPv6 checksum result gate");
+            checked++;
+        }
+        return checked;
+    }
+
+    private int aodDxeRoutes(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        long name = rva(0x2cac8);
+        long guid = rva(0x12e80);
+        long out = BUFFER + 0x800;
+        emu.writeRegister("RSP", STACK);
+        emu.writeRegister("RCX", name);
+        emu.writeRegister("RDX", out);
+        stepTo(emu, 0x6ae0, rva(0x6b2e));
+        long frame = emu.readRegister("RSP").longValue();
+        long size = emu.readRegister("R9").longValue();
+        require(emu.readRegister("RCX").longValue() == name && emu.readRegister("RDX").longValue() == guid
+                && get64(emu, frame + 0x20) == 0 && get64(emu, size) == 0, "AOD DXE probe arguments");
+        checked++;
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            emu.writeRegister("RSP", frame);
+            emu.writeRegister("RDI", out);
+            emu.writeRegister("RBX", BUFFER);
+            emu.writeRegister("RAX", status);
+            put64(emu, frame + 0x50, 0x312);
+            put32(emu, BUFFER, 0x312);
+            long end = stepTo(emu, 0x6bbd, rva(0x6bd7), rva(0x6c05));
+            require(end == rva(status < 0 ? 0x6bd7 : 0x6c05), "AOD second read status");
+            if (status >= 0) {
+                require(get64(emu, out) == BUFFER && emu.readRegister("RAX").longValue() == status,
+                        "AOD verified buffer return and status");
+            }
+            checked++;
+        }
+        int[] callers = {0x9dc9, 0x9e55};
+        int[] calls = {0x9dd8, 0x9e64};
+        int[] reject = {0x9e06, 0x9e92};
+        for (int i = 0; i < callers.length; i++) {
+            for (long status : new long[] {0, 1, NOT_FOUND}) {
+                emu.writeRegister("RSP", STACK);
+                stepTo(emu, callers[i], rva(calls[i]));
+                require(emu.readRegister("RCX").longValue() == name
+                        && emu.readRegister("RDX").longValue() == STACK + 0x88, "AOD caller output binding");
+                put64(emu, STACK + 0x88, BUFFER);
+                putByte(emu, BUFFER + 0x38, 10);
+                putByte(emu, BUFFER + 0x39, 20);
+                emu.writeRegister("RAX", status);
+                long end = stepTo(emu, calls[i] + 5, rva(reject[i]), rva(0x9f83));
+                require(end == rva(status < 0 ? reject[i] : 0x9f83), "AOD selector fallback status");
+                if (status >= 0) {
+                    require(emu.readRegister("RAX").longValue() == 10L * (i + 1), "AOD fallback field origin");
+                }
+                checked++;
+            }
+        }
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            for (int backup : new int[] {0, 1}) {
+                emu.writeRegister("RAX", status);
+                emu.writeRegister("R14", backup);
+                long end = stepTo(emu, 0x6c72, rva(0x6c7f), rva(0x6ccb));
+                require(end == rva(status >= 0 && backup != 0 ? 0x6c7f : 0x6ccb), "AOD secondary write gate");
                 checked++;
             }
         }
