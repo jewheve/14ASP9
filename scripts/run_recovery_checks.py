@@ -181,6 +181,9 @@ def main():
                 if digest(path) != sha:
                     raise ValueError("generated report hash mismatch: " + path.name)
             results[name] = {"status": "PASS", "stdout_sha256": actual, "pinned_reports_checked": int(expected is not None) + len(outputs)}
+            if name == "stage56-flow-negative":
+                counts = json.loads(log.read_text())
+                results[name]["synthetic_flow_checks"] = counts["run"] - counts["skipped"]
         except (OSError, ValueError, subprocess.SubprocessError) as exc:
             results[name] = {"status": "FAIL", "error_type": type(exc).__name__, "log": log.name}
         print(name, results[name]["status"], flush=True)

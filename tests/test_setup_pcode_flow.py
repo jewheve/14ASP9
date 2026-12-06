@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Synthetic regressions for provenance across x86 ABI and alias boundaries."""
 
+import json
 from pathlib import Path
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from setup_pcode_flow import Node, Trace
+from setup_variable_calls import find_calls
 
 
 def node(offset, size=8, space="register"):
@@ -44,6 +46,33 @@ def returned(source):
 
 
 class FlowTests(unittest.TestCase):
+    def test_variable_candidate_requires_a_same_state_pair(self):
+        r8, r9 = node(0x80), node(0x88)
+        store = {"name": "Store", "guid": "id", "names": [0x400], "guids": [0x500],
+                 "ids": ["VS:test"]}
+        code = {
+            1: [("CBRANCH", None, (location(4), node(0, 1)))],
+            2: [("COPY", RCX, (constant(0x400),)), ("COPY", RDX, (constant(0x501),)),
+                ("BRANCH", None, (location(6),))],
+            4: [("COPY", RCX, (constant(0x401),)), ("COPY", RDX, (constant(0x500),)),
+                ("BRANCH", None, (location(6),))],
+            6: call(6, location(0x900)),
+            8: [("INT_SUB", RSP, (RSP, constant(64))),
+                ("INT_ADD", r9, (RSP, constant(48))),
+                ("STORE", None, (RAM, r9, constant(341))),
+                ("INT_ADD", RAX, (RSP, constant(32))),
+                ("STORE", None, (RAM, RAX, constant(0))),
+                ("COPY", RCX, (constant(0x400),)), ("COPY", RDX, (constant(0x500),))],
+            9: call(9, location(0x900)),
+        }
+        program = (0, 8, RSP, RAX, (RCX, RDX, r8, r9), (RBP, RBX),
+                   {pc: (1, ops) for pc, ops in code.items()})
+        candidates, _, _ = find_calls(program, [store], {1, 8})
+        self.assertEqual([9], [row["site_rva"] for row in candidates])
+        self.assertEqual(["VS:test"], candidates[0]["store_ids"])
+        self.assertEqual(341, candidates[0]["argument_4_pointed_value"])
+        self.assertEqual(("null", 0), candidates[0]["argument_5"])
+
     def run_x64(self, code, callees=(), status=0, output="caller_buffer"):
         program = (0, 8, RSP, RAX, (RCX, RDX, node(0x80), node(0x88)), (RBP, RBX),
                    {pc: (1, ops) for pc, ops in code.items()})
@@ -155,4 +184,6 @@ class FlowTests(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    unittest.main()
+    result = unittest.main(exit=False).result
+    print(json.dumps({"run": result.testsRun, "skipped": len(result.skipped)}))
+    raise SystemExit(0 if result.wasSuccessful() else 1)

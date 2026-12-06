@@ -227,7 +227,8 @@ SCALAR = set("""
 
 
 class Trace:
-    def __init__(self, program, readers, reader_sites=None, callees=(), budget=12000, depth=4):
+    def __init__(self, program, readers, reader_sites=None, callees=(), budget=12000, depth=4,
+                 observe_call=None):
         self.base, self.width, self.sp, self.result, self.arguments, saved, self.code = program
         self.frame = saved[0]
         self.readers = readers
@@ -235,6 +236,7 @@ class Trace:
         self.preserved = {i for reg in saved for i in range(reg.offset, reg.offset + reg.size)}
         self.callees = set(callees)
         self.budget, self.depth = budget, depth
+        self.observe_call = observe_call
         self.events = set()
         self.unresolved = set()
 
@@ -426,6 +428,8 @@ class Trace:
             else:
                 queue.append((target, 0, returns[:-1], state))
         elif name in {"CALL", "CALLIND"}:
+            if self.observe_call is not None:
+                self.observe_call(self, state, pc, target, name)
             seed = self.reader_sites.get(pc) if name == "CALLIND" else self.readers.get(target)
             if seed is not None:
                 if self.reader_call(state, pc, seed, status):
