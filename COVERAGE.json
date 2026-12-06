@@ -638,11 +638,17 @@
       "unique_instruction_ranges": 2600,
       "llvm_agrees": 2600
     },
-    "reviewed_paths": 42,
+    "reviewed_paths": 54,
     "known_unresolved_topics": 11,
     "whole_firmware_semantic_coverage": null,
     "formsets_with_reviewed_registration": 41,
     "continuation_input_commit": "7a2f87cb5015697fe27be684c4435f4c0066fa2f",
-    "owner_observations": 3
+    "owner_observations": 3,
+    "decision_followup_input_commit": "c4e77c793735062344582896d43a7eb628d26faa",
+    "bounded_decision_fixtures": {
+      "MonitorKey input": 10,
+      "BDS bitmap selectors": 68,
+      "AOD thermal payload": 36
+    }
   }
 }

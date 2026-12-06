@@ -1344,7 +1344,7 @@
       "opcode_ranges": 19025
     },
     "gnu_llvm_xref_instruction_ranges": 2600,
-    "reviewed_instruction_counts_sum_with_overlaps": 6460,
+    "reviewed_instruction_counts_sum_with_overlaps": 12227,
     "regression": {
       "passed": 54,
       "skipped": 4,
@@ -1360,8 +1360,14 @@
     "unified_report": "verification/stage55-suite.json",
     "source_registry_promotions": 0,
     "hardware_tests": 0,
-    "checked_direct_edges": 49,
-    "checked_data_operands": 43,
-    "native_engine_report": "verification/stage55-tools.json"
+    "checked_direct_edges": 144,
+    "checked_data_operands": 90,
+    "native_engine_report": "verification/stage55-tools.json",
+    "decision_followup_input_commit": "c4e77c793735062344582896d43a7eb628d26faa",
+    "new_decision_fixtures": {
+      "monitor": 10,
+      "bds": 68,
+      "aod": 36
+    }
   }
 }

@@ -55,6 +55,22 @@ The flowchart covers the successful allocation and protocol prerequisites within
 
 PCD v7 database descriptors have reproducible static framing in [Stage 9](../STAGE9.md). Stage 55 proves the PCD consumer for one thermal path. HOB, APOB, APCB, CPUID, EC and platform IDs are tracked as unresolved activation sources where no original setter-to-decision link was established. Existing processor and board derivations from [Stage 15](../STAGE15.md), [Stage 30](../STAGE30.md), and [Stage 54](../STAGE54.md) keep their original scope.
 
+## Caller state before the browser
+
+| Decision owner | Inputs, failure and consequence |
+| --- | --- |
+| SetupUtilityApp | Enumerates the current HII forms database, then uses 12 ordered rows with the primary-FormSet matcher on the recorded row modes. The second pass considers Insyde System Setup class, form/control tags, and a configuration gate. If successful, `0x11aa` sends the selected array and form ID 1. The GUID argument is a non-null pointer to the all-zero GUID. The marker and fallback paths are in `S55-SETUP-FALLBACK`. |
+| H2O | Copies the caller's handles, parses missing packages, selects the current parsed object, and builds a navigation index from eligible handles. It uses a filtered count even when the helper reports an error after writeback. The first surviving index refers back to the original caller array. `S55-BROWSER-CONTEXT`, `S55-APP-HANDLE-ROUTE` |
+| Front Page and Device Manager | Front Page calls the browser with its cached package and later submits the Device Manager vendor path on the corresponding action. Device Manager sends one root handle and generates child references from independent HII enumeration, matching the device class then recording the child's primary GUID. Missing root, failed export and absent children are separate decisions. `S55-INTERNAL-LOADFILE`, `S55-DEVICE-HII-ROUTE` |
+| Storage-policy dispatch | DxePlatform's predicate publishes one RAID DEPEX marker. BDS checks a Boolean PCD and setup bytes before installing a second marker and dispatching. DelayUefiRaidOprom can publish the latter on an eligible controller/boot-policy path. These gates precede the separate RAIDXpert HII registration and Device Manager check. `S55-RAID-DISPATCH` |
+| Board services | Novo HOB, monitor bitmap, BDS checkpoint status, AOD support byte and PMF policy table are distinct inputs produced at different boot points. MfgMode affects Lenovo self-healing on its reviewed branch. A single engineering activation switch has not been identified. `S55-NOVO-EC-HOB`, `S55-MONITOR-INPUT`, `S55-SETUP-REQUEST`, `S55-SMM-MODES` |
+
+### Device Manager child selection
+
+Device Manager `0x82b8–0x836b` emits a REF opcode `0x0f` with the primary FormSet GUID and optional device-path text token. H2O `0x1f1e1–0x1f283` copies the GUID and token into the parsed object after length checks. The selection handler at `0x174b7` invokes `0x15e5c` on the eligible REF branch. The nonempty string path requires the device-path converter and matches both the owning device-path handle and primary FormSet GUID in the exported package. When appropriate it falls back to a GUID-only lookup through a fresh HII handle array. A missing conversion protocol exits that branch. A missing target after the lookup restores prior state. An eligible transition stores the new handle, GUID, form and question IDs and sets action 2. H2O `0x5787` then loops into the parser for that selected handle.
+
+This child navigation uses the registered HII database independently of the initial SendForm handle array. It provides a conditional firmware-internal route from Device Manager to registered child FormSets, including AOD, PMF and RAIDXpert2 when their registration and eligibility hold. Device Manager's root entry, active enrolled packages and route-specific form predicates are tracked separately. `S55-DEVICE-HII-ROUTE`
+
 ## AMD Overclocking and PMF lifecycle
 
 | Gate | AMD Overclocking | AMD PMF Feature |

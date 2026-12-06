@@ -75,3 +75,7 @@ stateDiagram-v2
 ```
 
 `S55-PMF-REGISTER-DECISIONS` and `S55-AOD-REMOVE` provide concrete removal paths. `S55-BROWSER-CONTEXT` implements a view-level transition using a navigation index over HII handles that remain registered. `S55-SETUP-SAVE` establishes a persistent Setup route. The AOD initialization route additionally documents capability recalculation, callback handling and persistence of the rebuilt buffer.
+
+## Entry requests and route-owned HII selection
+
+BDS owns the setup request object and the final dispatch selector. MonitorKey supplies one input, SetupMenuService conditionally updates a status field, and PlatformStage1Pei publishes a Lenovo HOB after a gated EC check. The standard firmware-volume application and the internal LoadFile endpoints have independent handle selection. SetupUtilityApp builds a multi-handle list before H2O parses and filters it. Front Page and Device Manager pass their own root handles and expose separate actions or dynamic child references. Follow the [entry routes](ENTRY_POINTS.md) and [caller state](ACTIVATION_MAP.md#caller-state-before-the-browser) for original decisions.

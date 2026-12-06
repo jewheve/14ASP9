@@ -155,5 +155,79 @@
     },
     "trace_output_sha256": "d4b3d3f9253b60c8dad6faeb436b927eb807cbcf93daa3593c69a38cf4d9095c"
   },
-  "scope": "Offline analysis and byte/instruction agreement on the listed inputs. No vendor code executed. No full live or native runtime coverage."
+  "scope": "Offline analysis and byte/instruction agreement on the listed inputs. No vendor code executed. No full live or native runtime coverage.",
+  "decision_followup": {
+    "input_commit": "c4e77c793735062344582896d43a7eb628d26faa",
+    "status": "OFFLINE_TESTED",
+    "script": "scripts/Stage55DecisionAudit.java",
+    "script_sha256": "c96b55131f2460f0596801210403404513c38d083e3efc7d434888b4cfd167a3",
+    "pcode_fixtures": {
+      "monitor": {
+        "fixtures": 10,
+        "module": "PE:decoded-main:2a4c2c",
+        "pe_sha256": "4109ed0e237136ce416d50e4d6b7913e08ed369deae8c566635ba5404559ece0",
+        "local_log_sha256": "c014d2a19330295daf218aefc7bfce15bdfe3ad7dcc39a7810b2a631135764aa"
+      },
+      "bds": {
+        "fixtures": 68,
+        "module": "PE:decoded-main:13ac30",
+        "pe_sha256": "b50f6f6e5c36b2834ef8adb74dbef060b7ce06d81c3e9d0efefd36f651eacb18",
+        "local_log_sha256": "be9bf9b0c22eb7f1d8fc09ceac1cdf5faf24797cab06eea76b1a6cdcd981e270"
+      },
+      "aod": {
+        "fixtures": 36,
+        "module": "PE:amd-pei:6a140",
+        "pe_sha256": "f596595c890533aecb01e93f8e911c37d6e6d672b2936e684d5a9f41da31e7ea",
+        "local_log_sha256": "42d1a9f6c0f8ebdf6036b441891e47c055f4c4da5e52af00102950f7e52b468c"
+      }
+    },
+    "bounded_scope": "Native instruction fragments with synthetic RAM and inputs. Terminates before target service or hardware transactions.",
+    "monitor_seed": {
+      "before": "0x7dc missing as a function",
+      "after": "created by unmodified REA seed adapter",
+      "source": "Original MonitorKeyDxe getter pointer setup at 0x6df/0x6fb",
+      "seed_sha256": "15139fdd773a88bd490540610cb9ed460ee76551922e2578d27144d08d2bacac",
+      "seeded_log_sha256": "b91df5ceadf2d880fef2ca67c47de0bbd223d5806a6323367eab492b8a902edf",
+      "functions_gnu_llvm_checked": [
+        {
+          "entry_rva": 2012,
+          "instructions": 121
+        },
+        {
+          "entry_rva": 2476,
+          "instructions": 66
+        },
+        {
+          "entry_rva": 2684,
+          "instructions": 147
+        },
+        {
+          "entry_rva": 3440,
+          "instructions": 46
+        },
+        {
+          "entry_rva": 6468,
+          "instructions": 114
+        }
+      ]
+    },
+    "native_bridge": {
+      "result": "Operation not permitted at Ghidra Unix socket bind",
+      "source": "bridge/ghidra/ReaGhidraBridge.java:411",
+      "headless_fallback": "Direct analyzeHeadless and unmodified seed script",
+      "local_response_sha256": "cbea6062d65f7a119957931a60417778c6099d35b191662ca0a6b2e4f55aaf47"
+    },
+    "other_local_output_sha256": {
+      "rea_mcp": "443ff622db39976d88aad3e30d33f8354e92e268900e9e30e2a4e0215adf6f8f",
+      "rea_kuna": "e9383b2980d8b78f14a3bcdc0acc3a2dbba2e0ef709c84e1cc4c2dac140e9084",
+      "kuna_pcode": "b7150d59c9d980d37a0bff9eaf6ba43a93acad1196576e576d579b7714752bae"
+    },
+    "source_review": {
+      "linux": "v6.17 drivers/platform/x86/amd/pmf/acpi.c and sps.c",
+      "linux_acpi_sha256": "602ecaa647ebbfe361928fa204b3a894ee25f9bf1b6accbaf3742bb077f57796",
+      "linux_sps_sha256": "d701c0277da0f33fafc55c655856af1e1801dac3c86dc1e89b7a77b39357cffb",
+      "edk2": "d46aa46c8361194521391aa581593e556c707c6e MdeModulePkg/Core/Pei/Ppi/Ppi.c",
+      "edk2_ppi_sha256": "5c0a6083dd63e676b7e08ae8cee765cd9a33c4dd37b7f848384fd97d14c52f03"
+    }
+  }
 }

@@ -27,7 +27,7 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-Stage 54 recovered the original PEI lookup service and composed it with the recovered CCX consumers using synthetic descriptor lists. The [Stage 55 setup reference](docs/STAGE55.md) now links the original catalog to executable browser context, AOD PBO capability, OS and Novo dispatch, and shared AOD/CBS power-policy paths. The [evidence database](evidence/setup/README.md) includes branch and original-byte records plus separately scoped owner observations. Full runtime and engineering coverage remains open in Stage 55.
+Stage 54 recovered the original PEI lookup service and composed it with the recovered CCX consumers using synthetic descriptor lists. The [Stage 55 setup reference](docs/STAGE55.md) now links the original catalog to executable browser selection, three separate BDS request/input paths, the internal Front Page to Device Manager edge, and selected AMD and Lenovo power-policy consumers. The [evidence database](evidence/setup/README.md) includes branch and original-byte records plus separately scoped owner observations. Full runtime and engineering coverage remains open in Stage 55.
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 

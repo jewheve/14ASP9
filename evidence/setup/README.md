@@ -81,3 +81,20 @@ printf '0xf3d8\tfunction\n' > "$scratch/aod-seeds.tsv"
 ```
 
 The seed comes from the original operation-6 descriptor in `S55-AOD-DISPATCH`. The output is local instruction-start and decompiler evidence. Compare the starts against GNU and LLVM, then review the original instruction bytes, branch targets and call/data checks. The verified report preserves only scoped coordinates, counts and hashes.
+
+## Decision fixtures
+
+Run the selected original PE in read-only Headless analysis with the pinned JDK already configured. Set `monitor_pe`, `bds_pe`, `aod_pei_pe` and the earlier tool variables to absolute paths. The audited inputs and expected counts are in the decision section of the tool report.
+
+```fish
+"$headless" "$scratch" stage55-monitor -import "$monitor_pe" -readOnly \
+    -scriptPath "$PWD/scripts" -postScript Stage55DecisionAudit.java monitor
+"$headless" "$scratch" stage55-bds -import "$bds_pe" -readOnly \
+    -scriptPath "$PWD/scripts" -postScript Stage55DecisionAudit.java bds
+"$headless" "$scratch" stage55-aod-pei -import "$aod_pei_pe" -readOnly \
+    -scriptPath "$PWD/scripts" -postScript Stage55DecisionAudit.java aod
+```
+
+Expected `STAGE55_DECISIONS` counts are 10, 68 and 36. The harness emulates bounded instruction fragments with synthetic RAM, stops before service transactions, and reports a failing assertion if a branch or output differs.
+
+For the MonitorKey getter discovery, use a one-row TSV containing `0x7dc` and `function` separated by a tab with the same unmodified REA pre-script. Pass `7dc 9ac a7c d70 1944` to `ApobWriterAudit.java`. The seed has provenance in original pointer construction. The stage's matched starts and widths are separate from the branch fixtures.
