@@ -1,11 +1,13 @@
-# Resume from main — active firmware-understanding handoff (Stage 56)
+# Resume from main — Stage 56 baseline closure
 
 Repository: https://github.com/jewheve/14ASP9
 Work directly on main. Read [AGENTS.md](../AGENTS.md), [RESEARCH_DIRECTION.md](RESEARCH_DIRECTION.md), [PROGRESS.md](../PROGRESS.md), COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and the reports relevant to the selected subsystem. Respect the latest main HEAD. Preserve evidence, existing code and tests.
 
-## Active handoff — Stage 56
+Stage 56 was closed administratively on 2026-12-06 as the semantic-analysis baseline. Its goals remain incomplete and its unknowns retain their original IDs. The immediately following administrative transition opens Stage 57; after that commit, use the Stage 57 handoff at the top of this file.
 
-Start with [Stage 56](STAGE56.md), the [setup database](../evidence/setup/README.md) and [open evidence](setup/UNKNOWN.md). Stage 55 is closed as the engineering reference baseline. Its structural catalog, reviewed paths, scoped tests and owner observations remain historical evidence. Every unresolved U55 record remains active in Stage 56 under its original ID.
+## Stage 56 preserved handoff
+
+The [Stage 56 report](STAGE56.md), [setup database](../evidence/setup/README.md) and [open evidence](setup/UNKNOWN.md) preserve the baseline and all unresolved evidence. Stage 55 remains the engineering reference baseline. Every unresolved U55 record retains its original ID and evidence.
 
 Checkpoint 13 follows the installed ACPI provider and OEM checkpoint. Continue at AcpiSupportDxe `0x4606` for subscribers and `0xe36` for publication. For AOD start from the verified APOB selection and AodSmm `0x7024`. [Latest paths](setup/STAGE56_BATCH13.md)
 

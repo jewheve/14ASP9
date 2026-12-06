@@ -1373,7 +1373,7 @@
     }
   },
   "stage56": {
-    "state": "IN_PROGRESS",
+    "state": "CLOSED_SEMANTIC_BASELINE_ADMINISTRATIVE",
     "report": "docs/STAGE56.md",
     "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
     "hardware_tests": 0,
@@ -1525,6 +1525,21 @@
       "native_tools_report": "verification/stage56-checkpoint6-tools.json",
       "unified_report": "verification/stage56-checkpoint12-suite.json"
     },
-    "checkpoint_13_input_commit": "21cbd19a7b7f8d55c5084f64ba8bfdd0e6cf9e9b"
+    "checkpoint_13_input_commit": "21cbd19a7b7f8d55c5084f64ba8bfdd0e6cf9e9b",
+    "administrative_closure": {
+      "date": "2026-12-06",
+      "decision": "CLOSED_SEMANTIC_ANALYSIS_BASELINE",
+      "closure_kind": "ADMINISTRATIVE",
+      "analytical_goals_complete": false,
+      "evidence_resolved_by_closure": 0,
+      "carry_forward": {
+        "inherited_open_records": 11,
+        "stage56_open_records": 15,
+        "variable_call_candidates": 193,
+        "questions_without_scoped_lifecycle_evidence": 2107,
+        "latest_technical_checkpoint": 13
+      },
+      "note": "Owner-directed baseline closure. Historical evidence, open IDs, candidate classifications and verification results remain unchanged."
+    }
   }
 }

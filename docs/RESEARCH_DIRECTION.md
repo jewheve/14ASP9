@@ -22,15 +22,15 @@ flowchart TD
     H --> I[Publish scoped findings and next handoff]
 ```
 
-## Active technical stage (56)
+## Stage 56 baseline closure
 
-The owner closed [Stage 55](STAGE55.md) on 2026-12-06 as the engineering reference baseline. Its 11 unresolved evidence records carry into [Stage 56](STAGE56.md) with their original identifiers, status and evidence. Stage 56 covers original PSCN24WW interface dispatch, activation and access, plus the full lifecycle of IFR settings and internal fields on the 14ASP9.
+The owner closed [Stage 55](STAGE55.md) on 2026-12-06 as the engineering reference baseline, then closed [Stage 56](STAGE56.md) on 2026-12-06 as the semantic-analysis baseline. Stage 56's 11 inherited and 15 new open records, candidate leads, historical reports and database identities remain intact. This administrative boundary does not assert completion of the analysis.
 
 Analyze processor, memory, graphics, power, thermal, fans, charging, battery, PCIe, USB/USB4, storage/RAID, networking, ACPI, boot/resume, platform management, diagnostics/service, security policy and the Lenovo, AMD and Insyde setup components. Allocate work across the BIOS scope. The owner will address the thermal/power issue after understanding the system as a whole.
 
 For each interface, prove the examined entry, registration, removal and visibility decisions and their mode and hardware dependencies. For each setting and distinct value class, scope every claim to its route, boot context and board inputs. Establish the path from editing and acceptance to persistence, consumers and later policy. Record a request to a consumer separately from its acceptance, physical effect and survival of later writes. Search indirect calls, whole-buffer copies and computed indices before dispositioning a field. A missing reference does not prove an ignored or unsupported setting.
 
-Stage 56 can close when every analyzable route is investigated and each remaining unresolved outcome has a specific evidence gap and, where applicable, a supported read-only acquisition method. Measure interface and question decisions against separate, reproducible denominators. Preserve unresolved records and resume within Stage 56 at checkpoint boundaries.
+The Stage 56 acceptance criteria were not used as a closure gate. Continue the outstanding analysis under the active-stage scope recorded in the next stage's report. Measure interface and question decisions against separate, reproducible denominators. Preserve unresolved records and resume from their exact checkpoints.
 
 ## Per-stage acceptance checklist
 

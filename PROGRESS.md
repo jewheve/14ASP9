@@ -1,4 +1,6 @@
-# Stage 56 — in progress
+# Stage 56 — closed as the semantic-analysis baseline (administrative)
+
+By owner direction on 2026-12-06, Stage 56 is closed as the semantic-analysis baseline. This administrative boundary does not claim that its analytical goals are complete or that remaining evidence gaps have been resolved. At the latest published checkpoint, the central database contained 489 PE modules, 41 FormSet instances, 57 reviewed interface records, 2,339 IFR questions, 47 VarStore declarations and 1,635 distinct declared buffer coordinates. The lifecycle query reported 232 questions with scoped evidence and 2,107 without it. Checkpoint 13 is the latest technical batch. Open records, candidates and historical results carry forward unchanged.
 
 Checkpoint 13 traces Camera and UPEP through the native ACPI provider and two independently registered OEM header writers. It also joins the AOD SMM profile descriptor to an APOB GUID HOB. [Checkpoint 13](docs/setup/STAGE56_BATCH13.md)
 

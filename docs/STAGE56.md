@@ -1,6 +1,12 @@
 # Stage 56 — PSCN24WW interfaces and setting behavior
 
-**In progress.** [Stage 55](STAGE55.md) closed on 2026-12-06 as the engineering reference baseline for this analysis. The [existing setup evidence](../evidence/setup/README.md) remains the central database. All 11 [open records](setup/UNKNOWN.md) carry forward with their original status and IDs. The input remains the Lenovo Yoga Pro 7 14ASP9 PSCN24WW image identified in [firmware provenance](../firmware/SOURCES.json).
+**Closed on 2026-12-06 as the semantic-analysis baseline by owner direction.** This is an administrative stage boundary, not a claim that Stage 56's analytical goals are complete. The [existing setup evidence](../evidence/setup/README.md) remains the central database. All 11 inherited and 15 Stage 56 open records carry forward with their original status and IDs. The input remains the Lenovo Yoga Pro 7 14ASP9 PSCN24WW image identified in [firmware provenance](../firmware/SOURCES.json).
+
+## Administrative closure and carry-forward
+
+Stage 56 preserves the semantic baseline: 489 inventoried PE modules, 41 static FormSet instances, 57 reviewed interface records, 2,339 IFR questions, 47 VarStore declarations, and 54 reviewed native paths through checkpoint 13. The current lifecycle query reports scoped evidence on 232 questions and no scoped lifecycle evidence on 2,107. Its historical unified replay records 56 passes, four skips and zero failures. These counts describe their named databases and historical test run; they do not establish complete BIOS understanding or resolve remaining behavior.
+
+The 11 inherited U55 records, 15 U56 records, 193 variable-call candidates and all unreviewed extraction, condition, field and path leads remain open. Existing evidence statuses and IDs are unchanged by this closure. Continue their investigation in Stage 57, preserving the original distinction between verified evidence, candidates and unresolved outcomes.
 
 ## Scope and evidence standard
 

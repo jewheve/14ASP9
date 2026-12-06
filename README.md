@@ -8,16 +8,16 @@ The owner reports AMD Platform Secure Boot (PSB) enabled on this device; the liv
 
 An independent open-source EC firmware is a separate conditional possibility, subject to verified hardware compatibility, authorization and a documented supported installation/recovery path. Do not infer EC feasibility from PSB or from static extraction alone. No hardware writes or alteration of trust protections are part of the research.
 
-**Active priorities and deliverables:** [Research direction](docs/RESEARCH_DIRECTION.md). Stage 56 spans all BIOS interfaces, configuration paths and board-specific consumers.
+**Active priorities and deliverables:** [Research direction](docs/RESEARCH_DIRECTION.md). Stage 56 is closed as the semantic-analysis baseline by owner direction; unresolved interface and setting research carries forward.
 
 All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Historical stage plans are retained for provenance and do not override the active research direction.
 
-## Current status — Stage 56 in progress
+## Current status — Stage 56 baseline closed
 
 | Metric | Current verified result |
 | --- | --- |
-| Active stage | [Stage 56 interface and setting behavior](docs/STAGE56.md) |
-| Latest closed stage | [Stage 55 engineering reference](docs/STAGE55.md) |
+| Stage 56 | [Closed as the semantic-analysis baseline; analytical goals remain incomplete](docs/STAGE56.md) |
+| Latest closed baseline | [Stage 56 semantic-analysis baseline](docs/STAGE56.md) |
 | Registered C host exports | 79 |
 | Whole helpers tested within explicit scopes | 19 |
 | Partial behavioral models | 60 |
@@ -29,9 +29,9 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-Stage 54 recovered the original PEI lookup service and composed it with the recovered CCX consumers using synthetic descriptor lists. The [Stage 55 setup reference](docs/STAGE55.md) now links the original catalog to executable browser selection, three separate BDS request/input paths, the internal Front Page to Device Manager edge, and selected AMD and Lenovo power-policy consumers. The [evidence database](evidence/setup/README.md) includes branch and original-byte records plus separately scoped owner observations. Stage 55 was closed by the owner as the engineering reference baseline. Its remaining interface and setting questions continue in Stage 56 under the same IDs.
+Stage 54 recovered the original PEI lookup service and composed it with the recovered CCX consumers using synthetic descriptor lists. The [Stage 55 setup reference](docs/STAGE55.md) links the original catalog to executable browser selection, BDS request/input paths, the internal Front Page to Device Manager edge, and selected AMD and Lenovo power-policy consumers. The [evidence database](evidence/setup/README.md) includes branch and original-byte records plus separately scoped owner observations. Stage 55 remains the engineering reference baseline; Stage 56 is preserved as the semantic-analysis baseline. Unresolved interface and setting questions keep their original IDs for continued analysis.
 
-Stage 56 traces storage and boot gates, internal application routes, and six AMD PBS DXE consumers across graphics, audio, camera, WWAN, Lid and Modern Standby. The central query also joins all 24 directly cited Stage 55 question records to their lifecycle evidence. [Stage 56 findings](docs/STAGE56.md) · [Setting queries](docs/setup/LIFECYCLE.md)
+Stage 56 is preserved as the semantic-analysis baseline, with checkpoint 13 tracing storage and boot gates, internal application routes, AMD PBS DXE consumers, ACPI submission, and AOD profile provenance. The central query joins all 24 directly cited Stage 55 question records to lifecycle evidence. Its 2,107 questions without scoped lifecycle evidence and all existing open records remain unresolved. [Stage 56 findings](docs/STAGE56.md) · [Setting queries](docs/setup/LIFECYCLE.md)
 
 PEI analysis now covers PBS working-buffer migration, the FCH Type-C policy projection, the exact-success PMF branch and AOD buffer validation. The native replay also corrects the Setup coordinate of Power Up In Standby Support in the delayed RAID driver. [Checkpoint 4](docs/STAGE56.md#checkpoint-4--pei-migration-type-c-policy-and-storage-correction)
 
