@@ -14,5 +14,6 @@
   ],
   "aggregate_report": "verification/stage57-coverage.json",
   "review_priorities": "docs/setup/STAGE57_REVIEW_PRIORITIES.md",
+  "evidence_lookup": "docs/setup/STAGE57_REVIEW_WORKFLOW.md",
   "stage57_remains_open": true
 }
