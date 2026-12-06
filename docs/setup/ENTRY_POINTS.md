@@ -69,4 +69,8 @@ UEFI Boot Services, Runtime Services and standard protocol slots are cross-check
 
 ### Checkpoint 3 literal search
 
-The complete 24-byte Front Page vendor device path was found in BdsDxe and FrontPageDxe across 489 hash-checked original PE files. The BDS operand supplies the previously audited path classifier. The CBMR file GUID has one literal hit, within CbmrApp. A caller can assemble a device path, receive it from another component, or use a protocol; these negative literal results leave the corresponding entry producers open. [Replay and exact offsets](../../verification/stage56-checkpoint3-setup.json)
+The complete 24-byte Front Page vendor device path was found in BdsDxe and FrontPageDxe across 489 hash-checked original PE files. The BDS operand supplies the previously audited path classifier. The CBMR file GUID has one literal hit, within CbmrApp. A caller can assemble a device path, receive it from another component, or use a protocol. The split-GUID producers for CBMR were verified at checkpoint 7. The Front Page root remains open. [Replay and exact offsets](../../verification/stage56-checkpoint3-setup.json)
+
+## Cloud Recovery option and conditional launch
+
+`BdsDxe`, `BootManagerDxe` and `BootMaintDxe` construct the same CBMR file name and use the `Setup +0x293` field as an eligibility gate. The BDS producer can reach the option writer. Independent BDS dispatch can reach the application StartImage call with a selected volume and exact-success load. This is a firmware-side route. Supported menu access on the 14ASP9 remains UNKNOWN. [Native decisions and scope](STAGE56_BATCH7.md#cloud-recovery)

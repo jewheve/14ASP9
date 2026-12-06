@@ -39,6 +39,7 @@ FIXTURES = {
     "camera_install": ("PE:decoded-main:e6d708", 1030),
     "ip4_route": ("PE:decoded-main:b588c0", 266),
     "ip6_route": ("PE:decoded-main:b880a8", 8),
+    "ip6_callback": ("PE:decoded-main:b880a8", 43),
     "http_route": ("PE:decoded-main:be6c98", 1536),
     "d3_provider": ("PE:decoded-main:d1da8c", 29),
     "d3_once": ("PE:decoded-main:dab324", 3),
@@ -46,6 +47,9 @@ FIXTURES = {
     "pxe_uri_gate": ("PE:decoded-main:b4158c", 9),
     "dialog_callback": ("PE:decoded-main:b27264", 28),
     "uma_sync": ("PE:decoded-main:d9c1ac", 28),
+    "cloud_bds": ("PE:decoded-main:13ac30", 18),
+    "cloud_manager": ("PE:decoded-main:3cc210", 12),
+    "cloud_maint": ("PE:decoded-main:3edda0", 12),
 }
 
 FCH_PCD = {
@@ -273,6 +277,13 @@ def check_query_joins(tables, records, lifecycle, paths):
     require(len(result["reviewed_path_question_ids"]) == 139
             and {r["rva"] for r in result["verified_variable_access"]} == {0xd6e, 0xdc5, 0xe23},
             "PMF field and variable access joins")
+    cloud = query("Q:decoded-main:ed62c1", tables, records, lifecycle, all_paths)
+    require({"S56-CBMR-PRODUCERS", "S56-CBMR-OPTION-WRITE"} <= cloud["evidence"].keys()
+            and cloud["unscoped_checkpoints"]["retention"] == "UNKNOWN", "Cloud producer scope")
+    for name, rva in [("Boot%04x", 0x1cb44), ("BootOrder", 0x1cd0f), ("eth%d", 0x79f2)]:
+        result = reverse_lookup("variable", name, tables, records, lifecycle, all_paths)
+        require({(r["operation"], r["rva"]) for r in result["verified_variable_access"]} == {("write", rva)},
+                "named or generated variable write join")
     details = breakdown(tables, records, lifecycle, all_paths)
     require(set(details["by_varstore_declaration"]) == {r["id"] for r in tables["varstores"]},
             "per-declaration breakdown lost a VarStore")

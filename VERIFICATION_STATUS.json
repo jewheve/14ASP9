@@ -1378,9 +1378,9 @@
     "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
     "hardware_tests": 0,
     "source_registry_promotions": 0,
-    "native_report": "verification/stage56-checkpoint6-setup.json",
+    "native_report": "verification/stage56-checkpoint7-setup.json",
     "native_tools_report": "verification/stage56-checkpoint6-tools.json",
-    "unified_report": "verification/stage56-checkpoint6-suite.json",
+    "unified_report": "verification/stage56-checkpoint7-suite.json",
     "regression": {
       "passed": 56,
       "skipped": 4,
@@ -1410,15 +1410,19 @@
       "camera_install": 1030,
       "ip4_route": 266,
       "ip6_route": 8,
+      "ip6_callback": 43,
       "http_route": 1536,
       "d3_provider": 29,
       "d3_once": 3,
       "pmf_dxe_projection": 7,
       "pxe_uri_gate": 9,
       "dialog_callback": 28,
-      "uma_sync": 28
+      "uma_sync": 28,
+      "cloud_bds": 18,
+      "cloud_manager": 12,
+      "cloud_maint": 12
     },
-    "native_paths": 32,
+    "native_paths": 37,
     "reproduced_stage55_reference": {
       "byte_identical": true,
       "sha256": "1840f1fa9778deaae6ad8bf089fd669a14dad5f95900c289bffb33252476ac75",
@@ -1430,7 +1434,7 @@
       "native_tools_report": "verification/stage56-tools.json",
       "unified_report": "verification/stage56-suite.json"
     },
-    "native_instruction_windows": 141,
+    "native_instruction_windows": 172,
     "query_join_checks": "PASS",
     "candidate_pass": {
       "status": "CANDIDATE",
@@ -1464,6 +1468,12 @@
       "native_tools_report": "verification/stage56-checkpoint5-tools.json",
       "unified_report": "verification/stage56-checkpoint5-suite.json"
     },
-    "checkpoint_6_input_commit": "06eca543b8e117df37ded265de263feab60e1fc7"
+    "checkpoint_6_input_commit": "06eca543b8e117df37ded265de263feab60e1fc7",
+    "checkpoint_6_reports": {
+      "native_report": "verification/stage56-checkpoint6-setup.json",
+      "native_tools_report": "verification/stage56-checkpoint6-tools.json",
+      "unified_report": "verification/stage56-checkpoint6-suite.json"
+    },
+    "checkpoint_7_input_commit": "9b2f2849149454f35d9fd716e1ab260b968985b6"
   }
 }

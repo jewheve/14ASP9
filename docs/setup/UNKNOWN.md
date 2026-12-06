@@ -24,7 +24,7 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 - `U55-PERSIST` now has a scoped RAID counterexample. The early Config Access instance rejects generic route requests and its RAID Level callback acknowledges two actions without consuming the proposed value. The later browser transfer and controller remain open. See `S56-RAID-CONFIG`.
 - `U56-RAID-GATES` tracks effective Setup/PCD sources and board dispatch through competing DEPEX producers. `U56-RAID-LEVEL` tracks the later browser-to-controller path and domain checks. [Evidence and required observations](../../evidence/setup/lifecycle.json)
 
-- `U56-PBS-CONSUMERS` needs field-level consumers after the verified BDS 384-byte copy and fallback. `U56-APP-ENTRY` needs the root CBMR producer and board-level service dispatch evidence. Both are described in the [open records](../../evidence/setup/lifecycle.json).
+- `U56-PBS-CONSUMERS` needs field-level consumers after the verified BDS 384-byte copy and fallback. `U56-APP-ENTRY` now needs board-level service dispatch and option persistence evidence. Both are described in the [open records](../../evidence/setup/lifecycle.json).
 
 ## Disagreements investigated
 
@@ -77,3 +77,11 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 | `U55-DYNAMIC`, `U55-HII` | Eight H2O dialog rows share the Config Access callback and register separate packages. A failed configuration can remove the current package. | Which supported entry presents each dialog and the effective state on the board. |
 | `U55-PMF` | 138 question coordinates reach the scoped DXE `$AE0` working table logic. | Effective policy installation, later writers and the consumer or device response. |
 | `U56-UMA-RETENTION` | CPM OEM DXE can change the working mode, size and automatic-level fields and request a full AmdSetup write. | Source of the chosen resource size, actual store result and next-boot UMA allocation. |
+
+## Checkpoint 7
+
+| Record | Last verified | Missing evidence |
+| --- | --- | --- |
+| `U56-APP-ENTRY` | Three callers build the CBMR FV-file name. BDS attempts the boot option writes and has a separate conditional StartImage path. | Service word at `0x95d9`, option dispatch and supported visibility on this board. |
+| `U56-IP6-CALLBACK` | General Save uses three separate consumers, advanced edit actions stage the lists, and SetData can attempt a generated variable write. | Complete advanced-list validation, startup readback, writer acceptance and network adapter behavior. |
+| `U55-DYNAMIC` | Prior Front Page provider, classifier and downstream internal Device Manager association. | The request producer for the Front Page root. |

@@ -48,7 +48,10 @@
     "ffs": "FFS:decoded-main:1386600",
     "baseline_interface": null,
     "entry_paths": [
-      "S56-CBMR-INTERFACE"
+      "S56-CBMR-INTERFACE",
+      "S56-CBMR-PRODUCERS",
+      "S56-CBMR-OPTION-WRITE",
+      "S56-CBMR-BDS-FALLBACK"
     ],
     "open": [
       "U56-APP-ENTRY"

@@ -1995,7 +1995,152 @@
     ],
     "board_applicability": "UNKNOWN",
     "value_state": "RESET_TO_DEFAULT"
-  }
+  },
+    {
+      "id": "L56-CBMR-SETUP",
+      "questions": [
+        "Q:decoded-main:ed62c1"
+      ],
+      "fields": [],
+      "scope": "Three Cloud Recovery producers using the Setup caller buffer",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-CBMR-PRODUCERS",
+        "S56-CBMR-OPTION-WRITE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The consumer checks +0x293 in the 700-byte Setup caller buffer by its name and GUID."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Zero returns EFI_UNSUPPORTED. Any nonzero permits duplicate lookup and the volume discovery branch depends on no existing title."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "An eligible BDS invocation can submit a Boot#### record and then a BootOrder update. This is not persistence of the Setup setting."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "Cloud option gate (PE:decoded-main:13ac30@0x23439)",
+        "Cloud option gate (PE:decoded-main:3cc210@0xe451)",
+        "Cloud option gate (PE:decoded-main:3edda0@0x169a1)"
+      ]
+    },
+    {
+      "id": "L56-IP6-GENERAL",
+      "questions": [
+        "Q:decoded-main:b9f4ac",
+        "Q:decoded-main:b9f4be",
+        "Q:decoded-main:b9f4da"
+      ],
+      "fields": [],
+      "scope": "IPv6 general Save Changes and Exit and native SetData handlers",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-IP6-CALLBACK",
+        "S56-IP6-CONFIG-WRITE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Browser +4 supplies policy and +8 supplies DAD. Browser +0xc is separately parsed by the interface ID question into the working ID used for Save."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Browser policy 0 maps to EFI policy 1 and 1 maps to 0. Other values leave the working policy unchanged. Output widths are 4, 4 and 8 bytes."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "VERIFIED",
+          "detail": "Protocol object +0x370 dispatches type 2, type 3, then type 1."
+        },
+        {
+          "checkpoint": "consumer_acceptance",
+          "state": "VERIFIED",
+          "detail": "The DAD handler writes any different four-byte value, with no additional range test here. A same-valued DAD or policy returns EFI_ABORTED, normalized by the dispatcher. The interface ID handler requires eight bytes. The policy handler rejects the reviewed value 2 and takes a separate state transition for changed values 0 and 1."
+        },
+        {
+          "checkpoint": "save",
+          "state": "ATTEMPTED",
+          "detail": "A native handler success reaches per-interface SetVariable, while the wrapper result can still be success if the variable-service write fails."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "IPv6 native SetData handler (PE:decoded-main:b880a8@0x7b24)",
+        "IPv6 native SetData handler (PE:decoded-main:b880a8@0x7b6c)",
+        "IPv6 native SetData handler (PE:decoded-main:b880a8@0x7cbc)"
+      ]
+    },
+    {
+      "id": "L56-IP6-MANUAL-STAGING",
+      "questions": [
+        "Q:decoded-main:b9f54e",
+        "Q:decoded-main:b9f560",
+        "Q:decoded-main:b9f572"
+      ],
+      "fields": [],
+      "scope": "IPv6 browser edits of the three manual list inputs",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-IP6-CALLBACK"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The callback reads distinct strings at browser offsets +0x3e, +0x23c and +0x43a."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "VERIFIED",
+          "detail": "The same parser receives the strings and distinct working list and count objects. Failed parsing takes a separate error path."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "IPv6 address-list parser (PE:decoded-main:b880a8@0xe330)"
+      ]
+    },
+    {
+      "id": "L56-IP6-BROWSER-ACTIONS",
+      "questions": [
+        "Q:decoded-main:b9f3b5",
+        "Q:decoded-main:b9f535",
+        "Q:decoded-main:b9f584",
+        "Q:decoded-main:b9f595"
+      ],
+      "fields": [],
+      "scope": "IPv6 form actions and local request results",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-IP6-CALLBACK"
+      ],
+      "facts": [
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Action 0 on 0x108 populates browser data. Action 1 is required for the three modification actions."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "VERIFIED",
+          "detail": "General save issues the three ordered calls. Commit has a separate converter. Discard resets only the reviewed staged list state."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "IPv6 browser action dispatcher (PE:decoded-main:b880a8@0xf3fc)"
+      ]
+    }
   ],
   "dependencies": [
     {
@@ -2066,9 +2211,13 @@
       "related": [
         "S56-CBMR-INTERFACE",
         "S56-CAPSULE-APP-LOAD",
-        "S55-NOVO-BDS"
+        "S55-NOVO-BDS",
+        "S56-CBMR-PRODUCERS",
+        "S56-CBMR-OPTION-WRITE",
+        "S56-CBMR-BDS-FALLBACK"
       ],
-      "evidence_needed": "Find the root device path or dynamic boot-option producer for CbmrApp, the driver installation conditions, and which driver/service events reach the verified text renderer on the board. A read-only observation may record presence of the documented menu label only. Do not launch recovery or submit a capsule."
+      "evidence_needed": "Prove which supported 14ASP9 context renders the boot option, the source of the BDS vendor service word consumed at 0x963e, the joins to the installed CbmrDriver and text renderer, actual option persistence, and the separate capsule route. Record menu presence only for any authorized board observation.",
+      "last_verified": "Three original producers consume the Setup gate and construct the FV-file name. BDS has a separate conditional StartImage path."
     },
     {
       "id": "U56-PBS-DELIVERY",
@@ -2157,12 +2306,14 @@
       "id": "U56-IP6-CALLBACK",
       "status": "UNKNOWN",
       "related": [
-        "S56-IP6-ROUTE"
+        "S56-IP6-ROUTE",
+        "S56-IP6-CALLBACK",
+        "S56-IP6-CONFIG-WRITE"
       ],
       "question": "Which browser callbacks apply IPv6 edits and when?",
-      "last_verified": "0xedec only checks routing and adjusts Progress. Callback is separately installed at 0xf3fc.",
-      "missing": "Which IPv6 settings are consumed by callback actions, their validation and actual save ordering.",
-      "evidence_needed": "Continue from the installed callback and protocol-specific SetData handlers, including browser validation and failed assignment."
+      "last_verified": "The installed callback applies the three general fields in order. Separate question actions stage manual lists, and successful SetData can attempt per-interface persistence.",
+      "missing": "Advanced list value and save semantics, writer status, reboot retention and effective adapter policy.",
+      "evidence_needed": "Independently verify the advanced converter at 0xe958, validation and complete value domains, actual writer acceptance, subsequent readers and restoration, and live network applicability."
     },
     {
       "id": "U56-HTTP-OPTIONS",

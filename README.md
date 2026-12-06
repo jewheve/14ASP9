@@ -23,8 +23,8 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Partial behavioral models | 60 |
 | Registered C source files | 43 |
 | Stage 55 offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
-| Stage 56 offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint6-suite.json) |
-| IFR questions with scoped lifecycle evidence | [215 of 2,339](COVERAGE.json) |
+| Stage 56 offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint7-suite.json) |
+| IFR questions with scoped lifecycle evidence | [220 of 2,339](COVERAGE.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
@@ -38,6 +38,8 @@ PEI analysis now covers PBS working-buffer migration, the FCH Type-C policy proj
 The camera and Modern Standby paths now reach original SSDT selection and submission. The IPv4, IPv6 and HTTP Boot route handlers have separate validation, delivery and save evidence. [Checkpoint 5](docs/STAGE56.md#checkpoint-5--acpi-delivery-and-network-setup-routes)
 
 The variable-call pass traced raw p-code across 86 PEs and identified 193 scoped candidates. Reviewed paths cover the PMF working-table projection, CPM UMA synchronization, PXE replay of saved HTTP options and the eight H2O dialog contexts. [Checkpoint 6](docs/STAGE56.md#checkpoint-6--variable-call-discovery-and-new-consumers)
+
+Cloud Recovery now has three firmware-side producers and a conditional BDS launch. IPv6 general save reaches ordered SetData calls and a per-interface variable write attempt. [Checkpoint 7](docs/setup/STAGE56_BATCH7.md)
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 

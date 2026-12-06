@@ -2,6 +2,7 @@
 
 ## Current research scope (Stage 56 in progress)
 
+- Checkpoint 7 establishes three Cloud Recovery producers and the conditional BDS application launch. Actual menu access, service dispatch and option persistence on 14ASP9 remain open. IPv6 still needs advanced-list validation and reboot restore verification. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-7)
 - Checkpoint 6 reaches PXE URI child creation, H2O dialog registration and cleanup, and the CPM UMA save attempt. Board persistence, interface selection, and the actual framebuffer allocation remain open. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-6)
 
 - Checkpoint 5 leaves camera and UPEP board installation, full IPv4/IPv6 assignment and HTTP Boot menu reachability open. The last verified executable boundaries are recorded individually. [Scoped open evidence](docs/setup/UNKNOWN.md#checkpoint-5)

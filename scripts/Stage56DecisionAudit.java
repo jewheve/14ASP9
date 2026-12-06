@@ -42,6 +42,7 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "camera_install" -> cameraInstall(emu);
                 case "ip4_route" -> ip4Route(emu);
                 case "ip6_route" -> ip6Route(emu);
+                case "ip6_callback" -> ip6Callback(emu) + ip6GeneralConsumers(emu);
                 case "http_route" -> httpRoute(emu);
                 case "d3_provider" -> d3Provider(emu);
                 case "d3_once" -> d3Once(emu);
@@ -49,6 +50,13 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "pxe_uri_gate" -> pxeUriGate(emu);
                 case "dialog_callback" -> dialogCallback(emu);
                 case "uma_sync" -> umaSync(emu);
+                case "cloud_bds" -> cloudProducer(emu, new CloudProducer(
+                    0x233f4, 0x23434, 0x23439, 0x23453, 0x23458, 0x23463, 0x23610, 0x35c18, 0x32760))
+                    + cloudFileNode(emu);
+                case "cloud_manager" -> cloudProducer(emu, new CloudProducer(
+                    0xe40c, 0xe44c, 0xe451, 0xe46b, 0xe470, 0xe47b, 0xe628, 0x1ed28, 0x1cb20));
+                case "cloud_maint" -> cloudProducer(emu, new CloudProducer(
+                    0x1695c, 0x1699c, 0x169a1, 0x169bb, 0x169c0, 0x169cb, 0x16b78, 0x77368, 0x73590));
                 default -> throw new IllegalArgumentException("unknown scope");
             };
             println("STAGE56_DECISIONS " + args[0] + " " + count);
@@ -648,6 +656,126 @@ public class Stage56DecisionAudit extends GhidraScript {
         return checked;
     }
 
+    private int ip6Callback(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        long actionRequest = BUFFER + 0x900;
+        long[][] entryCases = {
+            {0, 3, 0, 0, INVALID_PARAMETER},
+            {1, 0, 0, 1, INVALID_PARAMETER},
+            {1, 1, 1, 0, INVALID_PARAMETER},
+            {1, 2, 1, 1, 0x8000000000000003L},
+            {1, 3, 0, 0, 0}, {1, 4, 0, 0, 0},
+            {1, 5, 1, 1, 0x8000000000000003L},
+        };
+        for (long[] item : entryCases) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RCX", item[0] == 0 ? 0 : BUFFER + 0x3e8);
+            emu.writeRegister("RDX", item[1]);
+            put64(emu, STACK + 0x28, item[2] == 0 ? 0 : BUFFER + 0x800);
+            put64(emu, STACK + 0x30, item[3] == 0 ? 0 : actionRequest);
+            put64(emu, STACK, RETURN);
+            stepTo(emu, 0xf3fc, RETURN);
+            require(emu.readRegister("RAX").longValue() == item[4], "IPv6 callback entry status");
+            checked++;
+        }
+        int[] questions = {0x101, 0x102, 0x103, 0x104, 0x105, 0x106, 0x107, 0x11b, 0x11f};
+        int[] handlers = {0xf6be, 0xf67e, 0xf64f, 0xf620, 0xf588, 0xf55b, 0xf4fe, 0xf53e, 0xf53e};
+        long[] stops = Arrays.stream(handlers).mapToLong(this::rva).toArray();
+        for (int i = 0; i < questions.length; i++) {
+            emu.writeRegister("RBP", 1);
+            emu.writeRegister("R14", questions[i]);
+            require(stepTo(emu, 0xf4a0, stops) == rva(handlers[i]), "IPv6 browser action dispatch");
+            checked++;
+        }
+        long browser = BUFFER + 0x1000;
+        int[] calls = {0xf5cf, 0xf5ea, 0xf606};
+        int[] type = {2, 3, 1};
+        int[] offsets = {0x410, 0x414, 0x418};
+        long[] cases = {0, 1, 2, 0xffffffffL};
+        for (long policy : cases) {
+            for (int failing = -1; failing < calls.length; failing++) {
+                emu.writeRegister("R13", 0);
+                emu.writeRegister("R15", actionRequest);
+                emu.writeRegister("RSI", browser);
+                emu.writeRegister("RDI", BUFFER);
+                put32(emu, browser + 4, (int) policy);
+                put32(emu, browser + 8, failing == 1 ? 0 : -1);
+                put32(emu, BUFFER + 0x410, 7);
+                put64(emu, BUFFER + 0x418, 0x0123456789abcdefL);
+                put64(emu, actionRequest, 0x91);
+                stepTo(emu, 0xf588, rva(calls[0]));
+                int translated = policy == 0 ? 1 : policy == 1 ? 0 : 7;
+                require(read32(emu, BUFFER + 0x410) == translated, "IPv6 policy transformation");
+                require(read32(emu, BUFFER + 0x414) == (failing == 1 ? 0 : -1), "IPv6 DAD copy");
+                for (int i = 0; i < calls.length; i++) {
+                    require(emu.readRegister("RCX").longValue() == BUFFER + 0x370
+                            && emu.readRegister("RDX").longValue() == type[i]
+                            && emu.readRegister("R8").longValue() == (i == 2 ? 8 : 4)
+                            && emu.readRegister("R9").longValue() == BUFFER + offsets[i],
+                            "IPv6 SetData arguments");
+                    emu.writeRegister("RAX", i == failing ? NOT_FOUND : i == 1 ? 1 : 0);
+                    int next = i == 2 ? 0xf61b : calls[i + 1];
+                    long end = stepTo(emu, calls[i] + 2, rva(0xf546), rva(next));
+                    require(end == rva(i == failing ? 0xf546 : next), "IPv6 consumer status gate");
+                    if (i == failing) {
+                        require(get64(emu, actionRequest) == 0x91, "IPv6 error leaves ActionRequest");
+                        break;
+                    }
+                    if (i == 2) {
+                        require(get64(emu, actionRequest) == 2, "IPv6 requests submit");
+                    }
+                }
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int ip6GeneralConsumers(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        long value = BUFFER + 0x800;
+        long data = BUFFER + 0x900;
+        long badSize = 0x8000000000000004L;
+        long unchanged = 0x8000000000000015L;
+        for (int width : new int[] {3, 4}) {
+            for (int requested : new int[] {0, 1, -1}) {
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("RCX", BUFFER);
+                emu.writeRegister("RDX", width);
+                emu.writeRegister("R8", value);
+                put64(emu, STACK, RETURN);
+                put64(emu, BUFFER + 0x208, data);
+                put32(emu, value, requested);
+                put32(emu, data, 1);
+                stepTo(emu, 0x7cbc, RETURN);
+                require(emu.readRegister("RAX").longValue() == (width != 4 ? badSize : requested == 1 ? unchanged : 0)
+                        && read32(emu, data) == (width != 4 ? 1 : requested), "IPv6 DAD native acceptance");
+                checked++;
+            }
+        }
+        int[][] policyCases = {{3, 0, 1}, {4, 2, 1}, {4, 1, 1}, {4, 0, 1}, {4, 1, 0}};
+        for (int i = 0; i < policyCases.length; i++) {
+            int[] item = policyCases[i];
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RCX", BUFFER);
+            emu.writeRegister("RDX", item[0]);
+            emu.writeRegister("R8", value);
+            put64(emu, STACK, RETURN);
+            put32(emu, value, item[1]);
+            put32(emu, BUFFER + 0xb0, item[2]);
+            long end = stepTo(emu, 0x7b6c, rva(0x7bc2), RETURN);
+            if (i < 3) {
+                long status = i == 0 ? badSize : i == 1 ? INVALID_PARAMETER : unchanged;
+                require(end == RETURN && emu.readRegister("RAX").longValue() == status, "IPv6 policy refusal");
+            }
+            else {
+                require(end == rva(0x7bc2), "IPv6 different supported policy reaches state transition");
+            }
+            checked++;
+        }
+        return checked;
+    }
+
     private int httpRoute(EmulatorHelper emu) throws Exception {
         int checked = 0;
         for (long status : new long[] {0, 1, NOT_FOUND}) {
@@ -910,6 +1038,62 @@ public class Stage56DecisionAudit extends GhidraScript {
             }
         }
         return checked;
+    }
+
+    private record CloudProducer(long construct, long read, long gate, long lookup, long afterLookup,
+                                 long enumerate, long exit, long name, long namespace) {}
+
+    private int cloudProducer(EmulatorHelper emu, CloudProducer route) throws Exception {
+        long frame = STACK + 0x100;
+        emu.writeRegister("RSP", STACK);
+        emu.writeRegister("RBP", frame);
+        stepTo(emu, route.construct(), rva(route.read()));
+        require(get64(emu, STACK + 0x40) == 0x487050173edbaac4L
+                && get64(emu, STACK + 0x48) == 0x4f97f19e1f72c48cL, "CbmrApp file GUID construction");
+        require(emu.readRegister("RCX").longValue() == rva(route.name())
+                && emu.readRegister("RDX").longValue() == rva(route.namespace())
+                && emu.readRegister("R8").longValue() == STACK + 0x70
+                && emu.readRegister("R9").longValue() == frame - 0x70
+                && get64(emu, STACK + 0x70) == 700, "Cloud Setup read arguments");
+        int checked = 1;
+        for (int value : new int[] {0, 1, 255}) {
+            putByte(emu, frame + 0x223, value);
+            for (long status : new long[] {0, 1, NOT_FOUND}) {
+                emu.writeRegister("RAX", status);
+                long end = stepTo(emu, route.gate(), rva(route.lookup()), rva(route.exit()));
+                require(end == rva(value == 0 ? route.exit() : route.lookup()), "Cloud Setup byte gate");
+                if (value == 0) {
+                    require(emu.readRegister("RAX").longValue() == 0x8000000000000003L,
+                            "Cloud disabled returns Unsupported");
+                }
+                checked++;
+            }
+        }
+        for (int existing : new int[] {0, 1}) {
+            emu.writeRegister("RAX", existing);
+            long end = stepTo(emu, route.afterLookup(), rva(route.enumerate()), rva(route.exit()));
+            require(end == rva(existing == 0 ? route.enumerate() : route.exit()), "Cloud existing option gate");
+            if (existing != 0) require(emu.readRegister("RAX").longValue() == 0, "Existing option success");
+            checked++;
+        }
+        return checked;
+    }
+
+    private int cloudFileNode(EmulatorHelper emu) throws Exception {
+        long frame = STACK + 0x100;
+        emu.writeRegister("RSP", STACK);
+        emu.writeRegister("RBP", frame);
+        stepTo(emu, 0x8e46, rva(0x8e6c));
+        stepTo(emu, 0x9690, rva(0x96a8));
+        require(read32(emu, frame - 0x38) == 0x140604
+                && get64(emu, frame - 0x34) == 0x487050173edbaac4L
+                && get64(emu, frame - 0x2c) == 0x4f97f19e1f72c48cL, "BDS reconstructs FV-file node");
+        for (int selector : new int[] {0, 0xc, 0xd, 0xe, 255}) {
+            put32(emu, STACK + 0x50, selector << 16);
+            long end = stepTo(emu, 0x963e, rva(0x964a), rva(0x9971));
+            require(end == rva(selector == 0xd ? 0x964a : 0x9971), "BDS specialized FV-file route");
+        }
+        return 6;
     }
 
     private int readByte(EmulatorHelper emu, long address) {

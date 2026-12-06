@@ -3734,5 +3734,821 @@
         "requested_bytes": 384
       }
     ]
+  },
+  {
+    "id": "S56-CBMR-PRODUCERS",
+    "kind": "entry",
+    "status": "STATIC_VERIFIED",
+    "summary": "Three original boot modules build the CbmrApp file GUID on their stack, consume Setup +0x293 and attempt to register a titled boot option.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            114582,
+            114587
+          ],
+          [
+            144352,
+            144922
+          ],
+          [
+            82184,
+            82262
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            39496,
+            39501
+          ],
+          [
+            58360,
+            58930
+          ],
+          [
+            22940,
+            23018
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            69412,
+            69417
+          ],
+          [
+            92488,
+            93058
+          ],
+          [
+            47664,
+            47742
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "IF56-CbmrApp",
+      "V55-SETUP",
+      "Q:decoded-main:ed62c1",
+      "S56-CBMR-INTERFACE"
+    ],
+    "open": [
+      "U56-APP-ENTRY",
+      "U55-PERSIST"
+    ],
+    "subsystems": [
+      "Boot",
+      "Interfaces",
+      "Recovery"
+    ],
+    "decisions": [
+      {
+        "condition": "The 700-byte Setup request returns to the caller",
+        "effect": "A zero byte at offset +0x293 returns EFI_UNSUPPORTED. A nonzero byte continues. The three callers inspect the byte without branching on the reader status."
+      },
+      {
+        "condition": "The existing-options scan finds the exact description",
+        "effect": "Return success without another FV2 enumeration or image load."
+      },
+      {
+        "condition": "The description is absent",
+        "effect": "Enumerate FV2 handles, query the same dynamically constructed file GUID through ReadFile, derive an FV-file device path and submit LoadImage."
+      },
+      {
+        "condition": "The LoadImage status is nonnegative",
+        "effect": "Reach the local titled-option registration helper. The firmware-volume path and temporary load path are separate data flows."
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144352,
+        "description": "Cloud boot option producer"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 82184,
+        "description": "Caller-buffer variable wrapper"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144072,
+        "description": "Description duplicate scan"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 114724,
+        "description": "Option registration helper"
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 58360,
+        "description": "Cloud boot option producer"
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 22940,
+        "description": "Caller-buffer variable wrapper"
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 58080,
+        "description": "Description duplicate scan"
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 39668,
+        "description": "Option registration helper"
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 92488,
+        "description": "Cloud boot option producer"
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 47664,
+        "description": "Caller-buffer variable wrapper"
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 92208,
+        "description": "Description duplicate scan"
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 69584,
+        "description": "Option registration helper"
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 220184,
+        "utf16": "Setup"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 206688,
+        "guid": "a04a27f4-df00-4d42-b552-39511302113d"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 199464,
+        "guid": "220e73b6-6bdb-4413-8405-b974b108619a"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 221160,
+        "utf16": "Reinstall Windows from Cloud"
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 126248,
+        "utf16": "Setup"
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 117536,
+        "guid": "a04a27f4-df00-4d42-b552-39511302113d"
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 116992,
+        "guid": "220e73b6-6bdb-4413-8405-b974b108619a"
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 126384,
+        "utf16": "Reinstall Windows from Cloud"
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 488296,
+        "utf16": "Setup"
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 472464,
+        "guid": "a04a27f4-df00-4d42-b552-39511302113d"
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 471904,
+        "guid": "220e73b6-6bdb-4413-8405-b974b108619a"
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 488600,
+        "utf16": "Reinstall Windows from Cloud"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 114582,
+        "target_rva": 144352
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144436,
+        "target_rva": 82184
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144467,
+        "target_rva": 144072
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144870,
+        "target_rva": 114724
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 39496,
+        "target_rva": 58360
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 58444,
+        "target_rva": 22940
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 58475,
+        "target_rva": 58080
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 58878,
+        "target_rva": 39668
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 69412,
+        "target_rva": 92488
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 92572,
+        "target_rva": 47664
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 92603,
+        "target_rva": 92208
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 93006,
+        "target_rva": 69584
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144436,
+        "store": "V55-SETUP",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES or selected variable interface",
+        "buffer": "caller_buffer",
+        "requested_bytes": 700,
+        "wrapper_rva": 82184,
+        "consumed_offset": 659
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 58444,
+        "store": "V55-SETUP",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES or selected variable interface",
+        "buffer": "caller_buffer",
+        "requested_bytes": 700,
+        "wrapper_rva": 22940,
+        "consumed_offset": 659
+      },
+      {
+        "module": "PE:decoded-main:3edda0",
+        "rva": 92572,
+        "store": "V55-SETUP",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES or selected variable interface",
+        "buffer": "caller_buffer",
+        "requested_bytes": 700,
+        "wrapper_rva": 47664,
+        "consumed_offset": 659
+      }
+    ],
+    "protocols": [
+      "FirmwareVolume2",
+      "220e73b6-6bdb-4413-8405-b974b108619a",
+      "DevicePath",
+      "LoadImage"
+    ],
+    "constructed_ffs_guid": "3edbaac4-5017-4870-8cc4-721f9ef1974f"
+  },
+  {
+    "id": "S56-CBMR-OPTION-WRITE",
+    "kind": "variable_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "The BDS cloud producer reaches the common boot option writer with a titled record and two optional bytes.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            114724,
+            114990
+          ],
+          [
+            117451,
+            117602
+          ],
+          [
+            117932,
+            118039
+          ],
+          [
+            144729,
+            144912
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "IF56-CbmrApp",
+      "S56-CBMR-PRODUCERS",
+      "V56-BOOT-OPTION",
+      "V56-BOOT-ORDER",
+      "Q:decoded-main:ed62c1"
+    ],
+    "open": [
+      "U56-APP-ENTRY"
+    ],
+    "subsystems": [
+      "Boot",
+      "Recovery"
+    ],
+    "decisions": [
+      {
+        "condition": "BDS registration helper accepts the selected volume handle and description",
+        "effect": "It obtains the device path again from the handle, can transform that path, and passes two optional bytes 52 43."
+      },
+      {
+        "condition": "Serialization reaches the global-variable service",
+        "effect": "It submits Boot%04x with attributes 7. The call-site guards the BootOrder sequence on a nonnegative status and a clear existing-entry flag."
+      },
+      {
+        "condition": "Either write fails or later code changes the list",
+        "effect": "Availability and persistence on 14ASP9 remain unresolved."
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 114724,
+        "description": "Cloud option registration"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 115984,
+        "description": "Common boot option writer"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 114751,
+        "target_rva": 72176
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 114939,
+        "target_rva": 115984
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144870,
+        "target_rva": 114724
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 221156,
+        "value": 17234,
+        "width": 2
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 220632,
+        "utf16": "Boot%04x"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 220160,
+        "utf16": "BootOrder"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 198160,
+        "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c"
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 117572,
+        "store": "V56-BOOT-OPTION",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "serialized_boot_option",
+        "attributes": 7
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 118031,
+        "store": "V56-BOOT-ORDER",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "uint16_option_list",
+        "attributes": 7
+      }
+    ]
+  },
+  {
+    "id": "S56-CBMR-BDS-FALLBACK",
+    "kind": "entry",
+    "status": "STATIC_VERIFIED",
+    "summary": "A separate original BDS application dispatch has a conditional CbmrApp fallback reaching LoadImage and StartImage.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            44320,
+            44358
+          ],
+          [
+            36388,
+            36458
+          ],
+          [
+            38348,
+            38404
+          ],
+          [
+            38453,
+            38805
+          ],
+          [
+            38832,
+            38882
+          ],
+          [
+            35580,
+            35722
+          ],
+          [
+            35971,
+            36026
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "IF56-CbmrApp",
+      "S56-CBMR-PRODUCERS",
+      "S56-CBMR-INTERFACE"
+    ],
+    "open": [
+      "U56-APP-ENTRY"
+    ],
+    "subsystems": [
+      "Interfaces",
+      "Boot",
+      "Recovery"
+    ],
+    "decisions": [
+      {
+        "condition": "Boot object has HBLO signature and its +0x21 byte equals one",
+        "effect": "Dispatch reaches the path that constructs the same CbmrApp FV-file node on its own stack."
+      },
+      {
+        "condition": "Earlier service succeeds and its output word equals 0x000d",
+        "effect": "The fallback enumerates FV2, uses the constructed name GUID in ReadFile and submits LoadImage. The earlier vendor member supplies the word."
+      },
+      {
+        "condition": "LoadImage returns exact success",
+        "effect": "Pass the resulting handle through the loaded-image helper to Boot Services StartImage, conditional on that helper’s checks. Negative status can continue the handle loop. Positive status skips the call to the loaded-image helper."
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 44320,
+        "description": "Boot-object dispatcher"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 36388,
+        "description": "Boot application dispatch and fallback"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 35580,
+        "description": "Loaded image launch helper"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 38874,
+        "target_rva": 35580
+      }
+    ],
+    "protocols": [
+      "FirmwareVolume2",
+      "220e73b6-6bdb-4413-8405-b974b108619a",
+      "LoadImage",
+      "StartImage"
+    ],
+    "constructed_ffs_guid": "3edbaac4-5017-4870-8cc4-721f9ef1974f"
+  },
+  {
+    "id": "S56-IP6-CALLBACK",
+    "kind": "config_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "The installed IPv6 callback consumes general settings on a separate Save action and stages manual address lists in distinct branches.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            38354,
+            38418
+          ],
+          [
+            63575,
+            63670
+          ],
+          [
+            62460,
+            63008
+          ],
+          [
+            63008,
+            63332
+          ],
+          [
+            37982,
+            38134
+          ],
+          [
+            36568,
+            36910
+          ],
+          [
+            31524,
+            31979
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:b9f383",
+      "Q:decoded-main:b9f3b5",
+      "Q:decoded-main:b9f4ac",
+      "Q:decoded-main:b9f4be",
+      "Q:decoded-main:b9f4da",
+      "Q:decoded-main:b9f535",
+      "Q:decoded-main:b9f54e",
+      "Q:decoded-main:b9f560",
+      "Q:decoded-main:b9f572",
+      "Q:decoded-main:b9f584",
+      "Q:decoded-main:b9f595",
+      "S56-IP6-ROUTE"
+    ],
+    "open": [
+      "U56-IP6-CALLBACK"
+    ],
+    "subsystems": [
+      "Networking"
+    ],
+    "decisions": [
+      {
+        "condition": "Valid This and action 3 or 4",
+        "effect": "Return EFI_SUCCESS before inspecting Value and ActionRequest. Actions 0 and 1 require both pointers."
+      },
+      {
+        "condition": "Action 1 and question 0x105",
+        "effect": "Project browser policy 0 to protocol value 1 and browser value 1 to 0. Preserve the working DWORD for other values. Forward the DAD DWORD and the working 8-byte interface ID. Dispatch SetData types 2, 3, 1 in that order. Stop at the first negative status. Request submit only when all three results are nonnegative."
+      },
+      {
+        "condition": "A SetData call reaches the IPv6 object",
+        "effect": "Its initialized table points to 0x8ed8. The type-specific handlers are 0x7b6c (policy), 0x7cbc (DAD) and 0x7b24 (interface ID). The dispatcher converts EFI_ABORTED from a handler to success."
+      },
+      {
+        "condition": "Action 1 and questions 0x101 through 0x104",
+        "effect": "Process interface ID into an eight-byte working object or stage one of three distinct list fields through the same parser."
+      },
+      {
+        "condition": "Action 1 and question 0x106 or 0x107",
+        "effect": "Commit runs 0xe958 then 0xee6c and requests browser action 4 after the latter call. Discard resets the working lists and counts before requesting browser action 5."
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 62460,
+        "description": "Installed IPv6 browser callback"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 58160,
+        "description": "Manual list parser"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 36568,
+        "description": "IPv6 SetData"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 31524,
+        "description": "Interface ID SetData handler"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 31596,
+        "description": "Policy SetData handler"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 31932,
+        "description": "DAD SetData handler"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 59736,
+        "description": "Advanced IPv6 edit conversion"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 61036,
+        "description": "IPv6 browser population"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 62619,
+        "target_rva": 84948
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 62817,
+        "target_rva": 59736
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 62833,
+        "target_rva": 61036
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 63029,
+        "target_rva": 58160
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 63076,
+        "target_rva": 58160
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 63120,
+        "target_rva": 58160
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 63195,
+        "target_rva": 640
+      }
+    ],
+    "protocols": [
+      "HiiConfigAccess",
+      "Ip6Config",
+      "937fe521-95ae-4d1a-8929-48bcd90ad31a"
+    ]
+  },
+  {
+    "id": "S56-IP6-CONFIG-WRITE",
+    "kind": "variable_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "Successful IPv6 SetData dispatch reaches an original per-interface EFI variable serialization and write attempt.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1482,
+            1526
+          ],
+          [
+            36795,
+            36891
+          ],
+          [
+            30872,
+            31272
+          ],
+          [
+            37831,
+            37952
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "V56-IP6-INTERFACE-CONFIG",
+      "S56-IP6-CALLBACK",
+      "Q:decoded-main:b9f4ac",
+      "Q:decoded-main:b9f4be",
+      "Q:decoded-main:b9f4da"
+    ],
+    "open": [
+      "U56-IP6-CALLBACK"
+    ],
+    "subsystems": [
+      "Networking"
+    ],
+    "decisions": [
+      {
+        "condition": "Consumer handler returns a nonnegative result",
+        "effect": "The dispatcher invokes the serializer using the interface name. EFI_ABORTED is normalized without entering this serializer arm."
+      },
+      {
+        "condition": "Serialization produces the output block",
+        "effect": "Submit the generated name eth%d with EFI_IP6_CONFIG_PROTOCOL GUID and attributes 3. The serializer returns SetVariable status after freeing its buffer. Its SetData caller ignores that return value. A nonnegative result locating the optional protocol bypasses local serialization."
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 30872,
+        "description": "Serialize and submit per-interface IPv6 configuration"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 36830,
+        "target_rva": 30872
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 37927,
+        "target_rva": 66584
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 89712,
+        "guid": "937fe521-95ae-4d1a-8929-48bcd90ad31a"
+      },
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 95864,
+        "utf16": "eth%d"
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:b880a8",
+        "rva": 31218,
+        "store": "V56-IP6-INTERFACE-CONFIG",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "serialized_interface_config",
+        "attributes": 3
+      }
+    ]
   }
 ]

@@ -1,6 +1,8 @@
 # Stage 56 — in progress
 
-Checkpoint 6 adds eight original paths across PMF, CPM UMA and PBS, H2O dialog configuration, and PXE replay. The published database now links 215 IFR questions to scoped evidence, including 189 field reads and 190 identified consumers. The 193 raw p-code call candidates retain their own status. [Checkpoint 6](docs/STAGE56.md#checkpoint-6--variable-call-discovery-and-new-consumers)
+Checkpoint 7 adds five paths for Cloud Recovery and the IPv6 callback. Scoped evidence now covers 220 of 2,339 IFR questions, including 196 with field reads and 201 with identified native consumers. Cloud Recovery remains conditional at runtime on 14ASP9. [Checkpoint 7](docs/setup/STAGE56_BATCH7.md)
+
+Checkpoint 6 added eight original paths across PMF, CPM UMA and PBS, H2O dialog configuration, and PXE replay. At that checkpoint the database linked 215 IFR questions to scoped evidence, including 189 field reads and 190 identified consumers. The 193 raw p-code call candidates retain their own status. [Checkpoint 6](docs/STAGE56.md#checkpoint-6--variable-call-discovery-and-new-consumers)
 
 The owner closed Stage 55 as the engineering reference baseline on 2026-12-06 and opened Stage 56 for all original PSCN24WW interfaces and setting lifecycles. The 11 unresolved Stage 55 records carry forward with original IDs, status and evidence. [Stage 56](docs/STAGE56.md) · [Setup evidence](evidence/setup/README.md) · [Open findings](docs/setup/UNKNOWN.md)
 
@@ -12,7 +14,7 @@ The first checkpoint resolves two independent RAID marker predicates and a separ
 
 The second checkpoint verifies BDS selection between an exact-size AMD PBS read and synthesized RAM defaults for seven question records. An audit of all four application PE records adds the internal CapsuleUpdateApp route and CbmrApp protocol and text-console rendering path. The full native check now covers 191 p-code fixtures across four bounded scopes. The rerun of the Stage 55 setup verifier produced the byte-identical reference, including all 19,025 IFR opcode ranges. [Checkpoint 2](docs/STAGE56.md#checkpoint-2--amd-pbs-defaults-and-internal-applications)
 
-Checkpoint 3 imports the 24 directly linked Stage 55 questions under their original evidence IDs and adds six AMD PBS DXE consumer paths. The grouped scan found three additional D3 Cold selectors and the camera event selector. The current lifecycle measure is 55 distinct question records with scoped evidence, 43 with a verified field read, and 38 distinct declared field coordinates for those reads. Front Page and CbmrApp root producers remain open after an exact PE literal sweep. [Checkpoint 3](docs/STAGE56.md#checkpoint-3--inherited-lifecycles-and-dxe-consumers)
+Checkpoint 3 imports the 24 directly linked Stage 55 questions under their original evidence IDs and adds six AMD PBS DXE consumer paths. The grouped scan found three additional D3 Cold selectors and the camera event selector. The current lifecycle measure is 55 distinct question records with scoped evidence, 43 with a verified field read, and 38 distinct declared field coordinates for those reads. The exact PE literal sweep left both root producers open at that checkpoint. [Checkpoint 3](docs/STAGE56.md#checkpoint-3--inherited-lifecycles-and-dxe-consumers)
 
 ## Stage 55 — closed as the engineering reference baseline
 
