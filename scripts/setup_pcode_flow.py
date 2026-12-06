@@ -45,6 +45,7 @@ def load_pcode(path):
 
 
 class PointerByte(NamedTuple):
+    allocation: int | None
     offset: int
     index: int
     width: int
@@ -66,8 +67,8 @@ def const(value, size):
     return tuple(Byte((value >> (8 * i)) & 255) for i in range(size))
 
 
-def pointer(offset, size):
-    return tuple(Byte(PointerByte(offset, i, size)) for i in range(size))
+def pointer(offset, size, allocation=None):
+    return tuple(Byte(PointerByte(allocation, offset, i, size)) for i in range(size))
 
 
 def number(value):
@@ -76,11 +77,16 @@ def number(value):
     return None
 
 
-def stack_offset(value):
+def pointer_value(value):
     first = value[0].value
-    if isinstance(first, PointerByte) and value == pointer(first.offset, len(value)):
-        return first.offset
+    if isinstance(first, PointerByte) and value == pointer(first.offset, len(value), first.allocation):
+        return first
     return None
+
+
+def stack_offset(value):
+    address = pointer_value(value)
+    return address.offset if address is not None and address.allocation is None else None
 
 
 def sources(value):
@@ -104,18 +110,27 @@ def take(cells, start, size):
     return tuple(cells.get(index, UNKNOWN) for index in range(start, start + size))
 
 
+class Allocation(NamedTuple):
+    size: int
+    cells: dict
+
+
 class State(NamedTuple):
     registers: dict
     temps: dict
     stack: dict
     memory: dict
+    heap: dict
 
     def copy(self):
-        return State(self.registers.copy(), self.temps.copy(), self.stack.copy(), self.memory.copy())
+        heap = {site: Allocation(obj.size, obj.cells.copy()) for site, obj in self.heap.items()}
+        return State(self.registers.copy(), self.temps.copy(), self.stack.copy(), self.memory.copy(), heap)
 
     def key(self):
-        return tuple(frozenset(cells.items()) for cells in
-                     (self.registers, self.temps, self.stack, self.memory))
+        ordinary = tuple(frozenset(cells.items()) for cells in
+                         (self.registers, self.temps, self.stack, self.memory))
+        return ordinary + (frozenset((site, obj.size, frozenset(obj.cells.items()))
+                                     for site, obj in self.heap.items()),)
 
 
 def evaluate(name, inputs, size):
@@ -135,15 +150,24 @@ def evaluate(name, inputs, size):
         return first + (upper,) * (size - len(first))
     args = [number(v) for v in inputs]
     if name in {"INT_ADD", "INT_SUB"}:
-        first, second = map(stack_offset, inputs)
+        first, second = map(pointer_value, inputs)
         if first is not None and args[1] is not None:
             delta = signed(args[1], len(inputs[1]))
-            return pointer(first + (delta if name == "INT_ADD" else -delta), size)
+            return pointer(first.offset + (delta if name == "INT_ADD" else -delta), size, first.allocation)
         if name == "INT_ADD" and second is not None and args[0] is not None:
-            return pointer(second + signed(args[0], len(inputs[0])), size)
-        if name == "INT_SUB" and first is not None and second is not None:
-            return const(first - second, size)
+            return pointer(second.offset + signed(args[0], len(inputs[0])), size, second.allocation)
+        if (name == "INT_SUB" and first is not None and second is not None
+                and first.allocation == second.allocation):
+            return const(first.offset - second.offset, size)
+    if name in {"INT_EQUAL", "INT_NOTEQUAL"} and (args[0] is None) != (args[1] is None):
+        const_index = 0 if args[0] is not None else 1
+        address = pointer_value(inputs[1 - const_index])
+        if (args[const_index] == 0 and address is not None
+                and address.allocation is not None and address.offset == 0):
+            return const(int(name == "INT_NOTEQUAL"), size)
     if name in {"INT_AND", "INT_OR", "INT_XOR"}:
+        if name != "INT_XOR" and inputs[0] == inputs[1]:
+            return inputs[0]
         if name == "INT_XOR" and inputs[0] == inputs[1] and all(b.value is not None for b in inputs[0]):
             return const(0, size)
         result = []
@@ -219,10 +243,15 @@ class Trace:
         if origins:
             self.events.add((pc, kind, len(value), tuple(sorted(origins)), detail))
 
-    def access(self, state, address):
-        offset = stack_offset(address)
-        if offset is not None:
-            return state.stack, offset
+    def access(self, state, address, size):
+        symbolic = pointer_value(address)
+        if symbolic is not None:
+            if symbolic.allocation is None:
+                return state.stack, symbolic.offset
+            obj = state.heap.get(symbolic.allocation)
+            if obj is not None and 0 <= symbolic.offset <= obj.size - size:
+                return obj.cells, symbolic.offset
+            return None, None
         absolute = number(address)
         if absolute is not None:
             return state.memory, absolute
@@ -268,7 +297,8 @@ class Trace:
 
     def reader_call(self, state, pc, seed, status):
         output = self.argument(state, seed["argument"], fastcall=seed.get("abi") == "ia32_fastcall")
-        cells, offset = self.access(state, output)
+        allocated = seed.get("output") == "allocated_pointer"
+        cells, offset = self.access(state, output, self.width if allocated else seed["size"])
         if cells is None:
             self.unresolved.add((pc, "reader_output_pointer"))
             return False
@@ -277,8 +307,15 @@ class Trace:
             self.unresolved.add((pc, "reader_return_stack"))
             return False
         if status == 0:
-            put(cells, offset, tuple(Byte(origins=frozenset({(seed["store"], i)}))
-                                     for i in range(seed["size"])))
+            payload = tuple(Byte(origins=frozenset({(seed["store"], i)})) for i in range(seed["size"]))
+            if allocated:
+                if pc in state.heap:
+                    self.unresolved.add((pc, "repeated_allocation_site"))
+                    return False
+                state.heap[pc] = Allocation(len(payload), dict(enumerate(payload)))
+                put(cells, offset, pointer(0, self.width, pc))
+            else:
+                put(cells, offset, payload)
         # The read summary is an explicit synthetic outcome. Track only the
         # callee-saved registers and modeled return status after this boundary.
         for offset in state.registers.keys() - self.preserved:
@@ -290,7 +327,7 @@ class Trace:
     def run(self, entry, status, frame_offset=None):
         self.events.clear()
         self.unresolved.clear()
-        initial = State({}, {}, {}, {})
+        initial = State({}, {}, {}, {}, {})
         self.write(initial, self.sp, pointer(0, self.width))
         if frame_offset is not None:
             self.write(initial, self.frame, pointer(frame_offset, self.width))
@@ -317,7 +354,8 @@ class Trace:
                 continue
             if name in {"LOAD", "STORE"}:
                 address = self.read(state, operands[1], pc)
-                cells, offset = self.access(state, address)
+                size = output.size if name == "LOAD" else operands[2].size
+                cells, offset = self.access(state, address, size)
                 if cells is None:
                     self.record(pc, "computed_address", address, name)
                     self.unresolved.add((pc, f"unresolved_{name.lower()}_address"))
@@ -332,6 +370,8 @@ class Trace:
                         # An unresolved pointer can overwrite any tracked object.
                         state.stack.clear()
                         state.memory.clear()
+                        for obj in state.heap.values():
+                            obj.cells.clear()
                     else:
                         put(cells, offset, value)
             elif name in SCALAR:

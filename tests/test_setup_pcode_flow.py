@@ -44,10 +44,10 @@ def returned(source):
 
 
 class FlowTests(unittest.TestCase):
-    def run_x64(self, code, callees=(), status=0):
+    def run_x64(self, code, callees=(), status=0, output="caller_buffer"):
         program = (0, 8, RSP, RAX, (RCX, RDX, node(0x80), node(0x88)), (RBP, RBX),
                    {pc: (1, ops) for pc, ops in code.items()})
-        return Trace(program, {0xf0: {"argument": 0, "size": 8, "store": "test"}},
+        return Trace(program, {0xf0: {"argument": 0, "size": 8, "store": "test", "output": output}},
                      callees=callees).run(1, status)
 
     def test_saved_pointer_partial_overwrite_and_indirect_callee(self):
@@ -119,6 +119,39 @@ class FlowTests(unittest.TestCase):
             4: [("LOAD", RAX, (RAM, RSP)), ("RETURN", None, (constant(0),))],
         }
         self.assertEqual([], self.run_x64(code)["events"])
+
+    def test_allocated_out_pointer_reaches_callee_and_preserves_object_bounds(self):
+        low = node(0, 1)
+        code = {
+            1: [("INT_SUB", RSP, (RSP, constant(80))), ("INT_ADD", RBX, (RSP, constant(32))),
+                ("STORE", None, (RAM, RBX, constant(0))), ("COPY", RCX, (RBX,))],
+            2: call(2, location(0xf0)),
+            3: [("LOAD", RCX, (RAM, RBX)), ("INT_EQUAL", low, (RCX, constant(0))),
+                ("CBRANCH", None, (location(6), low))],
+            4: call(4, location(20)),
+            5: [("LOAD", RAX, (RAM, RAX))],
+            6: [("RETURN", None, (constant(0),))],
+            20: [("INT_ADD", RDX, (RCX, constant(8))), ("LOAD", low, (RAM, RDX)),
+                 ("INT_ADD", RDX, (RCX, constant(3))), ("LOAD", low, (RAM, RDX))],
+            21: returned(RCX),
+        }
+        report = self.run_x64(code, [20], output="allocated_pointer")
+        self.assertTrue(any(e["rva"] == 20 and e["origins"] == (("test", 3),) for e in report["events"]))
+        self.assertTrue(any(e["rva"] == 5 and len(e["origins"]) == 8 for e in report["events"]))
+        self.assertEqual([{"rva": 20, "reason": "unresolved_load_address"}], report["unresolved"])
+        failed = self.run_x64(code, [20], status=1, output="allocated_pointer")
+        self.assertEqual([], failed["events"])
+        self.assertEqual([], failed["unresolved"])
+
+    def test_allocated_out_pointer_does_not_reuse_object_on_same_site(self):
+        code = {
+            1: [("INT_SUB", RSP, (RSP, constant(80))), ("INT_ADD", RBX, (RSP, constant(32)))],
+            2: [("COPY", RCX, (RBX,))],
+            3: call(3, location(0xf0)),
+            4: [("BRANCH", None, (location(2),))],
+        }
+        report = self.run_x64(code, output="allocated_pointer")
+        self.assertEqual([{"rva": 3, "reason": "repeated_allocation_site"}], report["unresolved"])
 
 
 if __name__ == "__main__":
