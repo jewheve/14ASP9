@@ -1015,6 +1015,20 @@
     },
     "checkpoint_1_commit": "3a24b2a91df868e71eb46bcb2a674bf0acf8b66c",
     "checkpoint_2_commit": "e8a4caaf886aab37849786acc89f347d6e9addc4",
-    "checkpoint_4_input_commit": "b7f51b97ea2d2831103c1afdcc422153089530eb"
+    "checkpoint_4_input_commit": "b7f51b97ea2d2831103c1afdcc422153089530eb",
+    "checkpoint_6": {
+      "input_commit": "06eca543b8e117df37ded265de263feab60e1fc7",
+      "artifacts": {
+        "verification/stage56-checkpoint6-setup.json": "ab82abd7b5a46d05331f639ba394657b40e2e85380b1c3989d00fa69e57a0875",
+        "verification/stage56-checkpoint6-suite.json": "a1c16de60a276a8cd8f0d061d6cdd1b32986c65d892e752863e75f637acb343e",
+        "verification/stage56-checkpoint6-tools.json": "8360399140bb5fa4e92b09d453349e6df73aed68008ef7aefeffe3a5b8578480",
+        "verification/stage56-variable-discovery.json": "a3915e3d7f44999c4107b1c631ab3c5ec0a0b3c44962439198dea8adb7ddd0ac",
+        "docs/setup/STAGE56_BATCH6.md": "2593c91456f495d34ca09862c7fbcbe16a588e312881b3c83c0e1075572dd310",
+        "evidence/setup/paths-stage56.json": "7aacaf23f06e881840a138a62859dff63b01f3e0225f563afaeb7b33f1d7160f",
+        "evidence/setup/lifecycle.json": "146bbdd69a363b8b054d3a614564cc46fc8ea1775bc4a5ffcd8885866d94b386",
+        "evidence/setup/interfaces.json": "b4e4935ddab8365654fcd6e24bc2a716b98faf7150227de8a2e4743e83ed5457",
+        "evidence/setup/runtime-variables.json": "77425f138bbbd6ca70d5cb2c2a964eb9e1d96f7e01a8b04ce0f543aae699a5b5"
+      }
+    }
   }
 }

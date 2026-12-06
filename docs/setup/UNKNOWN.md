@@ -68,3 +68,12 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 | `U56-IP4-DELIVERY` | The installed route converts the 608-byte form and compares the DHCP byte precisely. | Static address, gateway and DNS validation and what the enabled NIC actually persists. |
 | `U56-IP6-CALLBACK` | `RouteConfig` acknowledges matching requests; the installed callback begins at `0xf3fc`. | Which actions apply browser edits and the effective validation and save behavior. |
 | `U56-HTTP-OPTIONS` | The helper attempts the URI-list write before optionally installing a LoadFile child. | Exact BDS rules for a selectable entry and the list-to-child path on a subsequent boot. |
+
+## Checkpoint 6
+
+| Record | Last verified | Missing evidence |
+| --- | --- | --- |
+| `U56-HTTP-OPTIONS` | PxeDummyDxe Driver Binding Start can replay saved entries through a family gate and LoadFile child constructor. | Effective variable acceptance, enumerated interface and later BDS selection. |
+| `U55-DYNAMIC`, `U55-HII` | Eight H2O dialog rows share the Config Access callback and register separate packages. A failed configuration can remove the current package. | Which supported entry presents each dialog and the effective state on the board. |
+| `U55-PMF` | 138 question coordinates reach the scoped DXE `$AE0` working table logic. | Effective policy installation, later writers and the consumer or device response. |
+| `U56-UMA-RETENTION` | CPM OEM DXE can change the working mode, size and automatic-level fields and request a full AmdSetup write. | Source of the chosen resource size, actual store result and next-boot UMA allocation. |

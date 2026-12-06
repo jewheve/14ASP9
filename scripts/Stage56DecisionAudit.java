@@ -6,6 +6,8 @@ import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
+import java.util.Arrays;
+import java.util.Random;
 
 public class Stage56DecisionAudit extends GhidraScript {
     private static final long BUFFER = 0x1000000;
@@ -43,6 +45,10 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "http_route" -> httpRoute(emu);
                 case "d3_provider" -> d3Provider(emu);
                 case "d3_once" -> d3Once(emu);
+                case "pmf_dxe_projection" -> pmfDxeProjection(emu);
+                case "pxe_uri_gate" -> pxeUriGate(emu);
+                case "dialog_callback" -> dialogCallback(emu);
+                case "uma_sync" -> umaSync(emu);
                 default -> throw new IllegalArgumentException("unknown scope");
             };
             println("STAGE56_DECISIONS " + args[0] + " " + count);
@@ -739,6 +745,169 @@ public class Stage56DecisionAudit extends GhidraScript {
             require(stepTo(emu, 0x10ad, rva(0x130a), rva(0x10ba)) == rva(0x130a),
                     "D3 subsequent invocation skips protocol and table call");
             checked++;
+        }
+        return checked;
+    }
+
+    private int pmfDxeProjection(EmulatorHelper emu) throws Exception {
+        long table = BUFFER + 0x800;
+        int[] switches = {1, 10, 11, 12, 21, 28, 35, 36, 37, 327, 329};
+        int[] masks = {0, 0x7ff, 0x555, 0x2aa};
+        Random random = new Random(56);
+        for (int mask : masks) {
+            byte[] store = new byte[341];
+            random.nextBytes(store);
+            for (int bit = 0; bit < switches.length; bit++) {
+                store[switches[bit]] = (byte) ((mask & (1 << bit)) == 0 ? 0 : mask == 0x7ff ? 1 : 255);
+            }
+            byte[] original = new byte[0x200];
+            Arrays.fill(original, (byte) 0xa5);
+            ByteBuffer before = ByteBuffer.wrap(original).order(ByteOrder.LITTLE_ENDIAN);
+            before.putInt(0x14, 0x40000001);
+            before.putInt(0x1ec, 0x40000001);
+            ByteBuffer expected = ByteBuffer.wrap(original.clone()).order(ByteOrder.LITTLE_ENDIAN);
+            ByteBuffer fields = ByteBuffer.wrap(store).order(ByteOrder.LITTLE_ENDIAN);
+            expected.putInt(0x19, fields.getInt(6));
+            if (store[1] != 0) expected.putInt(0x1d, fields.getInt(2));
+            int[] inputs = {10, 11, 12, 21, 28, 35, 36};
+            int[] bits = {3, 6, 8, 10, 11, 13, 15};
+            for (int i = 0; i < bits.length; i++) {
+                if (store[inputs[i]] != 0) {
+                    expected.putInt(0x14, expected.getInt(0x14) | 1 << bits[i]);
+                }
+            }
+            if (store[12] != 0) System.arraycopy(store, 13, expected.array(), 0x183, 8);
+            if (store[21] != 0) System.arraycopy(store, 22, expected.array(), 0x18d, 6);
+            if (store[28] != 0) System.arraycopy(store, 29, expected.array(), 0x195, 6);
+            if (store[329] != 0) {
+                expected.put(0x1b3, store[330]);
+                for (int i = 0; i < 10; i++) {
+                    expected.putInt(0x1b4 + 4 * i, Byte.toUnsignedInt(store[331 + i]) * 0x7800);
+                }
+            }
+            if (store[37] != 0) {
+                for (int i = 0; i < 16; i++) {
+                    int record = 0x21 + 22 * i;
+                    expected.putInt(record, 0x10016);
+                    for (int member = 0; member < 4; member++) {
+                        expected.putInt(record + 4 + 4 * member, fields.getInt(54 + 64 * member + 4 * i));
+                    }
+                    expected.put(record + 20, store[310 + i]);
+                    expected.put(record + 21, store[38 + i]);
+                }
+            }
+            if (store[327] != 0) expected.putInt(0x1ec, expected.getInt(0x1ec) | 4);
+            emu.writeMemory(absolute(BUFFER), store);
+            emu.writeMemory(absolute(table), original);
+            emu.writeRegister("RBX", BUFFER);
+            emu.writeRegister("RAX", table);
+            emu.writeRegister("R8", table);
+            stepTo(emu, 0x9e4, rva(0xbae));
+            require(Arrays.equals(expected.array(), emu.readMemory(absolute(table), original.length)),
+                    "PMF packed policy projection and untouched output bytes");
+        }
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RBP", STACK + 0x100);
+            emu.writeRegister("RAX", status);
+            long end = stepTo(emu, 0xd71, rva(0xd7c), rva(0xdc5));
+            require(end == rva(status < 0 ? 0xdc5 : 0xd7c), "PMF first read error/warning branch");
+        }
+        return masks.length + 3;
+    }
+
+    private int pxeUriGate(EmulatorHelper emu) throws Exception {
+        long entry = BUFFER + 0x800;
+        long context = BUFFER + 0x1000;
+        // IPv4 policy, IPv6 policy, context flag, stored family, child selector (0 means skipped).
+        int[][] cases = {{0, 1, 0, 0, 0}, {1, 0, 0, 0, 4}, {255, 0, 1, 0, 4},
+                         {1, 0, 1, 1, 0}, {0, 1, 1, 1, 5}, {0, 255, 255, 1, 5},
+                         {0, 1, 0, 1, 0}, {255, 255, 1, 2, 0}, {255, 255, 1, 255, 0}};
+        for (int[] fixture : cases) {
+            emu.writeRegister("R15", BUFFER);
+            emu.writeRegister("RBX", entry);
+            emu.writeRegister("R14", context);
+            emu.writeRegister("RDX", 0);
+            putByte(emu, BUFFER + 0x44, fixture[0]);
+            putByte(emu, BUFFER + 0x45, fixture[1]);
+            putByte(emu, context + 0x320, fixture[2]);
+            putByte(emu, entry + 8, fixture[3]);
+            long end = stepTo(emu, 0x1fc4, rva(0x2002), rva(0x200f));
+            require(end == rva(fixture[4] == 0 ? 0x200f : 0x2002), "PXE URI family gate");
+            if (fixture[4] != 0) {
+                require(emu.readRegister("RDX").longValue() == fixture[4]
+                        && emu.readRegister("R8").longValue() == entry + 0x29
+                        && emu.readRegister("RCX").longValue() == context, "PXE URI child arguments");
+            }
+        }
+        return cases.length;
+    }
+
+    private int dialogCallback(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int action : new int[] {0, 1, 2, 3, 4, 5, 255}) {
+            for (int pointers = 0; pointers < 4; pointers++) {
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("RDX", action);
+                put64(emu, STACK, RETURN);
+                put64(emu, STACK + 0x28, (pointers & 1) != 0 ? BUFFER : 0);
+                put64(emu, STACK + 0x30, (pointers & 2) != 0 ? BUFFER + 8 : 0);
+                put64(emu, BUFFER, 0x1234);
+                put64(emu, BUFFER + 8, 0x5678);
+                stepTo(emu, 0x7b0, RETURN);
+                boolean valid = (pointers & 2) != 0 && ((pointers & 1) != 0 || action == 3 || action == 4);
+                long expected = !valid ? INVALID_PARAMETER
+                    : (action == 0 || action == 3 || action == 4) ? 0 : 0x8000000000000003L;
+                require(emu.readRegister("RAX").longValue() == expected, "Dialog action result");
+                require(get64(emu, BUFFER) == 0x1234 && get64(emu, BUFFER + 8) == 0x5678,
+                        "Dialog action leaves both value and request unchanged");
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int umaSync(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        int[] sizes = {0, 512, -1, 131072};
+        for (int mode : new int[] {0, 1, 2, 15, 255}) {
+            for (int size : sizes) {
+                int automatic = size == 512 ? 2 : 255;
+                emu.writeRegister("RBP", BUFFER);
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("RDX", mode);
+                emu.writeRegister("RCX", Integer.toUnsignedLong(size));
+                emu.writeRegister("RAX", 0);
+                emu.writeRegister("RDI", mode == 255 ? NOT_FOUND : 0);
+                putByte(emu, BUFFER + 0x618, automatic);
+                putByte(emu, BUFFER + 0xd6, mode);
+                put32(emu, BUFFER + 0xd7, size);
+                putByte(emu, BUFFER + 0xdb, mode == 0 ? automatic : 0);
+                long end = stepTo(emu, 0x13fc, rva(0x143f), rva(0x147d));
+                require(end == rva(mode != 0 && mode != 255 ? 0x143f : 0x147d),
+                        "UMA auto-level write is changed-value and service-status gated");
+                require(readByte(emu, BUFFER + 0xdb) == (mode == 255 ? 0 : automatic),
+                        "UMA staged auto-level byte");
+                checked++;
+            }
+        }
+        for (int size : sizes) {
+            for (boolean matches : new boolean[] {true, false}) {
+                emu.writeRegister("RBP", BUFFER);
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("R9", BUFFER + 0x1000);
+                emu.writeRegister("RBX", 0);
+                put64(emu, STACK + 0x38, BUFFER + 0x1200);
+                putByte(emu, BUFFER + 0x610, 1);
+                put32(emu, STACK + 0x34, size);
+                put64(emu, BUFFER + 0x1008, (Integer.toUnsignedLong(size) << 20) + (matches ? 0 : 1));
+                long end = stepTo(emu, 0x1360, rva(0x13a9), rva(0x13fc));
+                require(end == rva(matches ? 0x13fc : 0x13a9), "UMA explicit-size match");
+                require(readByte(emu, BUFFER + 0x610) == (matches ? 1 : 2)
+                        && read32(emu, STACK + 0x34) == (matches ? size : -1),
+                        "UMA mismatch fallback staging");
+                checked++;
+            }
         }
         return checked;
     }

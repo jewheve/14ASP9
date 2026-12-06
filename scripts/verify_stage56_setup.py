@@ -42,6 +42,10 @@ FIXTURES = {
     "http_route": ("PE:decoded-main:be6c98", 1536),
     "d3_provider": ("PE:decoded-main:d1da8c", 29),
     "d3_once": ("PE:decoded-main:dab324", 3),
+    "pmf_dxe_projection": ("PE:decoded-main:db20d8", 7),
+    "pxe_uri_gate": ("PE:decoded-main:b4158c", 9),
+    "dialog_callback": ("PE:decoded-main:b27264", 28),
+    "uma_sync": ("PE:decoded-main:d9c1ac", 28),
 }
 
 FCH_PCD = {
@@ -150,6 +154,12 @@ FLOW_SCOPES = {
         "reader_sites": {"0x2a4": {"argument": 5, "size": 341, "store": "VS:decoded-main:db6f83"}},
         "expected": {"0x284": (0x2ad, "VS:decoded-main:db6f83", 0, 1)},
     },
+    "pxe_uri_gate": {
+        "windows": ["1eef:1f56"], "entries": {"0x1eef": 0x80},
+        "readers": {"0x6624": {"argument": 3, "size": 64, "store": "V56-HTTP-URI-LIST",
+                               "output": "allocated_pointer"}},
+        "expected": {"0x1eef": (0x1f4b, "V56-HTTP-URI-LIST", 0, 2)},
+    },
 }
 
 
@@ -178,6 +188,13 @@ def load_database():
     for path in paths:
         require(path["status"] in EVIDENCE_STATES, f"invalid path status in {path['id']}")
         require(all(l["module"] in records for l in path["locations"]), "unknown path module")
+        for access in path.get("variable_access", []):
+            require(path["status"] == "STATIC_VERIFIED" and access["store"] in records
+                    and access["operation"] in {"probe", "read", "write"}
+                    and any(location["module"] == access["module"]
+                            and any(start <= access["rva"] < end for start, end in location["windows"])
+                            for location in path["locations"]),
+                    f"unbound variable call in {path['id']}")
     questions = {q["id"] for q in tables["questions"]}
     fields = {row["id"] for row in lifecycle["internal_fields"]}
     for field in lifecycle["internal_fields"]:
@@ -249,6 +266,13 @@ def check_query_joins(tables, records, lifecycle, paths):
             and len(result["reviewed_path_question_ids"]) == 4, "CPM function reverse join")
     result = reverse_lookup("protocol", "AcpiTable", tables, records, lifecycle, all_paths)
     require({"S56-CAMERA-SSDT", "S56-D3-UPEP"} <= set(result["related_path_ids"]), "ACPI protocol join")
+    result = reverse_lookup("variable", "HTTP_BOOT_URI_LIST", tables, records, lifecycle, all_paths)
+    require({(r["operation"], r["rva"]) for r in result["verified_variable_access"]}
+            >= {("read", 0x1f0a), ("write", 0x1cc3), ("write", 0x1ce4)}, "URI-list access join")
+    result = reverse_lookup("variable", "PmfSetupVar", tables, records, lifecycle, all_paths)
+    require(len(result["reviewed_path_question_ids"]) == 139
+            and {r["rva"] for r in result["verified_variable_access"]} == {0xd6e, 0xdc5, 0xe23},
+            "PMF field and variable access joins")
     details = breakdown(tables, records, lifecycle, all_paths)
     require(set(details["by_varstore_declaration"]) == {r["id"] for r in tables["varstores"]},
             "per-declaration breakdown lost a VarStore")

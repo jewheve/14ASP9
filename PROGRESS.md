@@ -1,5 +1,7 @@
 # Stage 56 — in progress
 
+Checkpoint 6 adds eight original paths across PMF, CPM UMA and PBS, H2O dialog configuration, and PXE replay. The published database now links 215 IFR questions to scoped evidence, including 189 field reads and 190 identified consumers. The 193 raw p-code call candidates retain their own status. [Checkpoint 6](docs/STAGE56.md#checkpoint-6--variable-call-discovery-and-new-consumers)
+
 The owner closed Stage 55 as the engineering reference baseline on 2026-12-06 and opened Stage 56 for all original PSCN24WW interfaces and setting lifecycles. The 11 unresolved Stage 55 records carry forward with original IDs, status and evidence. [Stage 56](docs/STAGE56.md) · [Setup evidence](evidence/setup/README.md) · [Open findings](docs/setup/UNKNOWN.md)
 
 Checkpoint 4 binds the delayed RAID field to Power Up In Standby Support, follows the PBS PEI migration in three loaders, and maps the FCH Type-C PCD projection, PMF PEI gate and AOD buffer validation. The literal survey covers 489 PE inputs. The raw p-code trace replays explicitly scoped readers on both architectures. [Checkpoint 4](docs/STAGE56.md#checkpoint-4--pei-migration-type-c-policy-and-storage-correction)

@@ -329,6 +329,14 @@ def reverse_lookup(kind, key, tables, records, lifecycle, paths):
     matched_decisions = [r for r in lifecycle["decisions"] if r["id"] in matched]
     path_ids.update(i for r in matched_decisions for i in r["evidence"] if i.startswith(("S55-", "S56-")))
 
-    return {"kind": kind, "key": key, "matched_records": sorted(matched),
-            "declared_question_ids": sorted(declared), "reviewed_path_question_ids": sorted(scoped),
-            "related_path_ids": sorted(path_ids), "literal_candidate_ids": sorted(candidates)}
+    result = {"kind": kind, "key": key, "matched_records": sorted(matched),
+              "declared_question_ids": sorted(declared), "reviewed_path_question_ids": sorted(scoped),
+              "related_path_ids": sorted(path_ids), "literal_candidate_ids": sorted(candidates)}
+    if kind in {"variable", "module", "function"}:
+        result["verified_variable_access"] = [
+            dict(access, path=path["id"]) for path in paths if path["id"] in path_ids
+            for access in path.get("variable_access", [])
+            if (kind != "variable" or access["store"] in matched)
+            and (kind != "module" or access["module"] in matched)
+        ]
+    return result

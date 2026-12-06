@@ -2617,5 +2617,1122 @@
         "effect": "The helper may publish a device-path and LoadFile pair at 0x3553. This configuration is not established as an EFI Boot#### write."
       }
     ]
+  },
+  {
+    "id": "S56-PMF-DXE-READ",
+    "kind": "variable_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "The DXE initializer binds PmfSetupVar to two caller-buffer reads and a default write.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:db20d8",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1050,
+            1068
+          ],
+          [
+            3397,
+            3662
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:db6f83",
+      "S55-PMF-REGISTER-DECISIONS"
+    ],
+    "open": [
+      "U55-PMF",
+      "U55-PERSIST"
+    ],
+    "subsystems": [
+      "PMF",
+      "Power policy"
+    ],
+    "decisions": [
+      {
+        "condition": "First read is nonnegative",
+        "effect": "Validate mode 2 and proceed to projection on successful validation. A warning takes this branch."
+      },
+      {
+        "condition": "First read is negative",
+        "effect": "Submit 341 working default bytes with attributes 3. Validate mode 1 on a nonnegative writer status."
+      },
+      {
+        "condition": "Initialization validation passes",
+        "effect": "Re-read the named variable. A negative result takes the local error exit."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:db20d8",
+        "rva": 17952,
+        "utf16": "PmfSetupVar"
+      },
+      {
+        "module": "PE:decoded-main:db20d8",
+        "rva": 18000,
+        "guid": "6a1c2aea-f71e-43d7-b17f-f551b89257db"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:db20d8",
+        "rva": 3452,
+        "target_rva": 13208
+      },
+      {
+        "module": "PE:decoded-main:db20d8",
+        "rva": 3549,
+        "target_rva": 13208
+      },
+      {
+        "module": "PE:decoded-main:db20d8",
+        "rva": 3647,
+        "target_rva": 2436
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:db20d8",
+        "rva": 3438,
+        "store": "VS:decoded-main:db6f83",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "caller_buffer",
+        "requested_bytes": 341
+      },
+      {
+        "module": "PE:decoded-main:db20d8",
+        "rva": 3525,
+        "store": "VS:decoded-main:db6f83",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "caller_buffer",
+        "requested_bytes": 341,
+        "attributes": 3
+      },
+      {
+        "module": "PE:decoded-main:db20d8",
+        "rva": 3619,
+        "store": "VS:decoded-main:db6f83",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "caller_buffer",
+        "requested_bytes": 341
+      }
+    ]
+  },
+  {
+    "id": "S56-PMF-DXE-PROJECT",
+    "kind": "settings_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "DXE projects independently controlled PmfSetupVar fields into the selected CPM $AE0 working table.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:db20d8",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            2436,
+            3046
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:db6f83",
+      "S56-PMF-DXE-READ",
+      "S55-PMF-APPLY",
+      "Q:decoded-main:db762c",
+      "Q:decoded-main:db7667",
+      "Q:decoded-main:db768c",
+      "Q:decoded-main:db76b5",
+      "Q:decoded-main:db76f6",
+      "Q:decoded-main:db7731",
+      "Q:decoded-main:db776c",
+      "Q:decoded-main:db7879",
+      "Q:decoded-main:db793f",
+      "Q:decoded-main:db7a05",
+      "Q:decoded-main:db7a40",
+      "Q:decoded-main:db7795",
+      "Q:decoded-main:db77ae",
+      "Q:decoded-main:db77c7",
+      "Q:decoded-main:db77e0",
+      "Q:decoded-main:db77f9",
+      "Q:decoded-main:db7812",
+      "Q:decoded-main:db782b",
+      "Q:decoded-main:db7844",
+      "Q:decoded-main:db78a2",
+      "Q:decoded-main:db78bf",
+      "Q:decoded-main:db78d8",
+      "Q:decoded-main:db78f1",
+      "Q:decoded-main:db790a",
+      "Q:decoded-main:db7968",
+      "Q:decoded-main:db7985",
+      "Q:decoded-main:db799e",
+      "Q:decoded-main:db79b7",
+      "Q:decoded-main:db79d0",
+      "Q:decoded-main:db7099",
+      "Q:decoded-main:db70c2",
+      "Q:decoded-main:db711b",
+      "Q:decoded-main:db717b",
+      "Q:decoded-main:db71db",
+      "Q:decoded-main:db723b",
+      "Q:decoded-main:db729b",
+      "Q:decoded-main:db72fb",
+      "Q:decoded-main:db735b",
+      "Q:decoded-main:db73bb",
+      "Q:decoded-main:db741b",
+      "Q:decoded-main:db747b",
+      "Q:decoded-main:db74f7",
+      "Q:decoded-main:db7a7b",
+      "Q:decoded-main:db7aa0",
+      "Q:decoded-main:db7ac5",
+      "Q:decoded-main:db7aea",
+      "Q:decoded-main:db7b0f",
+      "Q:decoded-main:db7b28",
+      "Q:decoded-main:db7b5b",
+      "Q:decoded-main:db7b80",
+      "Q:decoded-main:db7ba5",
+      "Q:decoded-main:db7bca",
+      "Q:decoded-main:db7bef",
+      "Q:decoded-main:db7c08",
+      "Q:decoded-main:db7c3b",
+      "Q:decoded-main:db7c60",
+      "Q:decoded-main:db7c85",
+      "Q:decoded-main:db7caa",
+      "Q:decoded-main:db7ccf",
+      "Q:decoded-main:db7ce8",
+      "Q:decoded-main:db7d1b",
+      "Q:decoded-main:db7d40",
+      "Q:decoded-main:db7d65",
+      "Q:decoded-main:db7d8a",
+      "Q:decoded-main:db7daf",
+      "Q:decoded-main:db7dc8",
+      "Q:decoded-main:db7dfb",
+      "Q:decoded-main:db7e20",
+      "Q:decoded-main:db7e45",
+      "Q:decoded-main:db7e6a",
+      "Q:decoded-main:db7e8f",
+      "Q:decoded-main:db7ea8",
+      "Q:decoded-main:db7edb",
+      "Q:decoded-main:db7f00",
+      "Q:decoded-main:db7f25",
+      "Q:decoded-main:db7f4a",
+      "Q:decoded-main:db7f6f",
+      "Q:decoded-main:db7f88",
+      "Q:decoded-main:db7fbb",
+      "Q:decoded-main:db7fe0",
+      "Q:decoded-main:db8005",
+      "Q:decoded-main:db802a",
+      "Q:decoded-main:db804f",
+      "Q:decoded-main:db8068",
+      "Q:decoded-main:db809b",
+      "Q:decoded-main:db80c0",
+      "Q:decoded-main:db80e5",
+      "Q:decoded-main:db810a",
+      "Q:decoded-main:db812f",
+      "Q:decoded-main:db8148",
+      "Q:decoded-main:db817b",
+      "Q:decoded-main:db81a0",
+      "Q:decoded-main:db81c5",
+      "Q:decoded-main:db81ea",
+      "Q:decoded-main:db820f",
+      "Q:decoded-main:db8228",
+      "Q:decoded-main:db825b",
+      "Q:decoded-main:db8280",
+      "Q:decoded-main:db82a5",
+      "Q:decoded-main:db82ca",
+      "Q:decoded-main:db82ef",
+      "Q:decoded-main:db8308",
+      "Q:decoded-main:db833b",
+      "Q:decoded-main:db8360",
+      "Q:decoded-main:db8385",
+      "Q:decoded-main:db83aa",
+      "Q:decoded-main:db83cf",
+      "Q:decoded-main:db83e8",
+      "Q:decoded-main:db841b",
+      "Q:decoded-main:db8440",
+      "Q:decoded-main:db8465",
+      "Q:decoded-main:db848a",
+      "Q:decoded-main:db84af",
+      "Q:decoded-main:db84c8",
+      "Q:decoded-main:db84fb",
+      "Q:decoded-main:db8520",
+      "Q:decoded-main:db8545",
+      "Q:decoded-main:db856a",
+      "Q:decoded-main:db858f",
+      "Q:decoded-main:db85a8",
+      "Q:decoded-main:db85db",
+      "Q:decoded-main:db8600",
+      "Q:decoded-main:db8625",
+      "Q:decoded-main:db864a",
+      "Q:decoded-main:db866f",
+      "Q:decoded-main:db8688",
+      "Q:decoded-main:db86bb",
+      "Q:decoded-main:db86e0",
+      "Q:decoded-main:db8705",
+      "Q:decoded-main:db872a",
+      "Q:decoded-main:db874f",
+      "Q:decoded-main:db8768",
+      "Q:decoded-main:db879b",
+      "Q:decoded-main:db87c0",
+      "Q:decoded-main:db87e5",
+      "Q:decoded-main:db880a",
+      "Q:decoded-main:db882f",
+      "Q:decoded-main:db8848"
+    ],
+    "open": [
+      "U55-PMF"
+    ],
+    "subsystems": [
+      "PMF",
+      "Power policy"
+    ],
+    "decisions": [
+      {
+        "condition": "PMF-SWITCHES",
+        "effect": "PPT control gates the dword assignment. Function flags set their table bits when nonzero. Heartbeat always copies within the successful table branch."
+      },
+      {
+        "condition": "PMF-STATE-MAP",
+        "effect": "Three independent nonzero enable bytes gate eight ordinary indexes and the two four-index groups with flags."
+      },
+      {
+        "condition": "PMF-BINARY-SIZES",
+        "effect": "A nonzero multiple-binaries flag copies the index and scales each unsigned size byte by 0x7800. Zero leaves those table bytes intact."
+      },
+      {
+        "condition": "PMF-STATE-RECORDS",
+        "effect": "A nonzero control byte emits 16 records. Four dwords and two temperature bytes per index reach distinct members at a 22-byte table stride. Zero skips the projection."
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:db20d8",
+        "rva": 2436,
+        "description": "PMF working-table projection"
+      }
+    ],
+    "projection_layout": {
+      "state_records": {
+        "count": 16,
+        "table_base": 33,
+        "table_stride": 22,
+        "dword_source_bases": [
+          54,
+          118,
+          182,
+          246
+        ],
+        "byte_source_bases": [
+          310,
+          38
+        ]
+      },
+      "binary_sizes": {
+        "count": 10,
+        "source_base": 331,
+        "destination_base": 436,
+        "unsigned_multiplier": 30720
+      }
+    }
+  },
+  {
+    "id": "S56-PXE-URI-REPLAY",
+    "kind": "entry",
+    "status": "STATIC_VERIFIED",
+    "summary": "A PxeDummyDxe driver-binding start branch replays saved HTTP URI entries into per-interface LoadFile child construction.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1198,
+            1253
+          ],
+          [
+            4692,
+            4821
+          ],
+          [
+            6762,
+            6852
+          ],
+          [
+            7919,
+            8022
+          ],
+          [
+            8087,
+            8243
+          ],
+          [
+            9236,
+            9308
+          ],
+          [
+            9861,
+            9939
+          ],
+          [
+            10920,
+            11009
+          ],
+          [
+            11080,
+            11143
+          ],
+          [
+            12522,
+            12555
+          ],
+          [
+            25888,
+            25979
+          ],
+          [
+            26148,
+            26388
+          ],
+          [
+            26416,
+            26539
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "V56-HTTP-URI-LIST",
+      "S56-HTTP-URI-LIST"
+    ],
+    "open": [
+      "U56-HTTP-OPTIONS"
+    ],
+    "subsystems": [
+      "Networking",
+      "Boot"
+    ],
+    "decisions": [
+      {
+        "condition": "Driver binding Start reaches the HTTP child branch",
+        "effect": "Call the URI-list replay helper for the current interface."
+      },
+      {
+        "condition": "Named reader returns EFI_NOT_FOUND",
+        "effect": "Treat the list as absent and return success without a replayed child."
+      },
+      {
+        "condition": "List and interface record qualify",
+        "effect": "Family 0 requires IPv4 policy. Family 1 requires IPv6 policy and a nonzero context flag. Other families skip the child constructor."
+      },
+      {
+        "condition": "Child path construction succeeds",
+        "effect": "Submit DevicePath and LoadFile interfaces. A negative install result follows the local error exit."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 28848,
+        "utf16": "HTTP_BOOT_URI_LIST"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 28352,
+        "guid": "e2b436a0-02b1-4e14-a393-e8d9780e5eb4"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 28128,
+        "guid": "ed32d533-99e6-4209-9cc0-2d72cdd998a7"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 28064,
+        "guid": "56ec3091-954c-11d2-8e3f-00a0c969723b"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 28160,
+        "guid": "09576e91-6d3f-11d2-8e39-00a0c969723b"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 6815,
+        "target_rva": 26148
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 7946,
+        "target_rva": 26148
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 9263,
+        "target_rva": 26148
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 9891,
+        "target_rva": 26148
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 11103,
+        "target_rva": 7832
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 8194,
+        "target_rva": 4276
+      }
+    ],
+    "protocols": [
+      "LoadFile",
+      "DevicePath",
+      "DriverBinding",
+      "SmmVariable",
+      "ed32d533-99e6-4209-9cc0-2d72cdd998a7"
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 10488,
+        "description": "Driver binding Start"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 7832,
+        "description": "Saved URI replay"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 4276,
+        "description": "Construct and publish a network child"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 26148,
+        "description": "Allocating variable reader"
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 6815,
+        "store": "V56-HTTP-URI-LIST",
+        "operation": "read",
+        "service": "native wrapper 0x6624",
+        "buffer": "allocated_output"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 7946,
+        "store": "V56-HTTP-URI-LIST",
+        "operation": "read",
+        "service": "native wrapper 0x6624",
+        "buffer": "allocated_output"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 9263,
+        "store": "V56-HTTP-URI-LIST",
+        "operation": "read",
+        "service": "native wrapper 0x6624",
+        "buffer": "allocated_output"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 9891,
+        "store": "V56-HTTP-URI-LIST",
+        "operation": "read",
+        "service": "native wrapper 0x6624",
+        "buffer": "allocated_output"
+      }
+    ]
+  },
+  {
+    "id": "S56-PXE-URI-WRITES",
+    "kind": "variable_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "PxeDummyDxe can submit the URI list through Runtime Services or SMM variable services.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            7292,
+            7402
+          ],
+          [
+            10214,
+            10311
+          ],
+          [
+            25888,
+            25979
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "V56-HTTP-URI-LIST",
+      "S56-PXE-URI-REPLAY"
+    ],
+    "open": [
+      "U56-HTTP-OPTIONS"
+    ],
+    "subsystems": [
+      "Networking",
+      "Boot"
+    ],
+    "decisions": [
+      {
+        "condition": "List update meets its local conditions",
+        "effect": "Submit the working list with attributes 3 using the available service. The first path saves the service result. The second continues cleanup."
+      }
+    ],
+    "protocols": [
+      "SmmVariable",
+      "ed32d533-99e6-4209-9cc0-2d72cdd998a7"
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 28848,
+        "utf16": "HTTP_BOOT_URI_LIST"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 28352,
+        "guid": "e2b436a0-02b1-4e14-a393-e8d9780e5eb4"
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 7363,
+        "store": "V56-HTTP-URI-LIST",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "working_list",
+        "attributes": 3
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 7396,
+        "store": "V56-HTTP-URI-LIST",
+        "operation": "write",
+        "service": "EFI_SMM_VARIABLE_PROTOCOL",
+        "buffer": "working_list",
+        "attributes": 3
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 10281,
+        "store": "V56-HTTP-URI-LIST",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "working_list",
+        "attributes": 3
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 10291,
+        "store": "V56-HTTP-URI-LIST",
+        "operation": "write",
+        "service": "EFI_SMM_VARIABLE_PROTOCOL",
+        "buffer": "working_list",
+        "attributes": 3
+      }
+    ]
+  },
+  {
+    "id": "S56-PXE-SETUP-GATE",
+    "kind": "settings_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "The PXE initializer copies a Setup prefix and checks the Network Boot Capability byte before it registers two notifications.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            18192,
+            18315
+          ],
+          [
+            12730,
+            12872
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "V55-SETUP",
+      "VS:decoded-main:f0995d",
+      "S55-SETUP-SAVE",
+      "Q:decoded-main:f09ac0"
+    ],
+    "open": [
+      "U55-PERSIST",
+      "U56-HTTP-OPTIONS"
+    ],
+    "subsystems": [
+      "Networking",
+      "Boot"
+    ],
+    "decisions": [
+      {
+        "condition": "Prefix reader succeeds and unsigned Setup byte +0x64 is 5 through 10",
+        "effect": "Attempt the two notify registrations in order. A negative first result skips the second."
+      },
+      {
+        "condition": "Read error or a byte outside 5 through 10",
+        "effect": "Skip both notify calls in this initializer."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 28944,
+        "utf16": "Setup"
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 28384,
+        "guid": "a04a27f4-df00-4d42-b552-39511302113d"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 12752,
+        "target_rva": 18192
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 18248,
+        "target_rva": 26148
+      },
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 18279,
+        "target_rva": 640
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:b4158c",
+        "rva": 18248,
+        "store": "V55-SETUP",
+        "operation": "read",
+        "service": "native wrapper 0x6624",
+        "buffer": "allocated_output",
+        "copied_prefix_bytes": 230
+      }
+    ]
+  },
+  {
+    "id": "S56-DIALOG-CONFIG",
+    "kind": "config_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "Eight HII dialog contexts share a one-byte runtime variable identity and three Config Access entries.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:b27264",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            786,
+            841
+          ],
+          [
+            1968,
+            2257
+          ],
+          [
+            2295,
+            2687
+          ],
+          [
+            2687,
+            3037
+          ],
+          [
+            6932,
+            6991
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "V56-FORMDIALOG-CONFIG",
+      "S55-FORMDIALOG",
+      "VS:decoded-main:b34cdf",
+      "VS:decoded-main:b3552f",
+      "VS:decoded-main:b3613f",
+      "VS:decoded-main:b36cff",
+      "VS:decoded-main:b378bf",
+      "VS:decoded-main:b384cf",
+      "VS:decoded-main:b3908f",
+      "VS:decoded-main:b39c9f",
+      "Q:decoded-main:b35494",
+      "Q:decoded-main:b360a1",
+      "Q:decoded-main:b36c68",
+      "Q:decoded-main:b37828",
+      "Q:decoded-main:b38431",
+      "Q:decoded-main:b38ff8",
+      "Q:decoded-main:b39c01",
+      "Q:decoded-main:b3a7c8",
+      "I55-b34cac",
+      "I55-b354fc",
+      "I55-b3610c",
+      "I55-b36ccc",
+      "I55-b3788c",
+      "I55-b3849c",
+      "I55-b3905c",
+      "I55-b39c6c"
+    ],
+    "open": [
+      "U55-DYNAMIC",
+      "U55-HII"
+    ],
+    "subsystems": [
+      "HII",
+      "BIOS interface"
+    ],
+    "decisions": [
+      {
+        "condition": "Current dialog package is added",
+        "effect": "Initialize the one-byte member and issue the named runtime read. An EFI read error can reach a variable initialization request."
+      },
+      {
+        "condition": "Configuration returns an EFI error after package creation",
+        "effect": "Remove this package handle, uninstall the context interfaces and release the allocation. Continue the remaining types."
+      },
+      {
+        "condition": "Callback arguments are valid",
+        "effect": "Actions 0, 3 and 4 return success. Other actions return Unsupported. Value and ActionRequest are left untouched."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:b27264",
+        "rva": 79392,
+        "utf16": "H2OFormDialogConfig"
+      },
+      {
+        "module": "PE:decoded-main:b27264",
+        "rva": 55824,
+        "guid": "98ae8272-ce5a-46be-9f5d-d9f9cbbb99f2"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:b27264",
+        "rva": 2929,
+        "target_rva": 2036
+      },
+      {
+        "module": "PE:decoded-main:b27264",
+        "rva": 2180,
+        "target_rva": 6932
+      },
+      {
+        "module": "PE:decoded-main:b27264",
+        "rva": 2204,
+        "target_rva": 13176
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:b27264",
+        "rva": 2260,
+        "description": "Register individual HII dialog contexts"
+      },
+      {
+        "module": "PE:decoded-main:b27264",
+        "rva": 1968,
+        "description": "Shared dialog callback"
+      }
+    ],
+    "protocols": [
+      "HiiConfigAccess",
+      "HiiDatabase",
+      "DevicePath"
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:b27264",
+        "rva": 2144,
+        "store": "V56-FORMDIALOG-CONFIG",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "one_byte_context",
+        "requested_bytes": 1
+      },
+      {
+        "module": "PE:decoded-main:b27264",
+        "rva": 6977,
+        "store": "V56-FORMDIALOG-CONFIG",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "one_byte_context",
+        "requested_bytes": 1,
+        "attributes": 7
+      },
+      {
+        "module": "PE:decoded-main:b27264",
+        "rva": 6987,
+        "store": "V56-FORMDIALOG-CONFIG",
+        "operation": "write",
+        "service": "EFI_SMM_VARIABLE_PROTOCOL",
+        "buffer": "one_byte_context",
+        "requested_bytes": 1,
+        "attributes": 7
+      }
+    ]
+  },
+  {
+    "id": "S56-CPM-UMA-SYNC",
+    "kind": "settings_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "The CPM DXE notification reconciles iGPU mode, UMA size and automatic level in AmdSetup from a platform provider and type-2 resource descriptor.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1088,
+            1156
+          ],
+          [
+            4468,
+            4531
+          ],
+          [
+            4696,
+            4887
+          ],
+          [
+            4896,
+            5259
+          ],
+          [
+            6290,
+            6381
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:1ae0bd9",
+      "Q:decoded-main:ed5ea9",
+      "Q:decoded-main:1ae45c5",
+      "Q:decoded-main:1ae462a",
+      "Q:decoded-main:1ae4714"
+    ],
+    "open": [
+      "U56-UMA-RETENTION"
+    ],
+    "subsystems": [
+      "Graphics",
+      "Memory",
+      "AMD CBS"
+    ],
+    "decisions": [
+      {
+        "condition": "Mode is 1 and the reported MiB size shifted by 20 differs from the descriptor length",
+        "effect": "Stage mode 2, size 0xffffffff and level zero. Submit three policy updates and a separate provider call."
+      },
+      {
+        "condition": "Policy values differ from the working store fields",
+        "effect": "Update +0x166, +0x167 (dword), and, for a nonnegative level-reader result, +0x16b."
+      },
+      {
+        "condition": "Relevant field change",
+        "effect": "Attempt a full AmdSetup write with prior read attributes. The next helper takes a fixed argument independent of the write status."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 20576,
+        "utf16": "AmdSetup"
+      },
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 17888,
+        "guid": "3a997502-647a-4c82-998e-52ef9486a247"
+      },
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 17728,
+        "guid": "7189e04e-6284-4953-a543-a31f89a1a7bf"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 6320,
+        "target_rva": 8312
+      },
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 6348,
+        "target_rva": 8312
+      },
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 6376,
+        "target_rva": 8312
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 4468,
+        "description": "UMA policy synchronization notification"
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 4748,
+        "store": "VS:decoded-main:1ae0bd9",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "caller_buffer",
+        "requested_bytes": 1648
+      },
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 5232,
+        "store": "VS:decoded-main:1ae0bd9",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "updated_caller_buffer",
+        "requested_bytes": 1648,
+        "attributes": "from GetVariable"
+      }
+    ]
+  },
+  {
+    "id": "S56-CPM-PBS-DXE-LOADER",
+    "kind": "variable_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "The CPM OEM DXE PBS loader separates an exact-size read from its local default construction.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1088,
+            1156
+          ],
+          [
+            14508,
+            14770
+          ],
+          [
+            14792,
+            14881
+          ],
+          [
+            15199,
+            15220
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:d98929",
+      "Q:decoded-main:d9a662",
+      "Q:decoded-main:d9a68b"
+    ],
+    "open": [
+      "U56-PBS-CONSUMERS",
+      "U56-PBS-PEI-SHAPE"
+    ],
+    "subsystems": [
+      "AMD PBS",
+      "Device policy"
+    ],
+    "decisions": [
+      {
+        "condition": "Probe returns EFI_BUFFER_TOO_SMALL with size 384",
+        "effect": "Allocate and read again. Copy 384 bytes to the caller only on exact success. A warning skips the copy and does not select defaults on this branch."
+      },
+      {
+        "condition": "Probe status or size differs",
+        "effect": "Build working defaults. On a nonnegative builder result set +0x33 to 1 and check whether the +0x86 sentinel needs normalization."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 22320,
+        "utf16": "AMD_PBS_SETUP"
+      },
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 18048,
+        "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 14711,
+        "target_rva": 640
+      },
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 14734,
+        "target_rva": 14792
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 14508,
+        "description": "CPM OEM PBS reader"
+      },
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 14792,
+        "description": "CPM OEM PBS default constructor"
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 14593,
+        "store": "VS:decoded-main:d98929",
+        "operation": "probe",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "null"
+      },
+      {
+        "module": "PE:decoded-main:d9c1ac",
+        "rva": 14686,
+        "store": "VS:decoded-main:d98929",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "allocated_buffer",
+        "requested_bytes": 384
+      }
+    ]
   }
 ]

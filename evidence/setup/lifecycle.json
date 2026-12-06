@@ -1599,7 +1599,403 @@
         "HTTP URI list variable setter",
         "HTTP LoadFile child publisher"
       ]
-    }
+    },
+  {
+    "id": "L56-PMF-SWITCHES",
+    "questions": [
+      "Q:decoded-main:db762c",
+      "Q:decoded-main:db7667",
+      "Q:decoded-main:db768c",
+      "Q:decoded-main:db76b5",
+      "Q:decoded-main:db76f6",
+      "Q:decoded-main:db7731",
+      "Q:decoded-main:db776c",
+      "Q:decoded-main:db7879",
+      "Q:decoded-main:db793f",
+      "Q:decoded-main:db7a05",
+      "Q:decoded-main:db7a40"
+    ],
+    "fields": [],
+    "scope": "DXE PmfSetupVar to CPM $AE0 working table",
+    "status": "STATIC_VERIFIED",
+    "evidence": [
+      "S56-PMF-DXE-READ",
+      "S56-PMF-DXE-PROJECT"
+    ],
+    "facts": [
+      {
+        "checkpoint": "native_read",
+        "state": "VERIFIED",
+        "detail": "PPT control gates the dword assignment. Function flags set their table bits when nonzero. Heartbeat always copies within the successful table branch."
+      },
+      {
+        "checkpoint": "application_gate",
+        "state": "VERIFIED",
+        "detail": "The selected CPM policy table must be found before projection."
+      },
+      {
+        "checkpoint": "delivery",
+        "state": "VERIFIED",
+        "detail": "Original instructions write the selected in-memory table fields."
+      }
+    ],
+    "board_applicability": "UNKNOWN",
+    "consumers": [
+      "CPM $AE0"
+    ]
+  },
+  {
+    "id": "L56-PMF-STATE-MAP",
+    "questions": [
+      "Q:decoded-main:db7795",
+      "Q:decoded-main:db77ae",
+      "Q:decoded-main:db77c7",
+      "Q:decoded-main:db77e0",
+      "Q:decoded-main:db77f9",
+      "Q:decoded-main:db7812",
+      "Q:decoded-main:db782b",
+      "Q:decoded-main:db7844",
+      "Q:decoded-main:db78a2",
+      "Q:decoded-main:db78bf",
+      "Q:decoded-main:db78d8",
+      "Q:decoded-main:db78f1",
+      "Q:decoded-main:db790a",
+      "Q:decoded-main:db7968",
+      "Q:decoded-main:db7985",
+      "Q:decoded-main:db799e",
+      "Q:decoded-main:db79b7",
+      "Q:decoded-main:db79d0"
+    ],
+    "fields": [],
+    "scope": "DXE PmfSetupVar to CPM $AE0 working table",
+    "status": "STATIC_VERIFIED",
+    "evidence": [
+      "S56-PMF-DXE-READ",
+      "S56-PMF-DXE-PROJECT"
+    ],
+    "facts": [
+      {
+        "checkpoint": "native_read",
+        "state": "VERIFIED",
+        "detail": "Three independent nonzero enable bytes gate eight ordinary indexes and the two four-index groups with flags."
+      },
+      {
+        "checkpoint": "application_gate",
+        "state": "VERIFIED",
+        "detail": "The selected CPM policy table must be found before projection."
+      },
+      {
+        "checkpoint": "delivery",
+        "state": "VERIFIED",
+        "detail": "Original instructions write the selected in-memory table fields."
+      }
+    ],
+    "board_applicability": "UNKNOWN",
+    "consumers": [
+      "CPM $AE0"
+    ]
+  },
+  {
+    "id": "L56-PMF-BINARY-SIZES",
+    "questions": [
+      "Q:decoded-main:db7099",
+      "Q:decoded-main:db70c2",
+      "Q:decoded-main:db711b",
+      "Q:decoded-main:db717b",
+      "Q:decoded-main:db71db",
+      "Q:decoded-main:db723b",
+      "Q:decoded-main:db729b",
+      "Q:decoded-main:db72fb",
+      "Q:decoded-main:db735b",
+      "Q:decoded-main:db73bb",
+      "Q:decoded-main:db741b",
+      "Q:decoded-main:db747b"
+    ],
+    "fields": [],
+    "scope": "DXE PmfSetupVar to CPM $AE0 working table",
+    "status": "STATIC_VERIFIED",
+    "evidence": [
+      "S56-PMF-DXE-READ",
+      "S56-PMF-DXE-PROJECT"
+    ],
+    "facts": [
+      {
+        "checkpoint": "native_read",
+        "state": "VERIFIED",
+        "detail": "A nonzero multiple-binaries flag copies the index and scales each unsigned size byte by 0x7800. Zero leaves those table bytes intact."
+      },
+      {
+        "checkpoint": "application_gate",
+        "state": "VERIFIED",
+        "detail": "The selected CPM policy table must be found before projection."
+      },
+      {
+        "checkpoint": "delivery",
+        "state": "VERIFIED",
+        "detail": "Original instructions write the selected in-memory table fields."
+      }
+    ],
+    "board_applicability": "UNKNOWN",
+    "consumers": [
+      "CPM $AE0"
+    ]
+  },
+  {
+    "id": "L56-PMF-STATE-RECORDS",
+    "questions": [
+      "Q:decoded-main:db74f7",
+      "Q:decoded-main:db7a7b",
+      "Q:decoded-main:db7aa0",
+      "Q:decoded-main:db7ac5",
+      "Q:decoded-main:db7aea",
+      "Q:decoded-main:db7b0f",
+      "Q:decoded-main:db7b28",
+      "Q:decoded-main:db7b5b",
+      "Q:decoded-main:db7b80",
+      "Q:decoded-main:db7ba5",
+      "Q:decoded-main:db7bca",
+      "Q:decoded-main:db7bef",
+      "Q:decoded-main:db7c08",
+      "Q:decoded-main:db7c3b",
+      "Q:decoded-main:db7c60",
+      "Q:decoded-main:db7c85",
+      "Q:decoded-main:db7caa",
+      "Q:decoded-main:db7ccf",
+      "Q:decoded-main:db7ce8",
+      "Q:decoded-main:db7d1b",
+      "Q:decoded-main:db7d40",
+      "Q:decoded-main:db7d65",
+      "Q:decoded-main:db7d8a",
+      "Q:decoded-main:db7daf",
+      "Q:decoded-main:db7dc8",
+      "Q:decoded-main:db7dfb",
+      "Q:decoded-main:db7e20",
+      "Q:decoded-main:db7e45",
+      "Q:decoded-main:db7e6a",
+      "Q:decoded-main:db7e8f",
+      "Q:decoded-main:db7ea8",
+      "Q:decoded-main:db7edb",
+      "Q:decoded-main:db7f00",
+      "Q:decoded-main:db7f25",
+      "Q:decoded-main:db7f4a",
+      "Q:decoded-main:db7f6f",
+      "Q:decoded-main:db7f88",
+      "Q:decoded-main:db7fbb",
+      "Q:decoded-main:db7fe0",
+      "Q:decoded-main:db8005",
+      "Q:decoded-main:db802a",
+      "Q:decoded-main:db804f",
+      "Q:decoded-main:db8068",
+      "Q:decoded-main:db809b",
+      "Q:decoded-main:db80c0",
+      "Q:decoded-main:db80e5",
+      "Q:decoded-main:db810a",
+      "Q:decoded-main:db812f",
+      "Q:decoded-main:db8148",
+      "Q:decoded-main:db817b",
+      "Q:decoded-main:db81a0",
+      "Q:decoded-main:db81c5",
+      "Q:decoded-main:db81ea",
+      "Q:decoded-main:db820f",
+      "Q:decoded-main:db8228",
+      "Q:decoded-main:db825b",
+      "Q:decoded-main:db8280",
+      "Q:decoded-main:db82a5",
+      "Q:decoded-main:db82ca",
+      "Q:decoded-main:db82ef",
+      "Q:decoded-main:db8308",
+      "Q:decoded-main:db833b",
+      "Q:decoded-main:db8360",
+      "Q:decoded-main:db8385",
+      "Q:decoded-main:db83aa",
+      "Q:decoded-main:db83cf",
+      "Q:decoded-main:db83e8",
+      "Q:decoded-main:db841b",
+      "Q:decoded-main:db8440",
+      "Q:decoded-main:db8465",
+      "Q:decoded-main:db848a",
+      "Q:decoded-main:db84af",
+      "Q:decoded-main:db84c8",
+      "Q:decoded-main:db84fb",
+      "Q:decoded-main:db8520",
+      "Q:decoded-main:db8545",
+      "Q:decoded-main:db856a",
+      "Q:decoded-main:db858f",
+      "Q:decoded-main:db85a8",
+      "Q:decoded-main:db85db",
+      "Q:decoded-main:db8600",
+      "Q:decoded-main:db8625",
+      "Q:decoded-main:db864a",
+      "Q:decoded-main:db866f",
+      "Q:decoded-main:db8688",
+      "Q:decoded-main:db86bb",
+      "Q:decoded-main:db86e0",
+      "Q:decoded-main:db8705",
+      "Q:decoded-main:db872a",
+      "Q:decoded-main:db874f",
+      "Q:decoded-main:db8768",
+      "Q:decoded-main:db879b",
+      "Q:decoded-main:db87c0",
+      "Q:decoded-main:db87e5",
+      "Q:decoded-main:db880a",
+      "Q:decoded-main:db882f",
+      "Q:decoded-main:db8848"
+    ],
+    "fields": [],
+    "scope": "DXE PmfSetupVar to CPM $AE0 working table",
+    "status": "STATIC_VERIFIED",
+    "evidence": [
+      "S56-PMF-DXE-READ",
+      "S56-PMF-DXE-PROJECT"
+    ],
+    "facts": [
+      {
+        "checkpoint": "native_read",
+        "state": "VERIFIED",
+        "detail": "A nonzero control byte emits 16 records. Four dwords and two temperature bytes per index reach distinct members at a 22-byte table stride. Zero skips the projection."
+      },
+      {
+        "checkpoint": "application_gate",
+        "state": "VERIFIED",
+        "detail": "The selected CPM policy table must be found before projection."
+      },
+      {
+        "checkpoint": "delivery",
+        "state": "VERIFIED",
+        "detail": "Original instructions write the selected in-memory table fields."
+      }
+    ],
+    "board_applicability": "UNKNOWN",
+    "consumers": [
+      "CPM $AE0"
+    ]
+  },
+  {
+    "id": "L56-PXE-NETWORK-CAPABILITY",
+    "questions": [
+      "Q:decoded-main:f09ac0"
+    ],
+    "fields": [],
+    "scope": "PXE DXE Setup prefix and event registration",
+    "status": "STATIC_VERIFIED",
+    "evidence": [
+      "S56-PXE-SETUP-GATE",
+      "S55-SETUP-SAVE"
+    ],
+    "facts": [
+      {
+        "checkpoint": "native_read",
+        "state": "VERIFIED",
+        "detail": "The original reader copies the Setup prefix containing +0x64, which the caller reads."
+      },
+      {
+        "checkpoint": "application_gate",
+        "state": "VERIFIED",
+        "detail": "Only values 5 through 10 enter both notification attempts."
+      }
+    ],
+    "board_applicability": "UNKNOWN",
+    "consumers": [
+      "PXE network notify registration"
+    ]
+  },
+  {
+    "id": "L56-DIALOG-EDIT-CALLBACK",
+    "questions": [
+      "Q:decoded-main:b35494",
+      "Q:decoded-main:b360a1",
+      "Q:decoded-main:b36c68",
+      "Q:decoded-main:b37828",
+      "Q:decoded-main:b38431",
+      "Q:decoded-main:b38ff8",
+      "Q:decoded-main:b39c01",
+      "Q:decoded-main:b3a7c8"
+    ],
+    "fields": [],
+    "scope": "Shared H2O dialog Config Access Callback",
+    "status": "STATIC_VERIFIED",
+    "evidence": [
+      "S56-DIALOG-CONFIG"
+    ],
+    "facts": [
+      {
+        "checkpoint": "registration",
+        "state": "VERIFIED",
+        "detail": "Eight original rows supply the same callback table and distinct package pointers."
+      },
+      {
+        "checkpoint": "application_gate",
+        "state": "VERIFIED",
+        "detail": "Valid actions 0, 3 and 4 acknowledge the event without using the proposed value."
+      }
+    ],
+    "board_applicability": "UNKNOWN",
+    "application_state": "IGNORED"
+  },
+  {
+    "id": "L56-CPM-UMA-SYNC",
+    "questions": [
+      "Q:decoded-main:ed5ea9",
+      "Q:decoded-main:1ae45c5",
+      "Q:decoded-main:1ae462a",
+      "Q:decoded-main:1ae4714"
+    ],
+    "fields": [],
+    "scope": "AmdSetup synchronization in CPM DXE",
+    "status": "STATIC_VERIFIED",
+    "evidence": [
+      "S56-CPM-UMA-SYNC"
+    ],
+    "facts": [
+      {
+        "checkpoint": "native_read",
+        "state": "VERIFIED",
+        "detail": "The working buffer compares +0x166, +0x167 and conditionally +0x16b."
+      },
+      {
+        "checkpoint": "application_gate",
+        "state": "VERIFIED",
+        "detail": "Provider answers and the resource length determine the staged values and changed-value gate."
+      },
+      {
+        "checkpoint": "save",
+        "state": "ATTEMPTED",
+        "detail": "Pass the full named store and its original attributes to SetVariable on changed values."
+      },
+      {
+        "checkpoint": "continuing_effect",
+        "state": "VERIFIED",
+        "detail": "The working bytes can be overwritten through the policy and resource length decisions."
+      }
+    ],
+    "board_applicability": "UNKNOWN",
+    "value_state": "OVERWRITTEN",
+    "consumers": [
+      "CPM UMA synchronization"
+    ]
+  },
+  {
+    "id": "L56-PBS-DXE-SENSOR-DEFAULTS",
+    "questions": [
+      "Q:decoded-main:d9a662",
+      "Q:decoded-main:d9a68b"
+    ],
+    "fields": [],
+    "scope": "CPM DXE working-default branch",
+    "status": "STATIC_VERIFIED",
+    "evidence": [
+      "S56-CPM-PBS-DXE-LOADER"
+    ],
+    "facts": [
+      {
+        "checkpoint": "initialization",
+        "state": "VERIFIED",
+        "detail": "After building working defaults the caller forces +0x33 to 1 and checks +0x86 for normalization."
+      }
+    ],
+    "board_applicability": "UNKNOWN",
+    "value_state": "RESET_TO_DEFAULT"
+  }
   ],
   "dependencies": [
     {
@@ -1779,6 +2175,20 @@
       "last_verified": "The helper writes its URI list before the conditional LoadFile child publication.",
       "missing": "Actual variable acceptance, dynamic BDS enumeration, and the list reader on a subsequent boot.",
       "evidence_needed": "Trace the list load and child handles to BDS eligibility and boot-option reconstruction; ordinary read-only menu observation can corroborate actual visibility."
-    }
+    },
+  {
+    "id": "U56-UMA-RETENTION",
+    "status": "UNKNOWN",
+    "related": [
+      "S56-CPM-UMA-SYNC",
+      "Q:decoded-main:ed5ea9",
+      "Q:decoded-main:1ae45c5",
+      "Q:decoded-main:1ae462a",
+      "Q:decoded-main:1ae4714"
+    ],
+    "last_verified": "CPM DXE updates changed working fields and attempts a complete AmdSetup variable write.",
+    "missing": "The effective service outcome, later writers, producer of the resource length and actual next-boot UMA allocation.",
+    "evidence_needed": "Trace the three provider methods and descriptor producer. An authorized read-only board trace can compare variable readback and the resulting memory map."
+  }
   ]
 }

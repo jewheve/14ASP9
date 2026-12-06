@@ -69,6 +69,8 @@ Count each IFR record, declared coordinate and internal field once per axis. A s
 
 `--breakdown` reports all 47 declaration IDs and the explicitly tagged native subsystems. Counts are deduplicated within each row. A question or path can participate in several subsystems. The subsystem grouping describes reviewed paths, and its full denominators remain unknown. The new query axes include exact question, FormSet GUID or ID, function key as `PE-ID@RVA`, and typed protocol, HOB and hardware-endpoint labels when present in the evidence.
 
+Variable and module queries include `verified_variable_access`, with the exact store record, service, original site and buffer shape for the reviewed paths that record these details. The [bulk discovery replay](STAGE56_BATCH6.md#reproduce-discovery) records candidate argument states separately. The handler or wrapper determines the role of each argument after the pair is found.
+
 ## Board evidence boundaries
 
 For `U56-RAID-GATES`, an observation of the standard firmware menu can establish the displayed storage label during a known cold boot or restart. Linux exposes the post-boot PCI device class in `class` under `/sys/bus/pci/devices/`. For mass storage class `0x01xxxx`, record only the class code and the basename of the same device’s `driver` symlink. A known-boot pre-OS trace is still required to attribute that outcome to a marker publisher or effective policy value. Keep only the boot type, menu label, PCI class code and bound driver name. [Linux sysfs reference](https://docs.kernel.org/filesystems/sysfs.html)

@@ -1,0 +1,105 @@
+{
+  "scope": "Rootless isolated restoration and actual offline operations on PSCN24WW",
+  "initial_main": "06eca543b8e117df37ded265de263feab60e1fc7",
+  "input_sha256": {
+    "updater": "1db5bd13ad8e623c5df646aa8dbd3468e9838d58785e1d638326945a5e20f0a2",
+    "fd": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+    "decoded_main": "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a"
+  },
+  "versions": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "python": "Python 3.12.16",
+    "gnu": "GNU objdump (GNU Binutils for Debian) 2.44",
+    "llvm": "19.1.7",
+    "clang": "19.1.7",
+    "ghidra": "12.2",
+    "java": "Temurin 25.0.5.1+2",
+    "acpica": "20260929",
+    "rea": "7.0.0",
+    "kuna": "1.1000",
+    "ifrextractor": "1.6.1"
+  },
+  "installer_manifest_sha256": "c86bba61e73b743710458c3dfed38c5d64695c15f035e87dcb82c6263b2113bd",
+  "llvm_library_sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+  "gnu_objdump_sha256": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+  "rea": {
+    "source_commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+    "package_sha256": "a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea",
+    "source_lock_sha256": "5925d51d8d6448e92f8691174e1c59b977d11789fce867de2037c02fa24f2fc5",
+    "production_packages_installed": 166,
+    "install_scripts_enabled": false,
+    "uefi_extraction_verified": true,
+    "stage30_report_sha256": "97f0493b49e8ddf7e407783fd755d4bfabff80a302218642256338a1c19cad6e",
+    "mcp_stdio": {
+      "tools": 274,
+      "prompts": 6,
+      "catalog_digest": "982808a2c693f75dcd9dcad9bd78a1384c4320648272550e85226f6f6309fa75",
+      "binary_session": "PASS",
+      "inspect_pe_resources": "PASS",
+      "pmf_pe_resource_sha256": "c18357c33422c81c458e345b615055bfca494ecd0390e8ba4afd91aae0ecd030"
+    },
+    "managed_ghidra": {
+      "attempt": "analyze_function",
+      "status": "FAILED_AT_UNIX_SOCKET_BIND",
+      "error": "Operation not permitted"
+    },
+    "kuna_function": {
+      "operation": "analyze_function",
+      "module": "PE:decoded-main:87d168",
+      "rva": 8432,
+      "status": "PASS"
+    }
+  },
+  "kuna": {
+    "archive_sha256": "21655687410a8e5782ac0c28b38417406127286b4dd49b35b9f109d85b621099",
+    "binary_sha256": "be2664ed0a727fdef33300706aec1a1bd73b1f1cd58de094bcb8e29bf6576530",
+    "source_commit": "a42c0364798cec80c4363fee0519f0f65b86d5e1",
+    "raw_pcode_check": {
+      "module": "PE:decoded-main:dca124",
+      "rva": [
+        62823,
+        62873
+      ],
+      "instructions": 13,
+      "original_bytes_and_llvm_widths_match": true
+    }
+  },
+  "ifr": {
+    "binary_sha256": "0c26953bd3b30bf9e44f4cc1babcec6c938816ccd3637946586f33602caf2d83",
+    "source_commit": "b1b9b36c00e3209ff0b1d2a76f10cb17e339473d",
+    "opcode_ranges": 19025,
+    "stage55_snapshot_sha256": "1840f1fa9778deaae6ad8bf089fd669a14dad5f95900c289bffb33252476ac75",
+    "byte_identical": true
+  },
+  "headless": {
+    "bounded_scopes": 24,
+    "bounded_fixtures": 5161,
+    "raw_flow_exports": 5,
+    "rea_seed_adapter": {
+      "format": "rea-ghidra-seeds-v1",
+      "sha256": "fcbf9bfbb5d50dd67113acbabc9d3f0f0f8a72d668eb125e6731178bb5c71fca",
+      "entries": 3,
+      "function_created": 3,
+      "function_existing": 0,
+      "function_failed": 0,
+      "code_decoded": 0,
+      "code_failed": 0,
+      "label_applied": 0,
+      "label_failed": 0,
+      "unmapped": 0
+    }
+  },
+  "acpica": {
+    "iasl_sha256": "f2239c601513fae20b5db321ca046a354e25de43292b44d207a25c43cf826e26",
+    "acpiexec_sha256": "ed34c85d909778c833abed6be817dc3f46cf917b2e11a18bb6f6ec7e04776ad3",
+    "unified_checks": [
+      "stage14-aml",
+      "stage14-pmf",
+      "stage16-wmi",
+      "stage18-pmc"
+    ]
+  },
+  "synthetic_flow_checks": 8,
+  "fixture_scope": "Original instructions and controlled offline boundaries. No board execution or firmware mutation."
+}
