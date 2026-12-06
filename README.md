@@ -23,7 +23,7 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Partial behavioral models | 60 |
 | Registered C source files | 43 |
 | Stage 55 offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
-| Stage 56 offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint10-suite.json) |
+| Stage 56 offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint11-suite.json) |
 | IFR questions with scoped lifecycle evidence | [226 of 2,339](COVERAGE.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
@@ -46,6 +46,8 @@ The Cloud consent handoff, IPv6 startup reader and AOD snapshot write now have l
 BDS checkpoint dispatch reaches the Front Page HII enrollment callback. The browser uses per-target bounds for SystemConfig shadow copies. [Checkpoint 9](docs/setup/STAGE56_BATCH9.md)
 
 CBS now has verified AmdSetup staging and five USB4 policy field reads. Four router and tunnel tokens and a shared pre-CM token have original writer evidence. [Checkpoint 10](docs/setup/STAGE56_BATCH10.md)
+
+BDS has an exact Cloud option title check before the confirmation path and a separate Setup-gated boot option removal route. [Checkpoint 11](docs/setup/STAGE56_BATCH11.md)
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 

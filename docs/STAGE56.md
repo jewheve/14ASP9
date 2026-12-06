@@ -171,3 +171,7 @@ The shared BDS checkpoint now reaches the Front Page enrollment callback before 
 ## Checkpoint 10 — CBS and USB4 policy
 
 The CBS callback supplies five original AmdSetup bytes to separately typed USB4 policy writes. AmdUsb4Pei and AmdUsb4Dxe both read the pre-CM token. The independent PBS FCH path shares the two router tokens. The scheduler order and effective state on the board remain separate evidence needs. [Native decisions](setup/STAGE56_BATCH10.md) · [Verification](../verification/stage56-checkpoint10-setup.json)
+
+## Checkpoint 11 — Cloud option title dispatch and removal
+
+BDS reuses the original option title in the duplicate scan and selected-option launch dispatch. The exact title reaches the existing consent branch. The independent boot-option maintenance scan also matches the title, reads Setup +0x293 and can submit Boot and BootOrder changes through the original variable service. The supported board presentation and source of the selected launch request remain open. [Native decisions](setup/STAGE56_BATCH11.md) · [Unified replay](../verification/stage56-checkpoint11-suite.json)

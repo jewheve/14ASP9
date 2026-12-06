@@ -106,3 +106,9 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 | Record | Last verified | Missing evidence |
 | --- | --- | --- |
 | `U56-USB4-ORDER` | AmdSoc installs the PPI matching the CBS callback, five AmdSetup fields reach their PCD write decisions and both USB4 phases read the pre-CM token. FCH has separate writes to the two shared router tokens. | Native scheduling and actual final PCD values, transfer to later consumers and board acknowledgement. |
+
+## Checkpoint 11
+
+| Record | Last verified | Missing evidence |
+| --- | --- | --- |
+| `U56-APP-ENTRY` | Exact Cloud title selects the BDS confirmation path from a supplied boot object. The separate maintenance path uses its own Setup +0x293 read and submits a Boot variable deletion request and a BootOrder write attempt. | The supported presentation context and producer of the selected object, service acceptance and the CbmrDriver and text renderer joins. |

@@ -5934,5 +5934,420 @@
       "01f34d25-4de2-23ad-3ff3-36353ff323f1",
       "13a3f0f6-264a-3ef0-f2e0-dec512342f34"
     ]
+  },
+  {
+    "id": "S56-CBMR-TITLE-DISPATCH",
+    "kind": "entry",
+    "status": "STATIC_VERIFIED",
+    "summary": "BDS identifies the saved Cloud option by its original title and selects the verified confirmation path from a supplied boot option.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            44320,
+            44363
+          ],
+          [
+            36388,
+            36496
+          ],
+          [
+            37332,
+            37360
+          ],
+          [
+            69748,
+            69802
+          ],
+          [
+            144072,
+            144317
+          ],
+          [
+            118124,
+            118307
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "IF56-CbmrApp",
+      "V56-BOOT-ORDER",
+      "V56-BOOT-OPTION",
+      "S56-CBMR-OPTION-WRITE",
+      "S56-CBMR-CONFIRMATION",
+      "S56-CBMR-BDS-FALLBACK"
+    ],
+    "open": [
+      "U56-APP-ENTRY"
+    ],
+    "subsystems": [
+      "Boot",
+      "Interfaces",
+      "Recovery"
+    ],
+    "decisions": [
+      {
+        "condition": "The BDS duplicate search reaches the global order variable",
+        "effect": "Read BootOrder using the allocating wrapper. Interpret its bytes as UINT16 indices and format Boot%04x. Pass each generated name and the same UEFI global GUID to the boot-option member at slot +0x60."
+      },
+      {
+        "condition": "The option member returns a nonnegative result",
+        "effect": "Compare the returned object description at +0x80 with the original UTF-16 title; an equal title marks the duplicate and can supply its index."
+      },
+      {
+        "condition": "BDS launches an option with signature HBLO and type byte 1",
+        "effect": "The BDS launch path retains the supplied object, and 0x91d4 compares its +0x80 description against the same title. Exact case-sensitive equality enters the confirmation path at 0x9507."
+      },
+      {
+        "condition": "The selected title differs",
+        "effect": "This comparison falls through to the next BDS launch branch. Actual board selection and menu presence still require evidence."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 221160,
+        "utf16": "Reinstall Windows from Cloud"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 220160,
+        "utf16": "BootOrder"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 220632,
+        "utf16": "Boot%04x"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 198160,
+        "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 37346,
+        "target_rva": 69748
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144126,
+        "target_rva": 118124
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144179,
+        "target_rva": 64944
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144238,
+        "target_rva": 69748
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 44320,
+        "description": "BDS boot option launch dispatch"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 36388,
+        "description": "BDS type 1 option launch"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 144072,
+        "description": "Cloud title duplicate scan"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 118124,
+        "description": "BDS allocating variable reader"
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 118177,
+        "store": "V56-BOOT-ORDER",
+        "operation": "probe",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "null",
+        "caller_rva": 144126
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 118247,
+        "store": "V56-BOOT-ORDER",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "allocated",
+        "caller_rva": 144126
+      }
+    ]
+  },
+  {
+    "id": "S56-CBMR-OPTION-REMOVE",
+    "kind": "variable_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "An independent BDS maintenance branch reads Setup +0x293, compacts BootOrder and submits a delete request for the named option.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            114392,
+            114438
+          ],
+          [
+            110716,
+            110805
+          ],
+          [
+            110936,
+            111051
+          ],
+          [
+            111120,
+            111163
+          ],
+          [
+            111290,
+            111330
+          ],
+          [
+            112453,
+            112722
+          ],
+          [
+            112722,
+            112815
+          ],
+          [
+            112860,
+            112935
+          ],
+          [
+            119764,
+            119923
+          ],
+          [
+            82184,
+            82262
+          ],
+          [
+            118124,
+            118307
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "IF56-CbmrApp",
+      "V55-SETUP",
+      "V56-BOOT-ORDER",
+      "V56-BOOT-OPTION",
+      "Q:decoded-main:ed62c1",
+      "S56-CBMR-PRODUCERS",
+      "S56-CBMR-OPTION-WRITE",
+      "S56-CBMR-TITLE-DISPATCH"
+    ],
+    "open": [
+      "U56-APP-ENTRY",
+      "U55-PERSIST"
+    ],
+    "subsystems": [
+      "Boot",
+      "Interfaces",
+      "Recovery"
+    ],
+    "decisions": [
+      {
+        "condition": "BDS maintenance reaches 0x1befa",
+        "effect": "Read BootOrder with the allocating wrapper, iterate UINT16 indices and read the correspondingly formatted Boot%04x in the global EFI namespace. The Cloud branch is one part of wider option maintenance."
+      },
+      {
+        "condition": "The previous parser and device-path branches reach the Cloud title check",
+        "effect": "Match the exact title via 0x1b85d, then issue the separate caller-buffer Setup request. The explicit branches at 0x1b76b, 0x1b778, 0x1b782 and 0x1b83f lead to the title check under different device-path conditions."
+      },
+      {
+        "condition": "The named 700-byte request returns to the caller",
+        "effect": "Compare supplied buffer byte Setup +0x293 to zero without testing the reader return. Only zero sets this Cloud removal flag. No value is attributed to an undisclosed buffer on actual read failure."
+      },
+      {
+        "condition": "The Cloud removal flag is set",
+        "effect": "At 0x1b8ef submit the option number and live BootOrder buffer and size to the helper. It removes the first matching index, if present, shifts its tail in place and subtracts two bytes."
+      },
+      {
+        "condition": "The helper reaches its original variable calls",
+        "effect": "The helper submits Boot%04x with attributes 7, length zero and null data. The enclosing scan proceeds independently and can submit BootOrder with the remaining data and length. No service acceptance or reboot persistence is claimed."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 221160,
+        "utf16": "Reinstall Windows from Cloud"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 220184,
+        "utf16": "Setup"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 206688,
+        "guid": "a04a27f4-df00-4d42-b552-39511302113d"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 220160,
+        "utf16": "BootOrder"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 220632,
+        "utf16": "Boot%04x"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 198160,
+        "guid": "8be4df61-93ca-11d2-aa0d-00e098032b8c"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 114426,
+        "target_rva": 110716
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 110773,
+        "target_rva": 118124
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 111009,
+        "target_rva": 64944
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 111029,
+        "target_rva": 118124
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 112733,
+        "target_rva": 69748
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 112776,
+        "target_rva": 82184
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 112879,
+        "target_rva": 119764
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 119843,
+        "target_rva": 640
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 119872,
+        "target_rva": 64944
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 110716,
+        "description": "Boot option maintenance scan"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 119764,
+        "description": "Boot option removal helper"
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 118177,
+        "store": "V56-BOOT-ORDER",
+        "operation": "probe",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "null",
+        "caller_rva": 110773
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 118247,
+        "store": "V56-BOOT-ORDER",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "allocated",
+        "caller_rva": 110773
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 118177,
+        "store": "V56-BOOT-OPTION",
+        "operation": "probe",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "null",
+        "caller_rva": 111029
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 118247,
+        "store": "V56-BOOT-OPTION",
+        "operation": "read",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "allocated",
+        "caller_rva": 111029
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 112776,
+        "store": "V55-SETUP",
+        "operation": "read",
+        "service": "BDS caller-buffer wrapper",
+        "buffer": "caller_stack",
+        "requested_bytes": 700
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 119909,
+        "store": "V56-BOOT-OPTION",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "null",
+        "requested_bytes": 0,
+        "attributes": 7,
+        "operation_detail": "delete attempt"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 111157,
+        "store": "V56-BOOT-ORDER",
+        "operation": "write",
+        "service": "EFI_RUNTIME_SERVICES",
+        "buffer": "compacted_option_index_list_or_null",
+        "attributes": 7
+      }
+    ]
   }
 ]

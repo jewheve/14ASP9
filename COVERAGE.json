@@ -661,7 +661,7 @@
     "static_formset_records": 41,
     "interface_inventory_records": 57,
     "whole_firmware_semantic_coverage": null,
-    "checkpoint": "CBS AmdSetup USB4 projections, typed PCD defaults and competing router writers",
+    "checkpoint": "Cloud option title dispatch and independent Setup-gated BDS maintenance",
     "metrics": {
       "denominators": {
         "interface_inventory_records": 57,
@@ -749,6 +749,7 @@
     "checkpoint_7_input_commit": "9b2f2849149454f35d9fd716e1ab260b968985b6",
     "checkpoint_8_input_commit": "3e8a10208d16e0ea33a3c8bc4817166a22515573",
     "checkpoint_9_input_commit": "c58c8482d9c0aaeef630c01da551084db09ca763",
-    "checkpoint_10_input_commit": "4eb9cde41bee258ee05914cb9c312957a1576e44"
+    "checkpoint_10_input_commit": "4eb9cde41bee258ee05914cb9c312957a1576e44",
+    "checkpoint_11_input_commit": "0a57927f7cd01c821144a754cc302de85d99db45"
   }
 }

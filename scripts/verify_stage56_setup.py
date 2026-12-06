@@ -50,6 +50,7 @@ FIXTURES = {
     "dialog_callback": ("PE:decoded-main:b27264", 28),
     "uma_sync": ("PE:decoded-main:d9c1ac", 28),
     "cloud_bds": ("PE:decoded-main:13ac30", 18),
+    "cloud_selected_option": ("PE:decoded-main:13ac30", 20),
     "cloud_manager": ("PE:decoded-main:3cc210", 12),
     "cloud_maint": ("PE:decoded-main:3edda0", 12),
     "cloud_confirm": ("PE:decoded-main:87d168", 10),
@@ -314,12 +315,17 @@ def check_query_joins(tables, records, lifecycle, paths):
             and {r["rva"] for r in result["verified_variable_access"]} == {0xd6e, 0xdc5, 0xe23},
             "PMF field and variable access joins")
     cloud = query("Q:decoded-main:ed62c1", tables, records, lifecycle, all_paths)
-    require({"S56-CBMR-PRODUCERS", "S56-CBMR-OPTION-WRITE"} <= cloud["evidence"].keys()
+    require({"S56-CBMR-PRODUCERS", "S56-CBMR-OPTION-WRITE", "S56-CBMR-TITLE-DISPATCH",
+             "S56-CBMR-OPTION-REMOVE"} <= cloud["evidence"].keys()
             and cloud["unscoped_checkpoints"]["retention"] == "UNKNOWN", "Cloud producer scope")
-    for name, rva in [("Boot%04x", 0x1cb44), ("BootOrder", 0x1cd0f)]:
+    for name, writes in [("Boot%04x", {0x1cb44, 0x1d465}), ("BootOrder", {0x1cd0f, 0x1b235})]:
         result = reverse_lookup("variable", name, tables, records, lifecycle, all_paths)
-        require({(r["operation"], r["rva"]) for r in result["verified_variable_access"]} == {("write", rva)},
+        require({(r["operation"], r["rva"]) for r in result["verified_variable_access"]}
+                == {("probe", 0x1cda1), ("read", 0x1cde7)} | {("write", rva) for rva in writes},
                 "named or generated variable write join")
+    boot_order = reverse_lookup("variable", "BootOrder", tables, records, lifecycle, all_paths)
+    require({r.get("caller_rva") for r in boot_order["verified_variable_access"] if r["operation"] == "read"}
+            == {0x1b0b5, 0x232fe}, "BootOrder read lost one of its native callers")
     ip6 = reverse_lookup("variable", "V56-IP6-INTERFACE-CONFIG", tables, records, lifecycle, all_paths)
     require({(r["operation"], r["rva"]) for r in ip6["verified_variable_access"]}
             == {("write", 0x79f2), ("probe", 0x76f5), ("read", 0x7748), ("write", 0x786a)},

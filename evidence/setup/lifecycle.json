@@ -2307,6 +2307,40 @@
       "consumers": [
         "CBS tunnel PCD policy projection"
       ]
+    },
+    {
+      "id": "L56-CBMR-CLEANUP",
+      "questions": [
+        "Q:decoded-main:ed62c1"
+      ],
+      "fields": [],
+      "scope": "Independent BDS read and Cloud option maintenance",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-CBMR-TITLE-DISPATCH",
+        "S56-CBMR-OPTION-REMOVE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "BDS maintenance consumes the supplied Setup +0x293 byte from its own named 700-byte buffer at 0x1b88d."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "In the reviewed title branch, zero selects Cloud option removal and nonzero leaves the removal flag clear."
+        },
+        {
+          "checkpoint": "consumer_acceptance",
+          "state": "UNKNOWN",
+          "detail": "Boot option deletion and BootOrder submission are native write attempts. Store acceptance and board retention remain open."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "BDS boot option maintenance scan"
+      ]
     }
   ],
   "dependencies": [
@@ -2381,10 +2415,13 @@
         "S55-NOVO-BDS",
         "S56-CBMR-PRODUCERS",
         "S56-CBMR-OPTION-WRITE",
-        "S56-CBMR-BDS-FALLBACK"
+        "S56-CBMR-BDS-FALLBACK",
+        "S56-CBMR-CONFIRMATION",
+        "S56-CBMR-TITLE-DISPATCH",
+        "S56-CBMR-OPTION-REMOVE"
       ],
-      "evidence_needed": "Prove which supported 14ASP9 context renders and dispatches the saved Boot#### option, the joins to the installed CbmrDriver and text renderer, actual option persistence, and the separate capsule route. S56-CBMR-CONFIRMATION proves the source of the earlier vendor service word. Record menu presence only for any authorized board observation.",
-      "last_verified": "Three original producers consume the Setup gate and construct the FV-file name. BDS has a separate conditional StartImage path."
+      "evidence_needed": "Prove which supported 14ASP9 context renders the saved Boot#### option and supplies the selected object to the BDS dispatch entry, the joins to the installed CbmrDriver and text renderer, actual option persistence, and the separate capsule route. S56-CBMR-CONFIRMATION proves the source of the earlier vendor service word. Record menu presence only for any authorized board observation.",
+      "last_verified": "Three original producers consume the Setup gate and construct the FV-file name. BDS matches the saved title in its duplicate search and a supplied boot option at launch. Its confirmation and conditional StartImage route and independent cleanup are linked."
     },
     {
       "id": "U56-PBS-DELIVERY",

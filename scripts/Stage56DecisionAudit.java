@@ -57,6 +57,7 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "cbs_usb4_projection" -> cbsUsb4Projection(emu);
                 case "usb4_pei_gate" -> usb4Consumer(emu, true);
                 case "usb4_dxe_gate" -> usb4Consumer(emu, false);
+                case "cloud_selected_option" -> cloudSelectedOption(emu);
                 case "cloud_confirm" -> cloudConfirm(emu);
                 case "ip6_restore" -> ip6Restore(emu);
                 case "cloud_bds" -> cloudProducer(emu, new CloudProducer(
@@ -1344,6 +1345,64 @@ public class Stage56DecisionAudit extends GhidraScript {
             checked++;
         }
         return checked;
+    }
+
+    private int cloudSelectedOption(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (String title : new String[] {"Reinstall Windows from Cloud", "reinstall Windows from Cloud", "Other"}) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RSI", BUFFER);
+            put64(emu, BUFFER + 0x80, BUFFER + 0x400);
+            emu.writeMemory(absolute(BUFFER + 0x400),
+                            (title + '\0').getBytes(java.nio.charset.StandardCharsets.UTF_16LE));
+            long end = stepTo(emu, 0x91d4, rva(0x9507), rva(0x91f0));
+            require(end == rva(title.equals("Reinstall Windows from Cloud") ? 0x9507 : 0x91f0),
+                    "Cloud title selects the native confirmation branch");
+            checked++;
+        }
+        for (int value : new int[] {0, 1, 2, 255}) {
+            for (long status : new long[] {0, 1, NOT_FOUND}) {
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("RBP", BUFFER);
+                emu.writeRegister("R15", 0);
+                stepTo(emu, 0x1b867, rva(0x1b888));
+                require(emu.readRegister("RCX").longValue() == rva(0x35c18)
+                        && emu.readRegister("RDX").longValue() == rva(0x32760)
+                        && emu.readRegister("R9").longValue() == BUFFER + 0x160
+                        && get64(emu, BUFFER + 0x30) == 700, "Cloud cleanup uses its own named Setup read");
+                putByte(emu, BUFFER + 0x3f3, value);
+                emu.writeRegister("RAX", status);
+                stepTo(emu, 0x1b88d, rva(0x1b8af));
+                require((emu.readRegister("RDI").longValue() & 0xff) == (value == 0 ? 1 : 0),
+                        "Cloud cleanup considers the supplied byte");
+                checked++;
+            }
+        }
+        for (int option : new int[] {3, 7, 11, 13}) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RCX", option);
+            emu.writeRegister("RDX", BUFFER);
+            emu.writeRegister("R8", BUFFER + 0x100);
+            put32(emu, BUFFER, 0x00070003);
+            put32(emu, BUFFER + 4, 11);
+            put64(emu, BUFFER + 0x100, 6);
+            stepTo(emu, 0x1d3d4, rva(0x1d42c));
+            require(get64(emu, BUFFER + 0x100) == (option == 13 ? 6 : 4), "Cloud option list size");
+            int kept = switch (option) {
+                case 3 -> 0x000b0007;
+                case 7 -> 0x000b0003;
+                default -> 0x00070003;
+            };
+            require(read32(emu, BUFFER) == kept, "Cloud option list compaction");
+            checked++;
+        }
+        emu.writeRegister("RSP", STACK);
+        stepTo(emu, 0x1d445, rva(0x1d465));
+        require(emu.readRegister("RDX").longValue() == rva(0x30610)
+                && emu.readRegister("R8").longValue() == 7
+                && emu.readRegister("R9").longValue() == 0 && get64(emu, STACK + 0x20) == 0,
+                "Boot option deletion sends no payload");
+        return checked + 1;
     }
 
     private record CloudProducer(long construct, long read, long gate, long lookup, long afterLookup,
