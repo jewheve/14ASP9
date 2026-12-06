@@ -51,3 +51,10 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 | `U56-PBS-DELIVERY` | Native graphics ordering, WWAN/audio/Lid branch preparation, camera re-read and Modern Standby tag patches. | Trace the remaining original table selections, protocol implementation outcomes and device-feature predicates. A known-boot read-only observation can corroborate installed table and device state after the offline trace. |
 | `U56-PBS-CONSUMERS` | Six DXE paths consume their own working PBS buffers. The BDS copy and seven defaults retain separate evidence. | Trace remaining BDS, PPI, chipset, NVMe and USB4 uses with reviewed reader/transfer coordinates. |
 | `U56-APP-ENTRY`, `U55-DYNAMIC` | CbmrApp rendering and Front Page provider remain verified. An exact sweep located only the expected PE literals. | Continue the original constructed-path and protocol producer paths. For supported board access, use Lenovo's documented setup and diagnostics behavior. An authorized model-specific root still needs source evidence. |
+## Checkpoint 4
+
+| Record | Last verified | Missing evidence |
+| --- | --- | --- |
+| `U56-PBS-PEI-SHAPE` | Agesa, FCH and NBIO loaders branch on the working marker and request their final copy. | Trace the persist-side marker writer and the individual downstream fields after any default overlay. |
+| `U56-FCH-TYPEC` | FCH dispatches four DynamicEx requests and later projects the read results into its object. | Join the consuming branches to board port presence, effective service results and final controller state. |
+| `U56-AOD-PEI-SHAPE` | AodPei `0x518` publishes the pointer after the second-read size checks. | Trace the header's writer and the effective buffer requirements for each caller. |

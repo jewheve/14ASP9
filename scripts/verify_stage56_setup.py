@@ -7,9 +7,13 @@ import re
 import subprocess
 from uuid import UUID
 
+from pcd_inventory import amd_stream, parse as parse_pcd
 from setup_field_candidates import build_report
 from setup_ifr_map import read, sha, write
 from setup_lifecycle import metrics, query, reverse_lookup
+from setup_pcode_flow import analyze as trace_pcode, load_pcode
+from setup_store_inventory import survey
+from setup_code_xrefs import LengthChecker
 from verify_setup_map import check_database, decode_windows, require
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -27,6 +31,68 @@ FIXTURES = {
     "edp": ("PE:decoded-main:dbc334", 20),
     "lid": ("PE:decoded-main:e72fe8", 12),
     "d3cold": ("PE:decoded-main:dab324", 93),
+    "pbs_agesa": ("PE:amd-pei:674c0", 39),
+    "pbs_typec": ("PE:amd-pei:df800", 768),
+    "pmf_pei": ("PE:amd-pei:56440", 768),
+    "aod_shape": ("PE:amd-pei:6a140", 216),
+}
+
+FCH_PCD = {
+    0xfc040: ("BOOL", 1), 0xfc050: ("BOOL", 0),
+    0xfc041: ("UINT8", 255), 0xfc051: ("UINT8", 255),
+}
+
+
+def fch_pcd_defaults(main, fd, inventory):
+    namespace = "d4d8435f-fffb-4acb-a04d-ff0fad677fe9"
+    slices = (("decoded-main", main, 0x8ccdc, 65936),
+              ("amd-pei", amd_stream(fd), 0x6c84, 14944))
+    results = {}
+    for stream, binary, start, length in slices:
+        require(sha(binary) == inventory["streams"][stream]["sha256"], "wrong PCD source stream")
+        raw = binary[start:start + length]
+        database = parse_pcd(raw)
+        rows = {}
+        for mapping in database["mappings"]:
+            token = mapping["external_token"]
+            if token not in FCH_PCD or database["guid_table"][mapping["guid_index"]] != namespace:
+                continue
+            desc = database["descriptors"][mapping["local_token"] - 1]
+            typ, value = FCH_PCD[token]
+            offset = desc["offset"]
+            require(desc["state"] == "initialized" and (desc["datum_type"], raw[offset]) == (typ, value),
+                    f"FCH PCD type/default disagreement for {stream} {token:#x}")
+            rows[f"{token:#x}"] = {"type": typ, "static_value": value,
+                                    "local_token": mapping["local_token"],
+                                    "map_stream_offset": start + mapping["map_offset"],
+                                    "value_stream_offset": start + offset}
+        require(len(rows) == len(FCH_PCD), "missing FCH Type-C PCDs")
+        results[stream] = {"database_sha256": database["sha256"], "tokens": rows}
+    return {"scope": "Static database defaults and storage types", "namespace": namespace, "streams": results}
+
+PBS = "VS:decoded-main:d98929"
+FLOW_SCOPES = {
+    "delay": {
+        "windows": ["972:9a6"], "entries": {"0x976": None},
+        "readers": {"0x286c": {"argument": 0, "size": 230, "store": "V55-SETUP"}},
+        "expected": {"0x976": (0x985, "V55-SETUP", 0xe2, 1)},
+    },
+    "pbs_agesa": {
+        "windows": ["93d:9cb"], "entries": {"0x93d": None},
+        "reader_sites": {"0x957": {"argument": 5, "size": 384, "store": PBS}},
+        "expected": {"0x93d": (0x962, PBS, 0x2f, 2)},
+    },
+    "pbs_typec": {
+        "windows": ["5dd8:5e58", "790f:799d"], "entries": {"0x5dd8": None, "0x790f": None},
+        "reader_sites": {"0x7929": {"argument": 5, "size": 384, "store": PBS}},
+        "readers": {"0x78b1": {"argument": 0, "abi": "ia32_fastcall", "size": 384, "store": PBS}},
+        "expected": {"0x5dd8": (0x5de6, PBS, 0xbb, 1), "0x790f": (0x7934, PBS, 0x2f, 2)},
+    },
+    "pmf_pei": {
+        "windows": ["284:2cc"], "entries": {"0x284": 0x17c},
+        "reader_sites": {"0x2a4": {"argument": 5, "size": 341, "store": "VS:decoded-main:db6f83"}},
+        "expected": {"0x284": (0x2ad, "VS:decoded-main:db6f83", 0, 1)},
+    },
 }
 
 
@@ -186,26 +252,55 @@ def interface_literal_audit(work, tables, records):
             "images": len(tables["modules"]), "hits": found}
 
 
-def pcode(work, records, headless, rea_scripts, output):
+def flow_audit(scope, module, binary, export, checker):
+    program = load_pcode(export)
+    base, width, *_, code = program
+    require(base == module["image_base"] and width == (4 if module["machine"] == 0x14c else 8),
+            "p-code coordinate or architecture disagrees")
+    lengths = checker.widths(module, binary, [(rva, rva + size) for rva, (size, _) in code.items()])
+    require(all(end - start == length for (start, end), length in lengths.items()),
+            "LLVM length disagrees with Ghidra raw p-code export")
+    result = trace_pcode(program, scope)
+    for entry, (rva, store, address, width) in scope["expected"].items():
+        outcomes = result["entries"][entry]
+        origins = tuple((store, offset) for offset in range(address, address + width))
+        require(any(e["rva"] == rva and e["kind"] == "read" and e["origins"] == origins
+                    and e["width"] == width for e in outcomes["success"]["events"]),
+                f"reader origin or offset disagreement at {rva:#x}")
+        require(all(not v["events"] for outcome, v in outcomes.items() if outcome != "success"),
+                f"unexpected source attribution after non-success at {rva:#x}")
+    return dict(result, exported_sha256=sha(export.read_bytes()), instructions=len(code),
+                scope={k: v for k, v in scope.items() if k != "expected"})
+
+
+def pcode(work, records, headless, rea_scripts, output, library):
     projects = output.with_suffix(".projects")
     projects.mkdir()
     seed = projects / "raid-seeds.tsv"
     seed.write_text("0x30a3c\tfunction\n0x30a60\tfunction\n0x30a84\tfunction\n")
+    checker = LengthChecker(library)
     results = {}
     for scope, (key, count) in FIXTURES.items():
         module = records[key]
         path = work / "inventory/local-only/pe" / (module["sha256"] + ".efi")
-        require(sha(path.read_bytes()) == module["sha256"], "wrong p-code input")
+        binary = path.read_bytes()
+        require(sha(binary) == module["sha256"], "wrong p-code input")
         args = [str(headless), str(projects), scope, "-import", str(path), "-readOnly", "-noanalysis",
                 "-max-cpu", "2", "-scriptPath", f"{rea_scripts};{ROOT / 'scripts'}"]
         if scope == "raid":
             args.extend(["-preScript", "ReaGhidraApplySeeds.java", str(seed)])
         args.extend(["-postScript", "Stage56DecisionAudit.java", scope])
+        flow = FLOW_SCOPES.get(scope)
+        if flow:
+            export = projects / f"{scope}.pcode"
+            args.extend(["-postScript", "SetupPcodeExport.java", str(export), *flow["windows"]])
         proc = subprocess.run(args, check=True, capture_output=True, text=True, timeout=240)
         (projects / f"{scope}.log").write_text(proc.stdout + proc.stderr)
         match = re.findall(rf"STAGE56_DECISIONS {scope} (\d+)\b", proc.stdout)
         require(match == [str(count)], f"p-code fixture failed for {scope}; see {scope}.log")
         results[scope] = {"module": key, "input_sha256": module["sha256"], "fixtures": count}
+        if flow:
+            results[scope]["candidate_flow"] = flow_audit(flow, module, binary, export, checker)
         if scope == "raid":
             seed_report = re.search(r"REA seeds applied: (\{[^\n]+\})", proc.stdout)
             require(seed_report is not None, "missing REA seed adapter result")
@@ -224,6 +319,7 @@ def main():
     mode.add_argument("--lookup", nargs=2, metavar=("KIND", "KEY"),
                       help="reverse join by variable, field, pcd, consumer, or module")
     parser.add_argument("--work", type=Path)
+    parser.add_argument("--fd", type=Path)
     parser.add_argument("--llvm-library", type=Path)
     parser.add_argument("--report", type=Path)
     parser.add_argument("--headless", type=Path)
@@ -250,7 +346,8 @@ def main():
         parser.error("--headless and --rea-ghidra-scripts are required together")
     work = args.work.resolve()
     inventory = read(DATABASE / "inventory.json")
-    require(sha((work / "decoded-main.bin").read_bytes()) == inventory["streams"]["decoded-main"]["sha256"],
+    main_bytes = (work / "decoded-main.bin").read_bytes()
+    require(sha(main_bytes) == inventory["streams"]["decoded-main"]["sha256"],
             "wrong decoded stream")
     audit = decode_windows(work, paths, records, args.llvm_library.resolve())
     report = {"status": "OFFLINE_TESTED", "path_audit": audit, "metrics": counts,
@@ -258,10 +355,26 @@ def main():
               "field_candidates": candidate_audit(work, tables, records, paths),
               "interface_literals": interface_literal_audit(work, tables, records),
               "bounded_pcode": {"status": "NOT_RUN"}}
+    report["fch_pcd_defaults"] = (fch_pcd_defaults(main_bytes, args.fd.read_bytes(), inventory)
+                                  if args.fd else {"status": "NOT_RUN"})
+    store_survey = survey(work, tables)
+    report["store_literal_survey"] = {
+        "status": store_survey["status"], "scope": store_survey["scope"],
+        "machines": store_survey["machines"],
+        "sha256": sha((json.dumps(store_survey, ensure_ascii=False, indent=2) + "\n").encode()),
+        "records": {i: {"name_and_guid": sum(bool(m["name_offsets"] and m["guid_offsets"])
+                                               for m in row["modules"]),
+                        "name_only": sum(bool(m["name_offsets"] and not m["guid_offsets"])
+                                         for m in row["modules"]),
+                        "guid_only": sum(bool(m["guid_offsets"] and not m["name_offsets"])
+                                         for m in row["modules"])}
+                    for i, row in store_survey["records"].items()},
+    }
     if args.headless:
         report["bounded_pcode"] = {"status": "OFFLINE_TESTED",
                                    "scopes": pcode(work, records, args.headless.resolve(),
-                                                   args.rea_ghidra_scripts.resolve(), args.report.resolve())}
+                                                   args.rea_ghidra_scripts.resolve(), args.report.resolve(),
+                                                   args.llvm_library.resolve())}
     write(args.report, report)
     total = sum(len(location["ranges"]) for path in audit for location in path["locations"])
     print(f"Stage 56 checked {len(audit)} native paths across {total} instruction windows.")

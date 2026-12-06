@@ -246,7 +246,7 @@
     "container_uniform_or_identified_ec_union_bytes": 26548367,
     "remaining_without_description": 9062809,
     "whole_firmware_semantic_coverage": "unknown",
-    "note": "Historical top-level fields/ranges are stage10 and stage11 summaries; current union includes stage17 EC without double counting. No new raw FD classification in stages20–54."
+    "note": "Historical top-level fields/ranges are stage10 and stage11 summaries; current union includes stage17 EC without double counting. No new raw FD classification in stages20\u201354."
   },
   "stage20": {
     "registered_c_exports": 16,
@@ -661,7 +661,7 @@
     "static_formset_records": 41,
     "interface_inventory_records": 57,
     "whole_firmware_semantic_coverage": null,
-    "checkpoint": "Inherited lifecycles and AMD PBS DXE consumers",
+    "checkpoint": "PEI working-buffer migration, Type-C and PMF decisions, and corrected storage coordinate",
     "metrics": {
       "denominators": {
         "interface_inventory_records": 57,
@@ -674,7 +674,7 @@
         "questions_with_bit_coordinates": 0,
         "distinct_declared_bit_coordinates": 0,
         "runtime_unique_setting_denominator": null,
-        "reviewed_internal_fields": 1
+        "reviewed_internal_fields": 2
       },
       "checkpoint_counts": {
         "questions_with_scoped_visibility": 1,
@@ -682,22 +682,22 @@
         "questions_with_full_value_domain_acceptance": 0,
         "questions_with_verified_save_route": 1,
         "questions_with_verified_reboot_retention": 0,
-        "questions_with_verified_field_read": 43,
+        "questions_with_verified_field_read": 45,
         "questions_with_verified_store_copy": 7,
-        "questions_with_verified_application_predicates": 44,
-        "questions_with_identified_native_consumer": 44,
+        "questions_with_verified_application_predicates": 46,
+        "questions_with_identified_native_consumer": 46,
         "questions_with_verified_board_application": 0,
         "questions_with_scoped_callback_ignore": 1,
         "questions_with_scoped_route_rejection": 1,
         "questions_with_overwrite_evidence": 0,
         "questions_with_working_default_fallback": 7,
         "questions_with_verified_board_incompatibility": 0,
-        "questions_with_scoped_lifecycle_evidence": 55,
-        "questions_without_scoped_lifecycle_evidence": 2284,
+        "questions_with_scoped_lifecycle_evidence": 57,
+        "questions_without_scoped_lifecycle_evidence": 2282,
         "questions_with_direct_inherited_path": 24,
-        "questions_represented_in_lifecycle": 55,
+        "questions_represented_in_lifecycle": 57,
         "inherited_open_records": 11,
-        "new_open_records": 5
+        "new_open_records": 8
       },
       "distinct_declared_coordinate_counts": {
         "scoped_visibility": 0,
@@ -705,17 +705,17 @@
         "full_value_domain_acceptance": 0,
         "verified_save_route": 1,
         "verified_reboot_retention": 0,
-        "verified_field_read": 38,
+        "verified_field_read": 40,
         "verified_store_copy": 7,
-        "verified_application_predicates": 38,
-        "identified_native_consumer": 38,
+        "verified_application_predicates": 40,
+        "identified_native_consumer": 40,
         "verified_board_application": 0,
         "scoped_callback_ignore": 1,
         "scoped_route_rejection": 1,
         "overwrite_evidence": 0,
         "working_default_fallback": 7,
         "verified_board_incompatibility": 0,
-        "with_scoped_lifecycle_evidence": 48
+        "with_scoped_lifecycle_evidence": 50
       },
       "internal_field_counts": {
         "scoped_visibility": 0,
@@ -723,19 +723,20 @@
         "full_value_domain_acceptance": 0,
         "verified_save_route": 0,
         "verified_reboot_retention": 0,
-        "verified_field_read": 1,
+        "verified_field_read": 2,
         "verified_store_copy": 0,
         "verified_application_predicates": 1,
         "identified_native_consumer": 1,
         "verified_board_application": 0,
         "scoped_callback_ignore": 0,
-        "scoped_route_rejection": 0,
-        "overwrite_evidence": 0,
+        "scoped_route_rejection": 1,
+        "overwrite_evidence": 1,
         "working_default_fallback": 0,
         "verified_board_incompatibility": 0,
-        "with_scoped_lifecycle_evidence": 1
+        "with_scoped_lifecycle_evidence": 2
       }
     },
-    "checkpoint_3_input_commit": "e8a4caaf886aab37849786acc89f347d6e9addc4"
+    "checkpoint_3_input_commit": "e8a4caaf886aab37849786acc89f347d6e9addc4",
+    "checkpoint_4_input_commit": "b7f51b97ea2d2831103c1afdcc422153089530eb"
   }
 }

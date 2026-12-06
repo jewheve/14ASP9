@@ -49,7 +49,27 @@
       "width_bytes": 1,
       "type": "uint8",
       "proof": "S56-DELAY-RAID",
-      "relation_to_ifr": "No exact-start SystemConfig IFR question in this catalog."
+      "relation_to_ifr": "Historical attribution; the original read uses +0xe2, matching Power Up In Standby Support.",
+      "status": "SUPERSEDED",
+      "superseded_by": "Q:decoded-main:f09b67"
+    },
+    {
+      "id": "FIELD:AMD_PBS_SETUP:2f:2",
+      "variable": "VS:decoded-main:d98929",
+      "byte_offset": 47,
+      "width_bytes": 2,
+      "type": "uint16",
+      "proof": "S56-PBS-PEI-SHAPE",
+      "relation_to_ifr": "Internal layout marker. No question declares this span in AMD PBS."
+    },
+    {
+      "id": "FIELD:AodSetupStx:0:2",
+      "variable": "VS:decoded-main:df3009",
+      "byte_offset": 0,
+      "width_bytes": 2,
+      "type": "uint16",
+      "proof": "S56-AOD-PEI-SHAPE",
+      "relation_to_ifr": "Internal size field. No question declares this span in the reviewed AOD declaration."
     }
   ],
   "decisions": [
@@ -177,10 +197,10 @@
     },
     {
       "id": "L56-DELAY-RAID",
-      "questions": [],
-      "fields": [
-        "FIELD:Setup:a2:1"
+      "questions": [
+        "Q:decoded-main:f09b67"
       ],
+      "fields": [],
       "scope": "DelayUefiRaidOprom success-return branch",
       "status": "STATIC_VERIFIED",
       "evidence": [
@@ -190,7 +210,7 @@
         {
           "checkpoint": "native_read",
           "state": "VERIFIED",
-          "detail": "Setup byte +0xa2 is read after the short-copy fallback succeeds."
+          "detail": "The short-copy fallback reads Setup +0xe2 after returning exact success. The SystemConfig field at the same GUID and offset is labeled Power Up In Standby Support."
         },
         {
           "checkpoint": "application_gate",
@@ -229,6 +249,9 @@
       "board_applicability": "UNKNOWN",
       "consumers": [
         "DelayUefiRaidOprom state"
+      ],
+      "related": [
+        "FIELD:Setup:a2:1"
       ]
     },
     {
@@ -1223,6 +1246,165 @@
         "Camera DXE event callback"
       ],
       "board_applicability": "UNKNOWN"
+    },
+    {
+      "id": "L56-PBS-PEI-SHAPE",
+      "questions": [],
+      "fields": [
+        "FIELD:AMD_PBS_SETUP:2f:2"
+      ],
+      "scope": "Three IA-32 PEI loaders; byte merge in the temporary buffer",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-PEI-SHAPE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "A nonnegative service return takes the uint16 marker load."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Only markers below 248 enter the default overlay."
+        },
+        {
+          "checkpoint": "continuing_effect",
+          "state": "VERIFIED",
+          "detail": "The local copy carries defaults in [marker, 248) and marker 248. No persistent write on the audited route."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "value_state": "OVERWRITTEN",
+      "consumers": [
+        "PBS PEI working-buffer merge"
+      ]
+    },
+    {
+      "id": "L56-PBS-FCH-TYPEC",
+      "questions": [
+        "Q:decoded-main:d997e9"
+      ],
+      "fields": [],
+      "scope": "FCH PEI policy projection after the local PBS loader",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-FCH-TYPEC",
+        "S56-PBS-PEI-SHAPE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Read effective PBS +0xbb from the loader output."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Nonnegative reader and effective class 0 / 1\u20132 selects the corresponding payload. Other effective values skip projection."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "Submit four DynamicEx writes, then separately read the PCD values into the FCH policy object."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "FCH PEI policy object"
+      ],
+      "pcds": [
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0xfc040",
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0xfc050",
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0xfc041",
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0xfc051"
+      ]
+    },
+    {
+      "id": "L56-PMF-PEI-GATE",
+      "questions": [
+        "Q:decoded-main:db6faf"
+      ],
+      "fields": [],
+      "scope": "PMF PEIM $AE0 policy add after both PPI lookups",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PMF-PEI-GATE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Exact-success read consumes PmfSetupVar byte 0."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Exact success and zero skip the table-add call; other statuses or a nonzero byte reach the call."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "The PEIM attempts table addition under the recorded gate."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "PMF PEI $AE0 table publisher"
+      ]
+    },
+    {
+      "id": "L56-AOD-PEI-ACCEPTED",
+      "questions": [],
+      "fields": [
+        "FIELD:AodSetupStx:0:2"
+      ],
+      "scope": "Second read into the AOD PEI working buffer",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-AOD-PEI-SHAPE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "validation",
+          "state": "ACCEPTED",
+          "detail": "Nonnegative second status, returned size at least 44 and equal to header. Publish the pointer."
+        },
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The size word is read once status and minimum size gates pass."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "value_state": "ACCEPTED"
+    },
+    {
+      "id": "L56-AOD-PEI-REJECTED",
+      "questions": [],
+      "fields": [
+        "FIELD:AodSetupStx:0:2"
+      ],
+      "scope": "Second read into the AOD PEI working buffer",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-AOD-PEI-SHAPE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "validation",
+          "state": "REJECTED",
+          "detail": "Negative second status, returned size below 44 or differing header. Return EFI_NOT_FOUND with null output."
+        },
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The size word is read once status and minimum size gates pass."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "value_state": "REJECTED"
     }
   ],
   "dependencies": [
@@ -1313,6 +1495,40 @@
       "last_verified": "The named DXE PEs consume selected bytes from their own AMD_PBS_SETUP read or initialization and enter distinct native branches.",
       "missing": "Consumer-side acceptance, active protocol instances, board PCI/ACPI topology and final policy precedence.",
       "evidence_needed": "Follow the specific CPM table-hook provider, GOP mode-list clients, ACPI table/notification builders and existing board feature predicates in the pinned image. Establish branch reachability before a read-only board observation is needed."
+    },
+    {
+      "id": "U56-PBS-PEI-SHAPE",
+      "status": "UNKNOWN",
+      "question": "Which writer produced the persisted PBS marker and which readers use each migrated field?",
+      "related": [
+        "S56-PBS-PEI-SHAPE"
+      ],
+      "last_verified": "Agesa 0x9b8, FCH 0x798a, and the NBIO sibling request a final local copy after their own reader and overlay branches.",
+      "missing": "Provenance of the persisted marker and complete projection of each effective field.",
+      "evidence_needed": "Trace PBS DXE persistence and match each PEI prefix to its caller, including the reported read size and ordering."
+    },
+    {
+      "id": "U56-FCH-TYPEC",
+      "status": "UNKNOWN",
+      "question": "Which board gates admit the FCH Type-C policy and what accepts the final write?",
+      "related": [
+        "S56-PBS-FCH-TYPEC"
+      ],
+      "last_verified": "FCH policy projection at 0x1345, 0x1359, 0x136f and 0x1385; later policy predicates use the projected bytes.",
+      "missing": "Effective board-specific PCD setter outcomes, port presence and final post-boot state.",
+      "evidence_needed": "Join the policy object to the enabled physical port path and retain later policy overrides. Corroborate with an authorized read-only platform trace if necessary."
+    },
+    {
+      "id": "U56-AOD-PEI-SHAPE",
+      "status": "UNKNOWN",
+      "question": "What effective shapes do the AOD callers require after the reader admits a buffer?",
+      "related": [
+        "S56-AOD-PEI-SHAPE",
+        "S55-AOD-PCD"
+      ],
+      "last_verified": "0x518 publishes the selected pointer and returns the service status.",
+      "missing": "Per-caller field coverage beyond the minimum accepted header-sized image, and the producers of the live header.",
+      "evidence_needed": "Trace callers and their preconditions alongside the AOD DXE initialization and persistence path in the pinned PE images."
     }
   ]
 }

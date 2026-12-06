@@ -1378,11 +1378,11 @@
     "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
     "hardware_tests": 0,
     "source_registry_promotions": 0,
-    "native_report": "verification/stage56-checkpoint3-setup.json",
-    "native_tools_report": "verification/stage56-checkpoint3-tools.json",
-    "unified_report": "verification/stage56-checkpoint3-suite.json",
+    "native_report": "verification/stage56-checkpoint4-setup.json",
+    "native_tools_report": "verification/stage56-checkpoint4-tools.json",
+    "unified_report": "verification/stage56-checkpoint4-suite.json",
     "regression": {
-      "passed": 55,
+      "passed": 56,
       "skipped": 4,
       "failed": 0,
       "skipped_tasks": [
@@ -1402,9 +1402,13 @@
       "camera": 57,
       "edp": 20,
       "lid": 12,
-      "d3cold": 93
+      "d3cold": 93,
+      "pbs_agesa": 39,
+      "pbs_typec": 768,
+      "pmf_pei": 768,
+      "aod_shape": 216
     },
-    "native_paths": 14,
+    "native_paths": 18,
     "reproduced_stage55_reference": {
       "byte_identical": true,
       "sha256": "1840f1fa9778deaae6ad8bf089fd669a14dad5f95900c289bffb33252476ac75",
@@ -1416,7 +1420,7 @@
       "native_tools_report": "verification/stage56-tools.json",
       "unified_report": "verification/stage56-suite.json"
     },
-    "native_instruction_windows": 68,
+    "native_instruction_windows": 84,
     "query_join_checks": "PASS",
     "candidate_pass": {
       "status": "CANDIDATE",
@@ -1430,6 +1434,14 @@
       "audited_candidate_replays": 9,
       "report_sha256": "905456324cbb999d300c028158f7b474ee880ff6daa1350872ff0c7070ef888d"
     },
-    "exact_interface_literal_sweep_pe_count": 489
+    "exact_interface_literal_sweep_pe_count": 489,
+    "checkpoint_4_input_commit": "b7f51b97ea2d2831103c1afdcc422153089530eb",
+    "checkpoint_3_reports": {
+      "native_report": "verification/stage56-checkpoint3-setup.json",
+      "native_tools_report": "verification/stage56-checkpoint3-tools.json",
+      "unified_report": "verification/stage56-checkpoint3-suite.json"
+    },
+    "raw_pcode_checked_instructions": 190,
+    "synthetic_flow_checks": 5
   }
 }

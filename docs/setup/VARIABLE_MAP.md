@@ -22,4 +22,6 @@ An IFR buffer name and its GUID identify a configuration routing contract scoped
 
 Stage 56 checks the initial size and return-status branches for the 384-byte PBS copy in BDS. A stored value from the exact-success second read bypasses default synthesis. The fallback has native defaults for selected graphics, sensor, storage, USB4, APIC and MP2 fields. See [the traced working-buffer defaults](../STAGE56.md#checkpoint-2--amd-pbs-defaults-and-internal-applications).
 
+The IA-32 Agesa, FCH and NBIO readers use a separate migration path with a uint16 at PBS `+0x2f`. A short-copy Setup path in DelayUefiRaidOprom reads persistent byte `+0xe2`, which matches the Power Up In Standby Support declaration in SystemConfig. These assignments depend on the original function parameters and output buffer base. [Checkpoint 4](../STAGE56.md#checkpoint-4--pei-migration-type-c-policy-and-storage-correction)
+
 The broader lookup spans all linked modules, including form-free images. SHA-256, FFS identity and offsets resolve through [modules.json](../../evidence/setup/modules.json). A matching GUID literal or operand can indicate protocol location, registration, buffer routing, or an embedded identifier. Use `paths.json` and the range hashes to separate verified consumption from candidate matches.

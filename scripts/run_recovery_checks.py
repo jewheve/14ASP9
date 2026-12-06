@@ -147,12 +147,14 @@ def main():
          expected="2d033a9ea5fc11375b8dc7cb5c96c16945decb6d60b88a625f3e1a845ff13dae")
     task("stage54-pei-core-ppi", "verify_pei_core_ppi.py", [inv],
          expected="12060b1c682d68f2bd3211db5efcab88f958ca4dbcbcb46f370e7e2082c6b3fb")
-    stage56_args = ["--work", work, "--llvm-library", a.stage56_llvm_library, "--report", out / "stage56-setup.json"]
+    stage56_args = ["--work", work, "--fd", fd, "--llvm-library", a.stage56_llvm_library,
+                    "--report", out / "stage56-setup.json"]
     if a.stage56_headless:
         stage56_args.extend(["--headless", a.stage56_headless,
                              "--rea-ghidra-scripts", a.stage56_rea_ghidra_scripts])
     task("stage56-setup", "verify_stage56_setup.py", stage56_args,
          ["--stage56-llvm-library"] if a.stage56_llvm_library is None else [])
+    task("stage56-flow-negative", "../tests/test_setup_pcode_flow.py", [])
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

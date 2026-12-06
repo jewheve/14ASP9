@@ -231,7 +231,7 @@
     "id": "S56-DELAY-RAID",
     "kind": "registration",
     "status": "STATIC_VERIFIED",
-    "summary": "The delayed RAID driver has a separate short-copy fallback using an internal Setup byte.",
+    "summary": "The delayed RAID driver has a separate short-copy fallback using Setup byte +0xe2, which matches the declared SystemConfig Power Up In Standby Support coordinate.",
     "locations": [
       {
         "module": "PE:decoded-main:3c29f8",
@@ -256,6 +256,10 @@
           [
             7972,
             8038
+          ],
+          [
+            14412,
+            14615
           ]
         ]
       }
@@ -318,7 +322,9 @@
     ],
     "records": [
       "V55-SETUP",
-      "S55-RAID-DISPATCH"
+      "S55-RAID-DISPATCH",
+      "VS:decoded-main:f0995d",
+      "Q:decoded-main:f09b67"
     ],
     "open": [
       "U56-RAID-GATES"
@@ -329,14 +335,26 @@
         "effect": "Set state +0x29 to 1 and return 1 without the Setup reader."
       },
       {
-        "condition": "Lookup returns any nonzero status, Setup reader returns exactly EFI_SUCCESS and byte +0xa2 equals 1",
+        "condition": "Lookup returns any nonzero status, Setup reader returns exactly EFI_SUCCESS and byte +0xe2 equals 1",
         "effect": "Set state +0x29 to 1 and return 1. The field is in the 0xe6-byte prefix copied from the same Setup name/GUID."
       },
       {
-        "condition": "Lookup is nonzero and Setup read is nonzero or byte +0xa2 differs from 1",
+        "condition": "Lookup is nonzero and Setup read is nonzero or byte +0xe2 differs from 1",
         "effect": "Return 0 without updating state +0x29. The callee does not update prior state. Its caller stores the returned zero at 0x1f30 and can attempt marker publication if +0x2b is nonzero."
+      },
+      {
+        "condition": "The lower second GetVariable call returns a nonnegative status after the buffer probe and allocation",
+        "effect": "The allocating wrapper returns zero and the prefix wrapper copies 0xe6 bytes and returns zero. The exact-zero outer test is applied to the wrapper status."
       }
-    ]
+    ],
+    "coordinate_correction": {
+      "historical_field_id": "FIELD:Setup:a2:1",
+      "checked_call_rva": 2427,
+      "caller_output_stack_displacement": 64,
+      "caller_read_rva": 2437,
+      "caller_read_stack_displacement": 290,
+      "verified_variable_byte_offset": 226
+    }
   },
   {
     "id": "S56-RAID-CONFIG",
@@ -1479,5 +1497,396 @@
       }
     ],
     "buffer_reader_rva": 9684
+  },
+  {
+    "id": "S56-PBS-PEI-SHAPE",
+    "kind": "initialization",
+    "status": "STATIC_VERIFIED",
+    "summary": "Three IA-32 PBS readers share a status- and marker-dependent migration into a local working image. In the successful read branch a uint16 at +0x2f controls the default overlay. The baseline initializer is called separately for a negative read.",
+    "locations": [
+      {
+        "module": "PE:amd-pei:674c0",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            736,
+            753
+          ],
+          [
+            2242,
+            2271
+          ],
+          [
+            2271,
+            2507
+          ],
+          [
+            2507,
+            2580
+          ]
+        ]
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            30897,
+            31133
+          ]
+        ]
+      },
+      {
+        "module": "PE:amd-pei:ef820",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            71040,
+            71279
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:d98929",
+      "S56-BDS-PBS-LOAD"
+    ],
+    "open": [
+      "U56-PBS-PEI-SHAPE"
+    ],
+    "functions": [
+      {
+        "module": "PE:amd-pei:674c0",
+        "rva": 2271,
+        "description": "Scoped PBS loader"
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 30897,
+        "description": "Scoped PBS loader"
+      },
+      {
+        "module": "PE:amd-pei:ef820",
+        "rva": 71040,
+        "description": "Scoped PBS loader"
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:amd-pei:674c0",
+        "rva": 3712,
+        "guid": "2ab86ef5-ecb5-4134-b556-3854ca1fe1b4"
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 34192,
+        "guid": "2ab86ef5-ecb5-4134-b556-3854ca1fe1b4"
+      },
+      {
+        "module": "PE:amd-pei:674c0",
+        "rva": 3776,
+        "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226"
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 34384,
+        "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:amd-pei:674c0",
+        "rva": 740,
+        "target_rva": 2271
+      },
+      {
+        "module": "PE:amd-pei:674c0",
+        "rva": 2427,
+        "target_rva": 2507
+      },
+      {
+        "module": "PE:amd-pei:674c0",
+        "rva": 2471,
+        "target_rva": 2507
+      },
+      {
+        "module": "PE:amd-pei:674c0",
+        "rva": 2488,
+        "target_rva": 2242
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 24029,
+        "target_rva": 30897
+      }
+    ],
+    "protocols": [
+      "2ab86ef5-ecb5-4134-b556-3854ca1fe1b4",
+      "PeiReadOnlyVariable2"
+    ],
+    "decisions": [
+      {
+        "condition": "Nonnegative read and uint16 +0x2f in 0 to 247",
+        "effect": "Use the generated default buffer for byte range [marker, 248), then enforce marker 248 in the temporary image. Return the default initializer status."
+      },
+      {
+        "condition": "Nonnegative read and marker at least 248",
+        "effect": "Skip that overlay and marker rewrite. Carry the read status into the return."
+      },
+      {
+        "condition": "Negative data read after successful PPI lookup",
+        "effect": "Run the default initializer against the temporary image. The final sized-copy request follows both the default and stored branches."
+      },
+      {
+        "condition": "Variable PPI lookup fails",
+        "effect": "Early return before the reader prepares its working data."
+      }
+    ]
+  },
+  {
+    "id": "S56-PBS-FCH-TYPEC",
+    "kind": "settings_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "FchHuangshanPei derives four DynamicEx writes from the effective USB Type-C Security byte. The same invocation later builds a policy object from the four PCD reads.",
+    "locations": [
+      {
+        "module": "PE:amd-pei:df800",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1584,
+            1627
+          ],
+          [
+            2236,
+            2307
+          ],
+          [
+            4919,
+            5003
+          ],
+          [
+            6999,
+            7025
+          ],
+          [
+            24012,
+            24152
+          ],
+          [
+            19604,
+            19685
+          ],
+          [
+            19717,
+            19798
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "S56-PBS-PEI-SHAPE",
+      "VS:decoded-main:d98929",
+      "Q:decoded-main:d997e9"
+    ],
+    "open": [
+      "U56-FCH-TYPEC"
+    ],
+    "functions": [
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 24012,
+        "description": "Type-C PCD publisher"
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 2236,
+        "description": "FCH policy projection"
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 34448,
+        "guid": "d4d8435f-fffb-4acb-a04d-ff0fad677fe9"
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 34176,
+        "guid": "01f34d25-4de2-23ad-3ff3-36353ff323f1"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 1589,
+        "target_rva": 24012
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 1595,
+        "target_rva": 24152
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 1622,
+        "target_rva": 2236
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 24029,
+        "target_rva": 30897
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 24055,
+        "target_rva": 6999
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 24064,
+        "target_rva": 6999
+      }
+    ],
+    "decisions": [
+      {
+        "condition": "Effective reader status nonnegative and byte 0",
+        "effect": "Attempt four writes with payload 1."
+      },
+      {
+        "condition": "Effective reader status nonnegative and byte 1 or 2",
+        "effect": "Attempt the same four writes with payload 0."
+      },
+      {
+        "condition": "Effective reader status negative or effective byte 3 to 255",
+        "effect": "Leave these four PCDs untouched in this helper."
+      },
+      {
+        "condition": "Later 0x8bc policy builder executes",
+        "effect": "Copy the two Boolean reads into +0x1bb and +0x1db. Bitwise invert the UINT8 reads into +0x1bc and +0x1dc. Later anchored branches read the projected bytes, subject to their own gates."
+      }
+    ]
+  },
+  {
+    "id": "S56-PMF-PEI-GATE",
+    "kind": "settings_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "The PMF PEIM skips the local table-add call only when its variable service returns exactly zero and PMF Device Support byte 0 is zero, after both PPI lookups.",
+    "locations": [
+      {
+        "module": "PE:amd-pei:56440",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            553,
+            716
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "S55-PMF-APPLY",
+      "VS:decoded-main:db6f83",
+      "Q:decoded-main:db6faf",
+      "V55-AE0"
+    ],
+    "open": [
+      "U55-PMF"
+    ],
+    "functions": [
+      {
+        "module": "PE:amd-pei:56440",
+        "rva": 553,
+        "description": "PMF policy table callback"
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:amd-pei:56440",
+        "rva": 736,
+        "guid": "2ab86ef5-ecb5-4134-b556-3854ca1fe1b4"
+      },
+      {
+        "module": "PE:amd-pei:56440",
+        "rva": 768,
+        "value": 809845028,
+        "width": 4
+      }
+    ],
+    "protocols": [
+      "2ab86ef5-ecb5-4134-b556-3854ca1fe1b4",
+      "PeiReadOnlyVariable2"
+    ],
+    "decisions": [
+      {
+        "condition": "Exact zero variable status and device byte 0",
+        "effect": "Skip the policy table request."
+      },
+      {
+        "condition": "Nonzero EFI status or exact zero with device byte 1 to 255",
+        "effect": "Attempt the same table-add operation. The code clears EAX after the call."
+      }
+    ]
+  },
+  {
+    "id": "S56-AOD-PEI-SHAPE",
+    "kind": "validation",
+    "status": "STATIC_VERIFIED",
+    "summary": "The second AodPei variable read uses a dynamic size. For any nonnegative status the reader checks returned size at least 44 and equality with the zero-extended first word, then publishes the buffer pointer.",
+    "locations": [
+      {
+        "module": "PE:amd-pei:6a140",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1184,
+            1322
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "S55-AOD-PCD",
+      "VS:decoded-main:df3009"
+    ],
+    "open": [
+      "U56-AOD-PEI-SHAPE"
+    ],
+    "data_checks": [
+      {
+        "module": "PE:amd-pei:6a140",
+        "rva": 8896,
+        "guid": "5ed15dc0-edef-4161-9151-6014c4cc630c"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:amd-pei:6a140",
+        "rva": 1232,
+        "target_rva": 5053
+      }
+    ],
+    "protocols": [
+      "2ab86ef5-ecb5-4134-b556-3854ca1fe1b4",
+      "PeiReadOnlyVariable2"
+    ],
+    "decisions": [
+      {
+        "condition": "Second read nonnegative, returned UINTN at least 44 and equal to the uint16 header",
+        "effect": "Return the read status and publish the buffer pointer."
+      },
+      {
+        "condition": "Second read negative, too short, or mismatching first word",
+        "effect": "Return EFI_NOT_FOUND and write a null output pointer."
+      },
+      {
+        "condition": "First status other than EFI_BUFFER_TOO_SMALL",
+        "effect": "Return first status and never acquire a second-read buffer on this path."
+      },
+      {
+        "condition": "Pool allocation returns null",
+        "effect": "Return EFI_OUT_OF_RESOURCES and write a null output pointer."
+      }
+    ]
   }
 ]

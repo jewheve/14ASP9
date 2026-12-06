@@ -1,0 +1,98 @@
+{
+  "input_commit": "b7f51b97ea2d2831103c1afdcc422153089530eb",
+  "scope": "Offline native instruction and inventory replay of hash-pinned images.",
+  "rea": {
+    "version": "7.0.0",
+    "source_commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+    "package_sha256": "a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea",
+    "extraction_recheck_sha256": "97f0493b49e8ddf7e407783fd755d4bfabff80a302218642256338a1c19cad6e",
+    "mcp_tools": 274,
+    "mcp_prompts": 6,
+    "managed_ghidra": {
+      "status": "FAILED",
+      "provider": "unix-socket",
+      "error": "Operation not permitted",
+      "local_probe_sha256": "1c16be71a1d48c5efe4adee8860d63590f341445c2c638d7e37f6740b862252f"
+    }
+  },
+  "ghidra": {
+    "version": "12.2",
+    "jdk": "Temurin 25.0.5.1+2",
+    "release_sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
+    "seed_script_sha256": "27892a70bf0fbc72d1edc9bf070ddb21268f8d0e4edea074164488e68f45d51a",
+    "bounded_fixtures": 2217
+  },
+  "kuna": {
+    "version": "1.1000",
+    "source_commit": "a42c0364798cec80c4363fee0519f0f65b86d5e1",
+    "binary_sha256": "be2664ed0a727fdef33300706aec1a1bd73b1f1cd58de094bcb8e29bf6576530",
+    "raw_pcode_crosscheck": {
+      "delay": [
+        {
+          "rva": [
+            2418,
+            2470
+          ],
+          "instructions": 14,
+          "starts_widths_and_source_bytes_match": true
+        }
+      ],
+      "pbs_agesa": [
+        {
+          "rva": [
+            2365,
+            2507
+          ],
+          "instructions": 50,
+          "starts_widths_and_source_bytes_match": true
+        }
+      ],
+      "pbs_typec": [
+        {
+          "rva": [
+            24024,
+            24152
+          ],
+          "instructions": 48,
+          "starts_widths_and_source_bytes_match": true
+        },
+        {
+          "rva": [
+            30991,
+            31133
+          ],
+          "instructions": 50,
+          "starts_widths_and_source_bytes_match": true
+        }
+      ],
+      "pmf_pei": [
+        {
+          "rva": [
+            644,
+            716
+          ],
+          "instructions": 28,
+          "starts_widths_and_source_bytes_match": true
+        }
+      ]
+    }
+  },
+  "independent_ifr": {
+    "version": "1.6.1",
+    "byte_identical": true,
+    "opcode_ranges": 19025,
+    "sha256": "1840f1fa9778deaae6ad8bf089fd669a14dad5f95900c289bffb33252476ac75"
+  },
+  "gnu_and_llvm": {
+    "gnu_objdump": "2.44",
+    "gnu_binary_sha256": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+    "llvm_objdump": "19.1.7",
+    "llvm_library_sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a"
+  },
+  "acpica": {
+    "iasl_sha256": "f2239c601513fae20b5db321ca046a354e25de43292b44d207a25c43cf826e26",
+    "acpiexec_sha256": "ed34c85d909778c833abed6be817dc3f46cf917b2e11a18bb6f6ec7e04776ad3"
+  },
+  "targeted_final_replay_identical": true,
+  "synthetic_flow_checks": 5
+}

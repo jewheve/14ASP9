@@ -14,7 +14,7 @@ A lifecycle projection supplies thirteen checkpoints, including initialization w
 
 ## Query and replay
 
-Run from the repository root. The query returns the original question, FormSet and form, all linked interface records, storage, declared option and default values, and original condition expressions. It includes scoped decisions, evidence roles, owner observations, dependencies and the remaining open IDs. Use any existing IFR question ID or an internal field ID such as `FIELD:Setup:a2:1`.
+Run from the repository root. The query returns the original question, FormSet and form, all linked interface records, storage, declared option and default values, and original condition expressions. It includes scoped decisions, evidence roles, owner observations, dependencies and the remaining open IDs. Use any IFR question ID or an internal field ID such as `FIELD:AMD_PBS_SETUP:2f:2`.
 
 ```fish
 python3 scripts/verify_stage56_setup.py --question Q:decoded-main:e59ba9
@@ -34,6 +34,19 @@ python3 scripts/setup_field_candidates.py ../stage56-input ../stage56-candidates
 ```
 
 The candidate pass assumes a stable RSP or RBP base. Indexed operands, implicit aliases, writes by a callee, status feasibility, path mergers and protocol dispatch require review. The verification report preserves examples that were independently checked against the original instructions. All 47 declarations receive a literal inventory; literal hits and candidate field spans carry their own scope.
+
+### Raw p-code candidate trace
+
+`SetupPcodeExport.java` exports local raw instruction p-code over explicit half-open PE RVA windows. `setup_pcode_flow.py` follows reachable p-code operations with byte-level reaching definitions. IA-32 uses stack arguments for EFIAPI and explicit ECX/EDX seeds for selected internal fastcall helpers. Win64 uses the four register arguments and stack home area. A source summary needs a reviewed call target or indirect service site, output argument, evidence ID and copy extent. Exact-zero fixtures mark bytes supplied by successful reads. The warning and error scenarios carry no assumed stored bytes.
+
+Each reachable abstract state carries separate register, temporary, stack and absolute-memory bytes. Known aliases, partial writes, local copies, arithmetic and direct callees use the same state. Data-dependent branches retain both feasible abstract successors. Unsupported operations and unresolved indirect calls terminate the affected path. An unresolved store invalidates memory provenance. The scope omits MMIO, atomic operations, cross-image protocol reconstruction and whole-firmware path feasibility. Widened arithmetic dependencies describe byte candidates. A candidate never changes a verified lifecycle record by itself.
+
+The unified Stage 56 replay performs the scoped p-code trace on DelayUefiRaidOprom, the Agesa and FCH PBS readers, and the PMF PEIM. It checks the resulting source coordinates and separately matches instruction widths with pinned LLVM. Standalone analysis of an exported scope takes a JSON scope and emits candidate JSON. The store survey retains name-only, GUID-only and same-image matches by declaration, including the persistent name `Setup`. Use its local file for further matrix analysis.
+
+```fish
+python3 scripts/setup_store_inventory.py ../stage56-input ../stage56-store-survey.json
+python3 scripts/setup_pcode_flow.py ../scoped.pcode ../scope.json
+```
 
 With the pinned extraction and restored tools, set `work`, `fd`, `llvm_library`, `headless`, and `rea_source` to their absolute paths. Configure the pinned JDK as in [TOOLCHAIN.lock](../../TOOLCHAIN.lock). The output path must be new.
 

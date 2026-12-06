@@ -33,6 +33,10 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "edp" -> edp(emu);
                 case "lid" -> lid(emu);
                 case "d3cold" -> d3cold(emu);
+                case "pbs_agesa" -> pbsAgesa(emu);
+                case "pbs_typec" -> pbsTypeC(emu);
+                case "pmf_pei" -> pmfPei(emu);
+                case "aod_shape" -> aodShape(emu);
                 default -> throw new IllegalArgumentException("unknown scope");
             };
             println("STAGE56_DECISIONS " + args[0] + " " + count);
@@ -80,6 +84,7 @@ public class Stage56DecisionAudit extends GhidraScript {
                     emu.writeRegister("RSP", STACK);
                     put64(emu, STACK + 0x138, RETURN);
                     emu.writeMemory(absolute(STACK + 0x122), new byte[] {(byte) value});
+                    putByte(emu, STACK + 0xe2, value == 1 ? 0 : 1);
                     emu.writeMemory(absolute(BUFFER + 0x29), new byte[] {0});
                     emu.writeRegister("RAX", protocol);
                     long end = stepTo(emu, 0x962, rva(0x97b), RETURN);
@@ -411,13 +416,137 @@ public class Stage56DecisionAudit extends GhidraScript {
         emu.writeMemory(absolute(address), new byte[] {(byte) value});
     }
 
+    private int pbsAgesa(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        byte[] stored = new byte[384];
+        byte[] defaults = new byte[384];
+        java.util.Arrays.fill(stored, (byte) 0xa5);
+        java.util.Arrays.fill(defaults, (byte) 0x5a);
+        for (int status : new int[] {0, 1, 0x8000000e}) {
+            for (int marker : new int[] {0, 1, 46, 47, 48, 49, 69, 132, 247, 248, 249, 384, 65535}) {
+                emu.writeRegister("ESP", STACK);
+                emu.writeRegister("ESI", BUFFER);
+                emu.writeRegister("EDI", 0);
+                emu.writeRegister("EBX", status);
+                put32(emu, STACK + 0x10, 384);
+                stored[0x2f] = (byte) marker;
+                stored[0x30] = (byte) (marker >> 8);
+                emu.writeMemory(absolute(STACK + 0x18), stored);
+                emu.writeMemory(absolute(BUFFER), defaults);
+                long branch = stepTo(emu, 0x95e, rva(0x97b), rva(0x9a7), rva(0x9b8));
+                if (status < 0) {
+                    require(branch == rva(0x9a7), "negative PBS read initializes temporary buffer");
+                    emu.writeMemory(absolute(STACK + 0x18), defaults);
+                    emu.writeRegister("EAX", 0);
+                    stepTo(emu, 0x9ac, rva(0x9b8));
+                }
+                else if (marker < 248) {
+                    require(branch == rva(0x97b), "old PBS marker invokes working defaults");
+                    emu.writeRegister("EAX", 0);
+                    stepTo(emu, 0x980, rva(0x9b8));
+                }
+                else {
+                    require(branch == rva(0x9b8), "current/larger marker bypasses migration");
+                }
+                byte[] expected = status < 0 ? defaults.clone() : stored.clone();
+                if (status >= 0 && marker < 248) {
+                    System.arraycopy(defaults, marker, expected, marker, 248 - marker);
+                    expected[0x2f] = (byte) 248;
+                    expected[0x30] = 0;
+                }
+                require(java.util.Arrays.equals(expected, emu.readMemory(absolute(STACK + 0x18), 384)),
+                        "PBS migration touches precisely the observed range and marker");
+                require(emu.readRegister("ECX").longValue() == BUFFER
+                        && emu.readRegister("EDX").longValue() == STACK + 0x18
+                        && read32(emu, STACK - 4) == 384, "final copy arguments");
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int pbsTypeC(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        long[] lookup = {0x5df7, 0x5e00, 0x5e1a, 0x5e2c, 0x5e3e};
+        long[] calls = {0x5e14, 0x5e26, 0x5e38, 0x5e4a};
+        int[] tokens = {0xfc040, 0xfc050, 0xfc041, 0xfc051};
+        for (int status : new int[] {0, 1, 0x8000000e}) {
+            for (int value = 0; value < 256; value++) {
+                emu.writeRegister("ESP", STACK);
+                emu.writeRegister("EAX", status);
+                emu.writeRegister("EDI", 0x1234);
+                putByte(emu, STACK + 0xc3, value);
+                long end = stepTo(emu, 0x5de2, rva(lookup[0]), rva(lookup[1]), rva(0x5e50), rva(0x5e52));
+                long expected = status < 0 ? 0x5e52 : value == 0 ? lookup[1] : value <= 2 ? lookup[0] : 0x5e50;
+                require(end == rva(expected), "FCH Type-C value class");
+                if (status >= 0 && value <= 2) {
+                    long start = value == 0 ? 0x5e05 : 0x5dfc;
+                    for (int i = 0; i < calls.length; i++) {
+                        stepTo(emu, start, rva(calls[i]));
+                        long sp = emu.readRegister("ESP").longValue();
+                        require(read32(emu, sp) == (int) rva(0x8690) && read32(emu, sp + 4) == tokens[i]
+                                && read32(emu, sp + 8) == (value == 0 ? 1 : 0), "FCH Type-C PCD tuple");
+                        // Skip services after observing original call arguments.
+                        start = calls[i] + 3;
+                        if (i + 1 < calls.length) {
+                            stepTo(emu, start, rva(lookup[i + 2]));
+                            start = lookup[i + 2] + 5;
+                        }
+                    }
+                }
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int pmfPei(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int status : new int[] {0, 1, 0x8000000e}) {
+            for (int value = 0; value < 256; value++) {
+                emu.writeRegister("ESP", STACK);
+                emu.writeRegister("EBP", BUFFER);
+                emu.writeRegister("EAX", status);
+                putByte(emu, BUFFER - 0x174, value);
+                long end = stepTo(emu, 0x2a9, rva(0x2be), rva(0x2c6));
+                require(end == rva(status == 0 && value == 0 ? 0x2c6 : 0x2be), "PMF PEI table-add gate");
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int aodShape(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int status : new int[] {0, 1, 0x8000000e}) {
+            for (int size : new int[] {0, 43, 44, 45, 799, 800, 801, 65535, 65536}) {
+                for (int header : new int[] {0, 43, 44, 45, 799, 800, 801, 65535}) {
+                    emu.writeRegister("ECX", status);
+                    emu.writeRegister("ESP", STACK);
+                    emu.writeRegister("ESI", BUFFER);
+                    emu.writeRegister("EDI", BUFFER + 16);
+                    emu.writeRegister("EBX", 0);
+                    put32(emu, STACK + 0x10, size);
+                    put32(emu, BUFFER, header);
+                    stepTo(emu, 0x4fb, rva(0x523));
+                    boolean accepted = status >= 0 && size >= 44 && size == header;
+                    require(read32(emu, BUFFER + 16) == (accepted ? BUFFER : 0), "AOD output pointer");
+                    require(emu.readRegister("EAX").intValue() == (accepted ? status : 0x8000000e),
+                            "AOD shape status");
+                    checked++;
+                }
+            }
+        }
+        return checked;
+    }
+
     private int readByte(EmulatorHelper emu, long address) {
         return Byte.toUnsignedInt(emu.readMemory(absolute(address), 1)[0]);
     }
 
     private long stepTo(EmulatorHelper emu, long start, long... stops) throws Exception {
         emu.writeRegister(emu.getPCRegister(), rva(start));
-        for (int step = 0; step < 128; step++) {
+        for (int step = 0; step < 1600; step++) {
             monitor.checkCancelled();
             long pc = emu.getExecutionAddress().getOffset();
             for (long stop : stops) {
@@ -445,6 +574,15 @@ public class Stage56DecisionAudit extends GhidraScript {
 
     private long get64(EmulatorHelper emu, long address) {
         return ByteBuffer.wrap(emu.readMemory(absolute(address), 8)).order(ByteOrder.LITTLE_ENDIAN).getLong();
+    }
+
+    private void put32(EmulatorHelper emu, long address, int data) {
+        emu.writeMemory(absolute(address), ByteBuffer.allocate(4).order(ByteOrder.LITTLE_ENDIAN)
+                        .putInt(data).array());
+    }
+
+    private int read32(EmulatorHelper emu, long address) {
+        return ByteBuffer.wrap(emu.readMemory(absolute(address), 4)).order(ByteOrder.LITTLE_ENDIAN).getInt();
     }
 
     private static void require(boolean condition, String message) {

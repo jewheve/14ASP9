@@ -92,7 +92,7 @@ def metrics(tables, records, lifecycle):
             "questions_with_bit_coordinates": len(bit_fields),
             "distinct_declared_bit_coordinates": len(set(bit_fields)),
             "runtime_unique_setting_denominator": None,
-            "reviewed_internal_fields": len(lifecycle["internal_fields"]),
+            "reviewed_internal_fields": sum(f.get("status") != "SUPERSEDED" for f in lifecycle["internal_fields"]),
         },
         "checkpoint_counts": {
             **q_counts,
