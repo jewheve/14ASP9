@@ -1,6 +1,6 @@
 # Settings and effects
 
-[Stage 55](../STAGE55.md) · [Question records](../../evidence/setup/questions.json) · [VarStores](../../evidence/setup/varstores.json) · [Condition expressions](../../evidence/setup/conditions.json)
+[Stage 56 lifecycle](LIFECYCLE.md) · [Stage 55](../STAGE55.md) · [Question records](../../evidence/setup/questions.json) · [VarStores](../../evidence/setup/varstores.json) · [Condition expressions](../../evidence/setup/conditions.json)
 
 The question index covers OneOf, CheckBox, Numeric, Password, Action, Ref, Date, Time and String in the static image. The H2O Ordered List dialog has a FormSet. The scanned IFR does not contain a question of type OrderedList. A question ID may repeat and can be zero. Use the package/offset key or FormSet, Form ID and Question ID together. Of 312 Ref question records, 301 resolve to a single static form and 11 lack a static form target in the index. Dynamic callbacks, default references, zero operands and separate handle contexts can supply other destinations.
 

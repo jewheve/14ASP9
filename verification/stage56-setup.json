@@ -1,0 +1,725 @@
+{
+  "status": "OFFLINE_TESTED",
+  "path_audit": [
+    {
+      "id": "S56-BDS-RAID",
+      "locations": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "module_sha256": "b50f6f6e5c36b2834ef8adb74dbef060b7ce06d81c3e9d0efefd36f651eacb18",
+          "ranges": [
+            {
+              "rva": [
+                13362,
+                13367
+              ],
+              "pe_offset": 13362,
+              "sha256": "20e67d2ac63f62aa8089e3e501274617bbc3bc93a01c2ff9c4f1f67558bde1fe",
+              "instruction_count": 1
+            },
+            {
+              "rva": [
+                176262,
+                176307
+              ],
+              "pe_offset": 176262,
+              "sha256": "705e473bc576432494a1eec5860fca3f971b8406aba0925c8123bb208b0ddfe2",
+              "instruction_count": 10
+            },
+            {
+              "rva": [
+                176639,
+                176767
+              ],
+              "pe_offset": 176639,
+              "sha256": "b506ce69334db651c8d3efc39d5164d09b05ae45c06105c16c4d09b5a87bd3fe",
+              "instruction_count": 29
+            },
+            {
+              "rva": [
+                195956,
+                196076
+              ],
+              "pe_offset": 195956,
+              "sha256": "6eda0a61b2dd19fd56c4809ab10d047b76bc6ce0a557fb60ba7b4aa700364983",
+              "instruction_count": 29
+            },
+            {
+              "rva": [
+                82264,
+                82718
+              ],
+              "pe_offset": 82264,
+              "sha256": "63b29d8e84130e0f865f59c81e40945bec55d5011a607eac684bff2b6274b664",
+              "instruction_count": 111
+            }
+          ]
+        }
+      ],
+      "data_checks": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 206688,
+          "guid": "a04a27f4-df00-4d42-b552-39511302113d",
+          "pe_offset": 206688,
+          "length": 16,
+          "sha256": "91e756d9810c66fc608eeb18ec72b199d5d03e30449994f007ababb502543db3"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 220184,
+          "value": 32933070497972307,
+          "width": 8,
+          "pe_offset": 220184,
+          "length": 8,
+          "sha256": "ce1e46bf2536962cf7ac27d5b5857b2e53b1f6a88a51e949a73216e637e34550"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 220192,
+          "value": 112,
+          "width": 4,
+          "pe_offset": 220192,
+          "length": 4,
+          "sha256": "d3fe97979d0fbe3bf464e5001637443d72b890242a801cc221b1c8a169a69761"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 207408,
+          "guid": "e553a1e3-e26e-4edf-8ae1-e3ed9357af56",
+          "pe_offset": 207408,
+          "length": 16,
+          "sha256": "690f90940dbd40c319b1855a2a955eb2c2f7d95815a573256a10504883fb297e"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 207584,
+          "guid": "916e0ddd-2bd2-4704-93b9-594b01a5fa9f",
+          "pe_offset": 207584,
+          "length": 16,
+          "sha256": "7e6b445803202803d2beb480865d4db66887fbf8eb39ec0b101f0152097b7f76"
+        }
+      ],
+      "call_checks": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 13362,
+          "target_rva": 176184,
+          "pe_offset": 13362,
+          "sha256": "20e67d2ac63f62aa8089e3e501274617bbc3bc93a01c2ff9c4f1f67558bde1fe"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 176285,
+          "target_rva": 195956,
+          "pe_offset": 176285,
+          "sha256": "6f543c3bc8cfb712885e6d417a7a46e6bf525422fc2a31bbf9f12d92f7b85ac4"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 196017,
+          "target_rva": 82264,
+          "pe_offset": 196017,
+          "sha256": "6822b74cf850195cecc1abf0210b2b6ee42d22be6dca95e9c6153d0db3d9da51"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 196048,
+          "target_rva": 640,
+          "pe_offset": 196048,
+          "sha256": "442417eeca1d0dc9c976e2a6444b4d3f1e00c6059523f40465544010db96363c"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 176668,
+          "target_rva": 64648,
+          "pe_offset": 176668,
+          "sha256": "9d2b8c3fab32d4c8ecfa6990cecc18593031f70fb9f7e70572e5d98540a5dc6a"
+        }
+      ]
+    },
+    {
+      "id": "S56-PLATFORM-RAID",
+      "locations": [
+        {
+          "module": "PE:decoded-main:112670c",
+          "module_sha256": "fdf73788f3813cc60fb8256f987c90be98767fc2ec264a407a4a852b6be2530e",
+          "ranges": [
+            {
+              "rva": [
+                4688,
+                4727
+              ],
+              "pe_offset": 4688,
+              "sha256": "6e5d2ac694c88d14ed6796aaa030990badd841bfe4c62faf6f6da82bfb65ac3d",
+              "instruction_count": 8
+            },
+            {
+              "rva": [
+                4883,
+                4933
+              ],
+              "pe_offset": 4883,
+              "sha256": "f6b95c597e0e6c5358f947465c6ceb43de3612e3ac67bbbe5c51d68349464d9c",
+              "instruction_count": 9
+            },
+            {
+              "rva": [
+                12872,
+                12952
+              ],
+              "pe_offset": 12872,
+              "sha256": "835a7c8c24d3c38292d52eb02a463a55277cf976e7363ab66ad6e2cb5c7ef896",
+              "instruction_count": 16
+            },
+            {
+              "rva": [
+                13586,
+                13609
+              ],
+              "pe_offset": 13586,
+              "sha256": "69051f63f5fd2ce1cbe2842655ed4c4afb900224380a676b83cebc47502b4703",
+              "instruction_count": 5
+            },
+            {
+              "rva": [
+                18512,
+                18615
+              ],
+              "pe_offset": 18512,
+              "sha256": "dd6064c9c639abcb10a58692d2085414d69f06386ed3001879b49ddcea041f39",
+              "instruction_count": 28
+            }
+          ]
+        }
+      ],
+      "data_checks": [
+        {
+          "module": "PE:decoded-main:112670c",
+          "rva": 21248,
+          "guid": "047c1e62-d403-4f17-b4e5-7db13b955278",
+          "pe_offset": 21248,
+          "length": 16,
+          "sha256": "6b9f5f9ceb82268e892c7722719e65a178f2855b758b3ad6b6a913bdfd3a8551"
+        },
+        {
+          "module": "PE:decoded-main:112670c",
+          "rva": 21360,
+          "guid": "a04a27f4-df00-4d42-b552-39511302113d",
+          "pe_offset": 21360,
+          "length": 16,
+          "sha256": "91e756d9810c66fc608eeb18ec72b199d5d03e30449994f007ababb502543db3"
+        },
+        {
+          "module": "PE:decoded-main:112670c",
+          "rva": 22248,
+          "value": 32933070497972307,
+          "width": 8,
+          "pe_offset": 22248,
+          "length": 8,
+          "sha256": "ce1e46bf2536962cf7ac27d5b5857b2e53b1f6a88a51e949a73216e637e34550"
+        },
+        {
+          "module": "PE:decoded-main:112670c",
+          "rva": 22256,
+          "value": 112,
+          "width": 4,
+          "pe_offset": 22256,
+          "length": 4,
+          "sha256": "d3fe97979d0fbe3bf464e5001637443d72b890242a801cc221b1c8a169a69761"
+        }
+      ],
+      "call_checks": [
+        {
+          "module": "PE:decoded-main:112670c",
+          "rva": 4713,
+          "target_rva": 18512,
+          "pe_offset": 4713,
+          "sha256": "3030cea5475316652dee2c1159dce2b74a8cbb47ed4c0a7ae0b4074832ba67c0"
+        },
+        {
+          "module": "PE:decoded-main:112670c",
+          "rva": 18554,
+          "target_rva": 13500,
+          "pe_offset": 18554,
+          "sha256": "4799251869b86c33378b3b3fef3cfc235507a27296b7ce3125479b1d1140706e"
+        },
+        {
+          "module": "PE:decoded-main:112670c",
+          "rva": 13601,
+          "target_rva": 12872,
+          "pe_offset": 13601,
+          "sha256": "1a9e095baa0e6d5adaee44eac4293c76b59cda12759edce30413b2dd1f97c609"
+        },
+        {
+          "module": "PE:decoded-main:112670c",
+          "rva": 18585,
+          "target_rva": 704,
+          "pe_offset": 18585,
+          "sha256": "21571ad81119941d82caab661dc0f8d72b91507408c7b3ed37744dbae9a66a24"
+        }
+      ]
+    },
+    {
+      "id": "S56-DELAY-RAID",
+      "locations": [
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "module_sha256": "47a69183ff6ef56227acef4992c91480dba9fb68f586d08d555cabba08aaa69c",
+          "ranges": [
+            {
+              "rva": [
+                2374,
+                2470
+              ],
+              "pe_offset": 2374,
+              "sha256": "2542a2fbd16cc684c64dc25dd625d0efa5a3fadcc8cfa97b625b07ff0e8d525d",
+              "instruction_count": 23
+            },
+            {
+              "rva": [
+                10348,
+                10457
+              ],
+              "pe_offset": 10348,
+              "sha256": "a1d0b9d8ff34b34dab94bc24961cd2260e7503bd321846fb95a5a76282ad96e4",
+              "instruction_count": 28
+            },
+            {
+              "rva": [
+                13684,
+                13764
+              ],
+              "pe_offset": 13684,
+              "sha256": "c992e97b518ad6a91b3c81af4cd4b7899f81c47c077bb50e47acfe0612c7da0e",
+              "instruction_count": 16
+            },
+            {
+              "rva": [
+                14395,
+                14423
+              ],
+              "pe_offset": 14395,
+              "sha256": "3ae2d26cf3e6d6345e5ed0e2df0993decfeb46ed7ee4d282df2b050adafa49a0",
+              "instruction_count": 6
+            },
+            {
+              "rva": [
+                7972,
+                8038
+              ],
+              "pe_offset": 7972,
+              "sha256": "45b748ea9ab4bb7677a5f115ac8e32c396b106d1f5bf24c069c42b06dfd9b41f",
+              "instruction_count": 15
+            }
+          ]
+        }
+      ],
+      "data_checks": [
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "rva": 14896,
+          "guid": "a04a27f4-df00-4d42-b552-39511302113d",
+          "pe_offset": 14896,
+          "length": 16,
+          "sha256": "91e756d9810c66fc608eeb18ec72b199d5d03e30449994f007ababb502543db3"
+        },
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "rva": 15280,
+          "value": 32933070497972307,
+          "width": 8,
+          "pe_offset": 15280,
+          "length": 8,
+          "sha256": "ce1e46bf2536962cf7ac27d5b5857b2e53b1f6a88a51e949a73216e637e34550"
+        },
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "rva": 15288,
+          "value": 112,
+          "width": 4,
+          "pe_offset": 15288,
+          "length": 4,
+          "sha256": "d3fe97979d0fbe3bf464e5001637443d72b890242a801cc221b1c8a169a69761"
+        },
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "rva": 14832,
+          "guid": "9c28be0c-ee32-43d8-a223-e7c1614ef7ca",
+          "pe_offset": 14832,
+          "length": 16,
+          "sha256": "c48898f259ab64e500fc4a1bd60cbc9f3133eb4eac5ed189dcb3ecdf61c71fdd"
+        },
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "rva": 15120,
+          "guid": "e553a1e3-e26e-4edf-8ae1-e3ed9357af56",
+          "pe_offset": 15120,
+          "length": 16,
+          "sha256": "690f90940dbd40c319b1855a2a955eb2c2f7d95815a573256a10504883fb297e"
+        }
+      ],
+      "call_checks": [
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "rva": 7972,
+          "target_rva": 2248,
+          "pe_offset": 7972,
+          "sha256": "d4e42915427861db6591dbac85928ff0557a5d32a4579669139d5334019e108d"
+        },
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "rva": 2427,
+          "target_rva": 10348,
+          "pe_offset": 2427,
+          "sha256": "74f0160d0bad8f28f5b2512c399bd560eda00c670db7f8b1091943a6525c11dd"
+        },
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "rva": 10390,
+          "target_rva": 14312,
+          "pe_offset": 10390,
+          "sha256": "25713691a90f1049e285df3ef9d878464ff7d7bceae90938969a8d74b198eef4"
+        },
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "rva": 10421,
+          "target_rva": 640,
+          "pe_offset": 10421,
+          "sha256": "91ca1a1a1d15ad2030d30c28fc3741c2c19a6a0628fd21c99f0e0428157e10f5"
+        },
+        {
+          "module": "PE:decoded-main:3c29f8",
+          "rva": 14412,
+          "target_rva": 13684,
+          "pe_offset": 14412,
+          "sha256": "6ff09a2640302ecd40e89c272f1c39a6e35cee074f142f55e651fae211abf11b"
+        }
+      ]
+    },
+    {
+      "id": "S56-RAID-CONFIG",
+      "locations": [
+        {
+          "module": "PE:decoded-main:e06440",
+          "module_sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+          "ranges": [
+            {
+              "rva": [
+                1118,
+                1236
+              ],
+              "pe_offset": 1118,
+              "sha256": "5fc12c02e00fbbb095f4ca0afe1b74d67089ffbf7c92a35eac0c3b83bf4231cb",
+              "instruction_count": 20
+            },
+            {
+              "rva": [
+                199228,
+                199801
+              ],
+              "pe_offset": 199228,
+              "sha256": "54fe89aab94fd483acc4153a9e2d8d9b3e2e113545bb5e495a615eb6211dff73",
+              "instruction_count": 140
+            }
+          ]
+        }
+      ],
+      "data_checks": [
+        {
+          "module": "PE:decoded-main:e06440",
+          "rva": 334960,
+          "guid": "330d4706-f2a0-4e4f-a369-b66fa8d54385",
+          "pe_offset": 334960,
+          "length": 16,
+          "sha256": "6374c3db8fea5f28ff55c07a57ef980b7ee039fa3d676d0d1327ade7bbe6d77e"
+        },
+        {
+          "module": "PE:decoded-main:e06440",
+          "rva": 367368,
+          "value": 199228,
+          "width": 8,
+          "pe_offset": 367368,
+          "length": 8,
+          "sha256": "b6811645752806ce664dffb845dbc48c060c895e5aab971df28201e963ce031d"
+        },
+        {
+          "module": "PE:decoded-main:e06440",
+          "rva": 367376,
+          "value": 199264,
+          "width": 8,
+          "pe_offset": 367376,
+          "length": 8,
+          "sha256": "73fa52fa592d4cb6f47666e8599533f4000386d6c4e3b2447465dcb593110b0a"
+        },
+        {
+          "module": "PE:decoded-main:e06440",
+          "rva": 367384,
+          "value": 199300,
+          "width": 8,
+          "pe_offset": 367384,
+          "length": 8,
+          "sha256": "4b156749f623988e50559344520808e7dcfc470673b460c953f673384d9b3f2f"
+        }
+      ],
+      "call_checks": [
+        {
+          "module": "PE:decoded-main:e06440",
+          "rva": 1231,
+          "target_rva": 212464,
+          "pe_offset": 1231,
+          "sha256": "4edb92314a72132b59eb382ad78275e3be8fbe756dad747325c4bb9afaad374f"
+        }
+      ]
+    },
+    {
+      "id": "S56-BDS-UI-BRANCH",
+      "locations": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "module_sha256": "b50f6f6e5c36b2834ef8adb74dbef060b7ce06d81c3e9d0efefd36f651eacb18",
+          "ranges": [
+            {
+              "rva": [
+                141144,
+                141265
+              ],
+              "pe_offset": 141144,
+              "sha256": "21a0b8ffa7769415df9457d6ae4f4ed56140c447f482c76aea9a9412d8fa2af2",
+              "instruction_count": 35
+            },
+            {
+              "rva": [
+                178437,
+                178460
+              ],
+              "pe_offset": 178437,
+              "sha256": "8daa083b1c43f9b06fe6ebcd2d99902e0e2e5d22e341efeb6a87928c2b3c7a12",
+              "instruction_count": 5
+            },
+            {
+              "rva": [
+                178694,
+                178704
+              ],
+              "pe_offset": 178694,
+              "sha256": "7141fd23aae1b61b8a2e6e1e9f3cfed13a1ac526aeb078931ad9ee0fddceb693",
+              "instruction_count": 2
+            },
+            {
+              "rva": [
+                181390,
+                181559
+              ],
+              "pe_offset": 181390,
+              "sha256": "23f5491d678898bdf3ef11ba8f818b0996025d9c445f1afeeeeaab2b5a6e6631",
+              "instruction_count": 47
+            },
+            {
+              "rva": [
+                181826,
+                181912
+              ],
+              "pe_offset": 181826,
+              "sha256": "e3fb552ba52c3bdd2c3db82a3a34c135032fa48b7ef8d97b8ee1c74711a3cdfe",
+              "instruction_count": 22
+            },
+            {
+              "rva": [
+                165872,
+                166122
+              ],
+              "pe_offset": 165872,
+              "sha256": "38dad36401230916bc5606be53e1e8e0352f7d5a1af95afa5fe9ab35421e474b",
+              "instruction_count": 59
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:3cc210",
+          "module_sha256": "5a36412fddd3c2805080beb12ed79de9db3e078f692dd612f2b6cb77c8381597",
+          "ranges": [
+            {
+              "rva": [
+                1316,
+                1382
+              ],
+              "pe_offset": 1316,
+              "sha256": "5e8d890a6d33b2c10791e84ba1f31af1e3f43fe22142409702717c9d9d7cdc56",
+              "instruction_count": 11
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:f14c28",
+          "module_sha256": "19454454f647cb1682b4944240b859e4f0d07c1d4934da06eafe49f4db8ff093",
+          "ranges": [
+            {
+              "rva": [
+                1316,
+                1382
+              ],
+              "pe_offset": 1316,
+              "sha256": "24fe1ec1f775ec77ba8d3d8aecb66f24f73eaa5901a370e22323d483b7a79abe",
+              "instruction_count": 11
+            },
+            {
+              "rva": [
+                7800,
+                7812
+              ],
+              "pe_offset": 7800,
+              "sha256": "eedd301794f9e96f95f508742b205b4a27dd66a7e71dac253355d9ead391dac0",
+              "instruction_count": 2
+            }
+          ]
+        }
+      ],
+      "data_checks": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 217180,
+          "guid": "77e79a1e-e1fb-491f-a7c1-fa1b5412532a",
+          "pe_offset": 217180,
+          "length": 16,
+          "sha256": "2c076af7e3c707481ff65c3c5d5a9f2e4afba6f0abec02a85a703e291eb00e25"
+        },
+        {
+          "module": "PE:decoded-main:3cc210",
+          "rva": 122900,
+          "guid": "77e79a1e-e1fb-491f-a7c1-fa1b5412532a",
+          "pe_offset": 122900,
+          "length": 16,
+          "sha256": "2c076af7e3c707481ff65c3c5d5a9f2e4afba6f0abec02a85a703e291eb00e25"
+        },
+        {
+          "module": "PE:decoded-main:f14c28",
+          "rva": 1935012,
+          "guid": "77e79a1e-e1fb-491f-a7c1-fa1b5412532a",
+          "pe_offset": 1935012,
+          "length": 16,
+          "sha256": "2c076af7e3c707481ff65c3c5d5a9f2e4afba6f0abec02a85a703e291eb00e25"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 217156,
+          "guid": "e0ba9b98-dd2d-4434-bb94-599cc9e4305d",
+          "pe_offset": 217156,
+          "length": 16,
+          "sha256": "57b580d013b027258bc144f9e68967f4ca4f2f8ca6d62594bea85817012f4af6"
+        },
+        {
+          "module": "PE:decoded-main:f14c28",
+          "rva": 1934988,
+          "guid": "e0ba9b98-dd2d-4434-bb94-599cc9e4305d",
+          "pe_offset": 1934988,
+          "length": 16,
+          "sha256": "57b580d013b027258bc144f9e68967f4ca4f2f8ca6d62594bea85817012f4af6"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 198648,
+          "guid": "0697da7e-b2bb-49d0-9dfa-02eb499f9ffd",
+          "pe_offset": 198648,
+          "length": 16,
+          "sha256": "f875b368372173b85b14831e01dd277c1fb34a20b6da6be3938493fc549a7281"
+        }
+      ],
+      "call_checks": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 178446,
+          "target_rva": 141144,
+          "pe_offset": 178446,
+          "sha256": "44420b5d09211f437014bdcc002838405c23bd75a1e501911264d334975964a8"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 178699,
+          "target_rva": 180936,
+          "pe_offset": 178699,
+          "sha256": "79156a411fb93317ec3cf12c42ec069013cdf9456782943e600bf0ee9dc5740a"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 181900,
+          "target_rva": 165872,
+          "pe_offset": 181900,
+          "sha256": "0ecd34f00fa3cd29087109ef53b05fd4f7afd3a629359999c9fc6bd7caa22683"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 181907,
+          "target_rva": 119924,
+          "pe_offset": 181907,
+          "sha256": "c38140d5d3ad88336c202932ccc9204d21787a91cc8df5c618c2412221049944"
+        },
+        {
+          "module": "PE:decoded-main:f14c28",
+          "rva": 7807,
+          "target_rva": 30268,
+          "pe_offset": 7807,
+          "sha256": "b9d6828d6964bd89be68fc5d7c1f73d7a7025f4c70097835e8126e9fdd32f7fa"
+        }
+      ]
+    }
+  ],
+  "metrics": {
+    "denominators": {
+      "interface_inventory_records": 57,
+      "static_formset_instances": 41,
+      "ifr_question_records": 2339,
+      "varstore_declarations": 47,
+      "questions_with_buffer_coordinates": 1952,
+      "distinct_declared_buffer_coordinates": 1635,
+      "runtime_unique_setting_denominator": null,
+      "reviewed_internal_fields_this_checkpoint": 1
+    },
+    "checkpoint_counts": {
+      "questions_with_scoped_route_rejection": 1,
+      "questions_with_verified_native_read": 8,
+      "questions_with_scoped_callback_ignore": 1,
+      "questions_with_full_value_domain_acceptance": 0,
+      "questions_with_verified_board_application": 0,
+      "questions_with_verified_board_incompatibility": 0,
+      "questions_with_overwrite_evidence": 0,
+      "questions_with_verified_application_predicates": 9,
+      "questions_with_scoped_visibility": 0,
+      "inherited_open_records": 11,
+      "new_open_records": 2
+    }
+  },
+  "bounded_pcode": {
+    "status": "OFFLINE_TESTED",
+    "scopes": {
+      "bds": {
+        "module": "PE:decoded-main:13ac30",
+        "input_sha256": "b50f6f6e5c36b2834ef8adb74dbef060b7ce06d81c3e9d0efefd36f651eacb18",
+        "fixtures": 56
+      },
+      "delay": {
+        "module": "PE:decoded-main:3c29f8",
+        "input_sha256": "47a69183ff6ef56227acef4992c91480dba9fb68f586d08d555cabba08aaa69c",
+        "fixtures": 36
+      },
+      "raid": {
+        "module": "PE:decoded-main:e06440",
+        "input_sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+        "fixtures": 46,
+        "rea_seed_report": {
+          "format": "rea-ghidra-seeds-v1",
+          "sha256": "fcbf9bfbb5d50dd67113acbabc9d3f0f0f8a72d668eb125e6731178bb5c71fca",
+          "entries": 3,
+          "function_created": 3,
+          "function_existing": 0,
+          "function_failed": 0,
+          "code_decoded": 0,
+          "code_failed": 0,
+          "label_applied": 0,
+          "label_failed": 0,
+          "unmapped": 0
+        }
+      }
+    }
+  }
+}

@@ -660,6 +660,32 @@
     "ifr_question_records": 2339,
     "static_formset_records": 41,
     "interface_inventory_records": 57,
-    "whole_firmware_semantic_coverage": null
+    "whole_firmware_semantic_coverage": null,
+    "checkpoint": "Storage and boot decision paths",
+    "metrics": {
+      "denominators": {
+        "interface_inventory_records": 57,
+        "static_formset_instances": 41,
+        "ifr_question_records": 2339,
+        "varstore_declarations": 47,
+        "questions_with_buffer_coordinates": 1952,
+        "distinct_declared_buffer_coordinates": 1635,
+        "runtime_unique_setting_denominator": null,
+        "reviewed_internal_fields_this_checkpoint": 1
+      },
+      "checkpoint_counts": {
+        "questions_with_scoped_route_rejection": 1,
+        "questions_with_verified_native_read": 8,
+        "questions_with_scoped_callback_ignore": 1,
+        "questions_with_full_value_domain_acceptance": 0,
+        "questions_with_verified_board_application": 0,
+        "questions_with_verified_board_incompatibility": 0,
+        "questions_with_overwrite_evidence": 0,
+        "questions_with_verified_application_predicates": 9,
+        "questions_with_scoped_visibility": 0,
+        "inherited_open_records": 11,
+        "new_open_records": 2
+      }
+    }
   }
 }

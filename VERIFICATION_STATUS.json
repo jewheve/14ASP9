@@ -1377,6 +1377,26 @@
     "report": "docs/STAGE56.md",
     "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
     "hardware_tests": 0,
-    "source_registry_promotions": 0
+    "source_registry_promotions": 0,
+    "native_report": "verification/stage56-setup.json",
+    "native_tools_report": "verification/stage56-tools.json",
+    "unified_report": "verification/stage56-suite.json",
+    "regression": {
+      "passed": 55,
+      "skipped": 4,
+      "failed": 0,
+      "skipped_tasks": [
+        "stage12-native",
+        "stage19-speed",
+        "stage24-match",
+        "stage24-match-negative"
+      ]
+    },
+    "bounded_pcode": {
+      "bds": 56,
+      "delay": 36,
+      "raid": 46
+    },
+    "native_paths": 5
   }
 }

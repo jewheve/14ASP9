@@ -1,0 +1,573 @@
+[
+  {
+    "id": "S56-BDS-RAID",
+    "kind": "registration",
+    "status": "STATIC_VERIFIED",
+    "summary": "A copied Setup buffer supplies the BDS RAID marker fallback tuple.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            13362,
+            13367
+          ],
+          [
+            176262,
+            176307
+          ],
+          [
+            176639,
+            176767
+          ],
+          [
+            195956,
+            196076
+          ],
+          [
+            82264,
+            82718
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 206688,
+        "guid": "a04a27f4-df00-4d42-b552-39511302113d"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 220184,
+        "value": 32933070497972307,
+        "width": 8
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 220192,
+        "value": 112,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 207408,
+        "guid": "e553a1e3-e26e-4edf-8ae1-e3ed9357af56"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 207584,
+        "guid": "916e0ddd-2bd2-4704-93b9-594b01a5fa9f"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 13362,
+        "target_rva": 176184
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 176285,
+        "target_rva": 195956
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 196017,
+        "target_rva": 82264
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 196048,
+        "target_rva": 640
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 176668,
+        "target_rva": 64648
+      }
+    ],
+    "records": [
+      "Q:decoded-main:ed5e32",
+      "Q:decoded-main:ed8f2d",
+      "Q:decoded-main:ed8fbe",
+      "V55-SETUP",
+      "S55-RAID-DISPATCH"
+    ],
+    "open": [
+      "U56-RAID-GATES"
+    ],
+    "decisions": [
+      {
+        "condition": "Setup read/copy returns an EFI error",
+        "effect": "The function exits before this marker decision."
+      },
+      {
+        "condition": "Prior mode equals 1 or 2",
+        "effect": "The caller follows the alternate branch before the PCD test."
+      },
+      {
+        "condition": "PCD 0x20000034 returns nonzero",
+        "effect": "BDS reaches marker installation and the following DXE service call without evaluating the two field predicates."
+      },
+      {
+        "condition": "PCD returns zero, Setup +0x39 and +0x112 both equal 1",
+        "effect": "BDS requests marker installation and calls the following DXE service."
+      },
+      {
+        "condition": "PCD returns zero and either field differs from 1",
+        "effect": "This path skips those two calls. The two IFR views at +0x39 only declare AHCI value 2."
+      }
+    ]
+  },
+  {
+    "id": "S56-PLATFORM-RAID",
+    "kind": "registration",
+    "status": "STATIC_VERIFIED",
+    "summary": "DxePlatform reads the same named Setup and uses byte +0x79 to gate the other RAIDXpert2 marker.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:112670c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            4688,
+            4727
+          ],
+          [
+            4883,
+            4933
+          ],
+          [
+            12872,
+            12952
+          ],
+          [
+            13586,
+            13609
+          ],
+          [
+            18512,
+            18615
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:112670c",
+        "rva": 21248,
+        "guid": "047c1e62-d403-4f17-b4e5-7db13b955278"
+      },
+      {
+        "module": "PE:decoded-main:112670c",
+        "rva": 21360,
+        "guid": "a04a27f4-df00-4d42-b552-39511302113d"
+      },
+      {
+        "module": "PE:decoded-main:112670c",
+        "rva": 22248,
+        "value": 32933070497972307,
+        "width": 8
+      },
+      {
+        "module": "PE:decoded-main:112670c",
+        "rva": 22256,
+        "value": 112,
+        "width": 4
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:112670c",
+        "rva": 4713,
+        "target_rva": 18512
+      },
+      {
+        "module": "PE:decoded-main:112670c",
+        "rva": 18554,
+        "target_rva": 13500
+      },
+      {
+        "module": "PE:decoded-main:112670c",
+        "rva": 13601,
+        "target_rva": 12872
+      },
+      {
+        "module": "PE:decoded-main:112670c",
+        "rva": 18585,
+        "target_rva": 704
+      }
+    ],
+    "records": [
+      "Q:decoded-main:ed64f9",
+      "Q:decoded-main:ed98e2",
+      "Q:decoded-main:edaa80",
+      "Q:decoded-main:f099ee",
+      "Q:decoded-main:f0c103",
+      "V55-SETUP",
+      "S55-RAID-DISPATCH"
+    ],
+    "open": [
+      "U56-RAID-GATES"
+    ],
+    "decisions": [
+      {
+        "condition": "Setup read/copy returns an EFI error",
+        "effect": "DxePlatform exits the audited branch before the publication."
+      },
+      {
+        "condition": "Setup +0x79 equals 1",
+        "effect": "DxePlatform skips the publication attempt for GUID 047c1e62-d403-4f17-b4e5-7db13b955278."
+      },
+      {
+        "condition": "Setup +0x79 differs from 1",
+        "effect": "DxePlatform attempts to install the marker. Runtime installation and the remaining DEPEX must be established separately."
+      }
+    ]
+  },
+  {
+    "id": "S56-DELAY-RAID",
+    "kind": "registration",
+    "status": "STATIC_VERIFIED",
+    "summary": "The delayed RAID driver has a separate short-copy fallback using an internal Setup byte.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            2374,
+            2470
+          ],
+          [
+            10348,
+            10457
+          ],
+          [
+            13684,
+            13764
+          ],
+          [
+            14395,
+            14423
+          ],
+          [
+            7972,
+            8038
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "rva": 14896,
+        "guid": "a04a27f4-df00-4d42-b552-39511302113d"
+      },
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "rva": 15280,
+        "value": 32933070497972307,
+        "width": 8
+      },
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "rva": 15288,
+        "value": 112,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "rva": 14832,
+        "guid": "9c28be0c-ee32-43d8-a223-e7c1614ef7ca"
+      },
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "rva": 15120,
+        "guid": "e553a1e3-e26e-4edf-8ae1-e3ed9357af56"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "rva": 7972,
+        "target_rva": 2248
+      },
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "rva": 2427,
+        "target_rva": 10348
+      },
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "rva": 10390,
+        "target_rva": 14312
+      },
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "rva": 10421,
+        "target_rva": 640
+      },
+      {
+        "module": "PE:decoded-main:3c29f8",
+        "rva": 14412,
+        "target_rva": 13684
+      }
+    ],
+    "records": [
+      "V55-SETUP",
+      "S55-RAID-DISPATCH"
+    ],
+    "open": [
+      "U56-RAID-GATES"
+    ],
+    "decisions": [
+      {
+        "condition": "Lookup of the storage protocol returns exactly EFI_SUCCESS",
+        "effect": "Set state +0x29 to 1 and return 1 without the Setup reader."
+      },
+      {
+        "condition": "Lookup returns any nonzero status, Setup reader returns exactly EFI_SUCCESS and byte +0xa2 equals 1",
+        "effect": "Set state +0x29 to 1 and return 1. The field is in the 0xe6-byte prefix copied from the same Setup name/GUID."
+      },
+      {
+        "condition": "Lookup is nonzero and Setup read is nonzero or byte +0xa2 differs from 1",
+        "effect": "Return 0 without updating state +0x29. The callee does not update prior state. Its caller stores the returned zero at 0x1f30 and can attempt marker publication if +0x2b is nonzero."
+      }
+    ]
+  },
+  {
+    "id": "S56-RAID-CONFIG",
+    "kind": "config_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "The early installed RAIDXpert2 Config Access table rejects generic configuration routing and handles different browser actions via Callback.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:e06440",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1118,
+            1236
+          ],
+          [
+            199228,
+            199801
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:e06440",
+        "rva": 334960,
+        "guid": "330d4706-f2a0-4e4f-a369-b66fa8d54385"
+      },
+      {
+        "module": "PE:decoded-main:e06440",
+        "rva": 367368,
+        "value": 199228,
+        "width": 8
+      },
+      {
+        "module": "PE:decoded-main:e06440",
+        "rva": 367376,
+        "value": 199264,
+        "width": 8
+      },
+      {
+        "module": "PE:decoded-main:e06440",
+        "rva": 367384,
+        "value": 199300,
+        "width": 8
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:e06440",
+        "rva": 1231,
+        "target_rva": 212464
+      }
+    ],
+    "records": [
+      "Q:decoded-main:e59ba9",
+      "VS:decoded-main:e58443",
+      "S55-RAIDXPERT",
+      "FS:decoded-main:e583c8"
+    ],
+    "open": [
+      "U55-PERSIST",
+      "U56-RAID-LEVEL"
+    ],
+    "decisions": [
+      {
+        "condition": "Required pointers are supplied to ExtractConfig or RouteConfig",
+        "effect": "Sets Progress to the input request/config pointer and returns EFI_NOT_FOUND. ExtractConfig leaves Results untouched. No config payload is processed in either function."
+      },
+      {
+        "condition": "A required pointer is null",
+        "effect": "Returns EFI_INVALID_PARAMETER before writing Progress. ExtractConfig allows a null Request."
+      },
+      {
+        "condition": "Question 0x3416 receives Callback action CHANGING or CHANGED with the required argument pointers",
+        "effect": "Returns success without consuming or changing the proposed value. This does not establish browser-level acceptance."
+      },
+      {
+        "condition": "Question 0x3416 receives Callback action RETRIEVE",
+        "effect": "Returns EFI_UNSUPPORTED in this handler. The browser buffer and the controller operation have separate paths."
+      }
+    ]
+  },
+  {
+    "id": "S56-BDS-UI-BRANCH",
+    "kind": "entry",
+    "status": "STATIC_VERIFIED",
+    "summary": "The final BDS selector distinguishes SetupUtilityApp, Boot Manager and another Lenovo protocol action from the Front Page LoadFile endpoint.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            141144,
+            141265
+          ],
+          [
+            178437,
+            178460
+          ],
+          [
+            178694,
+            178704
+          ],
+          [
+            181390,
+            181559
+          ],
+          [
+            181826,
+            181912
+          ],
+          [
+            165872,
+            166122
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1316,
+            1382
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1316,
+            1382
+          ],
+          [
+            7800,
+            7812
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 217180,
+        "guid": "77e79a1e-e1fb-491f-a7c1-fa1b5412532a"
+      },
+      {
+        "module": "PE:decoded-main:3cc210",
+        "rva": 122900,
+        "guid": "77e79a1e-e1fb-491f-a7c1-fa1b5412532a"
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 1935012,
+        "guid": "77e79a1e-e1fb-491f-a7c1-fa1b5412532a"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 217156,
+        "guid": "e0ba9b98-dd2d-4434-bb94-599cc9e4305d"
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 1934988,
+        "guid": "e0ba9b98-dd2d-4434-bb94-599cc9e4305d"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 198648,
+        "guid": "0697da7e-b2bb-49d0-9dfa-02eb499f9ffd"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 178446,
+        "target_rva": 141144
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 178699,
+        "target_rva": 180936
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 181900,
+        "target_rva": 165872
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 181907,
+        "target_rva": 119924
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 7807,
+        "target_rva": 30268
+      }
+    ],
+    "records": [
+      "S55-FRONT",
+      "S55-BOOTMANAGER",
+      "S55-NOVO-BDS",
+      "S55-INTERNAL-LOADFILE"
+    ],
+    "open": [
+      "U55-HOTKEY",
+      "U55-DYNAMIC",
+      "U55-PROVIDERS"
+    ],
+    "decisions": [
+      {
+        "condition": "Final selector low word equals 1",
+        "effect": "Call SetupUtilityApp FV route."
+      },
+      {
+        "condition": "Final selector low word equals 2",
+        "effect": "Submit the Boot Manager device path. Its GUID matches the path used in BootManagerDxe registration and Front Page child navigation."
+      },
+      {
+        "condition": "Final selector low word equals 3",
+        "effect": "Look up the Lenovo protocol and invoke its second member only when the object is available."
+      },
+      {
+        "condition": "Other final selector",
+        "effect": "No action from this dispatch slice. The Front Page endpoint uses another device path and still needs a proved root producer."
+      }
+    ]
+  }
+]

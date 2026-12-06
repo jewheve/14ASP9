@@ -1,0 +1,78 @@
+{
+  "scope": "Read-only offline PSCN24WW decision analysis. Output digests identify local reports and those reports may contain local paths or generated vendor-derived text.",
+  "rea": {
+    "version": "7.0.0",
+    "commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+    "npm_tarball_sha256": "a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea",
+    "node": "24.22.3",
+    "source_audit": [
+      {
+        "path": "src/ghidra/GhidraProviderClient.ts",
+        "finding": "Launch descriptor selects authenticated loopback TCP only for Windows and local Unix socket otherwise."
+      },
+      {
+        "path": "src/ghidra/GhidraTransport.ts",
+        "finding": "Socket endpoint is interpreted using the transport selected in the launch descriptor."
+      },
+      {
+        "path": "bridge/ghidra/ReaGhidraBridge.java",
+        "finding": "The Java launch path selects the same transport and binds the corresponding device."
+      },
+      {
+        "path": "src/kuna/KunaInventoryIndex.ts",
+        "finding": "An omitted procedure start causes a targeted function request to return invalid_request."
+      }
+    ],
+    "mcp": {
+      "status": "OFFLINE_TESTED",
+      "tools": 274,
+      "prompts": 6,
+      "catalog_digest": "982808a2c693f75dcd9dcad9bd78a1384c4320648272550e85226f6f6309fa75",
+      "request": "binary_session target-free",
+      "local_report_sha256": "51b229b98aec785b583fc2d7e88b9947bd0fb953f0dc4080bdd3ea0b0e257778"
+    },
+    "ghidra_provider": {
+      "status": "FAILED",
+      "transport": "unix-socket",
+      "error_code": "execution_failure",
+      "reason": "Java socket operation not permitted with the correctly configured GHIDRA_INSTALL_DIR.",
+      "local_report_sha256": "50a0ce5d45cfd33e3d40d9b269062c3a03a220b37e790c1d68a412d377c4484c"
+    },
+    "kuna_provider": {
+      "status": "OFFLINE_TESTED",
+      "module": "PE:decoded-main:e06440",
+      "successful_entry_rva": 800,
+      "missed_config_access_rva": 199264,
+      "missed_entry_status": "invalid_request",
+      "local_report_sha256": "d1fcddd852bd6b8a6dad116c9cfd12018c2e5dc747ca2ad17cc29b4279e4e6c3"
+    }
+  },
+  "kuna": {
+    "version": "1.1000",
+    "commit": "a42c0364798cec80c4363fee0519f0f65b86d5e1",
+    "sha256": "be2664ed0a727fdef33300706aec1a1bd73b1f1cd58de094bcb8e29bf6576530",
+    "scope": "RAIDXpert2 RouteConfig, declared table-derived function extent 0x30a60\u20130x30a83.",
+    "raw_pcode_instructions": 9,
+    "raw_pcode_sha256": "dde5843c308f417bf795da2f13a2e727c243f9661f8debbe138eed284fd397eb",
+    "decompile_sha256": "3a0c3c6e61dcb2124c1fcfc73a207c63bfc1469358f900fdeb38b8bfa7c3e0fd"
+  },
+  "ghidra": {
+    "version": "12.2",
+    "jdk": "Temurin 25.0.5.1+2",
+    "archive_sha256": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
+    "jdk_archive_sha256": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+    "seed_adapter_sha256": "27892a70bf0fbc72d1edc9bf070ddb21268f8d0e4edea074164488e68f45d51a",
+    "seed_script_result": "Three table-derived Config Access functions created in the native standalone batch."
+  },
+  "acpica": {
+    "version": "20260929",
+    "release_tag": "20260930",
+    "iasl_sha256": "f2239c601513fae20b5db321ca046a354e25de43292b44d207a25c43cf826e26",
+    "acpiexec_sha256": "ed34c85d909778c833abed6be817dc3f46cf917b2e11a18bb6f6ec7e04776ad3"
+  },
+  "decoders": {
+    "gnu": "2.44",
+    "llvm": "19.1",
+    "llvm_library_sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a"
+  }
+}

@@ -9,6 +9,8 @@ The active report is [Stage 56](../../docs/STAGE56.md). [Stage 55](../../docs/ST
 | `formsets.json`, `forms.json`, `questions.json`, `varstores.json` | Structural IFR identities and containing package. Form and question IDs can repeat in different contexts. `reference` contains possible static targets. A null or absent target can be supplied by a callback or a later package. |
 | `conditions.json`, `ifr-extensions.json` | Condition and rule expressions, with native offsets, target links, REF inputs, and unresolved extension context. The expression rows are in source order. Scope delimiters are retained. |
 | `interfaces.json`, `paths.json`, `activation-tables.json`, `runtime-variables.json`, `unknowns.json` | Reviewed hypotheses and verified relationships, path windows, variables, table rows, and non-IFR interface roles. Runtime reachability and support are independent fields. |
+| `paths-stage56.json` | Additional native members, decisions and byte/call evidence keyed to the same module, question, interface and open IDs as the Stage 55 pins. |
+| `lifecycle.json` | Twelve checkpoints, scoped value classes and three state axes, additional native fields, order/dependency edges and open observations. The query script resolves joins against all 2,339 original question IDs. |
 | `observations.json` | Board-specific owner observations with their own IDs and edges into executable/store evidence. |
 | `xrefs.json`, `xref-summary.json` | Exact literal matches and operand evidence. Each instruction row is `[start_rva, end_rva, interpretation]`. Preferred VA in IA-32 is heuristic. An occurrence by itself does not identify an executed reader or writer. |
 | [stage55-setup.json](../../verification/stage55-setup.json) | Hashes and coordinates for all reviewed native windows, independent IFR check, and structural assertions. |
@@ -21,6 +23,8 @@ On a reviewed path, `decisions` holds tested predicates and their effects in the
 The question `range` stores integer minimum, maximum and step in that order. A OneOf's valid choices are the option records and their conditions. Buffer offsets are bytes unless `bit_offset` is explicit. For a name/value VarStore the numeric field references a string ID. String sources have `[package_id, stream_offset, byte_length, encoding, sha256]`. The repository retains exact original help locators and hashes without redistributing the vendor's full help prose. The SCSU decoder resolves its invariant ASCII subset. Whole-language translations and dynamically installed strings require further evidence.
 
 ## Query examples
+
+Use the [lifecycle query](../../docs/setup/LIFECYCLE.md#query-and-replay) for Stage 56 decision contexts, raw question records and derived coverage.
 
 Find the thermal-limit question, resolve its storage, and list the reviewed paths that reference it. From the repository root, this example uses existing JSON files.
 

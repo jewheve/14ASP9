@@ -1,6 +1,6 @@
 # BIOS setup entry points
 
-[Stage 55](../STAGE55.md) · [Reviewed path records](../../evidence/setup/paths.json)
+[Stage 56](../STAGE56.md) · [Stage 55](../STAGE55.md) · [Reviewed path records](../../evidence/setup/paths.json)
 
 ## Call graph for the firmware-volume application route
 
@@ -37,6 +37,8 @@ flowchart TD
 ```
 
 BDS locates Lenovo protocol `0697da7e-b2bb-49d0-9dfa-02eb499f9ffd` at RVA `0x2c48e` and calls its first slot at `0x2c4cc`. Its choice mapping at `0x2c502` observes indices 1 through 4, with setup mapped from 1 and diagnostics from 4. Actual dispatch at `0x2c642` is subject to any intervening boot-policy decision. The diagnostics branch resolves the protocol's second slot and passes the original FFS GUID. `S55-NOVO-BDS` records its LoadImage and option-submission paths and failure branches.
+
+The pinned device path at BDS RVA `0x35058` on selector 2 matches BootManagerDxe's published path. Front Page separately registers its root path and can pass the Boot Manager path as a child target. The source of a request to open the Front Page root remains unresolved. See `S56-BDS-UI-BRANCH` and the [Stage 56 decision table](../STAGE56.md#checkpoint-1--bds-and-storage-paths).
 
 ## Boot events and hotkeys
 

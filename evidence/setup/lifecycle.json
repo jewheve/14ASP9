@@ -1,0 +1,332 @@
+{
+  "checkpoints": [
+    "presence",
+    "registration",
+    "visibility",
+    "editability",
+    "validation",
+    "save",
+    "retention",
+    "native_read",
+    "application_gate",
+    "delivery",
+    "consumer_acceptance",
+    "continuing_effect"
+  ],
+  "visibility_states": [
+    "VISIBLE",
+    "HIDDEN",
+    "CONDITIONAL",
+    "DISABLED",
+    "UNREGISTERED",
+    "UNKNOWN"
+  ],
+  "value_states": [
+    "ACCEPTED",
+    "REJECTED",
+    "NORMALIZED",
+    "CLAMPED",
+    "RESET_TO_DEFAULT",
+    "OVERWRITTEN",
+    "UNKNOWN"
+  ],
+  "application_states": [
+    "APPLIED",
+    "CONDITIONAL_APPLIED",
+    "STORED_ONLY",
+    "IGNORED",
+    "NO_CONSUMER_FOUND",
+    "UNSUPPORTED_ON_BOARD",
+    "SUPERSEDED",
+    "UNKNOWN"
+  ],
+  "internal_fields": [
+    {
+      "id": "FIELD:Setup:a2:1",
+      "variable": "V55-SETUP",
+      "byte_offset": 162,
+      "width_bytes": 1,
+      "type": "uint8",
+      "proof": "S56-DELAY-RAID",
+      "relation_to_ifr": "No exact-start SystemConfig IFR question in this catalog."
+    }
+  ],
+  "decisions": [
+    {
+      "id": "L56-BDS-RAID-TUPLE",
+      "questions": [
+        "Q:decoded-main:ed5e32",
+        "Q:decoded-main:ed8f2d",
+        "Q:decoded-main:ed8fbe"
+      ],
+      "fields": [],
+      "scope": "BDS DXE marker submission after the Setup reader and boot-mode checks",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-BDS-RAID"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Comparison reads Setup +0x39 and then +0x112 when the earlier gates permit."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "PCD nonzero, or both bytes equal 1. The BDS branch is skipped for prior mode 1/2."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "Calls the boot service to install the marker, followed by the DXE service slot."
+        }
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "pcd": "nonzero"
+          },
+          "outcome": "The tuple is not read in this branch."
+        },
+        {
+          "when": {
+            "pcd": 0,
+            "mode": 1,
+            "force": 1
+          },
+          "outcome": "Marker requested."
+        },
+        {
+          "when": {
+            "pcd": 0,
+            "mode": 2
+          },
+          "outcome": "IFR AHCI value fails this BDS comparison even if Force Raid Mode is enabled."
+        },
+        {
+          "when": {
+            "pcd": 0,
+            "tuple": "all other pairs"
+          },
+          "outcome": "Marker installation skipped on this branch."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "risks": [
+        "Boot and storage enumeration can change with policy. No hardware test."
+      ]
+    },
+    {
+      "id": "L56-PLATFORM-RAID",
+      "questions": [
+        "Q:decoded-main:ed64f9",
+        "Q:decoded-main:ed98e2",
+        "Q:decoded-main:edaa80",
+        "Q:decoded-main:f099ee",
+        "Q:decoded-main:f0c103"
+      ],
+      "fields": [],
+      "scope": "DxePlatform DXE marker submission after successful Setup copy",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PLATFORM-RAID"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Byte +0x79 in the full Setup copy. The five questions share the same declared coordinate."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "One skips the marker. All other byte values reach the install request."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "InstallProtocolInterface for the first RAIDXpert2 DEPEX marker."
+        }
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "byte": 1
+          },
+          "outcome": "Skip this marker request."
+        },
+        {
+          "when": {
+            "byte": "0 or 2..255"
+          },
+          "outcome": "Attempt this marker install."
+        }
+      ],
+      "board_applicability": "UNKNOWN"
+    },
+    {
+      "id": "L56-DELAY-RAID",
+      "questions": [],
+      "fields": [
+        "FIELD:Setup:a2:1"
+      ],
+      "scope": "DelayUefiRaidOprom success-return branch",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-DELAY-RAID"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Setup byte +0xa2 is read after the short-copy fallback succeeds."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "If protocol lookup fails, exact success of the fallback and byte 1 set state +0x29."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "VERIFIED",
+          "detail": "Updates an internal driver state byte and returns a Boolean."
+        }
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "protocol_status": 0
+          },
+          "outcome": "Set state to 1 without reading the byte."
+        },
+        {
+          "when": {
+            "protocol_status": "nonzero",
+            "fallback": "success",
+            "byte": 1
+          },
+          "outcome": "Set state to 1."
+        },
+        {
+          "when": {
+            "protocol_status": "nonzero",
+            "fallback": "other"
+          },
+          "outcome": "Return false. Caller at 0x1f30 writes that result to the state byte."
+        }
+      ],
+      "board_applicability": "UNKNOWN"
+    },
+    {
+      "id": "L56-RAID-ROUTE",
+      "questions": [
+        "Q:decoded-main:e59ba9"
+      ],
+      "fields": [],
+      "scope": "RAIDXpert2 early Config Access RouteConfig on the main package handle",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-RAID-CONFIG"
+      ],
+      "facts": [
+        {
+          "checkpoint": "validation",
+          "state": "REJECTED",
+          "detail": "Valid argument pointers produce EFI_NOT_FOUND before any selected value is read. Null required pointers produce EFI_INVALID_PARAMETER."
+        }
+      ],
+      "value_state": "REJECTED",
+      "value_classes": [
+        {
+          "when": {
+            "configuration": "all values, any nonnull input"
+          },
+          "outcome": "Generic Config Access routing rejected for this interface."
+        }
+      ],
+      "board_applicability": "UNKNOWN"
+    },
+    {
+      "id": "L56-RAID-CALLBACK",
+      "questions": [
+        "Q:decoded-main:e59ba9"
+      ],
+      "fields": [],
+      "scope": "RAIDXpert2 Callback for question 0x3416 on the early main package handle",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-RAID-CONFIG"
+      ],
+      "facts": [
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "With valid inputs, CHANGING and CHANGED return success without consuming value. RETRIEVE returns unsupported."
+        }
+      ],
+      "application_state": "IGNORED",
+      "value_classes": [
+        {
+          "when": {
+            "action": "CHANGING or CHANGED",
+            "value": "all uint8 values with required pointers"
+          },
+          "outcome": "No value read and no action request or value modification in this callback."
+        }
+      ],
+      "board_applicability": "UNKNOWN"
+    }
+  ],
+  "dependencies": [
+    {
+      "producer": "S56-PLATFORM-RAID",
+      "consumer": "S55-RAID-DISPATCH",
+      "relationship": "first DEPEX marker attempt",
+      "order": "Per DxePlatform only. Cross-driver order unknown."
+    },
+    {
+      "producer": "S56-BDS-RAID",
+      "consumer": "S55-RAID-DISPATCH",
+      "relationship": "second DEPEX marker attempt and subsequent DXE service call",
+      "order": "Marker install call precedes service dispatch on this BDS branch."
+    },
+    {
+      "producer": "S56-DELAY-RAID",
+      "consumer": "S55-RAID-DISPATCH",
+      "relationship": "independent storage-state selection and alternative marker publisher",
+      "order": "Protocol-present branch precedes fallback. Board event order unresolved."
+    },
+    {
+      "producer": "S56-BDS-UI-BRANCH",
+      "consumer": "S55-BOOTMANAGER",
+      "relationship": "Boot Manager LoadFile route",
+      "order": "Final selector 2 after the possible BDS policy rewrites."
+    }
+  ],
+  "open": [
+    {
+      "id": "U56-RAID-GATES",
+      "status": "UNKNOWN",
+      "question": "Which effective input values and DEPEX publishers run on the board, and what is their relation to AMD PBS NVMe RAID mode?",
+      "related": [
+        "S56-BDS-RAID",
+        "S56-PLATFORM-RAID",
+        "S56-DELAY-RAID",
+        "Q:decoded-main:d98fdf"
+      ],
+      "evidence_needed": "Trace the AMD_PBS_SETUP +0x45 whole-buffer path through the platform and NVMe drivers, the effective PCD source and the last storage-policy writer. A read-only known-boot storage driver binding and documented menu observation can corroborate reachability. Record controller class and driver only, with no paths, controller serials or dumps."
+    },
+    {
+      "id": "U56-RAID-LEVEL",
+      "status": "UNKNOWN",
+      "question": "What transfers the browser buffer to the RAID operation and how is the selected level validated?",
+      "related": [
+        "S56-RAID-CONFIG",
+        "Q:decoded-main:e59ba9",
+        "S55-RAIDXPERT"
+      ],
+      "evidence_needed": "Trace the create-array form action out of the subsequent Config Access instance and work-buffer copies. Resolve eligibility masks and the controller return in read-only original-instruction emulation. No array creation on a device."
+    }
+  ]
+}

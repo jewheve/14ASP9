@@ -28,7 +28,8 @@ def main():
     p.add_argument("fd", type=Path)
     p.add_argument("output", type=Path)
     optional_paths = ("z3-library", "iasl", "acpiexec", "emulator-sources", "ghidra-tsv",
-                      "matching-seeds", "rea-evidence")
+                      "matching-seeds", "rea-evidence", "stage56-llvm-library",
+                      "stage56-headless", "stage56-rea-ghidra-scripts")
     for opt in optional_paths:
         p.add_argument("--" + opt, type=Path)
     p.add_argument("--ghidra-tsv-sha256")
@@ -36,6 +37,10 @@ def main():
     p.add_argument("--only", nargs="+")
     p.add_argument("--require-all", action="store_true")
     a = p.parse_args()
+    if bool(a.stage56_headless) != bool(a.stage56_rea_ghidra_scripts):
+        p.error("--stage56-headless and --stage56-rea-ghidra-scripts are required together")
+    if a.stage56_headless and not a.stage56_llvm_library:
+        p.error("--stage56-headless also requires --stage56-llvm-library")
     work, fd, out = (q.resolve() for q in (a.work_inventory, a.fd, a.output))
     if digest(fd) != "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff":
         raise ValueError("wrong FD")
@@ -142,6 +147,12 @@ def main():
          expected="2d033a9ea5fc11375b8dc7cb5c96c16945decb6d60b88a625f3e1a845ff13dae")
     task("stage54-pei-core-ppi", "verify_pei_core_ppi.py", [inv],
          expected="12060b1c682d68f2bd3211db5efcab88f958ca4dbcbcb46f370e7e2082c6b3fb")
+    stage56_args = ["--work", work, "--llvm-library", a.stage56_llvm_library, "--report", out / "stage56-setup.json"]
+    if a.stage56_headless:
+        stage56_args.extend(["--headless", a.stage56_headless,
+                             "--rea-ghidra-scripts", a.stage56_rea_ghidra_scripts])
+    task("stage56-setup", "verify_stage56_setup.py", stage56_args,
+         ["--stage56-llvm-library"] if a.stage56_llvm_library is None else [])
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

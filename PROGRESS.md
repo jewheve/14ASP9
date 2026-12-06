@@ -2,6 +2,8 @@
 
 The owner closed Stage 55 as the engineering reference baseline on 2026-12-06 and opened Stage 56 for all original PSCN24WW interfaces and setting lifecycles. The 11 unresolved Stage 55 records carry forward with original IDs, status and evidence. [Stage 56](docs/STAGE56.md) · [Setup evidence](evidence/setup/README.md) · [Open findings](docs/setup/UNKNOWN.md)
 
+The first checkpoint resolves two independent RAID marker predicates and a separate delayed-storage fallback, identifies the early RAID Config Access routes, and distinguishes Boot Manager from the Front Page root in the BDS selector. Eight IFR question records are tied to original reads by declared byte coordinate, and one additional internal field has a checked reader. The original x86-64 p-code fixtures pass 138 cases. Unified regression passes 55 checks with four skips. [Native checks](verification/stage56-setup.json) · [Unified report](verification/stage56-suite.json)
+
 ## Stage 55 — closed as the engineering reference baseline
 
 Stage 55 connects MonitorKey, BDS setup request producers, SetupMenuService status, the EC-to-Novo HOB and the internal Front Page to Device Manager path. It records Advance before browser filtering and the conditional AOD, PMF and RAID HII paths. Original PeiCore instructions explain PPI notification ordering. CBS manual SPL reaches the NBIO policy table, and two Lenovo SetupUtility actions reach gated EC operations. The recorded regression has 54 passes and four skips, and 114 bounded original p-code fixtures passed in the prior stage. Remaining interface, value and board questions continue in Stage 56. [Stage 55](docs/STAGE55.md)

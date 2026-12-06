@@ -2,6 +2,8 @@
 
 ## Current research scope (Stage 56 in progress)
 
+- RAIDXpert2 effective DEPEX and controller policy, the later RAID Level value consumer, and the root Front Page producer remain open after the first Stage 56 checkpoint. [Stage 56 unresolved evidence](docs/setup/UNKNOWN.md#stage-56-checkpoint-updates)
+
 - Owner reports AMD PSB enabled; the live policy, applicable trust boundaries and any board-specific scope are not independently verified here. Coreboot is canceled, not an active blocker or workstream.
 - Live firmware versions, actual board revision, runtime ACPI installation, physical address mapping and supported configuration interfaces remain unverified.
 - [Stage 56 open findings, including inherited U55 IDs](docs/setup/UNKNOWN.md) track actual form registration by route, supported engineering access, physical key and EC producers, BDS dynamic option sources, live H2O child eligibility, board-specific AOD capability provenance, CBS TjMax and final hardware-policy ordering. The documented static OS/Novo routes and owner reports have separate evidence records.

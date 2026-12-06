@@ -18,6 +18,12 @@
 
 The machine-readable rows record the attempted methods and the read-only acquisition boundary individually. A normal observation of a documented boot menu or standard ACPI table can establish a specific live outcome. Pre-OS policy-variable provenance, transient HII state and mailbox arbitration still require original code or an authorized platform trace that can observe the relevant state. All rows are active in Stage 56 with their original identifiers and evidence.
 
+## Stage 56 checkpoint updates
+
+- `U55-DYNAMIC`, `U55-HOTKEY` and `U55-PROVIDERS` retain their original records. The BDS selector after late overrides dispatches Boot Manager rather than the Front Page root at the examined selector branch. The root Front Page producer remains open. See `S56-BDS-UI-BRANCH`.
+- `U55-PERSIST` now has a scoped RAID counterexample. The early Config Access instance rejects generic route requests and its RAID Level callback acknowledges two actions without consuming the proposed value. The later browser transfer and controller remain open. See `S56-RAID-CONFIG`.
+- `U56-RAID-GATES` tracks effective Setup/PCD sources and board dispatch through competing DEPEX producers. `U56-RAID-LEVEL` tracks the later browser-to-controller path and domain checks. [Evidence and required observations](../../evidence/setup/lifecycle.json)
+
 ## Disagreements investigated
 
 - Stage 8 validates 142 standalone string candidates. The Stage 55 wrapper walk finds a 9,536-byte string package inside the Broadcom generated array. Its language tag is x-UEFI, which the Stage 8 scanner rejects at the language-header predicate. The length and type agree with the enclosing sequence. Its individual strings are outside the Stage 8 count.
