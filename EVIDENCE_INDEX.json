@@ -935,7 +935,9 @@
     "scope": "Whole original LocatePpi ordinary lookup leaf, optional and aliased outputs, descriptor order, and two CCX caller slices using native service; synthetic descriptor contents only, no provider implementation or hardware."
   },
   "stage55": {
-    "state": "IN_PROGRESS",
+    "state": "CLOSED_REFERENCE_BASELINE",
+    "continued_in": "stage56",
+    "analytical_goals_complete": false,
     "report": "docs/STAGE55.md",
     "database": "evidence/setup/README.md",
     "input_commit": "0b4be734e1b4be6735ee1f56228a15c3fa2d7d19",
@@ -969,5 +971,24 @@
     },
     "continuation_input_commit": "7a2f87cb5015697fe27be684c4435f4c0066fa2f",
     "decision_followup_input_commit": "c4e77c793735062344582896d43a7eb628d26faa"
+  },
+  "stage56": {
+    "state": "IN_PROGRESS",
+    "report": "docs/STAGE56.md",
+    "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
+    "inherited_open_evidence": "evidence/setup/unknowns.json",
+    "inherited_open_ids": [
+      "U55-DYNAMIC",
+      "U55-HOTKEY",
+      "U55-MFG",
+      "U55-PERSIST",
+      "U55-PMF",
+      "U55-AOD",
+      "U55-CBS",
+      "U55-PBS",
+      "U55-THERMAL",
+      "U55-HII",
+      "U55-PROVIDERS"
+    ]
   }
 }

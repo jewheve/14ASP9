@@ -613,7 +613,9 @@
     "previously_audited_ccx_instruction_starts": 40
   },
   "stage55": {
-    "state": "IN_PROGRESS",
+    "state": "CLOSED_REFERENCE_BASELINE",
+    "continued_in": "stage56",
+    "analytical_goals_complete": false,
     "scope": "Static catalog and reviewed firmware setup decision paths",
     "input_commit": "0b4be734e1b4be6735ee1f56228a15c3fa2d7d19",
     "streams_screened": 15,
@@ -650,5 +652,14 @@
       "BDS bitmap selectors": 68,
       "AOD thermal payload": 36
     }
+  },
+  "stage56": {
+    "state": "IN_PROGRESS",
+    "report": "docs/STAGE56.md",
+    "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
+    "ifr_question_records": 2339,
+    "static_formset_records": 41,
+    "interface_inventory_records": 57,
+    "whole_firmware_semantic_coverage": null
   }
 }

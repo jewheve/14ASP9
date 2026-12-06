@@ -1,6 +1,6 @@
 # Firmware Understanding and Customization Research — Mandatory Project Instructions
 
-## 1. Active objective (after Stage 54)
+## 1. Active objective (Stage 56)
 
 Understand how the BIOS and embedded controller (EC) of the Lenovo Yoga Pro 7 14ASP9 work using the original PSCN24WW and embedded PSEC24WW firmware images. Build an evidence-backed mental model of device-specific decisions, internal interfaces and supported configuration behavior.
 
@@ -10,7 +10,7 @@ The owner reports that AMD Platform Secure Boot (PSB) is enabled on this device.
 
 An independent open-source EC implementation is a separate conditional research track. Its feasibility and documented authorized update/boot/recovery path must be established first. Do not infer EC write or boot permission from the state of PSB, an extracted EC payload or a working host model.
 
-Read [docs/RESEARCH_DIRECTION.md](docs/RESEARCH_DIRECTION.md) for the active priorities, deliverable format and acceptance gates. Historical stage plans do not override these instructions.
+Stage 55 is closed as the engineering reference baseline. Stage 56 owns all remaining PSCN24WW interface and setting lifecycle questions, including the inherited IDs. Read [docs/RESEARCH_DIRECTION.md](docs/RESEARCH_DIRECTION.md) for the active priorities, deliverable format and acceptance gates. Historical stage plans do not override these instructions.
 
 ## 2. Repository rules
 
@@ -83,14 +83,13 @@ Track evidence-backed understanding rather than percentage of source rewritten. 
 
 Keep any new research counts separate from historical structural coverage, function counts, compile/link counts, differential test counts and formal claims. A denominator must be known and reproducible before any percentage is reported. Do not reinterpret the Stage 54 registry or raw-byte coverage as BIOS understanding or whole-firmware equivalence. Unknown regions must not be silently excluded to inflate progress.
 
-## 9. Work priorities
+## 9. Stage 56 research scope
 
-1. BIOS configuration and setup architecture: HII/IFR inventory, benign option visibility and defaults, dependencies, supported configuration behavior and confirmed consumer paths.
-2. Device-specific power, thermal and fan policy: the OEM and AMD interactions, ACPI interfaces, EC communication and telemetry, with board applicability and runtime evidence distinguished.
-3. EC understanding and conditional feasibility assessment: known PSEC24WW banked firmware, state/decision maps, protocols, exact hardware identity, supported update/recovery prerequisites.
-4. Remaining relevant BIOS subsystems: memory, initialization, platform services and hardware dependencies to the extent they answer a concrete device-behavior research question.
+Cover all PSCN24WW interfaces, including HII, dynamic packages, internal applications and non-HII routes, across ordinary, engineering, manufacturing, service and diagnostic contexts. Trace dispatch, registration and removal, entry producers, filtering and recalculated gates. Research official paths within the authorization boundary in section 10.
 
-Choose a connected path as the primary research deliverable for each stage. Prioritize depth and verified decision flow over number of standalone functions, disconnected diagrams or metadata records. Continue the fan RPM investigation without allowing that one subsystem to replace the broader understanding objective.
+Trace each setting from its question or internal field through acceptance, storage, readback, projection, consumers, hardware acceptance and later overrides. Treat those stages as independent. Analyze value classes including Auto, reserved values, sentinels and boundaries. Record board applicability, dependencies, conflicts and execution order with scoped evidence. Keep power, thermal and fan questions alongside other BIOS subsystems. The independent EC feasibility track remains conditional and outside this stage's primary deliverable.
+
+Use [Stage 56](docs/STAGE56.md) and the existing [setup database](evidence/setup/README.md). Publish verified batches and preserve open work on main. Stage 56 stays active until the acceptance criteria in the research direction are satisfied.
 
 ## 10. Safety, provenance, and publication
 

@@ -1,10 +1,10 @@
-# Active research direction — firmware understanding
+# Active research direction — PSCN24WW interfaces and settings
 
-**Owner decision, after Stage 54 (2026-12-03).** This is a change of project scope, not a new technical stage or new hardware finding. The owner reports AMD PSB enabled on this laptop. The repository has not independently established the live policy or its complete scope. Coreboot development is canceled. The old whole-BIOS source reconstruction and 99% equivalence objectives are retired. No source, verification history or prior evidence is deleted.
+**Historical owner decision after Stage 54 (2026-12-03).** The owner reports AMD PSB enabled on this laptop. The repository has not independently established the live policy or its complete scope. Coreboot development is canceled. The old whole-BIOS source reconstruction and 99% equivalence objectives are retired. No source, verification history or prior evidence is deleted.
 
 ## Primary objective and outputs
 
-Understand the Lenovo Yoga Pro 7 14ASP9 firmware at the subsystem and decision level, with emphasis on device-specific behavior and supported customization of the original firmware. A successful stage makes a concrete path understandable and reproducible; it need not add any C exports.
+Understand the Lenovo Yoga Pro 7 14ASP9 firmware at the subsystem and decision level, by tracing device-specific interface and configuration behavior. Stage 56 uses connected, reproducible research batches across the entire BIOS scope.
 
 Use Markdown and Mermaid diagrams, decision tables, evidence-backed descriptions, and a structured catalog of settings and dependencies. Retain source models as cross-checkable references and write focused models or analysis tools only when the research question warrants them. The following diagram describes the **research workflow**, not an observed firmware call graph.
 
@@ -22,20 +22,15 @@ flowchart TD
     H --> I[Publish scoped findings and next handoff]
 ```
 
-## Priorities for the next stages
+## Active technical stage (56)
 
-| Priority | Track | Primary research question |
-| --- | --- | --- |
-| 1 | BIOS Setup, HII and IFR | Which benign configuration options and dependencies exist, what controls their presentation, and what evidence connects them to supported behavior on this board? |
-| 2 | Power, thermal and fan policy | Which inputs, policies, ACPI/EC interfaces and decisions govern observable device behavior? |
-| 3 | EC understanding and feasibility | How does the known embedded image operate, and is an independent implementation supportable through an authorized installation and recovery path? |
-| 4 | Other relevant BIOS subsystems | What additional memory, initialization or platform-service paths are required to answer practical questions? |
+The owner closed [Stage 55](STAGE55.md) on 2026-12-06 as the engineering reference baseline. Its 11 unresolved evidence records carry into [Stage 56](STAGE56.md) with their original identifiers, status and evidence. Stage 56 covers original PSCN24WW interface dispatch, activation and access, plus the full lifecycle of IFR settings and internal fields on the 14ASP9.
 
-These priorities are not evidence of runtime support or permission to write settings. Retire an otherwise interesting low-level path if it does not answer a selected question; revisit it when a dependency requires it.
+Analyze processor, memory, graphics, power, thermal, fans, charging, battery, PCIe, USB/USB4, storage/RAID, networking, ACPI, boot/resume, platform management, diagnostics/service, security policy and the Lenovo, AMD and Insyde setup components. Allocate work across the BIOS scope. The owner will address the thermal/power issue after understanding the system as a whole.
 
-### First active technical stage (55)
+For each interface, prove the examined entry, registration, removal and visibility decisions and their mode and hardware dependencies. For each setting and distinct value class, scope every claim to its route, boot context and board inputs. Establish the path from editing and acceptance to persistence, consumers and later policy. Record a request to a consumer separately from its acceptance, physical effect and survival of later writes. Search indirect calls, whole-buffer copies and computed indices before dispositioning a field. A missing reference does not prove an ignored or unsupported setting.
 
-Stage 55 covers the complete original PSCN24WW setup architecture for the 14ASP9, including static and dynamic interfaces, activation, boot and internal entries, variable values and settings, and Lenovo/AMD hardware consumers. Use the [central report](STAGE55.md) and [linked evidence database](../evidence/setup/README.md). Reconcile previous evidence and close documented gaps using original instructions and independent checks. Keep unresolved parts within Stage 55 and retain its in-progress status until the acceptance gates are satisfied. The analysis remains read-only.
+Stage 56 can close when every analyzable route is investigated and each remaining unresolved outcome has a specific evidence gap and, where applicable, a supported read-only acquisition method. Measure interface and question decisions against separate, reproducible denominators. Preserve unresolved records and resume within Stage 56 at checkpoint boundaries.
 
 ## Per-stage acceptance checklist
 
@@ -55,7 +50,7 @@ An independent open-source EC implementation is a possible future effort only if
 
 ## Progress baseline
 
-Stage 54 remains the last completed technical stage. Its 79 registered host exports, 19 whole helpers tested in explicit scopes, 60 partial models, 43 registered C files and historical unified regression of 54 passes / 4 skips / 0 failures remain evidence, not a new measure of understanding. The whole-firmware semantic denominator is still unknown.
+Stage 55 is the closed engineering-reference stage. Its 79 registered host exports, 19 whole helpers tested in explicit scopes, 60 partial models, 43 registered C files and historical unified regression of 54 passes / 4 skips / 0 failures remain evidence, not a new measure of understanding. The whole-firmware semantic denominator is still unknown.
 
 Track distinct subsystem paths with verified decisions, confirmed interfaces and settings with evidence, and unresolved dependencies. Report the scope and how duplicates are handled. Do not estimate an overall percentage until a defensible denominator exists.
 

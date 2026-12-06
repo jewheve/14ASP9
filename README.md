@@ -8,26 +8,26 @@ The owner reports AMD Platform Secure Boot (PSB) enabled on this device; the liv
 
 An independent open-source EC firmware is a separate conditional possibility, subject to verified hardware compatibility, authorization and a documented supported installation/recovery path. Do not infer EC feasibility from PSB or from static extraction alone. No hardware writes or alteration of trust protections are part of the research.
 
-**Active priorities and deliverables:** [Research direction](docs/RESEARCH_DIRECTION.md). Start with HII/IFR and SetupUtility configuration architecture, followed by device-specific power/thermal/fan policy and EC understanding.
+**Active priorities and deliverables:** [Research direction](docs/RESEARCH_DIRECTION.md). Stage 56 spans all BIOS interfaces, configuration paths and board-specific consumers.
 
 All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Historical stage plans are retained for provenance and do not override the active research direction.
 
-## Current status — Stage 55 in progress
+## Current status — Stage 56 in progress
 
 | Metric | Current verified result |
 | --- | --- |
-| Active stage | [Stage 55 setup reference](docs/STAGE55.md) |
-| Latest completed stage | [Stage 54](docs/STAGE54.md) |
+| Active stage | [Stage 56 interface and setting behavior](docs/STAGE56.md) |
+| Latest closed stage | [Stage 55 engineering reference](docs/STAGE55.md) |
 | Registered C host exports | 79 |
 | Whole helpers tested within explicit scopes | 19 |
 | Partial behavioral models | 60 |
 | Registered C source files | 43 |
-| Unified offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
+| Stage 55 offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
-Stage 54 recovered the original PEI lookup service and composed it with the recovered CCX consumers using synthetic descriptor lists. The [Stage 55 setup reference](docs/STAGE55.md) now links the original catalog to executable browser selection, three separate BDS request/input paths, the internal Front Page to Device Manager edge, and selected AMD and Lenovo power-policy consumers. The [evidence database](evidence/setup/README.md) includes branch and original-byte records plus separately scoped owner observations. Full runtime and engineering coverage remains open in Stage 55.
+Stage 54 recovered the original PEI lookup service and composed it with the recovered CCX consumers using synthetic descriptor lists. The [Stage 55 setup reference](docs/STAGE55.md) now links the original catalog to executable browser selection, three separate BDS request/input paths, the internal Front Page to Device Manager edge, and selected AMD and Lenovo power-policy consumers. The [evidence database](evidence/setup/README.md) includes branch and original-byte records plus separately scoped owner observations. Stage 55 was closed by the owner as the engineering reference baseline. Its remaining interface and setting questions continue in Stage 56 under the same IDs.
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 

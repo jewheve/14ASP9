@@ -1,6 +1,6 @@
 # Stage 55 — PSCN24WW BIOS setup architecture
 
-**Status: in progress.** The static reference and bounded executable paths below are available for use. Runtime menu enumeration, the complete factory and engineering entry policy, the board applicability of hidden forms, and the complete setting-to-hardware map remain open in Stage 55.
+**Status: closed as the engineering reference baseline by the owner on 2026-12-06.** The static catalog, reviewed executable paths, original evidence and checks below remain the basis for future work. Runtime menu enumeration, factory and engineering entry policy, board applicability of hidden forms and setting-to-hardware behavior continue in [Stage 56](STAGE56.md) under their original open IDs.
 
 The input is the original Lenovo Yoga Pro 7 14ASP9 PSCN24WW updater. Its SHA-256 is `1db5bd13ad8e623c5df646aa8dbd3468e9838d58785e1d638326945a5e20f0a2`. Offline extraction yielded the pinned FD `5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff`. The decoded main stream is `6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a`. Its offsets, the offsets of the other 13 analyzed streams, and the PE file and PE RVA coordinates have separate meanings. Sources are [firmware provenance](../firmware/SOURCES.json), [Lenovo DS570271](https://support.lenovo.com/us/en/downloads/ds570271), and [stream identities](../evidence/setup/inventory.json).
 
@@ -25,7 +25,7 @@ The input is the original Lenovo Yoga Pro 7 14ASP9 PSCN24WW updater. Its SHA-256
 - [Variable map](setup/VARIABLE_MAP.md) resolves the storage and selected consumers.
 - [Settings map](setup/SETTINGS_MAP.md) describes the full static question index and confirmed applications.
 - [Power and thermal](setup/POWER_THERMAL_MAP.md) maps the AMD and Lenovo paths and the principal conflicts.
-- [Open findings](setup/UNKNOWN.md) records the evidence required to close Stage 55.
+- [Open findings](setup/UNKNOWN.md) records the evidence still needed in Stage 56.
 - [Database schema and queries](../evidence/setup/README.md) describe the central evidence records and local reproduction.
 
 ## Results that affect interpretation

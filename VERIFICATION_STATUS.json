@@ -1336,7 +1336,9 @@
     "previously_audited_ccx_instruction_starts": 40
   },
   "stage55": {
-    "state": "IN_PROGRESS",
+    "state": "CLOSED_REFERENCE_BASELINE",
+    "continued_in": "stage56",
+    "analytical_goals_complete": false,
     "static_research": "docs/STAGE55.md",
     "independent_ifr": {
       "exports": 2993,
@@ -1369,5 +1371,12 @@
       "bds": 68,
       "aod": 36
     }
+  },
+  "stage56": {
+    "state": "IN_PROGRESS",
+    "report": "docs/STAGE56.md",
+    "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
+    "hardware_tests": 0,
+    "source_registry_promotions": 0
   }
 }

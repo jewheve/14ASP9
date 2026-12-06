@@ -1,6 +1,6 @@
-# Stage 55 unresolved evidence
+# Stage 56 unresolved evidence
 
-[Stage 55](../STAGE55.md) · [Machine-readable open findings](../../evidence/setup/unknowns.json)
+[Stage 56](../STAGE56.md) · [Stage 55 baseline](../STAGE55.md) · [Machine-readable open findings](../../evidence/setup/unknowns.json)
 
 | ID | Last verified decision | Missing input and next evidence |
 | --- | --- | --- |
@@ -16,7 +16,7 @@
 | `U55-HII` | H2O 0x1f1e1 parses the REF, checks its length and stores the target GUID and optional device-path token. 0x15b34 compares the primary GUID in exported forms before 0x5787 can reparse the destination. | Handling of other runtime-created extensions, vendor encodings and package contents, plus dynamic list changes made by specific Config Access callbacks. Verified original parser for the particular vendor format, exported data consumed by it, or a traced Config Access callback that changes a relevant package. |
 | `U55-PROVIDERS` | BDS 0x31e2 publishes the exact internal boot service used by Front Page, and SetupUtility installs the descriptor with the initial no-list member zero. The selected SMM and EC gates are bounded. | Late assignment of the setup fallback member, root Front Page selection, pre-OS proprietary event sources and the banked EC writer for Novo. Trace the owning event/interface registration or state writer from the identified consumer, including boot-mode predicate and provider status. |
 
-The machine-readable rows record the attempted methods and the read-only acquisition boundary individually. A normal observation of a documented boot menu or standard ACPI table can establish a specific live outcome. Pre-OS policy-variable provenance, transient HII state and mailbox arbitration still require original code or an authorized platform trace that can observe the relevant state. All rows remain within Stage 55.
+The machine-readable rows record the attempted methods and the read-only acquisition boundary individually. A normal observation of a documented boot menu or standard ACPI table can establish a specific live outcome. Pre-OS policy-variable provenance, transient HII state and mailbox arbitration still require original code or an authorized platform trace that can observe the relevant state. All rows are active in Stage 56 with their original identifiers and evidence.
 
 ## Disagreements investigated
 

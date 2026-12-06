@@ -1,15 +1,15 @@
-# Resume from main — active firmware-understanding handoff (after Stage 54)
+# Resume from main — active firmware-understanding handoff (Stage 56)
 
 Repository: https://github.com/jewheve/14ASP9
 Work directly on main. Read [AGENTS.md](../AGENTS.md), [RESEARCH_DIRECTION.md](RESEARCH_DIRECTION.md), [PROGRESS.md](../PROGRESS.md), COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and the reports relevant to the selected subsystem. Respect the latest main HEAD. Preserve evidence, existing code and tests.
 
-## Active handoff: Stage 55
+## Active handoff — Stage 56
 
-The project owner canceled the coreboot goal after reporting AMD PSB enabled. That report is not an independently verified live policy finding. The main deliverable is now evidence-backed understanding: architecture/control-flow/data-flow diagrams, decision tables, settings research and subsystem explanations. Full BIOS source reconstruction and the 99% equivalence target are retired. Preserve Stage 54 and all earlier technical evidence; add small models only when they help the selected research question.
+Start with [Stage 56](STAGE56.md), the [setup database](../evidence/setup/README.md) and [open evidence](setup/UNKNOWN.md). Stage 55 is closed as the engineering reference baseline. Its structural catalog, reviewed paths, scoped tests and owner observations remain historical evidence. Every unresolved U55 record remains active in Stage 56 under its original ID.
 
-Stage 55 is in progress. Start with [the central report](STAGE55.md), [the evidence database](../evidence/setup/README.md) and [the unresolved records](setup/UNKNOWN.md). The catalog keys HII packages, forms, settings, stores, protocol links and exact code ranges. Verified paths include the MonitorKey and BDS input mechanisms, SetupMenuService status, the Novo EC/HOB chain, Front Page's Device Manager call, the app and Device Manager handle lifecycle, and selected NBIO, PMF and EC consumers. The [tool report](../verification/stage55-tools.json) identifies the REA/Kuna and standalone Ghidra paths that function here.
+Use batches that connect original producers and consumers across different subsystems. For interface entry, resume from the BDS option producers and root Front Page selector, then connect board HII enrollment and removal to the existing REF dispatch. For setting behavior, trace buffer provenance and indirect Config Access and consumer calls, measure the twelve lifecycle steps separately, and preserve the actual boot or event ordering. The power/thermal paths are one part of the same BIOS scope. See the central report for the newest replay and exact handoff.
 
-Continue from the BDS option-registration members and the firmware-side EC status bit to the board producers. Close the root Front Page selector, then check board HII lifetime against the traced H2O child REF dispatch and authorized engineering access. On power policy, continue from the original PeiCore dispatch boundaries and do not equate FFS sequence to runtime order. Follow CBS +0x1be into an actual consumer, and verify accepted SMU/PMF and Lenovo EC policy where a supported source exists. Each open record has an exact last verified step, required proof and read-only boundary. Keep the read-only scope, the owner-reported status of the three observations and the earlier conditional EC track. Stage 54 remains the last completed technical stage.
+Keep extracted bytes and decompiler listings local. The pinned original updater is available in the repository and can be used with the extraction commands below. Preserve the conditional EC track and owner-reported assessments.
 
 ## Historical handoffs and reproduction instructions
 

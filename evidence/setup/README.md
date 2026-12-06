@@ -1,6 +1,6 @@
-# Stage 55 evidence database
+# PSCN24WW setup evidence database
 
-The root narrative is [Stage 55](../../docs/STAGE55.md). The files here provide machine-readable joins. Each record has a stable ID scoped to the pinned input. Offsets in IDs are hexadecimal and numeric fields in JSON use decimal. The Markdown maps reference these IDs. If a record has no individual status, its schema and the scope below determine what was verified.
+The active report is [Stage 56](../../docs/STAGE56.md). [Stage 55](../../docs/STAGE55.md) preserves the engineering reference baseline. The files here provide machine-readable joins. Each record has a stable ID scoped to the pinned input. Offsets in IDs are hexadecimal and numeric fields in JSON use decimal. The Markdown maps reference these IDs. If a record has no individual status, its schema and the scope below determine what was verified.
 
 | File | Identity and joins |
 | --- | --- |
