@@ -569,5 +569,443 @@
         "effect": "No action from this dispatch slice. The Front Page endpoint uses another device path and still needs a proved root producer."
       }
     ]
+  },
+  {
+    "id": "S56-BDS-PBS-LOAD",
+    "kind": "value_processing",
+    "status": "STATIC_VERIFIED",
+    "summary": "BDS probes AMD_PBS_SETUP, distinguishes a valid-sized native copy from synthesized working defaults and checks a sentinel only after the fallback initializer.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            170808,
+            170856
+          ],
+          [
+            172928,
+            172949
+          ],
+          [
+            174634,
+            174639
+          ],
+          [
+            196076,
+            196360
+          ],
+          [
+            196360,
+            197004
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 206416,
+        "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 227928,
+        "value": 5046337,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 227932,
+        "value": 6225988,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 227936,
+        "value": 4325456,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 227940,
+        "value": 6226003,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 227944,
+        "value": 4522067,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 227948,
+        "value": 5570644,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 227952,
+        "value": 80,
+        "width": 4
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 170842,
+        "target_rva": 196076
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 172932,
+        "target_rva": 196076
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 174634,
+        "target_rva": 172856
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 196279,
+        "target_rva": 640
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 196302,
+        "target_rva": 196360
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 196385,
+        "target_rva": 704
+      }
+    ],
+    "records": [
+      "Q:decoded-main:d98bf1",
+      "Q:decoded-main:d98fdf",
+      "Q:decoded-main:d99135",
+      "Q:decoded-main:d9989a",
+      "Q:decoded-main:d99ecb",
+      "Q:decoded-main:d9a662",
+      "Q:decoded-main:d9a68b",
+      "VS:decoded-main:d98929"
+    ],
+    "open": [
+      "U56-PBS-CONSUMERS",
+      "U56-RAID-GATES"
+    ],
+    "decisions": [
+      {
+        "condition": "Null caller output",
+        "effect": "Return EFI_INVALID_PARAMETER before the probe."
+      },
+      {
+        "condition": "Size probe returns EFI_BUFFER_TOO_SMALL with required size 0x180",
+        "effect": "Allocate, read a second time. Copy 0x180 bytes on exact EFI_SUCCESS when source and destination differ. Free the allocation and propagate the second status. Allocation error returns EFI_OUT_OF_RESOURCES. The default initializer and its sentinel test are outside this route."
+      },
+      {
+        "condition": "Other initial status or size",
+        "effect": "Initialize a 384-byte working buffer. Its reviewed default values include +0x04=4, +0x05=1, +0x33=1, +0x45=0, +0x84=0, +0x85=1 and +0x86=0. No NVRAM update in this function."
+      },
+      {
+        "condition": "Fallback initializer reports success",
+        "effect": "Force +0x33 to 1 and, if +0x86 equals 0xff, store zero. The decoded initializer already sets +0x86 to zero at 0x3015a. The tested sentinel branch does not transform a value received from the successful native variable copy."
+      }
+    ]
+  },
+  {
+    "id": "S56-CAPSULE-APP-LOAD",
+    "kind": "entry",
+    "status": "STATIC_VERIFIED",
+    "summary": "The internal capsule branch resolves CapsuleUpdateApp by firmware-volume file identity and attempts the native image services.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            48816,
+            49301
+          ],
+          [
+            50089,
+            50189
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 219480,
+        "guid": "3bd2ed18-9d72-4208-9d8a-4be274e6ed69"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 197888,
+        "guid": "5b1b31a1-9562-11d2-8e3f-00a0c969723b"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 199464,
+        "guid": "220e73b6-6bdb-4413-8405-b974b108619a"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 49061,
+        "target_rva": 72176
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 50151,
+        "target_rva": 48816
+      }
+    ],
+    "records": [
+      "IF56-CapsuleUpdateApp",
+      "PE:decoded-main:3b4324",
+      "S55-BDS-OS",
+      "S55-BDS-FWUI"
+    ],
+    "open": [
+      "U56-APP-ENTRY"
+    ],
+    "decisions": [
+      {
+        "condition": "The audited BDS capsule policy calls the loader",
+        "effect": "Enumerate FV2 handles, find the exact app file and construct its FV file device path."
+      },
+      {
+        "condition": "File and path found",
+        "effect": "Request LoadImage at RVA 0xbfed. Iterate to the next FV when file lookup/path creation/load fails."
+      },
+      {
+        "condition": "LoadImage succeeds",
+        "effect": "If there is optional load context, populate the Loaded Image fields after retrieving the protocol. Request StartImage at 0xc06a. Image authorization and any later effect remain separate."
+      }
+    ]
+  },
+  {
+    "id": "S56-CBMR-INTERFACE",
+    "kind": "entry",
+    "status": "STATIC_VERIFIED",
+    "summary": "CbmrApp looks up the protocol installed by CbmrDriver. Its recovery title has an independent UEFI text-console rendering path.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:138661c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            852,
+            949
+          ],
+          [
+            14092,
+            14248
+          ],
+          [
+            25732,
+            25918
+          ],
+          [
+            33603,
+            33921
+          ],
+          [
+            2456,
+            2484
+          ],
+          [
+            25508,
+            25535
+          ],
+          [
+            34868,
+            34958
+          ],
+          [
+            35312,
+            35564
+          ],
+          [
+            35564,
+            35780
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:13602b4",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            4858,
+            4969
+          ],
+          [
+            5064,
+            5140
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 36400,
+        "guid": "887481f5-fa49-4f65-b03c-551db53c8c23"
+      },
+      {
+        "module": "PE:decoded-main:13602b4",
+        "rva": 147904,
+        "guid": "887481f5-fa49-4f65-b03c-551db53c8c23"
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 36736,
+        "guid": "ef9fc172-a1b2-4693-b327-6d32fc416042"
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 40992,
+        "value": 6619212,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 40996,
+        "value": 7274606,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 41000,
+        "value": 7274614,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 41004,
+        "value": 4390944,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 41008,
+        "value": 7209071,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 41012,
+        "value": 6619246,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 41016,
+        "value": 7602275,
+        "width": 4
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 41020,
+        "value": 6553701,
+        "width": 4
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 900,
+        "target_rva": 25508
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 911,
+        "target_rva": 25724
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 925,
+        "target_rva": 25660
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 25794,
+        "target_rva": 25920
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 25808,
+        "target_rva": 28324
+      },
+      {
+        "module": "PE:decoded-main:13602b4",
+        "rva": 4953,
+        "target_rva": 104144
+      },
+      {
+        "module": "PE:decoded-main:13602b4",
+        "rva": 5127,
+        "target_rva": 104144
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 33850,
+        "target_rva": 35564
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 33897,
+        "target_rva": 33940
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 25524,
+        "target_rva": 2456
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 35773,
+        "target_rva": 35312
+      },
+      {
+        "module": "PE:decoded-main:138661c",
+        "rva": 35530,
+        "target_rva": 34868
+      }
+    ],
+    "records": [
+      "IF56-CbmrApp",
+      "PE:decoded-main:138661c",
+      "PE:decoded-main:13602b4"
+    ],
+    "open": [
+      "U56-APP-ENTRY"
+    ],
+    "decisions": [
+      {
+        "condition": "Driver reaches normal publication",
+        "effect": "Driver installs a protocol with the GUID that the application looks up. Its cleanup call uses UninstallMultipleProtocolInterfaces with the same GUID and object."
+      },
+      {
+        "condition": "Application initialization, input setup and LocateProtocol succeed",
+        "effect": "The app passes its own callback at RVA 0x6960 to protocol method +8, then calls +0x18 on success. The app calls cleanup +0x20 when the object is present."
+      },
+      {
+        "condition": "Private protocol lookup or operation fails",
+        "effect": "This app uses its failure path before cleanup. The main routine ends with a zero status even after some earlier internal failures."
+      },
+      {
+        "condition": "UI helper prepares the recovery title",
+        "effect": "The title bytes flow through the local text helpers to SystemTable->ConOut slot +8 OutputString. The renderer also calls SetCursorPosition and EnableCursor on the same interface. This title path uses the text protocol even though initialization probes HII Database."
+      }
+    ]
   }
 ]

@@ -17,6 +17,7 @@ FIXTURES = {
     "bds": ("PE:decoded-main:13ac30", 56),
     "delay": ("PE:decoded-main:3c29f8", 36),
     "raid": ("PE:decoded-main:e06440", 46),
+    "pbs": ("PE:decoded-main:13ac30", 53),
 }
 
 
@@ -24,14 +25,24 @@ def load_database():
     tables, records = check_database(DATABASE)
     lifecycle = read(DATABASE / "lifecycle.json")
     paths = read(DATABASE / "paths-stage56.json")
-    supplements = paths + lifecycle["internal_fields"] + lifecycle["decisions"] + lifecycle["open"]
+    apps = read(DATABASE / "app-interfaces.json")
+    supplements = paths + apps + lifecycle["internal_fields"] + lifecycle["decisions"] + lifecycle["open"]
     for row in supplements:
         require(row["id"] not in records, f"duplicate record {row['id']}")
         records[row["id"]] = row
     for row in supplements:
-        for key in ("records", "related", "open", "evidence"):
+        for key in ("records", "related", "open", "evidence", "entry_paths"):
             for link in row.get(key, []):
                 require(link in records, f"invalid {key} in {row['id']}")
+    expected_apps = {m["id"] for m in tables["modules"] if m["subsystem"] == 10}
+    for app in apps:
+        module = records[app["module"]]
+        ffs = records[app["ffs"]]
+        require(module["ffs_guid"] == ffs["guid"] and ffs["type"] == 9, "application FFS identity")
+        if app["baseline_interface"] is not None:
+            require(records[app["baseline_interface"]]["module"] == module["id"], "application baseline join")
+    require({app["module"] for app in apps} == expected_apps and len(apps) == len(expected_apps),
+            "application inventory mismatch")
     for path in paths:
         require(path["status"] in EVIDENCE_STATES, f"invalid path status in {path['id']}")
         require(all(l["module"] in records for l in path["locations"]), "unknown path module")
@@ -82,6 +93,7 @@ def metrics(tables, records, lifecycle):
         "denominators": {
             "interface_inventory_records": len(tables["interfaces"]),
             "static_formset_instances": len(tables["formsets"]),
+            "efi_application_pe_records": sum(m["subsystem"] == 10 for m in tables["modules"]),
             "ifr_question_records": len(coordinates),
             "varstore_declarations": len(tables["varstores"]),
             "questions_with_buffer_coordinates": sum(c is not None for c in coordinates),
@@ -91,8 +103,12 @@ def metrics(tables, records, lifecycle):
         },
         "checkpoint_counts": {
             "questions_with_scoped_route_rejection": question_count(lambda row: row.get("value_state") == "REJECTED"),
-            "questions_with_verified_native_read": question_count(lambda row: any(
-                f["checkpoint"] == "native_read" and f["state"] == "VERIFIED" for f in row["facts"])),
+            "questions_with_verified_field_read": question_count(lambda row: any(
+                f["checkpoint"] == "native_read" and f["state"] == "VERIFIED"
+                and f.get("read_scope", "FIELD") == "FIELD" for f in row["facts"])),
+            "questions_with_verified_store_copy": question_count(lambda row: any(
+                f["checkpoint"] == "native_read" and f["state"] == "VERIFIED"
+                and f.get("read_scope") == "STORE_COPY" for f in row["facts"])),
             "questions_with_scoped_callback_ignore": question_count(lambda row: row.get("application_state") == "IGNORED"),
             "questions_with_full_value_domain_acceptance": question_count(
                 lambda row: row.get("value_domain_resolved") is True and row.get("value_state") == "ACCEPTED"),
@@ -104,6 +120,8 @@ def metrics(tables, records, lifecycle):
                 lambda row: row.get("value_state") == "OVERWRITTEN" or row.get("application_state") == "SUPERSEDED"),
             "questions_with_verified_application_predicates": question_count(lambda row: any(
                 f["checkpoint"] == "application_gate" and f["state"] == "VERIFIED" for f in row["facts"])),
+            "questions_with_working_default_fallback": question_count(
+                lambda row: row.get("value_state") == "RESET_TO_DEFAULT"),
             "questions_with_scoped_visibility": question_count(
                 lambda row: row.get("visibility_state", "UNKNOWN") != "UNKNOWN"),
             "inherited_open_records": len(tables["unknowns"]),
@@ -118,9 +136,12 @@ def query(identifier, tables, records, lifecycle):
         raise ValueError(f"unknown question or internal field {identifier}")
     checkpoint_states = {point: "UNKNOWN" for point in lifecycle["checkpoints"]}
     checkpoint_states["presence"] = "STATIC_VERIFIED"
+    formset = item.get("formset")
     return {
         "item": item,
         "declared_storage": records.get(item.get("varstore") or item.get("variable")),
+        "containing_interface": next((interface for interface in tables["interfaces"]
+                                      if formset is not None and interface["formset"] == formset), None),
         "unscoped_checkpoints": checkpoint_states,
         "unscoped_axes": {axis: "UNKNOWN" for axis in ("visibility", "value", "application")},
         "scoped_decisions": [row for row in lifecycle["decisions"]

@@ -991,14 +991,16 @@
       "U55-PROVIDERS"
     ],
     "artifacts": {
-      "docs/setup/LIFECYCLE.md": "865573b1c17285c9a42cd467ed33ab7fb93ac2ef37c301049f4b17fae8e2b687",
-      "evidence/setup/lifecycle.json": "e3eb29797b4d7da2269d1b6bbedf8db26df4feb32fef6a11f6dfb8e3a29aba82",
-      "evidence/setup/paths-stage56.json": "175fcafa4d89b8e1b8c81143982d1fb6a62d06e0c79424c9a7fd7406d06918d5",
-      "verification/stage56-setup.json": "23ab22be4b4da492b00f69ecc4b748fd5f1230d921191636b1a5a11d4a587d14",
+      "docs/setup/LIFECYCLE.md": "fb0414b060d854dcef0c57b4c129dfd8f3177279828fee375fca67c8a982c023",
+      "evidence/setup/lifecycle.json": "31ae033a0c4bc5c30d0906832571fddeb0a1a8c8129d079c9d874550213a0595",
+      "evidence/setup/paths-stage56.json": "d448b4a0e67bc325347fdd16e8d498e7036aaec6ef6e93a1326067c438b677bd",
+      "verification/stage56-setup.json": "37b7b8b4db68ae444234f6643b640f044c308a94160ae95242746043eef49f1d",
       "verification/stage56-tools.json": "dfe1c0d0e90a5f985c0792fca48a8edab6ed989e53197e9c1c1567b3423f3601",
-      "verification/stage56-suite.json": "807c382ab97ff809143e21459f3821e8423a2825a11948b83cd488b649752646",
-      "scripts/Stage56DecisionAudit.java": "7759dbf68b320c372d65c76a4f851dd419f366c750332fe2fd2da7881b55b4ac",
-      "scripts/verify_stage56_setup.py": "65d04e4f1f6339c9812da837c0f96ad043dbc07deca0867cb545c980736a2a73"
-    }
+      "verification/stage56-suite.json": "987b0bee3789e75995004bfcc12884e55d581abd7a6635cf5db4167b96a6111d",
+      "scripts/Stage56DecisionAudit.java": "38d3b48df348ad84ed3f8b283c05d0a4194ec815f6801c6337d4da011ea9601f",
+      "scripts/verify_stage56_setup.py": "75a8666c97554a2b87de61b0f31d5ca48165bb08a667f825295e9f4aa2c96214",
+      "evidence/setup/app-interfaces.json": "5d485533823f8fdf7ddacbd4aead765def86b4f6bdf39ea21f2a677131679822"
+    },
+    "checkpoint_1_commit": "3a24b2a91df868e71eb46bcb2a674bf0acf8b66c"
   }
 }

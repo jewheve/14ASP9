@@ -24,6 +24,8 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 - `U55-PERSIST` now has a scoped RAID counterexample. The early Config Access instance rejects generic route requests and its RAID Level callback acknowledges two actions without consuming the proposed value. The later browser transfer and controller remain open. See `S56-RAID-CONFIG`.
 - `U56-RAID-GATES` tracks effective Setup/PCD sources and board dispatch through competing DEPEX producers. `U56-RAID-LEVEL` tracks the later browser-to-controller path and domain checks. [Evidence and required observations](../../evidence/setup/lifecycle.json)
 
+- `U56-PBS-CONSUMERS` needs field-level consumers after the verified BDS 384-byte copy and fallback. `U56-APP-ENTRY` needs the root CBMR producer and board-level service dispatch evidence. Both are described in the [open records](../../evidence/setup/lifecycle.json).
+
 ## Disagreements investigated
 
 - Stage 8 validates 142 standalone string candidates. The Stage 55 wrapper walk finds a 9,536-byte string package inside the Broadcom generated array. Its language tag is x-UEFI, which the Stage 8 scanner rejects at the language-header predicate. The length and type agree with the enclosing sequence. Its individual strings are outside the Stage 8 count.

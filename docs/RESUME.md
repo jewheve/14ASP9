@@ -7,10 +7,9 @@ Work directly on main. Read [AGENTS.md](../AGENTS.md), [RESEARCH_DIRECTION.md](R
 
 Start with [Stage 56](STAGE56.md), the [setup database](../evidence/setup/README.md) and [open evidence](setup/UNKNOWN.md). Stage 55 is closed as the engineering reference baseline. Its structural catalog, reviewed paths, scoped tests and owner observations remain historical evidence. Every unresolved U55 record remains active in Stage 56 under its original ID.
 
-Use batches that connect original producers and consumers across different subsystems.
- The first checkpoint traced the original BDS, DxePlatform, delayed RAID, and early Config Access decisions. Continue from the exact open edges in the [lifecycle record](../evidence/setup/lifecycle.json), including the RAID working-buffer transfer and the still-open root Front Page producer. The new p-code task plugs into the unified runner. [Replay](setup/LIFECYCLE.md#query-and-replay)
+The two Stage 56 checkpoints trace the original storage dispatch, early RAID Config Access, BDS PBS read/default and internal application paths. Use the [lifecycle query and verifier](setup/LIFECYCLE.md) and [application inventory](../evidence/setup/app-interfaces.json). Resume the root Front Page and CBMR producers, the RAID working-buffer transfer, and the hardware consumers of the PBS copies. The open records name the exact remaining proof.
 
-For interface entry, resume from the BDS option producers and root Front Page selector, then connect board HII enrollment and removal to the existing REF dispatch. For setting behavior, trace buffer provenance and indirect Config Access and consumer calls, measure the twelve lifecycle steps separately, and preserve the actual boot or event ordering. The power/thermal paths are one part of the same BIOS scope. See the central report for the newest replay and exact handoff.
+Continue across BIOS subsystems. For entry, correlate BDS producers and route gates with HII enrollment, removal and REF dispatch. For settings, follow copied and computed fields across Config Access and boot-phase consumers. Keep the twelve checkpoints independent and preserve the actual event order. The power and thermal paths remain part of the same BIOS scope.
 
 Keep extracted bytes and decompiler listings local. The pinned original updater is available in the repository and can be used with the extraction commands below. Preserve the conditional EC track and owner-reported assessments.
 

@@ -29,16 +29,16 @@ python3 scripts/run_recovery_checks.py "$work" "$fd" ../stage56-review \
     --stage56-headless "$headless" --stage56-rea-ghidra-scripts "$rea_source/bridge/ghidra"
 ```
 
-Include the ordinary runner options and omit `--only` for the full regression. Without Headless flags the new check still validates original PE coordinates and hashes with GNU/LLVM; the p-code part is recorded as not run.
+Include the ordinary runner options and omit `--only` for the full regression. Without Headless flags the new check still validates original PE coordinates and hashes with GNU/LLVM. The p-code part is recorded as not run.
 
 ## Counting rules
 
 The 2,339 IFR records give 1,952 questions with mapped byte-buffer coordinates. The 1,635 distinct declared coordinates group by store kind, GUID, name, declared size, starting byte and width. Field overlaps, actions, name/value IDs and aliases across runtime stores are separate cases. The full unique setting denominator and live interface denominator remain unknown.
 
-Report visibility, editing, value acceptance, persistence, native reads, consumer dispatch, actual application, known ignores, unsupported cases and later overrides independently. Scope reported numerators to context. A scoped `IGNORED` callback contributes to callback coverage only.
+Report visibility, editing, value acceptance, persistence, whole-store copies, verified field reads, consumer dispatch, actual application, known ignores, unsupported cases and later overrides independently. Scope reported numerators to context. A scoped `IGNORED` callback contributes to callback coverage only.
 
 ## Board evidence boundaries
 
-For `U56-RAID-GATES`, the original declarations and verified install gates establish which fields to investigate. An observation of the standard firmware menu can establish which storage labels are displayed. Read-only OS bus enumeration can corroborate the post-boot storage class and bound driver. A known-boot pre-OS trace is still required to attribute that outcome to a specific marker publisher or effective boot-time value. Report only the menu label, storage class code and driver name. Exclude device paths, serial numbers, addresses and firmware dumps.
+For `U56-RAID-GATES`, an observation of the standard firmware menu can establish the displayed storage label during a known cold boot or restart. Linux exposes the post-boot PCI device class in `class` under `/sys/bus/pci/devices/`. For mass storage class `0x01xxxx`, record only the class code and the basename of the same device’s `driver` symlink. A known-boot pre-OS trace is still required to attribute that outcome to a marker publisher or effective policy value. Keep only the boot type, menu label, PCI class code and bound driver name. [Linux sysfs reference](https://docs.kernel.org/filesystems/sysfs.html)
 
 For `U56-RAID-LEVEL`, the original later browser callback or consumer is the next missing evidence. Continue from `MyRCVirtDisks` and the later RAID Config Access and browser-buffer helpers. Controller claims require a supported read-only query of observed state or an authorized trace. Static fields do not establish compatible storage topology.

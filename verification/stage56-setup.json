@@ -662,12 +662,557 @@
           "sha256": "b9d6828d6964bd89be68fc5d7c1f73d7a7025f4c70097835e8126e9fdd32f7fa"
         }
       ]
+    },
+    {
+      "id": "S56-BDS-PBS-LOAD",
+      "locations": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "module_sha256": "b50f6f6e5c36b2834ef8adb74dbef060b7ce06d81c3e9d0efefd36f651eacb18",
+          "ranges": [
+            {
+              "rva": [
+                170808,
+                170856
+              ],
+              "pe_offset": 170808,
+              "sha256": "33be343a14ce29260e4d98bda040be355e67f5fc0ea1b6f893bce5e11face159",
+              "instruction_count": 10
+            },
+            {
+              "rva": [
+                172928,
+                172949
+              ],
+              "pe_offset": 172928,
+              "sha256": "604b2c326fc7c3ed160e3344f828035392358cfc3d8e34101df3194ef8be13df",
+              "instruction_count": 5
+            },
+            {
+              "rva": [
+                174634,
+                174639
+              ],
+              "pe_offset": 174634,
+              "sha256": "6583dfcd0ba5ce704331230cf309cde115bb9763d9f23e24ee02bfd426b127b4",
+              "instruction_count": 1
+            },
+            {
+              "rva": [
+                196076,
+                196360
+              ],
+              "pe_offset": 196076,
+              "sha256": "f5518b21189a976962e362c44735fde6b5530d9b8612b30570ad8c920d9eb0a0",
+              "instruction_count": 67
+            },
+            {
+              "rva": [
+                196360,
+                197004
+              ],
+              "pe_offset": 196360,
+              "sha256": "b3da7bf0dc5ef8c14825c248f7030964a470eff7752f652bf01de4996cb632ee",
+              "instruction_count": 112
+            }
+          ]
+        }
+      ],
+      "data_checks": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 206416,
+          "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226",
+          "pe_offset": 206416,
+          "length": 16,
+          "sha256": "ec84e6f3117acd692fb600b6d90ca636bcc7f1437f34ac88c5cd104992508640"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 227928,
+          "value": 5046337,
+          "width": 4,
+          "pe_offset": 227928,
+          "length": 4,
+          "sha256": "dd2e294ee138acae88906cd4bdc1023614eac27856308e03ece24d61e822447a"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 227932,
+          "value": 6225988,
+          "width": 4,
+          "pe_offset": 227932,
+          "length": 4,
+          "sha256": "5e5054143d189132802db56db4d7ae43d65e42d80afdc7bb5c0c0c9425e2da7f"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 227936,
+          "value": 4325456,
+          "width": 4,
+          "pe_offset": 227936,
+          "length": 4,
+          "sha256": "70a397b6cee95e864c9716588e305a180cd98d28068971c3bbb8455691487e8e"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 227940,
+          "value": 6226003,
+          "width": 4,
+          "pe_offset": 227940,
+          "length": 4,
+          "sha256": "edc472bd07f2e19942bac8a5bedf178596c6134dcfe085459853a4022b1fb692"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 227944,
+          "value": 4522067,
+          "width": 4,
+          "pe_offset": 227944,
+          "length": 4,
+          "sha256": "5b67b319302b1d8a615d871d9d57fa94b2854cca139b39f6b7ece52674915766"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 227948,
+          "value": 5570644,
+          "width": 4,
+          "pe_offset": 227948,
+          "length": 4,
+          "sha256": "1e736c3010909beb5acf1fc4d57148fb11fab7c1fd0aaa3928c3a9d0bd808c8e"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 227952,
+          "value": 80,
+          "width": 4,
+          "pe_offset": 227952,
+          "length": 4,
+          "sha256": "29374cfdd45d8433713bb3252954e48841401c4ee254a651cfffd2287f5360de"
+        }
+      ],
+      "call_checks": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 170842,
+          "target_rva": 196076,
+          "pe_offset": 170842,
+          "sha256": "c5fbb1de96058c7eed050255a907dfd352c045033541f1e1c3d2392ff90d5b22"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 172932,
+          "target_rva": 196076,
+          "pe_offset": 172932,
+          "sha256": "e622eadbc3e6a6756bd946814790cae809532d83d0e83b774fe416186f2734a4"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 174634,
+          "target_rva": 172856,
+          "pe_offset": 174634,
+          "sha256": "6583dfcd0ba5ce704331230cf309cde115bb9763d9f23e24ee02bfd426b127b4"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 196279,
+          "target_rva": 640,
+          "pe_offset": 196279,
+          "sha256": "e706fa4f3192dd51f0e6fdac2d839ac60792ca43269b0185ca3c0ade14404918"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 196302,
+          "target_rva": 196360,
+          "pe_offset": 196302,
+          "sha256": "30abdf371d31b17f4aa9829221332581a10a04c41cbb09988cad76704c8a3b58"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 196385,
+          "target_rva": 704,
+          "pe_offset": 196385,
+          "sha256": "de425936673ff462d53451a068e12d37305abddb1ffff000b11c9ff34830ab18"
+        }
+      ]
+    },
+    {
+      "id": "S56-CAPSULE-APP-LOAD",
+      "locations": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "module_sha256": "b50f6f6e5c36b2834ef8adb74dbef060b7ce06d81c3e9d0efefd36f651eacb18",
+          "ranges": [
+            {
+              "rva": [
+                48816,
+                49301
+              ],
+              "pe_offset": 48816,
+              "sha256": "5436ea4ec5fc2fb25f12f0566ee02b8b3971399f87c1147879f6dfbd066336c7",
+              "instruction_count": 118
+            },
+            {
+              "rva": [
+                50089,
+                50189
+              ],
+              "pe_offset": 50089,
+              "sha256": "81cb3f9c4075b67f9d1a37355b7627f836cfabed33d99ef022827611674c83ef",
+              "instruction_count": 25
+            }
+          ]
+        }
+      ],
+      "data_checks": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 219480,
+          "guid": "3bd2ed18-9d72-4208-9d8a-4be274e6ed69",
+          "pe_offset": 219480,
+          "length": 16,
+          "sha256": "81dcf758b737431aea1dbc5dad6a8c8190ecf41b6d32de874eb124ffa4cdbaca"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 197888,
+          "guid": "5b1b31a1-9562-11d2-8e3f-00a0c969723b",
+          "pe_offset": 197888,
+          "length": 16,
+          "sha256": "d9e140f7c469d726e921d954668758ce731e3839fce608e6e713f8b6b5ec764e"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 199464,
+          "guid": "220e73b6-6bdb-4413-8405-b974b108619a",
+          "pe_offset": 199464,
+          "length": 16,
+          "sha256": "7c0f74b9b435c3474c199c59a6cf012e2e135bde6eac2ba7ab72ec1912c91a2e"
+        }
+      ],
+      "call_checks": [
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 49061,
+          "target_rva": 72176,
+          "pe_offset": 49061,
+          "sha256": "f4f866ca3f45bb159a4798f6f478b01e7c7b44aa20899ce613fd18f990c9492c"
+        },
+        {
+          "module": "PE:decoded-main:13ac30",
+          "rva": 50151,
+          "target_rva": 48816,
+          "pe_offset": 50151,
+          "sha256": "de075f7c10a2c774e5c7d4173f59d93517c75d2c48c6b529736758be2e8c76c9"
+        }
+      ]
+    },
+    {
+      "id": "S56-CBMR-INTERFACE",
+      "locations": [
+        {
+          "module": "PE:decoded-main:138661c",
+          "module_sha256": "e5f437135114f5223f98925e100dfdd3470318404c3f76e70ce7ba5d5e1dc958",
+          "ranges": [
+            {
+              "rva": [
+                852,
+                949
+              ],
+              "pe_offset": 852,
+              "sha256": "163e85b9df4bc742d7a3e81527723974f538ebd4a7287c54f4fa292e6a807b4a",
+              "instruction_count": 27
+            },
+            {
+              "rva": [
+                14092,
+                14248
+              ],
+              "pe_offset": 14092,
+              "sha256": "ea00f375c291fa06edcc95a0931fd78f75b47a94d3b782e0d21e1efd817fe0a2",
+              "instruction_count": 29
+            },
+            {
+              "rva": [
+                25732,
+                25918
+              ],
+              "pe_offset": 25732,
+              "sha256": "0ed2ba27fa860a889a3921939f7123b393caf4ddd5e8d6aa0406da62728061a1",
+              "instruction_count": 48
+            },
+            {
+              "rva": [
+                33603,
+                33914
+              ],
+              "pe_offset": 33603,
+              "sha256": "878c86fcb7c97e35e9f4270fdc555b34a7652461971322e50fef00fb6403565d",
+              "instruction_count": 71
+            },
+            {
+              "rva": [
+                2456,
+                2484
+              ],
+              "pe_offset": 2456,
+              "sha256": "697f90a99aeb2ade22dd48f75dd2a1dc26788eb1f5ffac9bb68ba342dd88f9b8",
+              "instruction_count": 6
+            },
+            {
+              "rva": [
+                25508,
+                25535
+              ],
+              "pe_offset": 25508,
+              "sha256": "237dbb3d58898a2eebbebf550c3407e8b852ba646d93e140a520c169dcd12a47",
+              "instruction_count": 8
+            },
+            {
+              "rva": [
+                34868,
+                34958
+              ],
+              "pe_offset": 34868,
+              "sha256": "841ea4c0efe8905803cbb8dfee4fc69091370badc1d962fc0cd9d34feb09ebc1",
+              "instruction_count": 24
+            },
+            {
+              "rva": [
+                35312,
+                35564
+              ],
+              "pe_offset": 35312,
+              "sha256": "437d858f79a83ba5fbc02c3b17bac9686e697674383a176327ffd249747e86de",
+              "instruction_count": 71
+            },
+            {
+              "rva": [
+                35564,
+                35780
+              ],
+              "pe_offset": 35564,
+              "sha256": "3bea721552ea3181b6ba8fd0cfdc3f9543a01cbc5c063fbab39c42180c9e9e4b",
+              "instruction_count": 60
+            }
+          ]
+        },
+        {
+          "module": "PE:decoded-main:13602b4",
+          "module_sha256": "58ce7ca957b745a54c32ea78f681aaa10c62eb65b5b2d783df6d8d9ca889f0e4",
+          "ranges": [
+            {
+              "rva": [
+                4858,
+                4969
+              ],
+              "pe_offset": 1786,
+              "sha256": "b80355b1c79b16fd520acbfe93d6ae87d1ca87908b0232e7a23beb44e350062f",
+              "instruction_count": 20
+            },
+            {
+              "rva": [
+                5064,
+                5140
+              ],
+              "pe_offset": 1992,
+              "sha256": "e0e377bc76ee6dd37a14b3027e085d745d25ee3d1466d8861aa2f5cea4b38ded",
+              "instruction_count": 15
+            }
+          ]
+        }
+      ],
+      "data_checks": [
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 36400,
+          "guid": "887481f5-fa49-4f65-b03c-551db53c8c23",
+          "pe_offset": 36400,
+          "length": 16,
+          "sha256": "b7e9b0d94cf2065e670728df6957eace74418bfc9027844c852dd60eb97909de"
+        },
+        {
+          "module": "PE:decoded-main:13602b4",
+          "rva": 147904,
+          "guid": "887481f5-fa49-4f65-b03c-551db53c8c23",
+          "pe_offset": 141248,
+          "length": 16,
+          "sha256": "b7e9b0d94cf2065e670728df6957eace74418bfc9027844c852dd60eb97909de"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 36736,
+          "guid": "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          "pe_offset": 36736,
+          "length": 16,
+          "sha256": "6fbb9c087b543e51829a1b671962b4277003e9e2ff4d6384a6a02a1eb4642f00"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 40992,
+          "value": 6619212,
+          "width": 4,
+          "pe_offset": 40992,
+          "length": 4,
+          "sha256": "9b9d80fea12f0d099d20d23e7ec375637bf626b5cff8da5a9bf24d49433af5df"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 40996,
+          "value": 7274606,
+          "width": 4,
+          "pe_offset": 40996,
+          "length": 4,
+          "sha256": "29db70aa4d42514875290f949ef5589617265e4616d2d50ef066e477c29aa9d1"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 41000,
+          "value": 7274614,
+          "width": 4,
+          "pe_offset": 41000,
+          "length": 4,
+          "sha256": "7a900acf026618c7c0f699e4575cd0a38f529fb6d156be3261eb0592c91478f3"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 41004,
+          "value": 4390944,
+          "width": 4,
+          "pe_offset": 41004,
+          "length": 4,
+          "sha256": "b3cdfacf43efea47ce77f5d02442f120a19e685de900fef33be607b6f274f7a3"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 41008,
+          "value": 7209071,
+          "width": 4,
+          "pe_offset": 41008,
+          "length": 4,
+          "sha256": "f516f8a8147e56b17ed64a5dd7ccbb4590744a6c5a09ad5f39942f27c64aa47a"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 41012,
+          "value": 6619246,
+          "width": 4,
+          "pe_offset": 41012,
+          "length": 4,
+          "sha256": "19948988cf5081c369318ad1bcc38bef255bcf8619326564881b0f519ea4f8da"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 41016,
+          "value": 7602275,
+          "width": 4,
+          "pe_offset": 41016,
+          "length": 4,
+          "sha256": "ce55b20dcb755efe456ac4837befa47e0071060ea205d9e208c7032885bee531"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 41020,
+          "value": 6553701,
+          "width": 4,
+          "pe_offset": 41020,
+          "length": 4,
+          "sha256": "f412bcb1d469cfe4272e987cff681816b9142c46e237dd7184536850ae879711"
+        }
+      ],
+      "call_checks": [
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 900,
+          "target_rva": 25508,
+          "pe_offset": 900,
+          "sha256": "9b03a9e5e339eeb0d7b3d97b8b133eb48a4fddce1bd3be2caa3f70ba5b065f45"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 911,
+          "target_rva": 25724,
+          "pe_offset": 911,
+          "sha256": "0e3b4ac2eb4572caf7871774ed5bd243a3d6753f7bc9b0291f05ff21675d0b10"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 925,
+          "target_rva": 25660,
+          "pe_offset": 925,
+          "sha256": "5d8c75395b7fb062a0552df9faffdabaf57e0eba3e8463bf5baf4ebf04493423"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 25794,
+          "target_rva": 25920,
+          "pe_offset": 25794,
+          "sha256": "c300dfb905b99a4cfa3e0d7fcd0f630e3d3e30ab3c7072df4c7bc50b8becd139"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 25808,
+          "target_rva": 28324,
+          "pe_offset": 25808,
+          "sha256": "3d310fad7fd2991e8989368db17141db16a9e3a1b252a67893dd4c7cc7a0d008"
+        },
+        {
+          "module": "PE:decoded-main:13602b4",
+          "rva": 4953,
+          "target_rva": 104144,
+          "pe_offset": 1881,
+          "sha256": "abddd67c44c067249d07e25c0291e093626e2a9c013a8c2022751f9ac5458c7a"
+        },
+        {
+          "module": "PE:decoded-main:13602b4",
+          "rva": 5127,
+          "target_rva": 104144,
+          "pe_offset": 2055,
+          "sha256": "224e2106859b73575b5f2bda50a3c032867a4e049e559d81e63392f6c621322e"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 33850,
+          "target_rva": 35564,
+          "pe_offset": 33850,
+          "sha256": "0bed9925712b6630ed8d795ef10cbc4d7eeb1b11172d41c648b97065f63728ea"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 33897,
+          "target_rva": 33940,
+          "pe_offset": 33897,
+          "sha256": "60c4dc583506de37229d32451905a3b41b81dd22ce5b67e3f17e306a244dacf7"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 25524,
+          "target_rva": 2456,
+          "pe_offset": 25524,
+          "sha256": "dfe3048c8e926614f0ab0b824c730a32417df220f9920da54ae6dc81973f5d36"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 35773,
+          "target_rva": 35312,
+          "pe_offset": 35773,
+          "sha256": "6576b485205c43b7b7bf676deabe24836311d16cab7683fdb27fdf425d9009fb"
+        },
+        {
+          "module": "PE:decoded-main:138661c",
+          "rva": 35530,
+          "target_rva": 34868,
+          "pe_offset": 35530,
+          "sha256": "8f4c351fcc620ab1318ba5dcb038f93a0157a2947d59e9a0a082817dfd44f21a"
+        }
+      ]
     }
   ],
   "metrics": {
     "denominators": {
       "interface_inventory_records": 57,
       "static_formset_instances": 41,
+      "efi_application_pe_records": 4,
       "ifr_question_records": 2339,
       "varstore_declarations": 47,
       "questions_with_buffer_coordinates": 1952,
@@ -677,16 +1222,18 @@
     },
     "checkpoint_counts": {
       "questions_with_scoped_route_rejection": 1,
-      "questions_with_verified_native_read": 8,
+      "questions_with_verified_field_read": 8,
+      "questions_with_verified_store_copy": 7,
       "questions_with_scoped_callback_ignore": 1,
       "questions_with_full_value_domain_acceptance": 0,
       "questions_with_verified_board_application": 0,
       "questions_with_verified_board_incompatibility": 0,
       "questions_with_overwrite_evidence": 0,
       "questions_with_verified_application_predicates": 9,
+      "questions_with_working_default_fallback": 7,
       "questions_with_scoped_visibility": 0,
       "inherited_open_records": 11,
-      "new_open_records": 2
+      "new_open_records": 4
     }
   },
   "bounded_pcode": {
@@ -719,6 +1266,11 @@
           "label_failed": 0,
           "unmapped": 0
         }
+      },
+      "pbs": {
+        "module": "PE:decoded-main:13ac30",
+        "input_sha256": "b50f6f6e5c36b2834ef8adb74dbef060b7ce06d81c3e9d0efefd36f651eacb18",
+        "fixtures": 53
       }
     }
   }

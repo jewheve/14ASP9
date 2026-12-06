@@ -300,7 +300,7 @@
     },
     "stage56-setup": {
       "status": "PASS",
-      "stdout_sha256": "4b6efb1c6c0ea0efaf08a19a98d3ff41b4ee7c6a0aafc709d81943924ec9ec21",
+      "stdout_sha256": "5b47bc4285cef0f1043b8fc6cba0e46bcf98f593d5c277eed9b8ae5d2f5f9cc7",
       "pinned_reports_checked": 0
     }
   },

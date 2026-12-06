@@ -1,5 +1,7 @@
 # Interface map
 
+The [Stage 56 EFI application inventory](../../evidence/setup/app-interfaces.json) indexes the four executable application records, including CapsuleUpdateApp and CbmrApp alongside the existing SetupUtilityApp and diagnostics entries. The [native app routes](../STAGE56.md#checkpoint-2--amd-pbs-defaults-and-internal-applications) include the recovery text renderer.
+
 [Stage 55](../STAGE55.md) · [Interfaces](../../evidence/setup/interfaces.json) · [FormSets](../../evidence/setup/formsets.json) · [Forms](../../evidence/setup/forms.json)
 
 ## Interface hierarchy

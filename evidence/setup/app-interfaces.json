@@ -1,0 +1,59 @@
+[
+  {
+    "id": "IF56-SetupUtilityApp",
+    "module": "PE:decoded-main:3c96fc",
+    "ffs": "FFS:decoded-main:3c96e0",
+    "baseline_interface": "I55-SetupUtilityApp",
+    "entry_paths": [
+      "S55-BDS-APP",
+      "S55-APP-SENDFORM"
+    ],
+    "open": [
+      "U55-DYNAMIC"
+    ],
+    "runtime_visibility": "UNKNOWN",
+    "status": "STATIC_VERIFIED"
+  },
+  {
+    "id": "IF56-UefiDiagnosticsApp",
+    "module": "PE:decoded-main:11e104c",
+    "ffs": "FFS:decoded-main:11e1030",
+    "baseline_interface": "I55-UefiDiagnosticsApp",
+    "entry_paths": [
+      "S55-NOVO-BDS"
+    ],
+    "open": [
+      "U55-HOTKEY"
+    ],
+    "runtime_visibility": "UNKNOWN",
+    "status": "STATIC_VERIFIED"
+  },
+  {
+    "id": "IF56-CapsuleUpdateApp",
+    "module": "PE:decoded-main:3b4324",
+    "ffs": "FFS:decoded-main:3b4308",
+    "baseline_interface": null,
+    "entry_paths": [
+      "S56-CAPSULE-APP-LOAD"
+    ],
+    "open": [
+      "U56-APP-ENTRY"
+    ],
+    "runtime_visibility": "UNKNOWN",
+    "status": "STATIC_VERIFIED"
+  },
+  {
+    "id": "IF56-CbmrApp",
+    "module": "PE:decoded-main:138661c",
+    "ffs": "FFS:decoded-main:1386600",
+    "baseline_interface": null,
+    "entry_paths": [
+      "S56-CBMR-INTERFACE"
+    ],
+    "open": [
+      "U56-APP-ENTRY"
+    ],
+    "runtime_visibility": "UNKNOWN",
+    "status": "STATIC_VERIFIED"
+  }
+]

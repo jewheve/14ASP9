@@ -30,6 +30,8 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 
 Stage 54 recovered the original PEI lookup service and composed it with the recovered CCX consumers using synthetic descriptor lists. The [Stage 55 setup reference](docs/STAGE55.md) now links the original catalog to executable browser selection, three separate BDS request/input paths, the internal Front Page to Device Manager edge, and selected AMD and Lenovo power-policy consumers. The [evidence database](evidence/setup/README.md) includes branch and original-byte records plus separately scoped owner observations. Stage 55 was closed by the owner as the engineering reference baseline. Its remaining interface and setting questions continue in Stage 56 under the same IDs.
 
+The latest Stage 56 checkpoints trace storage and boot gates, the AMD PBS working-buffer defaults, and the internal capsule and recovery application routes. [Stage 56 findings](docs/STAGE56.md) · [Setting queries](docs/setup/LIFECYCLE.md)
+
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 
 ## Stage history

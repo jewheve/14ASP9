@@ -276,6 +276,58 @@
         }
       ],
       "board_applicability": "UNKNOWN"
+    },
+    {
+      "id": "L56-BDS-PBS-DEFAULTS",
+      "questions": [
+        "Q:decoded-main:d98bf1",
+        "Q:decoded-main:d98fdf",
+        "Q:decoded-main:d99135",
+        "Q:decoded-main:d9989a",
+        "Q:decoded-main:d99ecb",
+        "Q:decoded-main:d9a662",
+        "Q:decoded-main:d9a68b"
+      ],
+      "fields": [],
+      "scope": "BDS AMD_PBS_SETUP read and local initialization before its callers consume the working buffer",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-BDS-PBS-LOAD"
+      ],
+      "value_state": "RESET_TO_DEFAULT",
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "A size-probe and re-read can load the packed 0x180-byte PBS variable. The fallback initializes RAM instead.",
+          "read_scope": "STORE_COPY"
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "value_classes": [
+        {
+          "when": {
+            "first_probe": "EFI_BUFFER_TOO_SMALL",
+            "size": 384,
+            "second_read": "EFI_SUCCESS"
+          },
+          "outcome": "Copy original bytes, including 0xff for the MP2 field if received. No fallback normalization."
+        },
+        {
+          "when": {
+            "first_probe": "EFI_BUFFER_TOO_SMALL",
+            "size": 384,
+            "second_read": "nonzero"
+          },
+          "outcome": "Propagate status and skip the copy. The fallback initializer is not called for the second read failure."
+        },
+        {
+          "when": {
+            "first_probe": "other status or size"
+          },
+          "outcome": "Use local defaults. Reserved Memory For MP2 Disabled (255) is distinct from default size 0 (128 KiB). No continued effect or variable rewrite is shown."
+        }
+      ]
     }
   ],
   "dependencies": [
@@ -327,6 +379,29 @@
         "S55-RAIDXPERT"
       ],
       "evidence_needed": "Trace the create-array form action out of the subsequent Config Access instance and work-buffer copies. Resolve eligibility masks and the controller return in read-only original-instruction emulation. No array creation on a device."
+    },
+    {
+      "id": "U56-PBS-CONSUMERS",
+      "status": "UNKNOWN",
+      "question": "What downstream consumers and board gates use the selected PBS copies?",
+      "related": [
+        "S56-BDS-PBS-LOAD",
+        "Q:decoded-main:d99135",
+        "Q:decoded-main:d9a68b",
+        "Q:decoded-main:d98fdf"
+      ],
+      "evidence_needed": "Trace the complete 384-byte copy, shadow/HOB and field transfer in PlatformCustomizePei, AMD USB4 and board paths. Find actual controller inputs and acceptance. BDS caller 0x29b5a places the copy at RBP+0x40, therefore the literal load [RBP+0x45] is PBS +0x05, not +0x45. No storage consumer is established by that instruction."
+    },
+    {
+      "id": "U56-APP-ENTRY",
+      "status": "UNKNOWN",
+      "question": "Which supported 14ASP9 boot contexts make the internal applications and their UI reachable?",
+      "related": [
+        "S56-CBMR-INTERFACE",
+        "S56-CAPSULE-APP-LOAD",
+        "S55-NOVO-BDS"
+      ],
+      "evidence_needed": "Find the root device path or dynamic boot-option producer for CbmrApp, the driver installation conditions, and which driver/service events reach the verified text renderer on the board. A read-only observation may record presence of the documented menu label only. Do not launch recovery or submit a capsule."
     }
   ]
 }

@@ -18,7 +18,7 @@ public class Stage56DecisionAudit extends GhidraScript {
     public void run() throws Exception {
         String[] args = getScriptArgs();
         if (args.length != 1) {
-            throw new IllegalArgumentException("expected bds, delay, or raid");
+            throw new IllegalArgumentException("expected bds, delay, raid, or pbs");
         }
         EmulatorHelper emu = new EmulatorHelper(currentProgram);
         try {
@@ -26,6 +26,7 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "bds" -> bds(emu);
                 case "delay" -> delay(emu);
                 case "raid" -> raid(emu);
+                case "pbs" -> pbs(emu);
                 default -> throw new IllegalArgumentException("unknown scope");
             };
             println("STAGE56_DECISIONS " + args[0] + " " + count);
@@ -136,6 +137,59 @@ public class Stage56DecisionAudit extends GhidraScript {
             }
         }
         return checked;
+    }
+
+    private int pbs(EmulatorHelper emu) throws Exception {
+        long tooSmall = 0x8000000000000005L;
+        int checked = 0;
+        for (long status : new long[] {0, 1, NOT_FOUND, tooSmall}) {
+            for (int size : new int[] {0, 0x17f, 0x180, 0x181}) {
+                emu.writeRegister("RAX", status);
+                emu.writeRegister("RSP", STACK);
+                put64(emu, STACK + 0x40, size);
+                long end = stepTo(emu, 0x2fe44, rva(0x2fe60), rva(0x2fecb));
+                require(end == rva(status == tooSmall && size == 0x180 ? 0x2fe60 : 0x2fecb),
+                        "PBS probe result and size");
+                checked++;
+            }
+        }
+        for (int value : new int[] {0, 1, 9, 10, 254, 255}) {
+            for (long status : new long[] {0, 1, NOT_FOUND}) {
+                emu.writeMemory(absolute(BUFFER + 0x86), new byte[] {(byte) value});
+                emu.writeRegister("RBX", BUFFER);
+                emu.writeRegister("RDI", BUFFER + 0x200);
+                emu.writeRegister("R14", 0x180);
+                emu.writeRegister("RAX", status);
+                long end = stepTo(emu, 0x2fea1, rva(0x2feb7), rva(0x2febc));
+                require(end == rva(status == 0 ? 0x2feb7 : 0x2febc), "PBS second read status");
+                if (status == 0) {
+                    require(emu.readRegister("R8").longValue() == 0x180, "PBS copied byte count");
+                }
+                require(Byte.toUnsignedInt(emu.readMemory(absolute(BUFFER + 0x86), 1)[0]) == value,
+                        "PBS read-success path does not normalize the working copy");
+                checked++;
+
+                emu.writeRegister("RAX", status);
+                emu.writeMemory(absolute(BUFFER + 0x33), new byte[] {0x7f});
+                stepTo(emu, 0x2fed3, rva(0x2feef));
+                int expected = status < 0 || value != 255 ? value : 0;
+                require(Byte.toUnsignedInt(emu.readMemory(absolute(BUFFER + 0x86), 1)[0]) == expected,
+                        "PBS fallback sentinel check");
+                require(emu.readMemory(absolute(BUFFER + 0x33), 1)[0] == (status < 0 ? 0x7f : 1),
+                        "PBS fallback sensor setting");
+                checked++;
+            }
+        }
+        emu.writeMemory(absolute(BUFFER), new byte[0x180]);
+        emu.writeRegister("RDI", BUFFER);
+        emu.writeRegister("RSI", 0x180);
+        // Start after the two model-specific PCD responses. The checked defaults do not use them.
+        stepTo(emu, 0x2ff51, rva(0x30186));
+        byte[] defaults = emu.readMemory(absolute(BUFFER), 0x180);
+        require(defaults[0x04] == 4 && defaults[0x05] == 1 && defaults[0x33] == 1
+                && defaults[0x45] == 0 && defaults[0x84] == 0 && defaults[0x85] == 1
+                && defaults[0x86] == 0, "PBS fallback defaults");
+        return checked + 1;
     }
 
     private long stepTo(EmulatorHelper emu, long start, long... stops) throws Exception {
