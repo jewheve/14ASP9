@@ -31,3 +31,17 @@ The CBS DXE base can use the PEI HOB as its configuration cache. The setup drive
 Five CBS USB4 fields reach scoped policy consumers. The USB4 pre-connection-manager control changes policy selection in PEI and gates a later initialization group in DXE. On the observed ordinary dispatch route, CBS can issue two router policy writes before the PBS/FCH override path. The separate platform policy sampler has an additional ordering question.
 
 The unified offline run passed 56 checks with four historical skips. It ran 7,093 bounded original-instruction fixtures across 40 scopes. The research database now links 109 questions to scoped evidence, including 95 verified field reads and 97 identified consumers. Two router questions have conditional overwrite evidence. Hardware application and persistence remain open.
+
+## Official model simulator and firmware forms
+
+Lenovo's graphical simulator identifies Yoga Pro 7 14ASP9 (83HN), has five main tabs, and displays generic PSCNXXWW and PSECXXWW version labels. Its Configuration section has 19 rows. Eighteen have a unique matching prompt in the decoded PSCN24WW Configuration FormSet. The comparison script records exact prompt joins and keeps the simulator's initial state distinct from the original IFR condition.
+
+| Prompt | Lenovo simulator | PSCN24WW declaration |
+| --- | --- | --- |
+| Storage Controller Mode | Initially visible and enabled, with AHCI selected. | The matching question is inside an unconditional suppression scope. The stored field has a separately verified BDS reader. |
+| UEFI Wi-Fi Network Boot | Initially disabled. The profile names Wireless LAN and cloud recovery as dependencies. | The question has distinct suppression and gray predicates. The gray predicate refers to additional questions. |
+| Charge In Battery Mode | Initially enabled. The profile names Always On USB as its dependency. | The question has a suppression condition that also refers to a capability question, and a separate gray condition. |
+
+The model guide supports the normal Setup interface. Effective browser state needs evidence from the corresponding machine and firmware build.
+
+[Lenovo product reference](https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_Pro_7_14ASP9/Yoga_Pro_7_14ASP9_Spec.pdf) · [Lenovo graphical simulator](https://download.lenovo.com/bsco/index.html#/graphicalsimulator/Yoga%20Pro%207%2014ASP9%20%2883HN%29)
