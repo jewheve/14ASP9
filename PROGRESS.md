@@ -1,4 +1,8 @@
-# Stage 56 — closed as the semantic-analysis baseline (administrative)
+# Stage 57 — in progress
+
+Opened on 2026-12-06 in a separate administrative commit after closing Stage 56 as the semantic-analysis baseline. The first technical batch will restore the pinned tools and produce measured cross-module protocol, service and unresolved-site indexes. No Stage 57 technical scans or tests have run in this opening commit. [Stage 57](docs/STAGE57.md) · [Resume handoff](docs/RESUME.md)
+
+## Stage 56 — closed as the semantic-analysis baseline (administrative)
 
 By owner direction on 2026-12-06, Stage 56 is closed as the semantic-analysis baseline. This administrative boundary does not claim that its analytical goals are complete or that remaining evidence gaps have been resolved. At the latest published checkpoint, the central database contained 489 PE modules, 41 FormSet instances, 57 reviewed interface records, 2,339 IFR questions, 47 VarStore declarations and 1,635 distinct declared buffer coordinates. The lifecycle query reported 232 questions with scoped evidence and 2,107 without it. Checkpoint 13 is the latest technical batch. Open records, candidates and historical results carry forward unchanged.
 
@@ -32,7 +36,7 @@ Checkpoint 3 imports the 24 directly linked Stage 55 questions under their origi
 
 ## Stage 55 — closed as the engineering reference baseline
 
-Stage 55 connects MonitorKey, BDS setup request producers, SetupMenuService status, the EC-to-Novo HOB and the internal Front Page to Device Manager path. It records Advance before browser filtering and the conditional AOD, PMF and RAID HII paths. Original PeiCore instructions explain PPI notification ordering. CBS manual SPL reaches the NBIO policy table, and two Lenovo SetupUtility actions reach gated EC operations. The recorded regression has 54 passes and four skips, and 114 bounded original p-code fixtures passed in the prior stage. Remaining interface, value and board questions continue in Stage 56. [Stage 55](docs/STAGE55.md)
+Stage 55 connects MonitorKey, BDS setup request producers, SetupMenuService status, the EC-to-Novo HOB and the internal Front Page to Device Manager path. It records Advance before browser filtering and the conditional AOD, PMF and RAID HII paths. Original PeiCore instructions explain PPI notification ordering. CBS manual SPL reaches the NBIO policy table, and two Lenovo SetupUtility actions reach gated EC operations. The recorded regression has 54 passes and four skips, and 114 bounded original p-code fixtures passed in the prior stage. Remaining interface, value and board questions were carried through Stage 56 and continue in Stage 57. [Stage 55](docs/STAGE55.md)
 
 # Research direction change — 2026-12-03 (after Stage 54)
 

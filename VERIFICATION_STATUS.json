@@ -1541,5 +1541,40 @@
       },
       "note": "Owner-directed baseline closure. Historical evidence, open IDs, candidate classifications and verification results remain unchanged."
     }
+  },
+  "stage57": {
+    "state": "IN_PROGRESS",
+    "report": "docs/STAGE57.md",
+    "opened_date": "2026-12-06",
+    "opening_parent_commit": "e6310bad739e7633aa1c4cd955aa880d0633443f",
+    "baseline": {
+      "modules": 489,
+      "formsets": 41,
+      "interface_records": 57,
+      "ifr_questions": 2339,
+      "varstore_declarations": 47,
+      "questions_with_buffer_coordinates": 1952,
+      "distinct_declared_buffer_coordinates": 1635,
+      "questions_with_scoped_lifecycle_evidence": 232,
+      "questions_without_scoped_lifecycle_evidence": 2107,
+      "stage56_reviewed_paths": 54,
+      "prior_variable_call_candidates": 193,
+      "prior_pcode_stop_observations_before_dedup": 2683
+    },
+    "opening_status": "NO_STAGE57_ANALYSIS_OR_TESTS_RUN_IN_OPENING_COMMIT",
+    "work_packages": {
+      "protocol_service_inventory": "NOT_RUN",
+      "unresolved_pcode_deduplication": "NOT_RUN",
+      "variable_access_review": "NOT_RUN",
+      "ifr_condition_index": "NOT_RUN",
+      "configuration_field_matrix": "NOT_RUN",
+      "unscoped_question_review_queue": "NOT_RUN",
+      "hidden_interface_candidates": "NOT_RUN",
+      "offline_replay": "NOT_RUN"
+    },
+    "preparation_metrics_are_separate_from_stage56_semantic_coverage": true,
+    "tests_run": 0,
+    "toolchain_restore": "NOT_RUN",
+    "technical_batches_published": 0
   }
 }

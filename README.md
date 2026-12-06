@@ -8,22 +8,22 @@ The owner reports AMD Platform Secure Boot (PSB) enabled on this device; the liv
 
 An independent open-source EC firmware is a separate conditional possibility, subject to verified hardware compatibility, authorization and a documented supported installation/recovery path. Do not infer EC feasibility from PSB or from static extraction alone. No hardware writes or alteration of trust protections are part of the research.
 
-**Active priorities and deliverables:** [Research direction](docs/RESEARCH_DIRECTION.md). Stage 56 is closed as the semantic-analysis baseline by owner direction; unresolved interface and setting research carries forward.
+**Active priorities and deliverables:** [Stage 57](docs/STAGE57.md) prepares large-scale cross-module evidence and review packets. Stage 56 is preserved as the semantic-analysis baseline; open questions carry forward.
 
 All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Historical stage plans are retained for provenance and do not override the active research direction.
 
-## Current status — Stage 56 baseline closed
+## Current status — Stage 57 in progress
 
 | Metric | Current verified result |
 | --- | --- |
-| Stage 56 | [Closed as the semantic-analysis baseline; analytical goals remain incomplete](docs/STAGE56.md) |
-| Latest closed baseline | [Stage 56 semantic-analysis baseline](docs/STAGE56.md) |
+| Active stage | [Stage 57 cross-module evidence preparation](docs/STAGE57.md) |
+| Previous baseline | [Stage 56 semantic-analysis baseline; goals remain incomplete](docs/STAGE56.md) |
 | Registered C host exports | 79 |
 | Whole helpers tested within explicit scopes | 19 |
 | Partial behavioral models | 60 |
 | Registered C source files | 43 |
 | Stage 55 offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
-| Stage 56 offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint13-suite.json) |
+| Stage 56 recorded offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint13-suite.json) |
 | IFR questions with scoped lifecycle evidence | [232 of 2,339](COVERAGE.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
@@ -31,7 +31,9 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 
 Stage 54 recovered the original PEI lookup service and composed it with the recovered CCX consumers using synthetic descriptor lists. The [Stage 55 setup reference](docs/STAGE55.md) links the original catalog to executable browser selection, BDS request/input paths, the internal Front Page to Device Manager edge, and selected AMD and Lenovo power-policy consumers. The [evidence database](evidence/setup/README.md) includes branch and original-byte records plus separately scoped owner observations. Stage 55 remains the engineering reference baseline; Stage 56 is preserved as the semantic-analysis baseline. Unresolved interface and setting questions keep their original IDs for continued analysis.
 
-Stage 56 is preserved as the semantic-analysis baseline, with checkpoint 13 tracing storage and boot gates, internal application routes, AMD PBS DXE consumers, ACPI submission, and AOD profile provenance. The central query joins all 24 directly cited Stage 55 question records to lifecycle evidence. Its 2,107 questions without scoped lifecycle evidence and all existing open records remain unresolved. [Stage 56 findings](docs/STAGE56.md) · [Setting queries](docs/setup/LIFECYCLE.md)
+Stage 56 remains the preserved semantic-analysis baseline. Its checkpoint 13 traced storage and boot gates, internal application routes, AMD PBS DXE consumers, ACPI submission and AOD profile provenance. The central query joins the directly cited Stage 55 question records to lifecycle evidence. Its 2,107 questions without scoped lifecycle evidence and all existing open records remain unresolved and are carried into Stage 57. [Stage 56 findings](docs/STAGE56.md) · [Setting queries](docs/setup/LIFECYCLE.md)
+
+Stage 57 opens the cross-module indexing and review-preparation work. The opening commit establishes scope and does not claim any Stage 57 scans or tests have run. [Stage 57 plan and status](docs/STAGE57.md)
 
 PEI analysis now covers PBS working-buffer migration, the FCH Type-C policy projection, the exact-success PMF branch and AOD buffer validation. The native replay also corrects the Setup coordinate of Power Up In Standby Support in the delayed RAID driver. [Checkpoint 4](docs/STAGE56.md#checkpoint-4--pei-migration-type-c-policy-and-storage-correction)
 

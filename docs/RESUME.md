@@ -1,9 +1,15 @@
-# Resume from main — Stage 56 baseline closure
+# Resume from main — active firmware-understanding handoff (Stage 57)
 
 Repository: https://github.com/jewheve/14ASP9
 Work directly on main. Read [AGENTS.md](../AGENTS.md), [RESEARCH_DIRECTION.md](RESEARCH_DIRECTION.md), [PROGRESS.md](../PROGRESS.md), COVERAGE.json, UNKNOWN.md, TOOLCHAIN.lock, EVIDENCE_INDEX.json, VERIFICATION_STATUS.json and the reports relevant to the selected subsystem. Respect the latest main HEAD. Preserve evidence, existing code and tests.
 
-Stage 56 was closed administratively on 2026-12-06 as the semantic-analysis baseline. Its goals remain incomplete and its unknowns retain their original IDs. The immediately following administrative transition opens Stage 57; after that commit, use the Stage 57 handoff at the top of this file.
+## Active handoff — Stage 57
+
+Start with [Stage 57](STAGE57.md), [Stage 56 baseline](STAGE56.md), the [central setup database](../evidence/setup/README.md) and [carried open evidence](setup/UNKNOWN.md). Stage 56's analytical goals are incomplete; its open IDs, candidate classifications and historical tests remain unchanged. Opening commit: `e6310bad739e7633aa1c4cd955aa880d0633443f`.
+
+The opening main commit has no Stage 57 scans or tests. Restore the verified toolchain using `scripts/setup_analysis_tools.py`, the Stage 56 checkpoint 6 restoration instructions and the pinned manifests. Install REA from the pinned release package using its exact source lock and disabled install scripts. Keep the installation and extracted PSCN24WW data outside the repository. Then exercise actual REA parsing/session and firmware extraction capabilities, and compare output against the existing PE inventory before expanding to protocols and unresolved instruction sites.
+
+Use `python3 scripts/verify_stage56_setup.py --metrics` for reproducible lifecycle baseline counts. Work from the 489-module catalog and existing extraction history. Preserve the current exact continuation sites from checkpoint 13: AcpiSupportDxe `0x4606`/`0xe36`, AodSmm `0x8100`/`0x7024`, plus the separate unresolved cloud, menu, variable and protocol paths in [Stage 56 checkpoint notes](setup/STAGE56_BATCH13.md) and [checkpoint 6](setup/STAGE56_BATCH6.md). Do not repeat old scans without a reproduction or verification purpose.
 
 ## Stage 56 preserved handoff
 

@@ -1,6 +1,6 @@
 # PSCN24WW setup evidence database
 
-The active report is [Stage 56](../../docs/STAGE56.md). [Stage 55](../../docs/STAGE55.md) preserves the engineering reference baseline. The files here provide machine-readable joins. Each record has a stable ID scoped to the pinned input. Offsets in IDs are hexadecimal and numeric fields in JSON use decimal. The Markdown maps reference these IDs. If a record has no individual status, its schema and the scope below determine what was verified.
+The active analysis is [Stage 57](../../docs/STAGE57.md). [Stage 56](../../docs/STAGE56.md) preserves the closed semantic-analysis baseline and [Stage 55](../../docs/STAGE55.md) preserves the engineering reference baseline. The files here remain the central machine-readable database; Stage 57 candidate indexes and review packets will join these original IDs instead of duplicating their records. Each record has a stable ID scoped to the pinned input. Offsets in IDs are hexadecimal and numeric fields in JSON use decimal. The Markdown maps reference these IDs. If a record has no individual status, its schema and scope determine what was verified.
 
 | File | Identity and joins |
 | --- | --- |

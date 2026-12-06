@@ -1,6 +1,6 @@
 # Firmware Understanding and Customization Research — Mandatory Project Instructions
 
-## 1. Active objective and stage boundary
+## 1. Active objective (Stage 57)
 
 Understand how the BIOS and embedded controller (EC) of the Lenovo Yoga Pro 7 14ASP9 work using the original PSCN24WW and embedded PSEC24WW firmware images. Build an evidence-backed mental model of device-specific decisions, internal interfaces and supported configuration behavior.
 
@@ -10,7 +10,7 @@ The owner reports that AMD Platform Secure Boot (PSB) is enabled on this device.
 
 An independent open-source EC implementation is a separate conditional research track. Its feasibility and documented authorized update/boot/recovery path must be established first. Do not infer EC write or boot permission from the state of PSB, an extracted EC payload or a working host model.
 
-Stage 55 is closed as the engineering reference baseline. By owner direction on 2026-12-06, Stage 56 is closed as the semantic-analysis baseline, without claiming its analytical goals are complete. Its open evidence, unknowns, candidates and historical results retain their identities and carry forward. The active research direction is recorded in [docs/RESEARCH_DIRECTION.md](docs/RESEARCH_DIRECTION.md); historical stage plans do not override these instructions.
+Stage 55 is closed as the engineering reference baseline. By owner direction on 2026-12-06, Stage 56 is closed as the semantic-analysis baseline, without claiming its analytical goals are complete. Stage 57 is active for large-scale cross-module evidence collection, indexing and review preparation. Its open evidence, unknowns, candidates and historical results retain their identities and carry forward. Read [docs/STAGE57.md](docs/STAGE57.md) and [docs/RESEARCH_DIRECTION.md](docs/RESEARCH_DIRECTION.md) for scope and acceptance rules. Historical stage plans do not override these instructions.
 
 ## 2. Repository rules
 
@@ -83,13 +83,13 @@ Track evidence-backed understanding rather than percentage of source rewritten. 
 
 Keep any new research counts separate from historical structural coverage, function counts, compile/link counts, differential test counts and formal claims. A denominator must be known and reproducible before any percentage is reported. Do not reinterpret the Stage 54 registry or raw-byte coverage as BIOS understanding or whole-firmware equivalence. Unknown regions must not be silently excluded to inflate progress.
 
-## 9. Stage 56 baseline scope
+## 9. Stage 57 evidence preparation scope
 
 Cover all PSCN24WW interfaces, including HII, dynamic packages, internal applications and non-HII routes, across ordinary, engineering, manufacturing, service and diagnostic contexts. Trace dispatch, registration and removal, entry producers, filtering and recalculated gates. Research official paths within the authorization boundary in section 10.
 
 Trace each setting from its question or internal field through acceptance, storage, readback, projection, consumers, hardware acceptance and later overrides. Treat those stages as independent. Analyze value classes including Auto, reserved values, sentinels and boundaries. Record board applicability, dependencies, conflicts and execution order with scoped evidence. Keep power, thermal and fan questions alongside other BIOS subsystems. The independent EC feasibility track remains conditional and outside this stage's primary deliverable.
 
-Use [Stage 56](docs/STAGE56.md) and the existing [setup database](evidence/setup/README.md) as the preserved semantic baseline. Administrative closure does not satisfy the historical Stage 56 acceptance criteria or close any unknown. Continue open interface, cross-module, protocol, IFR and setting work under the active stage recorded in the research direction. Publish verified batches and preserve open work on main.
+Use [Stage 56](docs/STAGE56.md) as the preserved semantic baseline and [Stage 57](docs/STAGE57.md) for the active large-scale analysis. Keep `evidence/setup/` as the central setting database. Index candidate protocol, service, variable, IFR-condition, setting-field and hidden-interface references across known firmware modules; deduplicate p-code stop sites; and prepare exact, compact review packets for unresolved questions. Use existing extraction and analysis tools. Keep candidate and test statuses distinct from accepted semantic findings. Stage 57 remains active until its owner-directed work is complete; do not start Stage 58.
 
 ## 10. Safety, provenance, and publication
 

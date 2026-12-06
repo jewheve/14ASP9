@@ -30,7 +30,17 @@ Analyze processor, memory, graphics, power, thermal, fans, charging, battery, PC
 
 For each interface, prove the examined entry, registration, removal and visibility decisions and their mode and hardware dependencies. For each setting and distinct value class, scope every claim to its route, boot context and board inputs. Establish the path from editing and acceptance to persistence, consumers and later policy. Record a request to a consumer separately from its acceptance, physical effect and survival of later writes. Search indirect calls, whole-buffer copies and computed indices before dispositioning a field. A missing reference does not prove an ignored or unsupported setting.
 
-The Stage 56 acceptance criteria were not used as a closure gate. Continue the outstanding analysis under the active-stage scope recorded in the next stage's report. Measure interface and question decisions against separate, reproducible denominators. Preserve unresolved records and resume from their exact checkpoints.
+The Stage 56 acceptance criteria were not used as a closure gate. Continue the outstanding analysis under Stage 57. Measure interface and question decisions against separate, reproducible denominators. Preserve unresolved records and resume from their exact checkpoints.
+
+## Active technical stage (57)
+
+Stage 57 is for large-scale cross-module evidence collection and review preparation on the original PSCN24WW firmware. The central catalog remains `evidence/setup/`; Stage 56's 11 inherited and 15 new open records, 193 variable-service candidates, IFR questions, conditions, fields and interface leads remain available at their original IDs and classifications.
+
+The work prioritizes repeatable indexing and evidence preparation: broad protocol/service/GUID/callback/event scans; deduplicated unresolved p-code sites; structured variable-access candidates; condition and field dependency indexes; review packets grouped across the 2,107 currently unscoped lifecycle questions; hidden-interface candidate maps; and scoped replay of the existing offline verification suite. Use REA, Ghidra Headless, GNU, LLVM and the project scripts where their pinned versions are available. Preserve analyzer disagreements and recorded environment limits.
+
+Keep all new inferences preliminary (`CANDIDATE`, `NEEDS_REVIEW`, `UNRESOLVED`, or `OFFLINE_TESTED`). A GUID match is not proof of a protocol connection. Do not infer support, visibility, usage or hardware effect from absence or a static request alone. Do not promote new semantic behavior to `STATIC_VERIFIED` without independent engineering review. Keep firmware interaction read-only and extracted proprietary data local.
+
+Track Stage 57 preparation coverage separately from Stage 56 semantic coverage. Publish independently reviewable batches with source hashes, module/function/RVA coordinates, tool identities, exact reproduction details, evidence links, uncertainty and next review actions. Stage 57 remains open, and Stage 58 must not start.
 
 ## Per-stage acceptance checklist
 
