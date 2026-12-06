@@ -1378,9 +1378,9 @@
     "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
     "hardware_tests": 0,
     "source_registry_promotions": 0,
-    "native_report": "verification/stage56-checkpoint9-setup.json",
+    "native_report": "verification/stage56-checkpoint10-setup.json",
     "native_tools_report": "verification/stage56-checkpoint6-tools.json",
-    "unified_report": "verification/stage56-checkpoint9-suite.json",
+    "unified_report": "verification/stage56-checkpoint10-suite.json",
     "regression": {
       "passed": 56,
       "skipped": 4,
@@ -1426,9 +1426,12 @@
       "aod_dxe_routes": 16,
       "front_bds_checkpoint": 3,
       "front_enrollment": 9,
-      "system_config_mirror": 13
+      "system_config_mirror": 13,
+      "cbs_usb4_projection": 33,
+      "usb4_pei_gate": 4,
+      "usb4_dxe_gate": 4
     },
-    "native_paths": 43,
+    "native_paths": 46,
     "reproduced_stage55_reference": {
       "byte_identical": true,
       "sha256": "1840f1fa9778deaae6ad8bf089fd669a14dad5f95900c289bffb33252476ac75",
@@ -1440,7 +1443,7 @@
       "native_tools_report": "verification/stage56-tools.json",
       "unified_report": "verification/stage56-suite.json"
     },
-    "native_instruction_windows": 206,
+    "native_instruction_windows": 226,
     "query_join_checks": "PASS",
     "candidate_pass": {
       "status": "CANDIDATE",
@@ -1492,6 +1495,12 @@
       "native_tools_report": "verification/stage56-checkpoint6-tools.json",
       "unified_report": "verification/stage56-checkpoint8-suite.json"
     },
-    "checkpoint_9_input_commit": "c58c8482d9c0aaeef630c01da551084db09ca763"
+    "checkpoint_9_input_commit": "c58c8482d9c0aaeef630c01da551084db09ca763",
+    "checkpoint_9_reports": {
+      "native_report": "verification/stage56-checkpoint9-setup.json",
+      "native_tools_report": "verification/stage56-checkpoint6-tools.json",
+      "unified_report": "verification/stage56-checkpoint9-suite.json"
+    },
+    "checkpoint_10_input_commit": "4eb9cde41bee258ee05914cb9c312957a1576e44"
   }
 }

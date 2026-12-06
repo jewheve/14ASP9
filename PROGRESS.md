@@ -1,6 +1,8 @@
 # Stage 56 — in progress
 
-Checkpoint 9 proves Front Page HII enrollment across the shared BDS checkpoint list and exact-name SystemConfig shadow mirroring. The current scoped lifecycle count stays at 221 questions. [Checkpoint 9](docs/setup/STAGE56_BATCH9.md)
+Checkpoint 10 joins the CBS AmdSetup staging callback to five USB4 policy fields and two pre-CM consumers. It identifies two router tokens with competing FCH writers. Scoped lifecycle evidence covers 226 questions, including 202 with field reads and 207 with identified consumers. [Checkpoint 10](docs/setup/STAGE56_BATCH10.md)
+
+Checkpoint 9 proved Front Page HII enrollment across the shared BDS checkpoint list and exact-name SystemConfig shadow mirroring. The scoped lifecycle count stayed at 221 questions. [Checkpoint 9](docs/setup/STAGE56_BATCH9.md)
 
 Checkpoint 8 joined the Cloud confirmation provider to the BDS launch gate. It corrects the IPv6 dynamic variable name and verifies the startup reader. AOD adds two field consumers and conditional primary and snapshot writes. Scoped lifecycle coverage is 221 questions, including 197 with field reads and 202 with identified consumers. [Checkpoint 8](docs/setup/STAGE56_BATCH8.md)
 

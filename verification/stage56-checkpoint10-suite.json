@@ -1,0 +1,312 @@
+{
+  "audited_native_enabled": false,
+  "checks": {
+    "source-tree": {
+      "status": "PASS",
+      "stdout_sha256": "1a0fc79236d43762b81fabb60e3e1e27b1ae68b2a244e13ad22d32ca9dce6e80",
+      "pinned_reports_checked": 0
+    },
+    "stage8-xrefs": {
+      "status": "PASS",
+      "stdout_sha256": "b0f9983165b49c04c0fa7f6a594c6d06c5f35c4ce7144326c98c0aa8ec307906",
+      "pinned_reports_checked": 2
+    },
+    "stage8-hii": {
+      "status": "PASS",
+      "stdout_sha256": "5d9204c12396a4679db34c8981ed73c7d3626e9e6cf04d7c41b065cc36c7395b",
+      "pinned_reports_checked": 1
+    },
+    "stage8-models": {
+      "status": "PASS",
+      "stdout_sha256": "a1733088c1bf968dc983cb0a022c8a50b9e6d57cebb378d86ddcb47c0a2f59c0",
+      "pinned_reports_checked": 0
+    },
+    "stage9-pcd-negative": {
+      "status": "PASS",
+      "stdout_sha256": "e04124d60526afb5f56e5ef87efcc5c0346e94f3a0ed90c732bb811facaaef82",
+      "pinned_reports_checked": 1
+    },
+    "stage10-directories": {
+      "status": "PASS",
+      "stdout_sha256": "00837be3a7dc627098c5f8c9e57522ccbc55f8720bb4c46069c83bb7131e04d4",
+      "pinned_reports_checked": 1
+    },
+    "stage11-apcb": {
+      "status": "PASS",
+      "stdout_sha256": "798b668a9be7a5eaef43597b64182bbd5d9e275bbaa5706a6597863c31e58125",
+      "pinned_reports_checked": 1
+    },
+    "stage11-fan": {
+      "status": "PASS",
+      "stdout_sha256": "8c8892371eddfc6906a53dc8cc4f7989eeec2b9f9685ea2a56236209e05ac08b",
+      "pinned_reports_checked": 1
+    },
+    "stage12-native": {
+      "status": "SKIPPED",
+      "missing": [
+        "--audited-native"
+      ]
+    },
+    "stage13-gate": {
+      "status": "PASS",
+      "stdout_sha256": "86195c9143855a91067fb5cb3b7cdf462a49bebfd1da7d9f209506bcca2373e7",
+      "pinned_reports_checked": 1
+    },
+    "stage14-aml": {
+      "status": "PASS",
+      "stdout_sha256": "88b8d588062c851b42859cdbba4e8ce3d03461d51bccd030a3106d82ab1ede17",
+      "pinned_reports_checked": 1
+    },
+    "stage14-pmf": {
+      "status": "PASS",
+      "stdout_sha256": "e670fe8c50afbe59db88d71a0d5e0b397ebfad7889fd8ade42a932aeab01232f",
+      "pinned_reports_checked": 1
+    },
+    "stage15-spd": {
+      "status": "PASS",
+      "stdout_sha256": "741bb309f8919d79d209d77ed09b5bc966aa11caf724dab2663131038d68079e",
+      "pinned_reports_checked": 1
+    },
+    "stage16-wmi": {
+      "status": "PASS",
+      "stdout_sha256": "b1436f5f8d7ec06d7aba5f1b046b21aa8dc130abfdb84b50a8ead666319f0123",
+      "pinned_reports_checked": 1
+    },
+    "stage17-ec-inventory": {
+      "status": "PASS",
+      "stdout_sha256": "244dbc8c9959c911a10a55ba628ee24064c0d8fab3569f3bfe1d5d3e9a142ea5",
+      "pinned_reports_checked": 1
+    },
+    "stage17-reply": {
+      "status": "PASS",
+      "stdout_sha256": "c1e7524afb35219830d2cf86d2e70977400ce5367221b75c82fbe8360561609d",
+      "pinned_reports_checked": 1
+    },
+    "stage18-pmc": {
+      "status": "PASS",
+      "stdout_sha256": "6c4ceb5b81aa1103ca799bef7ace9f3e3597e173ea9bdbbfd8b51de3e905e01e",
+      "pinned_reports_checked": 1
+    },
+    "stage19-speed": {
+      "status": "SKIPPED",
+      "missing": [
+        "--emulator-sources",
+        "--ghidra-tsv"
+      ]
+    },
+    "stage21-alu32": {
+      "status": "PASS",
+      "stdout_sha256": "745425f56d978f52bf9c74e603c80bec9b317ed156fdec19e5349194727336cc",
+      "pinned_reports_checked": 1
+    },
+    "stage22-compare": {
+      "status": "PASS",
+      "stdout_sha256": "209aa09c345ba668da794617ad46f991da018e46671ccac4900efa28f6f8443b",
+      "pinned_reports_checked": 1
+    },
+    "stage22-compare-proof": {
+      "status": "PASS",
+      "stdout_sha256": "f47e56a7559e18fc4e71639fa17e9b6ef5f17b2c5c3253cd0930dd902bc34622",
+      "pinned_reports_checked": 1
+    },
+    "stage22-registry-negative": {
+      "status": "PASS",
+      "stdout_sha256": "5aba10f511718629d0afab715e23d7534c281a61318c5edca07487c4cd882d48",
+      "pinned_reports_checked": 1
+    },
+    "stage23-code-access": {
+      "status": "PASS",
+      "stdout_sha256": "3ce4edeb08c6d963bd4ac5fa46384db24f960c840fea18d9d79d6d582c2c5118",
+      "pinned_reports_checked": 1
+    },
+    "stage24-match": {
+      "status": "SKIPPED",
+      "missing": [
+        "--matching-seeds"
+      ]
+    },
+    "stage24-match-negative": {
+      "status": "SKIPPED",
+      "missing": [
+        "--matching-seeds"
+      ]
+    },
+    "stage25-hob": {
+      "status": "PASS",
+      "stdout_sha256": "8e81c152d481bf98be2a05c7da0b68889f2aefdf21db2a8f6f529f98d1071afe",
+      "pinned_reports_checked": 1
+    },
+    "stage25-claims": {
+      "status": "PASS",
+      "stdout_sha256": "f9c87b689b4acafecbe06df471b8dcb3b27d1d0ef7f98550715dbf42e949f403",
+      "pinned_reports_checked": 0
+    },
+    "stage25-claims-negative": {
+      "status": "PASS",
+      "stdout_sha256": "9f4b36f567a17dce23dd0c5d6790ed3debb88647d43c66e73a39e85294fdb7b9",
+      "pinned_reports_checked": 1
+    },
+    "stage25-fan-input-negative": {
+      "status": "PASS",
+      "stdout_sha256": "99c2a82e6498152f55aaf13b9a64e2ffeaba74ec3cd4248a0c684375c59ac9b4",
+      "pinned_reports_checked": 1
+    },
+    "stage26-spd-cache-read": {
+      "status": "PASS",
+      "stdout_sha256": "6ca713e77b24de77b3ed5af8a635c59fe525b80fc06a4ab1da1d30c018ffc451",
+      "pinned_reports_checked": 1
+    },
+    "stage27-spd-read-request": {
+      "status": "PASS",
+      "stdout_sha256": "b8d890633a2db0012d0cf437f2e466571ef182bd9475dd176c8de3b603baa940",
+      "pinned_reports_checked": 1
+    },
+    "stage27-spd-memory-links": {
+      "status": "PASS",
+      "stdout_sha256": "538275fb765fcbd59b10a6e3343ac934f1e54a5a51569f16f51346ece30c2fa6",
+      "pinned_reports_checked": 1
+    },
+    "stage30-apob-model": {
+      "status": "PASS",
+      "stdout_sha256": "63885f6ee82fee4fe502be7413020e590b7c938ea9921f145a27bcb79a8ea1d0",
+      "pinned_reports_checked": 1
+    },
+    "stage30-rea": {
+      "status": "PASS",
+      "stdout_sha256": "97f0493b49e8ddf7e407783fd755d4bfabff80a302218642256338a1c19cad6e",
+      "pinned_reports_checked": 1
+    },
+    "stage31-apob-memory-map": {
+      "status": "PASS",
+      "stdout_sha256": "0c3f9eae4e5ee1c9dee02b8c9412be1e6468ce962db37f49f7f95d00f9f47e88",
+      "pinned_reports_checked": 1
+    },
+    "stage32-amd-map-builder": {
+      "status": "PASS",
+      "stdout_sha256": "95038b6c17a6f138716f97bbcc6e09566896ab94a9e86941ee93daac781ef442",
+      "pinned_reports_checked": 1
+    },
+    "stage33-pei-memory-selection": {
+      "status": "PASS",
+      "stdout_sha256": "19a493984de099e320b7e12abd605e4a2602d6ae3a23d2c57d1008dc835012d0",
+      "pinned_reports_checked": 1
+    },
+    "stage34-pei-memory-placement": {
+      "status": "PASS",
+      "stdout_sha256": "60c68854d45c90e389fe350318fe5a2d131f08a1f3c0aa1f15e2a1cb025fac7d",
+      "pinned_reports_checked": 1
+    },
+    "stage35-stage1-reservation": {
+      "status": "PASS",
+      "stdout_sha256": "925ced0b94a43ffd67080296179bbff7caccb6a8295ff9434a17098a4de43d52",
+      "pinned_reports_checked": 1
+    },
+    "stage36-apob-writer": {
+      "status": "PASS",
+      "stdout_sha256": "ccada659faedc5c1f44033554cd82bf957ff95c9c056923b92553ad3284f387d",
+      "pinned_reports_checked": 1
+    },
+    "stage37-apob-hob-build": {
+      "status": "PASS",
+      "stdout_sha256": "c20911559db4b4c581b1db80e2fd9facd8708a5a354a9af78809f94b7604b252",
+      "pinned_reports_checked": 1
+    },
+    "stage38-pei-core-hob": {
+      "status": "PASS",
+      "stdout_sha256": "6be0b2403edaef0a0cc47e5e060696e57abb3a80d86c75f9f2a04c6cb6a07820",
+      "pinned_reports_checked": 1
+    },
+    "stage39-pei-core-phit": {
+      "status": "PASS",
+      "stdout_sha256": "c9f22084606467708879ebb7f4c5b62251199a155a6254f9690f8df274d94fb6",
+      "pinned_reports_checked": 1
+    },
+    "stage40-pei-core-memory": {
+      "status": "PASS",
+      "stdout_sha256": "12738e99ce8a7e2e90d6e765fcade80d51eb38d403acec941446915d55fe001d",
+      "pinned_reports_checked": 1
+    },
+    "stage41-pei-core-relocation": {
+      "status": "PASS",
+      "stdout_sha256": "54590c071984dd612e6a7650231fb0c9169f056918d6e80b67a57b16100dfbc6",
+      "pinned_reports_checked": 1
+    },
+    "stage42-pei-core-allocation": {
+      "status": "PASS",
+      "stdout_sha256": "a219b2ff90bf4f888f4959b57b7e8a3241638d2e4e6df0b153c667bf8f18a972",
+      "pinned_reports_checked": 1
+    },
+    "stage43-pei-core-pages": {
+      "status": "PASS",
+      "stdout_sha256": "1828313772ce66c74b60f40f950aacdf66dcb1c1f75fd3decca65d4e3cbc7f62",
+      "pinned_reports_checked": 1
+    },
+    "stage44-pei-core-free": {
+      "status": "PASS",
+      "stdout_sha256": "e135104e461a540229454547a9592cc06c879637f5a0679459302e3c87d7dac1",
+      "pinned_reports_checked": 1
+    },
+    "stage45-pei-core-pool": {
+      "status": "PASS",
+      "stdout_sha256": "3a776a5580ca64aff449ceefef885f118de0c4457bea2f76a9e7ecfbe66cca98",
+      "pinned_reports_checked": 1
+    },
+    "stage46-pei-core-aligned": {
+      "status": "PASS",
+      "stdout_sha256": "9e2b31ce9330dd5df2d34d004dda3909ee9049465a74b702d56bdb5bcf6a30f7",
+      "pinned_reports_checked": 1
+    },
+    "stage47-pei-core-guid": {
+      "status": "PASS",
+      "stdout_sha256": "99495ce4cb453dad3b448e1516440158315f1c0fdd19977c6634ca26e8373fc4",
+      "pinned_reports_checked": 1
+    },
+    "stage48-amd-soc-heap": {
+      "status": "PASS",
+      "stdout_sha256": "05b716d6f10c9ffa3076fd43706b505291a35b5e0f945ea87a0a5c4174e4a431",
+      "pinned_reports_checked": 1
+    },
+    "stage49-amd-soc-heap-get": {
+      "status": "PASS",
+      "stdout_sha256": "8ecdf5a4dafb8feb0958e4b18f5d421719d7d9d03c7f9213f68c9ba0a62fb1c8",
+      "pinned_reports_checked": 1
+    },
+    "stage50-amd-soc-sci2": {
+      "status": "PASS",
+      "stdout_sha256": "b0d057013361432ff3d9c24a087b0ffe4ae4d5c0c04d367450f53312ce2b1aae",
+      "pinned_reports_checked": 1
+    },
+    "stage51-amd-soc-apob-query": {
+      "status": "PASS",
+      "stdout_sha256": "3fa7ae76356739bd82639806cbe07644182752f549e5a575bbadf10ffdcce878",
+      "pinned_reports_checked": 1
+    },
+    "stage52-amd-soc-sci2-full": {
+      "status": "PASS",
+      "stdout_sha256": "c3aef2203e0f59d6789c18e84ff47d01fb3884ced9413ca6090c34cef0387445",
+      "pinned_reports_checked": 1
+    },
+    "stage53-amd-ccx-provider": {
+      "status": "PASS",
+      "stdout_sha256": "2d033a9ea5fc11375b8dc7cb5c96c16945decb6d60b88a625f3e1a845ff13dae",
+      "pinned_reports_checked": 1
+    },
+    "stage54-pei-core-ppi": {
+      "status": "PASS",
+      "stdout_sha256": "12060b1c682d68f2bd3211db5efcab88f958ca4dbcbcb46f370e7e2082c6b3fb",
+      "pinned_reports_checked": 1
+    },
+    "stage56-setup": {
+      "status": "PASS",
+      "stdout_sha256": "c494f04ab2e7dbbf91e4b6435115db67fc4a4137eaa0deb24ea21ed342b1310e",
+      "pinned_reports_checked": 0
+    },
+    "stage56-flow-negative": {
+      "status": "PASS",
+      "stdout_sha256": "efba5be2a9bf54eae80578a9b0c9ec33d8cb3df6b43bae1e4cde226b14225553",
+      "pinned_reports_checked": 0,
+      "synthetic_flow_checks": 8
+    }
+  },
+  "scope": "offline selected regression checks, not whole-firmware equivalence"
+}

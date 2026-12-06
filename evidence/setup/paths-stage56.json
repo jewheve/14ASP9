@@ -5383,5 +5383,556 @@
         "description": "SystemConfig peer storage route"
       }
     ]
+  },
+  {
+    "id": "S56-CBS-PEI-AMDSETUP-READER",
+    "kind": "variable_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "The CBS PEI notification callback stages AmdSetup from the admitted HOB or its named variable reader and calls the PCD writer with the resulting structure.",
+    "locations": [
+      {
+        "module": "PE:amd-pei:117420",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            921,
+            1008
+          ],
+          [
+            1008,
+            1177
+          ],
+          [
+            1177,
+            1292
+          ],
+          [
+            2049,
+            2194
+          ],
+          [
+            4397,
+            4446
+          ],
+          [
+            3477,
+            3487
+          ]
+        ]
+      },
+      {
+        "module": "PE:amd-pei:116460",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            917,
+            987
+          ]
+        ]
+      },
+      {
+        "module": "PE:amd-pei:d0c60",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1397,
+            1409
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:1ae0bd9",
+      "DX:amd-pei:116404"
+    ],
+    "open": [
+      "U56-USB4-ORDER"
+    ],
+    "subsystems": [
+      "AMD CBS / AOD",
+      "USB4"
+    ],
+    "decisions": [
+      {
+        "condition": "CBS entry accepts the reviewed processor signature family",
+        "effect": "A PPI installation and a dispatch notification registration are requested. The latter descriptor binds the checkpoint PPI GUID to callback RVA 0x801."
+      },
+      {
+        "condition": "The reviewed AMD SoC PEIM reaches its install call",
+        "effect": "AmdSocFp8StxKrkPei submits the same PPI GUID through InstallPpi at RVA 0x57d. This PPI matches the CBS dispatch notification registration. The CBS entry attempts the separate PPI needed by FCH before registering this notification."
+      },
+      {
+        "condition": "Callback locates the AmdSetup HOB by its matching GUID",
+        "effect": "Copy 0x670 bytes into the staged buffer used by the writer. If the HOB lookup fails, try PEI ReadOnlyVariable2 PPI."
+      },
+      {
+        "condition": "ReadOnlyVariable2 returns exactly EFI_BUFFER_TOO_SMALL for a reported 0x670-byte extent",
+        "effect": "Issue the second named read into that same working buffer. A nonnegative result proceeds to compare source and initialized header."
+      },
+      {
+        "condition": "Stored data is not used as-is",
+        "effect": "A missing PPI, incompatible probe or negative second read takes the default initializer. A different header takes the migration branch, which can carry a bounded prefix of the older body. The default initializer sets +0x192 through +0x196 to 0x0f."
+      },
+      {
+        "condition": "Staging completes",
+        "effect": "The callback passes its working storage address directly to RVA 0x125e, with the downstream field loads using the same pointer."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 8288,
+        "guid": "3a997502-647a-4c82-998e-52ef9486a247"
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 10136,
+        "utf16": "AmdSetup"
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 8192,
+        "guid": "2ab86ef5-ecb5-4134-b556-3854ca1fe1b4"
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 8160,
+        "guid": "c5ab17ee-dd5a-450b-a5b6-448baf338e81"
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 8208,
+        "guid": "60db76a0-5d55-47bb-970f-34d8d0be369e"
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 8320,
+        "value": 2147483712,
+        "width": 4
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 8324,
+        "value": 163681328,
+        "width": 4
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 8328,
+        "value": 163675169,
+        "width": 4
+      },
+      {
+        "module": "PE:amd-pei:d0c60",
+        "rva": 36144,
+        "guid": "60db76a0-5d55-47bb-970f-34d8d0be369e"
+      },
+      {
+        "module": "PE:amd-pei:d0c60",
+        "rva": 36544,
+        "value": 2147483664,
+        "width": 4
+      },
+      {
+        "module": "PE:amd-pei:d0c60",
+        "rva": 36548,
+        "value": 163420560,
+        "width": 4
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 2091,
+        "target_rva": 1177
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 2152,
+        "target_rva": 1008
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 2163,
+        "target_rva": 2194
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 2172,
+        "target_rva": 4702
+      }
+    ],
+    "hobs": [
+      "c5ab17ee-dd5a-450b-a5b6-448baf338e81"
+    ],
+    "protocols": [
+      "2ab86ef5-ecb5-4134-b556-3854ca1fe1b4",
+      "60db76a0-5d55-47bb-970f-34d8d0be369e"
+    ],
+    "functions": [
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 2049,
+        "description": "CBS staging notification"
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 1008,
+        "description": "CBS AmdSetup PPI reader"
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 2194,
+        "description": "CBS staged default initializer"
+      }
+    ],
+    "variable_access": [
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 1046,
+        "store": "VS:decoded-main:1ae0bd9",
+        "operation": "probe",
+        "service": "EFI_PEI_READ_ONLY_VARIABLE2_PPI",
+        "buffer": "caller_buffer",
+        "requested_bytes": 0
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 1086,
+        "store": "VS:decoded-main:1ae0bd9",
+        "operation": "read",
+        "service": "EFI_PEI_READ_ONLY_VARIABLE2_PPI",
+        "buffer": "caller_buffer",
+        "requested_bytes": 1648
+      }
+    ]
+  },
+  {
+    "id": "S56-CBS-USB4-PCD-OVERRIDES",
+    "kind": "settings_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "Five AmdSetup USB4 bytes can supply Boolean DynamicEx PCD writer calls in the original CBS PEI path.",
+    "locations": [
+      {
+        "module": "PE:amd-pei:117420",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            4582,
+            4603
+          ],
+          [
+            4655,
+            4702
+          ],
+          [
+            4702,
+            4746
+          ],
+          [
+            6278,
+            6445
+          ],
+          [
+            3477,
+            3497
+          ]
+        ]
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            979,
+            988
+          ],
+          [
+            1589,
+            1627
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:1ae0bd9",
+      "Q:decoded-main:1ae511f",
+      "Q:decoded-main:1ae517f",
+      "Q:decoded-main:1ae51b3",
+      "Q:decoded-main:1ae51f7",
+      "Q:decoded-main:1ae522b",
+      "V56-USB4-PCD-B40000",
+      "V56-USB4-PCD-FC040",
+      "V56-USB4-PCD-FC043",
+      "V56-USB4-PCD-FC050",
+      "V56-USB4-PCD-FC053",
+      "S56-CBS-PEI-AMDSETUP-READER",
+      "S56-PBS-FCH-TYPEC",
+      "DX:amd-pei:df784"
+    ],
+    "open": [
+      "U56-USB4-ORDER",
+      "U56-PBS-CONSUMERS"
+    ],
+    "subsystems": [
+      "USB4",
+      "AMD CBS / AOD"
+    ],
+    "decisions": [
+      {
+        "condition": "The field equals the declared Auto value 15",
+        "effect": "The matching call is skipped, preserving the current PCD state at this writer."
+      },
+      {
+        "condition": "A pre-CM or router-enable byte differs from 15",
+        "effect": "Pass that byte to the typed SetBool member with its original namespace and token. The writer does not test status before continuing."
+      },
+      {
+        "condition": "A per-router tunnel byte differs from 15 and its source router byte equals 1",
+        "effect": "Pass the tunnel byte to its own SetBool call. Other router values skip this child write."
+      },
+      {
+        "condition": "FchHuangshanPei also reaches its PBS policy branch",
+        "effect": "The prior PBS route attempts writes to both router-enable tokens 0xfc040 and 0xfc050. The involved DEPEX and original notification edges do not by themselves settle which successful write the policy builder sees. The FCH entry path invokes its writer at 0x635 before the later policy builder at 0x656."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 8256,
+        "guid": "d4d8435f-fffb-4acb-a04d-ff0fad677fe9"
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 8176,
+        "guid": "01f34d25-4de2-23ad-3ff3-36353ff323f1"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 2172,
+        "target_rva": 4702
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 6289,
+        "target_rva": 4582
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 6318,
+        "target_rva": 4582
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 6358,
+        "target_rva": 4582
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 6387,
+        "target_rva": 4582
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 6427,
+        "target_rva": 4582
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 1589,
+        "target_rva": 24012
+      },
+      {
+        "module": "PE:amd-pei:df800",
+        "rva": 1622,
+        "target_rva": 2236
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 4702,
+        "description": "CBS setup-to-PCD writer"
+      },
+      {
+        "module": "PE:amd-pei:117420",
+        "rva": 4582,
+        "description": "PEI PCD PPI accessor"
+      }
+    ],
+    "protocols": [
+      "01f34d25-4de2-23ad-3ff3-36353ff323f1"
+    ],
+    "field_to_pcd": [
+      {
+        "question": "Q:decoded-main:1ae511f",
+        "offset": 402,
+        "pcd": "V56-USB4-PCD-B40000",
+        "rva": 6301
+      },
+      {
+        "question": "Q:decoded-main:1ae517f",
+        "offset": 403,
+        "pcd": "V56-USB4-PCD-FC040",
+        "rva": 6330
+      },
+      {
+        "question": "Q:decoded-main:1ae51b3",
+        "offset": 404,
+        "pcd": "V56-USB4-PCD-FC043",
+        "rva": 6370
+      },
+      {
+        "question": "Q:decoded-main:1ae51f7",
+        "offset": 405,
+        "pcd": "V56-USB4-PCD-FC050",
+        "rva": 6399
+      },
+      {
+        "question": "Q:decoded-main:1ae522b",
+        "offset": 406,
+        "pcd": "V56-USB4-PCD-FC053",
+        "rva": 6439
+      }
+    ]
+  },
+  {
+    "id": "S56-USB4-PRE-CM-CONSUMERS",
+    "kind": "settings_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "The original PEI and DXE USB4 entry paths query the same pre-CM Boolean token after their initial local setup.",
+    "locations": [
+      {
+        "module": "PE:amd-pei:116460",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            917,
+            1057
+          ],
+          [
+            2292,
+            2319
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:1aa3530",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            900,
+            977
+          ],
+          [
+            13048,
+            13105
+          ],
+          [
+            13884,
+            13978
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "Q:decoded-main:1ae511f",
+      "V56-USB4-PCD-B40000",
+      "V56-USB4-PCD-B40003",
+      "S56-CBS-USB4-PCD-OVERRIDES",
+      "DX:amd-pei:116404",
+      "DX:decoded-main:1aa34e4"
+    ],
+    "open": [
+      "U56-USB4-ORDER"
+    ],
+    "subsystems": [
+      "USB4",
+      "Boot"
+    ],
+    "decisions": [
+      {
+        "condition": "PEI reads Boolean at RVA 0x3e5",
+        "effect": "Separate original result branches emit different pre-OS CM status diagnostics. The earlier local call at 0x3a9 occurs before this read."
+      },
+      {
+        "condition": "DXE reads Boolean at RVA 0x39e and it is zero",
+        "effect": "Skip the three later calls on the reviewed entry branch. Earlier initialization at 0x388 has already been called."
+      },
+      {
+        "condition": "DXE Boolean is nonzero",
+        "effect": "Read DWORD 0xb40003 using the separate AMD namespace, call its delay routine, then call the original USB4 helpers at 0x1a10 and 0x28cc."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:amd-pei:116460",
+        "rva": 3536,
+        "guid": "d4d8435f-fffb-4acb-a04d-ff0fad677fe9"
+      },
+      {
+        "module": "PE:amd-pei:116460",
+        "rva": 3488,
+        "guid": "01f34d25-4de2-23ad-3ff3-36353ff323f1"
+      },
+      {
+        "module": "PE:decoded-main:1aa3530",
+        "rva": 66640,
+        "guid": "d4d8435f-fffb-4acb-a04d-ff0fad677fe9"
+      },
+      {
+        "module": "PE:decoded-main:1aa3530",
+        "rva": 66464,
+        "guid": "13a3f0f6-264a-3ef0-f2e0-dec512342f34"
+      },
+      {
+        "module": "PE:decoded-main:1aa3530",
+        "rva": 66480,
+        "guid": "7788adf0-9788-4a3f-83fa-cb512e7cf8dd"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:amd-pei:116460",
+        "rva": 937,
+        "target_rva": 1057
+      },
+      {
+        "module": "PE:decoded-main:1aa3530",
+        "rva": 904,
+        "target_rva": 980
+      },
+      {
+        "module": "PE:decoded-main:1aa3530",
+        "rva": 909,
+        "target_rva": 13048
+      },
+      {
+        "module": "PE:decoded-main:1aa3530",
+        "rva": 933,
+        "target_rva": 13048
+      },
+      {
+        "module": "PE:decoded-main:1aa3530",
+        "rva": 955,
+        "target_rva": 13884
+      },
+      {
+        "module": "PE:decoded-main:1aa3530",
+        "rva": 960,
+        "target_rva": 6672
+      },
+      {
+        "module": "PE:decoded-main:1aa3530",
+        "rva": 965,
+        "target_rva": 10444
+      }
+    ],
+    "protocols": [
+      "01f34d25-4de2-23ad-3ff3-36353ff323f1",
+      "13a3f0f6-264a-3ef0-f2e0-dec512342f34"
+    ]
   }
 ]

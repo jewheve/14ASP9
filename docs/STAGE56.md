@@ -167,3 +167,7 @@ The native Cloud consent handoff, the IPv6 allocating reader and two AOD DXE fie
 ## Checkpoint 9 — Front Page enrollment and SystemConfig mirrors
 
 The shared BDS checkpoint now reaches the Front Page enrollment callback before the conditional browser package registration. The root display request remains open. In H2OFormBrowserDxe, the SystemConfig name and GUID identify eligible browser storage contexts for a length-bounded shadow copy. [Enrollment and mirror decisions](setup/STAGE56_BATCH9.md) · [Unified replay](../verification/stage56-checkpoint9-suite.json)
+
+## Checkpoint 10 — CBS and USB4 policy
+
+The CBS callback supplies five original AmdSetup bytes to separately typed USB4 policy writes. AmdUsb4Pei and AmdUsb4Dxe both read the pre-CM token. The independent PBS FCH path shares the two router tokens. The scheduler order and effective state on the board remain separate evidence needs. [Native decisions](setup/STAGE56_BATCH10.md) · [Verification](../verification/stage56-checkpoint10-setup.json)

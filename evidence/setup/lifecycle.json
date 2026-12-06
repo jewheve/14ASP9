@@ -2197,6 +2197,116 @@
         }
       ],
       "board_applicability": "UNKNOWN"
+    },
+    {
+      "id": "L56-USB4-PRE-CM",
+      "questions": [
+        "Q:decoded-main:1ae511f"
+      ],
+      "fields": [],
+      "scope": "AmdSetup +0x192 to the CBS typed write and the two USB4 module read sites",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-CBS-PEI-AMDSETUP-READER",
+        "S56-CBS-USB4-PCD-OVERRIDES",
+        "S56-USB4-PRE-CM-CONSUMERS"
+      ],
+      "facts": [
+        {
+          "checkpoint": "initialization",
+          "state": "VERIFIED",
+          "detail": "The CBS default initializer supplies 0x0f. Auto takes the no-write branch."
+        },
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The original CBS writer reads +0x192 from the staged AmdSetup object."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Explicit values 0 and 1 go to the writer. Other values except 15 are similarly submitted at this layer. The consumers use a zero/nonzero test."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "The SetBool call receives AMD FCH namespace token 0xb40000 and the byte."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "AmdUsb4Pei GetBool",
+        "AmdUsb4Dxe GetBool"
+      ]
+    },
+    {
+      "id": "L56-USB4-ROUTER",
+      "questions": [
+        "Q:decoded-main:1ae517f",
+        "Q:decoded-main:1ae51f7"
+      ],
+      "fields": [],
+      "scope": "CBS PEI router enable writes and separately verified competing FCH PEI writes",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-CBS-USB4-PCD-OVERRIDES",
+        "S56-PBS-FCH-TYPEC"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "CBS loads the RT0 and RT1 stored source bytes at +0x193 and +0x195."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Both Auto values skip the matching setter. Explicit byte values reach their independent token."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "CBS calls SetBool for 0xfc040 or 0xfc050. FCH can set the same namespace and tokens separately."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "FchHuangshanPei router policy projection"
+      ]
+    },
+    {
+      "id": "L56-USB4-TUNNEL",
+      "questions": [
+        "Q:decoded-main:1ae51b3",
+        "Q:decoded-main:1ae522b"
+      ],
+      "fields": [],
+      "scope": "CBS PEI tunnel writer gated by the original router byte",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-CBS-USB4-PCD-OVERRIDES"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "An exact enabled source router byte allows a field read at +0x194 or +0x196."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Source router value other than 1, or the corresponding tunnel value 15, suppresses the child request."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "A qualifying field is forwarded to 0xfc043 or 0xfc053. Consumer acceptance is open."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "CBS tunnel PCD policy projection"
+      ]
     }
   ],
   "dependencies": [
@@ -2397,6 +2507,19 @@
     "last_verified": "CPM DXE updates changed working fields and attempts a complete AmdSetup variable write.",
     "missing": "The effective service outcome, later writers, producer of the resource length and actual next-boot UMA allocation.",
     "evidence_needed": "Trace the three provider methods and descriptor producer. An authorized read-only board trace can compare variable readback and the resulting memory map."
-  }
+  },
+    {
+      "id": "U56-USB4-ORDER",
+      "status": "UNKNOWN",
+      "related": [
+        "S56-CBS-PEI-AMDSETUP-READER",
+        "S56-CBS-USB4-PCD-OVERRIDES",
+        "S56-USB4-PRE-CM-CONSUMERS",
+        "S56-PBS-FCH-TYPEC"
+      ],
+      "last_verified": "AmdSocFp8StxKrkPei installs the PPI associated with CBS notification. CBS stages AmdSetup and dispatches its PEI writes. FCH may also write the same two router tokens. USB4 PEI and DXE separately query the pre-CM token.",
+      "missing": "The observed notification and dispatch ordering, write acceptance, phase-to-phase PCD state and later applied adapter policy.",
+      "evidence_needed": "Follow the verified PPI InstallPpi at AmdSocFp8StxKrkPei RVA 0x57d and relate the queued CBS dispatcher to FCH policy application. Identify delivery and acknowledgement from the board USB4 stack."
+    }
   ]
 }

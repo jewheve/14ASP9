@@ -57,38 +57,53 @@ FIXTURES = {
     "front_bds_checkpoint": ("PE:decoded-main:13ac30", 3),
     "front_enrollment": ("PE:decoded-main:f14c28", 9),
     "system_config_mirror": ("PE:decoded-main:87d168", 13),
+    "cbs_usb4_projection": ("PE:amd-pei:117420", 33),
+    "usb4_pei_gate": ("PE:amd-pei:116460", 4),
+    "usb4_dxe_gate": ("PE:decoded-main:1aa3530", 4),
 }
 
+FCH_NAMESPACE = "d4d8435f-fffb-4acb-a04d-ff0fad677fe9"
+AMD_NAMESPACE = "7788adf0-9788-4a3f-83fa-cb512e7cf8dd"
 FCH_PCD = {
     0xfc040: ("BOOL", 1), 0xfc050: ("BOOL", 0),
     0xfc041: ("UINT8", 255), 0xfc051: ("UINT8", 255),
 }
+USB4_PCD = {
+    0xb40000: ("BOOL", 1), 0xfc040: ("BOOL", 1), 0xfc043: ("BOOL", 1),
+    0xfc050: ("BOOL", 0), 0xfc053: ("BOOL", 1),
+}
 
 
-def fch_pcd_defaults(main, fd, inventory):
-    namespace = "d4d8435f-fffb-4acb-a04d-ff0fad677fe9"
+def pcd_databases(main, fd, inventory):
     slices = (("decoded-main", main, 0x8ccdc, 65936),
               ("amd-pei", amd_stream(fd), 0x6c84, 14944))
-    results = {}
+    databases = {}
     for stream, binary, start, length in slices:
         require(sha(binary) == inventory["streams"][stream]["sha256"], "wrong PCD source stream")
         raw = binary[start:start + length]
-        database = parse_pcd(raw)
+        databases[stream] = start, raw, parse_pcd(raw)
+    return databases
+
+
+def scoped_pcd_defaults(databases, namespace, expected):
+    results = {}
+    for stream, (start, raw, database) in databases.items():
         rows = {}
         for mapping in database["mappings"]:
             token = mapping["external_token"]
-            if token not in FCH_PCD or database["guid_table"][mapping["guid_index"]] != namespace:
+            if token not in expected or database["guid_table"][mapping["guid_index"]] != namespace:
                 continue
             desc = database["descriptors"][mapping["local_token"] - 1]
-            typ, value = FCH_PCD[token]
+            typ, value = expected[token]
             offset = desc["offset"]
-            require(desc["state"] == "initialized" and (desc["datum_type"], raw[offset]) == (typ, value),
-                    f"FCH PCD type/default disagreement for {stream} {token:#x}")
+            found = int.from_bytes(raw[offset:offset + desc["reference_width"]], "little")
+            require(desc["state"] == "initialized" and (desc["datum_type"], found) == (typ, value),
+                    f"PCD type/default disagreement for {stream} {token:#x}")
             rows[f"{token:#x}"] = {"type": typ, "static_value": value,
                                     "local_token": mapping["local_token"],
                                     "map_stream_offset": start + mapping["map_offset"],
                                     "value_stream_offset": start + offset}
-        require(len(rows) == len(FCH_PCD), "missing FCH Type-C PCDs")
+        require(len(rows) == len(expected), f"missing scoped PCD defaults in {stream}")
         results[stream] = {"database_sha256": database["sha256"], "tokens": rows}
     return {"scope": "Static database defaults and storage types", "namespace": namespace, "streams": results}
 
@@ -206,6 +221,13 @@ def load_database():
     for path in paths:
         require(path["status"] in EVIDENCE_STATES, f"invalid path status in {path['id']}")
         require(all(l["module"] in records for l in path["locations"]), "unknown path module")
+        for field in path.get("field_to_pcd", []):
+            require(field["question"] in path["records"] and field["pcd"] in path["records"]
+                    and records[field["question"]].get("byte_offset") == field["offset"]
+                    and "token" in records[field["pcd"]]
+                    and any(start <= field["rva"] < end for location in path["locations"]
+                            for start, end in location["windows"]),
+                    f"unbound field-to-PCD edge in {path['id']}")
         for access in path.get("variable_access", []):
             require(path["status"] == "STATIC_VERIFIED" and access["store"] in records
                     and access["operation"] in {"probe", "read", "write"}
@@ -309,6 +331,14 @@ def check_query_joins(tables, records, lifecycle, paths):
     mirror = reverse_lookup("function", "PE:decoded-main:87d168@0x5cb0", tables, records, lifecycle, all_paths)
     require(mirror["related_path_ids"] == ["S56-SYSTEMCONFIG-HII-MIRROR"]
             and not mirror["verified_variable_access"], "SystemConfig memory route is distinct from a variable service call")
+    routers = reverse_lookup("pcd", f"{FCH_NAMESPACE}:0xfc040", tables, records, lifecycle, all_paths)
+    require({"S56-CBS-USB4-PCD-OVERRIDES", "S56-PBS-FCH-TYPEC"} <= set(routers["related_path_ids"]),
+            "shared USB4 router token lost a verified writer")
+    require(routers["reviewed_path_question_ids"] == ["Q:decoded-main:1ae517f", "Q:decoded-main:d997e9"],
+            "USB4 token acquired unrelated questions from a grouped path")
+    usb4 = query("Q:decoded-main:1ae511f", tables, records, lifecycle, all_paths)
+    require({"S56-CBS-PEI-AMDSETUP-READER", "S56-USB4-PRE-CM-CONSUMERS"} <= usb4["evidence"].keys()
+            and usb4["unscoped_checkpoints"]["consumer_acceptance"] == "UNKNOWN", "USB4 scope")
     require(set(details["by_varstore_declaration"]) == {r["id"] for r in tables["varstores"]},
             "per-declaration breakdown lost a VarStore")
     require(details["by_varstore_declaration"]["VS:decoded-main:b9f383"]["questions_by_axis"]
@@ -510,8 +540,15 @@ def main():
               "field_candidates": candidate_audit(work, tables, records, paths),
               "interface_literals": interface_literal_audit(work, tables, records),
               "bounded_pcode": {"status": "NOT_RUN"}}
-    report["fch_pcd_defaults"] = (fch_pcd_defaults(main_bytes, args.fd.read_bytes(), inventory)
-                                  if args.fd else {"status": "NOT_RUN"})
+    if args.fd:
+        databases = pcd_databases(main_bytes, args.fd.read_bytes(), inventory)
+        report["fch_pcd_defaults"] = scoped_pcd_defaults(databases, FCH_NAMESPACE, FCH_PCD)
+        report["usb4_pcd_defaults"] = scoped_pcd_defaults(databases, FCH_NAMESPACE, USB4_PCD)
+        report["usb4_dxe_delay_default"] = scoped_pcd_defaults(
+            {"decoded-main": databases["decoded-main"]}, AMD_NAMESPACE, {0xb40003: ("UINT32", 1)})
+    else:
+        for field in ("fch_pcd_defaults", "usb4_pcd_defaults", "usb4_dxe_delay_default"):
+            report[field] = {"status": "NOT_RUN"}
     report["camera_tables"] = camera_tables(main_bytes, records, work)
     report["upep_table"] = upep_table(main_bytes, records)
     store_survey = survey(work, tables)

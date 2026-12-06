@@ -54,6 +54,9 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "system_config_mirror" -> systemConfigMirror(emu);
                 case "front_bds_checkpoint" -> frontBdsCheckpoint(emu);
                 case "front_enrollment" -> frontEnrollment(emu);
+                case "cbs_usb4_projection" -> cbsUsb4Projection(emu);
+                case "usb4_pei_gate" -> usb4Consumer(emu, true);
+                case "usb4_dxe_gate" -> usb4Consumer(emu, false);
                 case "cloud_confirm" -> cloudConfirm(emu);
                 case "ip6_restore" -> ip6Restore(emu);
                 case "cloud_bds" -> cloudProducer(emu, new CloudProducer(
@@ -1269,6 +1272,75 @@ public class Stage56DecisionAudit extends GhidraScript {
                         && emu.readRegister("R8").longValue() == Math.min(slice[0] - slice[1], slice[2]),
                         "SystemConfig bounded shadow copy operands");
             }
+            checked++;
+        }
+        return checked;
+    }
+
+    private int cbsUsb4Projection(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        int[][] fields = {
+            {0x192, 0x1886, 0x1891, 0x189d, 0x18a3, 0xb40000},
+            {0x193, 0x18a3, 0x18ae, 0x18ba, 0x18c6, 0xfc040},
+            {0x195, 0x18e8, 0x18f3, 0x18ff, 0x190b, 0xfc050},
+        };
+        for (int[] field : fields) {
+            for (int value : new int[] {0, 1, 2, 15, 255}) {
+                emu.writeRegister("ESI", BUFFER);
+                emu.writeRegister("ESP", STACK);
+                emu.writeRegister("EDI", rva(0x2040));
+                emu.writeRegister("EBX", 0);
+                putByte(emu, BUFFER + field[0], value);
+                long end = stepTo(emu, field[1], rva(field[2]), rva(field[4]));
+                require(end == rva(value == 15 ? field[4] : field[2]), "CBS Auto skips PCD");
+                if (value != 15) {
+                    stepTo(emu, field[2] + 5, rva(field[3]));
+                    require(read32(emu, STACK - 12) == (int) rva(0x2040)
+                            && read32(emu, STACK - 8) == field[5]
+                            && (read32(emu, STACK - 4) & 0xff) == value, "CBS PCD setter tuple");
+                }
+                checked++;
+            }
+        }
+        int[][] tunnels = {
+            {0x194, 0x18c6, 0x18d6, 0x18e2, 0x18e8, 0xfc043},
+            {0x196, 0x190b, 0x191b, 0x1927, 0x192d, 0xfc053},
+        };
+        for (int[] tunnel : tunnels) {
+            for (int router : new int[] {0, 1, 15}) {
+                for (int value : new int[] {0, 1, 15}) {
+                    emu.writeRegister("EBX", router);
+                    emu.writeRegister("ESI", BUFFER);
+                    emu.writeRegister("ESP", STACK);
+                    emu.writeRegister("EDI", rva(0x2040));
+                    putByte(emu, BUFFER + tunnel[0], value);
+                    long end = stepTo(emu, tunnel[1], rva(tunnel[2]), rva(tunnel[4]));
+                    boolean submit = router == 1 && value != 15;
+                    require(end == rva(submit ? tunnel[2] : tunnel[4]), "CBS router and tunnel override gate");
+                    if (submit) {
+                        stepTo(emu, tunnel[2] + 5, rva(tunnel[3]));
+                        require(read32(emu, STACK - 8) == tunnel[5]
+                                && (read32(emu, STACK - 4) & 0xff) == value, "CBS tunnel setter tuple");
+                    }
+                    checked++;
+                }
+            }
+        }
+        return checked;
+    }
+
+    private int usb4Consumer(EmulatorHelper emu, boolean pei) throws Exception {
+        int checked = 0;
+        long gate = pei ? 0x3eb : 0x3a1;
+        long enabled = pei ? 0x401 : 0x3a5;
+        long disabled = pei ? 0x3f2 : 0x3ca;
+        for (int value : new int[] {0, 1, 2, 255}) {
+            emu.writeRegister("EAX", value);
+            if (pei) {
+                emu.writeRegister("ESP", STACK);
+            }
+            long end = stepTo(emu, gate, rva(enabled), rva(disabled));
+            require(end == rva(value == 0 ? disabled : enabled), "USB4 consumer boolean gate");
             checked++;
         }
         return checked;

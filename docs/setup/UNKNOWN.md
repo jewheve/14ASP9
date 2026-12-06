@@ -100,3 +100,9 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 | --- | --- | --- |
 | `U55-DYNAMIC`, `U55-HII` | BDS dispatches the checkpoint registered by FrontPageDxe, which can enroll and cache the HII handle. | The producer of the root LoadFile request, supported menu selection, and live HII presence. |
 | `U55-PERSIST` | H2OFormBrowserDxe mirrors edited SystemConfig ranges only within peer descriptor bounds. | Per-field downstream firmware consumption and actual retention after the separate Setup save route. |
+
+## Checkpoint 10
+
+| Record | Last verified | Missing evidence |
+| --- | --- | --- |
+| `U56-USB4-ORDER` | AmdSoc installs the PPI matching the CBS callback, five AmdSetup fields reach their PCD write decisions and both USB4 phases read the pre-CM token. FCH has separate writes to the two shared router tokens. | Native scheduling and actual final PCD values, transfer to later consumers and board acknowledgement. |

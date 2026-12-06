@@ -312,10 +312,18 @@ def reverse_lookup(kind, key, tables, records, lifecycle, paths):
     for identifier in matched:
         path_ids.update(key for column in ("known_readers", "known_writers")
                         for key in records[identifier].get(column, []))
+    pcd_fields = {path["id"]: {row["question"] for row in path["field_to_pcd"] if row["pcd"] in matched}
+                  for path in paths if "field_to_pcd" in path} if kind == "pcd" else {}
     for row in lifecycle["decisions"]:
         labels = row.get("consumers" if kind == "consumer" else "pcds", []) if kind in {"consumer", "pcd"} else []
+        mapped_paths = path_ids.intersection(row["evidence"], pcd_fields)
         if kind in {"field", "formset", "question"} and declared.intersection(row["questions"]):
             scoped.update(declared.intersection(row["questions"]))
+        elif mapped_paths:
+            selected = set.union(*(pcd_fields[path] for path in mapped_paths)).intersection(row["questions"])
+            if not selected:
+                continue
+            scoped.update(selected)
         elif not (any(label.casefold() == wanted for label in labels) or
                   matched.intersection(row["fields"]) or
                   path_ids.intersection(row["evidence"]) and kind in {
@@ -325,7 +333,7 @@ def reverse_lookup(kind, key, tables, records, lifecycle, paths):
             scoped.update(row["questions"])
         matched.add(row["id"])
     for identifier in path_ids:
-        scoped.update(questions.intersection(records[identifier].get("records", [])))
+        scoped.update(pcd_fields.get(identifier, questions.intersection(records[identifier].get("records", []))))
     matched_decisions = [r for r in lifecycle["decisions"] if r["id"] in matched]
     path_ids.update(i for r in matched_decisions for i in r["evidence"] if i.startswith(("S55-", "S56-")))
 
