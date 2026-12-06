@@ -77,7 +77,7 @@ def shape(value):
     return ("unknown", None)
 
 
-def find_calls(program, identities, entries):
+def find_calls(program, identities, entries, include_stop_observations=False):
     base = program[0]
     pairs = defaultdict(list)
     for row in identities:
@@ -87,6 +87,7 @@ def find_calls(program, identities, entries):
     candidates = set()
     states = 0
     stop_reasons = Counter()
+    stop_observations = []
 
     def observe(trace, state, site, destination, kind):
         for start in (0, 1):
@@ -108,8 +109,16 @@ def find_calls(program, identities, entries):
     for entry in sorted(entries):
         result = trace.run(entry, 0)
         states += result["states"]
-        stop_reasons.update(row["reason"] if not row["reason"].startswith("call_") else "direct_call"
-                            for row in result["unresolved"])
+        for unresolved in result["unresolved"]:
+            reason = unresolved["reason"]
+            category = reason if not reason.startswith("call_") else "direct_call"
+            stop_reasons[category] += 1
+            stop_observations.append({"function_entry_rva": entry,
+                                      "stop_rva": unresolved["rva"],
+                                      "reason": category,
+                                      "direct_target_rva": int(reason[5:], 0)
+                                      if reason.startswith("call_") else None,
+                                      "states_in_entry": result["states"]})
     by_site = defaultdict(set)
     for row in candidates:
         by_site[row[:8] + row[9:]].add(row[8])
@@ -122,7 +131,12 @@ def find_calls(program, identities, entries):
                                                               for ident in item["ids"]}),
                      "trace_starts": sorted(starts), "argument_3": third, "argument_4": length,
                      "argument_5": data, "argument_4_pointed_value": size})
-    return rows, states, dict(sorted(stop_reasons.items()))
+    result = (rows, states, dict(sorted(stop_reasons.items())))
+    if not include_stop_observations:
+        return result
+    return (*result, sorted(stop_observations,
+                            key=lambda row: (row["function_entry_rva"], row["stop_rva"],
+                                             row["reason"], row["direct_target_rva"] or -1)))
 
 
 def analyze(work, workspace, library, tables):
@@ -162,9 +176,11 @@ def analyze(work, workspace, library, tables):
                 starts.update((pc, int(function, 16)))
         if observed != item["anchors"] or not starts <= code.keys():
             raise ValueError("p-code export disagrees with the anchor manifest")
-        calls, states, stops = find_calls(program, item["identities"], starts)
+        calls, states, stops, stop_observations = find_calls(
+            program, item["identities"], starts, include_stop_observations=True)
         rows.append(dict(row, status="CANDIDATE", instructions=len(code), abstract_states=states,
-                         skipped_anchors=dict(sorted(skipped.items())), stops=stops, calls=calls))
+                         skipped_anchors=dict(sorted(skipped.items())), stops=stops,
+                         stop_observations=stop_observations, calls=calls))
     return {"status": "CANDIDATE",
             "scope": "Exact name and GUID addresses seen in the same modeled call state. "
                      "The name is the first argument for relative argument labels. "

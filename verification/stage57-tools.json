@@ -94,7 +94,8 @@
       "rva_anchors": 1072,
       "pcode_exports": 93,
       "abstract_state_rows": 245,
-      "source": "scripts/SetupPcodeExport.java"
+      "source": "scripts/SetupPcodeExport.java",
+      "reproduction_report": "verification/stage57-variable-discovery.json.gz"
     },
     "ifrextractor_replay": {
       "status": "PASS",
@@ -102,6 +103,15 @@
       "opcode_rva_prefixes_present": 2993,
       "distinct_formsets": 41,
       "opcode_ranges": 19025
+    },
+    "field_candidate_scan": {
+      "report": "verification/stage57-field-candidates.json.gz",
+      "varstore_declarations": 47,
+      "reader_seeds": 6,
+      "fixed_frame_call_sites": 11,
+      "candidate_uses": 28,
+      "exact_question_matches": 11,
+      "unresolved_argument_calls": 1
     }
   },
   "limitations": [

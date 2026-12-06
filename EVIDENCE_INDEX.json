@@ -1156,17 +1156,17 @@
     },
     "opening_status": "NO_STAGE57_ANALYSIS_OR_TESTS_RUN_IN_OPENING_COMMIT",
     "work_packages": {
-      "protocol_service_inventory": "CANDIDATE_INDEXED; GUID and API literals only, no producer/consumer links asserted",
-      "unresolved_pcode_deduplication": "REVIEW_READY; 2,683 observations / 1,831 site records",
+      "protocol_service_inventory": "CANDIDATE_INDEXED; 293 GUIDs / 14 protocol name mappings; no producer/consumer links asserted",
+      "unresolved_pcode_deduplication": "REVIEW_READY; detail index not published",
       "variable_access_review": "REVIEW_READY; 193 candidates enriched; call identity and access semantics unresolved",
-      "ifr_condition_index": "INDEXED; 1,852 conditions and reverse dependencies",
-      "configuration_field_matrix": "INDEXED; 2,054 field groups with VarStore identity preserved",
+      "ifr_condition_index": "INDEXED_LOCALLY; detail index not published",
+      "configuration_field_matrix": "INDEXED; 2,054 field groups with VarStore declaration identity preserved",
       "unscoped_question_review_queue": "PACKETED; 2,107 questions in 63 grouped packets",
       "hidden_interface_candidates": "CANDIDATE_INDEXED; no route inferred from a reference alone",
       "offline_replay": "OFFLINE_TESTED; 55 pass, 5 skip, 0 fail"
     },
     "preparation_metrics_are_separate_from_stage56_semantic_coverage": true,
-    "current_status": "FIRST_TECHNICAL_BATCH_PREPARED; STAGE_57_REMAINS_IN_PROGRESS",
+    "current_status": "PARTIAL_CANDIDATE_INDEX_PUBLICATION; STAGE_57_REMAINS_IN_PROGRESS",
     "toolchain_restore": "OFFLINE_TESTED",
     "tests_run": {
       "pass": 55,
@@ -1180,11 +1180,13 @@
       "protocol_candidates": "evidence/setup/stage57/protocol-candidates.json.gz",
       "guid_references": "evidence/setup/stage57/guid-reference-index.json.gz",
       "variable_candidates": "evidence/setup/stage57/variable-access-review.json.gz",
-      "unresolved_sites": "evidence/setup/stage57/unresolved-site-review.json.gz",
-      "ifr_conditions": "evidence/setup/stage57/ifr-condition-index.json.gz",
+      "unresolved_sites": null,
+      "ifr_conditions": null,
       "configuration_fields": "evidence/setup/stage57/field-review-index.json.gz",
       "hidden_interfaces": "evidence/setup/stage57/hidden-interface-candidates.json.gz",
-      "review_queue": "evidence/setup/review-queue/index.json.gz",
+      "review_queue": "evidence/setup/review-queue/index.json",
+      "variable_discovery": "verification/stage57-variable-discovery.json.gz",
+      "field_candidates": "verification/stage57-field-candidates.json.gz",
       "query_tool": "scripts/query_stage57.py"
     },
     "data_counts": {
@@ -1203,6 +1205,10 @@
       "tools": "verification/stage57-tools.json",
       "tests": "verification/stage57-tests.json",
       "kuna_functions": "verification/stage57-kuna-functions.json"
-    }
+    },
+    "preparation_coverage": "verification/stage57-coverage.json",
+    "publication_limits": [
+      "Automated upload review rejected the opaque compressed payloads for the detailed unresolved-site and IFR-condition indexes, citing possible firmware binaries or full disassembly. They were not re-encoded or retried; aggregate counts remain available."
+    ]
   }
 }

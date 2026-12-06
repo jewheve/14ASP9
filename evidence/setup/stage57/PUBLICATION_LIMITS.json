@@ -1,0 +1,17 @@
+{
+  "status": "PARTIAL_PUBLICATION",
+  "rejected_payloads": [
+    {
+      "path": "evidence/setup/stage57/unresolved-site-review.json.gz",
+      "records": 1831,
+      "reason": "Automated upload review rejected the opaque compressed payload as potentially containing firmware binaries or full disassembly. Not re-encoded or retried."
+    },
+    {
+      "path": "evidence/setup/stage57/ifr-condition-index.json.gz",
+      "records": 1852,
+      "reason": "Automated upload review rejected the opaque compressed payload as potentially containing firmware binaries or full disassembly. Not re-encoded or retried."
+    }
+  ],
+  "aggregate_report": "verification/stage57-coverage.json",
+  "stage57_remains_open": true
+}

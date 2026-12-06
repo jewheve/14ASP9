@@ -1578,8 +1578,8 @@
       "status": "OFFLINE_TESTED",
       "report": "verification/stage57-tools.json"
     },
-    "technical_batches_published": 1,
-    "current_status": "TOOLCHAIN_RESTORED_AND_OFFLINE_REPLAYED; STAGE_57_REMAINS_IN_PROGRESS",
+    "technical_batches_published": 2,
+    "current_status": "OFFLINE_TESTED_CANDIDATE_PREPARATION; STAGE_57_REMAINS_IN_PROGRESS",
     "preparation_coverage": {
       "status": "OFFLINE_TESTED",
       "report": "verification/stage57-coverage.json"

@@ -1,0 +1,139 @@
+{
+  "status": "OFFLINE_TESTED",
+  "stage": 57,
+  "source_input_commit": "8702b40a99cbeecea16e8f06d0449d0cc46fd712",
+  "preparation_metrics_separate_from_stage56_semantic_coverage": true,
+  "semantic_interpretation": "Counts below measure extraction, indexing and review preparation only. Candidate counts do not prove a protocol path, runtime UI visibility, setting acceptance, persistence or hardware application.",
+  "input_scope": {
+    "modules_in_database": 489,
+    "unique_verified_module_hashes": 489,
+    "firmware_fd_sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+    "decoded_main_sha256": "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a",
+    "updater_executed": false
+  },
+  "scan_coverage": {
+    "modules_guid_scanned": 489,
+    "guid_scan_failures": 0,
+    "modules_kuna_function_discovery": 489,
+    "kuna_function_discovery_failures": 0,
+    "kuna_functions_found": 39125,
+    "pcode_candidate_modules": 95,
+    "pcode_exports_with_anchors": 93,
+    "pcode_candidates_without_anchors": 2,
+    "pcode_anchor_count": 1072
+  },
+  "candidate_counts": {
+    "distinct_guid_values": 293,
+    "guid_literal_occurrences": 3582,
+    "protocol_names_with_exact_guid_mapping": 14,
+    "producer_consumer_links_asserted": 0,
+    "api_literal_modules": 116,
+    "api_literal_occurrences": 252,
+    "variable_call_candidates": 193,
+    "variable_call_argument_state_rows": 245,
+    "pcode_stop_observations": 2683,
+    "deduplicated_function_context_records": 2683,
+    "exact_duplicate_observations_removed": 0,
+    "site_records_after_context_aggregation": 1831,
+    "context_occurrences_aggregated_into_site_records": 852,
+    "pcode_site_reason_counts": {
+      "direct_call": 535,
+      "indirect_branch": 44,
+      "indirect_call": 285,
+      "state_budget": 37,
+      "unresolved_load_address": 754,
+      "unresolved_store_address": 170,
+      "unsupported_CALLOTHER": 6
+    },
+    "ifr_conditions_indexed": 1852,
+    "ifr_questions_with_condition_reverse_links": 1639,
+    "ifr_repeated_condition_signatures": 251,
+    "ifr_unresolved_or_uninterpreted_conditions": 0,
+    "field_groups_including_unlocated": 2054,
+    "fields_with_potential_variable_call_links": 757,
+    "declared_byte_coordinates_by_varstore_id": 1668,
+    "byte_coordinates_by_full_storage_signature": 1635,
+    "questions_with_storage_coordinates": 1952,
+    "questions_without_scoped_lifecycle_evidence": 2107,
+    "review_packets": 63,
+    "hidden_interface_formset_or_inventory_candidates": 65,
+    "hidden_interface_protocol_candidates": 9,
+    "hidden_interface_named_variable_candidates": 161,
+    "existing_reader_seeded_field_candidate_scan": {
+      "varstore_declarations": 47,
+      "reader_seeds": 6,
+      "fixed_frame_call_sites": 11,
+      "candidate_uses": 28,
+      "exact_question_matches": 11,
+      "unresolved_argument_calls": 1
+    }
+  },
+  "test_results": {
+    "unified_pass": 55,
+    "unified_skipped": 5,
+    "unified_fail": 0,
+    "stage55_paths": 54,
+    "stage55_instruction_windows": 307,
+    "stage56_paths": 54,
+    "stage56_instruction_windows": 307,
+    "stage56_bounded_pcode_scopes": 43,
+    "stage56_bounded_pcode_cases": 5441,
+    "raw_pcode_negative_cases": 8,
+    "rea_extraction_inventory_matches": true,
+    "hardware_tests": 0,
+    "skip_reasons": [
+      {
+        "check": "stage8-models",
+        "reason": "--z3-library"
+      },
+      {
+        "check": "stage19-speed",
+        "reason": "--emulator-sources, --ghidra-tsv"
+      },
+      {
+        "check": "stage22-compare-proof",
+        "reason": "--z3-library"
+      },
+      {
+        "check": "stage24-match",
+        "reason": "--matching-seeds"
+      },
+      {
+        "check": "stage24-match-negative",
+        "reason": "--matching-seeds"
+      }
+    ]
+  },
+  "query_tool": "scripts/query_stage57.py",
+  "query_keys": [
+    "module",
+    "function",
+    "rva",
+    "guid",
+    "protocol",
+    "variable",
+    "field",
+    "question",
+    "formset",
+    "pcd",
+    "consumer",
+    "unresolved"
+  ],
+  "data_paths": {
+    "protocols": "evidence/setup/stage57/protocol-candidates.json.gz",
+    "guid_references": "evidence/setup/stage57/guid-reference-index.json.gz",
+    "variable_candidates": "evidence/setup/stage57/variable-access-review.json.gz",
+    "unresolved_sites": null,
+    "ifr_conditions": null,
+    "field_matrix": "evidence/setup/stage57/field-review-index.json.gz",
+    "hidden_interfaces": "evidence/setup/stage57/hidden-interface-candidates.json.gz",
+    "review_queue": "evidence/setup/review-queue/index.json",
+    "tools": "verification/stage57-tools.json",
+    "tests": "verification/stage57-tests.json",
+    "variable_discovery": "verification/stage57-variable-discovery.json.gz",
+    "field_candidate_scan": "verification/stage57-field-candidates.json.gz"
+  },
+  "publication_limits": [
+    "Automated upload review rejected the opaque compressed payloads for the detailed unresolved-site and IFR-condition indexes, citing possible firmware binaries or full disassembly. They were not re-encoded or retried; aggregate counts remain available."
+  ]
+}

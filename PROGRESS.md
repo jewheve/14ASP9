@@ -1,6 +1,6 @@
 # Stage 57 — in progress
 
-Opened on 2026-12-06 in a separate administrative commit after closing Stage 56 as the semantic-analysis baseline. The toolchain restore and offline replay batch is published: REA and the pinned analysis tools were exercised, Stage 55/56 checks were replayed, and the unified suite recorded 55 passes, five documented skips and zero failures. Cross-module candidate indexes and Sol review packets are being published in the next technical batch. [Stage 57](docs/STAGE57.md) · [Tool report](verification/stage57-tools.json) · [Test report](verification/stage57-tests.json) · [Resume handoff](docs/RESUME.md)
+Opened on 2026-12-06 in a separate administrative commit after closing Stage 56 as the semantic-analysis baseline. The first technical batches restored the pinned toolchain, replayed Stage 55/56 checks (55 pass, 5 documented skips, 0 failures), screened all 489 PEs, and published provisional cross-module indexes plus 63 grouped review packets for 2,107 questions. These are candidate-preparation counts; no new firmware behavior was promoted to verified. [Stage 57](docs/STAGE57.md) · [Coverage](verification/stage57-coverage.json) · [Resume handoff](docs/RESUME.md)
 
 ## Stage 56 — closed as the semantic-analysis baseline (administrative)
 

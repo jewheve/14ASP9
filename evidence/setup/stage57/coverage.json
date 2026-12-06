@@ -1,0 +1,62 @@
+{
+  "status": "CANDIDATE",
+  "stage": 57,
+  "source_commit": "8702b40a99cbeecea16e8f06d0449d0cc46fd712",
+  "semantics": "Candidate-preparation coverage is separate from the semantic baseline and does not mean firmware understanding is complete.",
+  "database_counts": {
+    "modules": 489,
+    "protocol_xrefs": 638,
+    "questions": 2339,
+    "conditions": 1852,
+    "varstores": 47,
+    "formsets": 41,
+    "lifecycle_questions": 232
+  },
+  "protocol_guid_scan": {
+    "modules_scanned": 489,
+    "distinct_guids": 293,
+    "protocol_guids": 14,
+    "protocol_api_literal_modules": 116,
+    "failures": 0
+  },
+  "variable_candidates": 193,
+  "raw_stop_observations": 2683,
+  "deduplicated_function_contexts": 2683,
+  "deduplicated_unresolved_sites": 1831,
+  "removed_duplicate_observations": 0,
+  "ifr_condition_records": 1852,
+  "ifr_question_reverse_links": 1639,
+  "field_queue": {
+    "fields": 2054,
+    "unanswered_questions": 2107,
+    "review_packets": 63,
+    "questions_with_coordinates": 1952,
+    "distinct_byte_coordinates_by_varstore_declaration_id": 1668,
+    "distinct_byte_coordinates_by_full_storage_signature": 1635
+  },
+  "unresolved_categories": {
+    "indirect_dispatch_unknown": 329,
+    "resource_budget_stop": 37,
+    "same_module_direct_call_candidate": 535,
+    "unresolved_load_address": 754,
+    "unresolved_store_address": 170,
+    "unsupported_pcode_operation": 6
+  },
+  "files": [
+    "protocol-candidates.json.gz",
+    "guid-reference-index.json.gz",
+    "variable-store-literal-survey.json.gz",
+    "variable-access-review.json.gz",
+    "field-review-index.json.gz",
+    "hidden-interface-candidates.json.gz",
+    "../review-queue/index.json"
+  ],
+  "limits": [
+    "Candidate preparation is not semantic resolution.",
+    "No dynamic interface visibility or hardware application was inferred.",
+    "Raw p-code observation RVAs are populated only when a fresh export/replay report is supplied."
+  ],
+  "publication_limits": [
+    "Automated upload review rejected the opaque compressed payloads for the detailed unresolved-site and IFR-condition indexes, citing possible firmware binaries or full disassembly. They were not re-encoded or retried; aggregate counts remain available."
+  ]
+}

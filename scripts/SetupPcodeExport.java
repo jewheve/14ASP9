@@ -91,6 +91,7 @@ public final class SetupPcodeExport extends GhidraScript {
         Path input = anchors.resolve(program + ".tsv");
         Map<Address, Instruction> selected = new TreeMap<>();
         var functions = new TreeSet<Address>();
+        var functionRows = new TreeMap<Address, Function>();
         Path summary = anchors.resolve(program + ".entries.tsv");
         try (PrintWriter entries = new PrintWriter(Files.newBufferedWriter(summary))) {
             for (String row : Files.readAllLines(input)) {
@@ -110,6 +111,7 @@ public final class SetupPcodeExport extends GhidraScript {
                 Address entry = function.getEntryPoint();
                 entries.printf("%x\t%x%n", rva, entry.subtract(base));
                 if (functions.add(entry)) {
+                    functionRows.put(entry, function);
                     var instructions = currentProgram.getListing().getInstructions(function.getBody(), true);
                     while (instructions.hasNext()) {
                         monitor.checkCancelled();
@@ -119,6 +121,15 @@ public final class SetupPcodeExport extends GhidraScript {
                 }
             }
             if (entries.checkError()) throw new java.io.IOException("unable to write anchor results");
+        }
+        try (PrintWriter names = new PrintWriter(Files.newBufferedWriter(
+                anchors.resolve(program + ".functions.tsv")))) {
+            for (var row : functionRows.entrySet()) {
+                String name = row.getValue().getName().replace('\t', ' ').replace('\n', ' ');
+                names.printf("%x\t%s\t%d%n", row.getKey().subtract(base), name,
+                    row.getValue().getBody().getNumAddresses());
+            }
+            if (names.checkError()) throw new java.io.IOException("unable to write function index");
         }
         for (var row : selected.entrySet()) {
             writeInstruction(out, row.getKey().subtract(base), row.getValue());
