@@ -179,3 +179,7 @@ BDS reuses the original option title in the duplicate scan and selected-option l
 ## Checkpoint 12 — AOD SMM storage and working-profile replacement
 
 AodSmm reads the primary store through the named SMM variable protocol and has a separate pair of original storage submissions. The apply callback can override the working VDDIO mode and DIMM fields after the submission boundary. Its descriptor source and the physical outcome remain open. [Native decisions](setup/STAGE56_BATCH12.md) · [Unified replay](../verification/stage56-checkpoint12-suite.json)
+
+## Checkpoint 13 — ACPI installation and AOD APOB provenance
+
+The original ACPI provider and two OEM header writers now link to the scoped SSDT submissions. The AOD SMM profile has a verified APOB HOB and record selection route. [Native decisions](setup/STAGE56_BATCH13.md)

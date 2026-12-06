@@ -23,7 +23,7 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Partial behavioral models | 60 |
 | Registered C source files | 43 |
 | Stage 55 offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
-| Stage 56 offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint12-suite.json) |
+| Stage 56 offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint13-suite.json) |
 | IFR questions with scoped lifecycle evidence | [232 of 2,339](COVERAGE.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |

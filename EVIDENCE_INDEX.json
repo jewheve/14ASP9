@@ -1105,6 +1105,19 @@
         "evidence/setup/runtime-variables.json": "84d9608e37cdb28f38fccfcb4e8218e86fb938052364f2298e59d1b20e42a90a",
         "evidence/setup/interfaces.json": "601e48f8419a55f59be9a5bd96494fb923d569b8b9c2230c87d0c7b7befd151b"
       }
+    },
+    "checkpoint_13": {
+      "input_commit": "21cbd19a7b7f8d55c5084f64ba8bfdd0e6cf9e9b",
+      "artifacts": {
+        "verification/stage56-checkpoint13-setup.json": "88fc038531fe5b73eea58fed044a57c2258f8288164d0e04d9081d5f7c97c841",
+        "verification/stage56-checkpoint13-suite.json": "bcbac318693488a264c09ca1e8661885bc589d47f0111920105163bc9f324a13",
+        "docs/setup/STAGE56_BATCH13.md": "d036de9fbb85612c0b755e6c0de2cd44ce2f9f39af0abee4692a607e4e603ebc",
+        "evidence/setup/paths-stage56.json": "4a72af0bcaa0f265c5b3e8d0c16b7ef1b4c67ab55c87fb78ea6c0a341080af6a",
+        "evidence/setup/lifecycle.json": "5d2ac316828105fc73174bcd381a52c98cd72bcc860509ad61b8ea62f251f805",
+        "evidence/setup/app-interfaces.json": "405245e7d333f57e9333e6d5db2d2a3f9c3053665878056dca3443c5b42495b3",
+        "evidence/setup/runtime-variables.json": "84d9608e37cdb28f38fccfcb4e8218e86fb938052364f2298e59d1b20e42a90a",
+        "evidence/setup/interfaces.json": "601e48f8419a55f59be9a5bd96494fb923d569b8b9c2230c87d0c7b7befd151b"
+      }
     }
   }
 }

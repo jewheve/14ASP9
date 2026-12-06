@@ -6747,5 +6747,597 @@
         "description": "Profile descriptor availability check"
       }
     ]
+  },
+  {
+    "id": "S56-ACPI-TABLE-PROVIDER",
+    "kind": "protocol",
+    "status": "STATIC_VERIFIED",
+    "summary": "AcpiSupportDxe publishes the exact InstallAcpiTable instance used by the reviewed SSDT submissions and exposes a pre-insertion replacement checkpoint.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1791,
+            1856
+          ],
+          [
+            1891,
+            1961
+          ],
+          [
+            10536,
+            10564
+          ],
+          [
+            3680,
+            3845
+          ],
+          [
+            3886,
+            3997
+          ],
+          [
+            3476,
+            3679
+          ],
+          [
+            6402,
+            6523
+          ],
+          [
+            6523,
+            6567
+          ],
+          [
+            6953,
+            7027
+          ],
+          [
+            8664,
+            8817
+          ],
+          [
+            17616,
+            17675
+          ],
+          [
+            17900,
+            17966
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "S56-CAMERA-SSDT",
+      "S56-D3-UPEP",
+      "FFS:decoded-main:e6d6b0",
+      "FFS:decoded-main:da84c0"
+    ],
+    "open": [
+      "U56-CAMERA-LIVE",
+      "U56-UPEP-LIVE"
+    ],
+    "subsystems": [
+      "ACPI",
+      "Camera",
+      "Storage"
+    ],
+    "decisions": [
+      {
+        "condition": "The original ACPI protocol is installed",
+        "effect": "AcpiSupportDxe initializes interface +0xb8 with 0xe60 as its first member and publishes it under the standard ACPI Table GUID. The reviewed camera and CPM submit operations use that namespace and member."
+      },
+      {
+        "condition": "A nonnull table and key are supplied and the requested size equals header length",
+        "effect": "Copy the supplied bytes, run the private replacement checkpoint on a separate candidate, and pass the chosen pointer into the table list helper. An invalid entry argument returns EFI_INVALID_PARAMETER."
+      },
+      {
+        "condition": "The replacement callback status word is 2 and the candidate length is no larger than the input",
+        "effect": "Use the candidate pointer. Other action codes and a larger reported length retain the original working pointer within this selection helper."
+      },
+      {
+        "condition": "The selected table is submitted and list insertion succeeds",
+        "effect": "Use the table key for association and enter publication before notification. The non-FADT/FACS/DSDT path includes the ordinary checksum refresh and table list linkage. Negative publication or real configuration table status remains possible."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 21248,
+        "guid": "ffe06bdd-6107-46a6-7bb2-5a9c7ec5275c"
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 21392,
+        "guid": "8b7bd4f9-11e1-43e0-83f3-f1042c6aac54"
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 21168,
+        "guid": "eb9d2d30-2d88-11d3-9a16-0090273fc14d"
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 21200,
+        "guid": "8868e871-e4f1-11d3-bc22-0080c73c8881"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 1836,
+        "target_rva": 10416
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 3753,
+        "target_rva": 17292
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 3773,
+        "target_rva": 8664
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 3812,
+        "target_rva": 6064
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 3837,
+        "target_rva": 3476
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 8749,
+        "target_rva": 17616
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 3680,
+        "description": "Original InstallAcpiTable member"
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 8664,
+        "description": "OEM candidate selection"
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 17616,
+        "description": "ACPI callback list dispatcher"
+      },
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 3476,
+        "description": "ACPI publication"
+      }
+    ],
+    "protocols": [
+      "AcpiTable",
+      "ffe06bdd-6107-46a6-7bb2-5a9c7ec5275c",
+      "8b7bd4f9-11e1-43e0-83f3-f1042c6aac54"
+    ]
+  },
+  {
+    "id": "S56-ACPI-OEM-SSDT-HEADERS",
+    "kind": "protocol",
+    "status": "STATIC_VERIFIED",
+    "summary": "Two native checkpoint subscribers can change the OEM headers of the supported SSDT shape before publication.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1153,
+            1255
+          ],
+          [
+            17552,
+            17615
+          ],
+          [
+            17913,
+            17966
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:1160bf4",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            736,
+            774
+          ],
+          [
+            1037,
+            1139
+          ],
+          [
+            1726,
+            1790
+          ],
+          [
+            2160,
+            2292
+          ],
+          [
+            2373,
+            2466
+          ],
+          [
+            2466,
+            2497
+          ],
+          [
+            2500,
+            2567
+          ],
+          [
+            3192,
+            3238
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:11c2624",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            816,
+            898
+          ],
+          [
+            1161,
+            1263
+          ],
+          [
+            3672,
+            3730
+          ],
+          [
+            3904,
+            4034
+          ],
+          [
+            3156,
+            3223
+          ],
+          [
+            2068,
+            2304
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "S56-CAMERA-SSDT",
+      "S56-D3-UPEP",
+      "FFS:decoded-main:e6d6b0",
+      "FFS:decoded-main:da84c0",
+      "S56-ACPI-TABLE-PROVIDER"
+    ],
+    "open": [
+      "U56-CAMERA-LIVE",
+      "U56-UPEP-LIVE"
+    ],
+    "subsystems": [
+      "ACPI",
+      "Camera",
+      "Storage"
+    ],
+    "decisions": [
+      {
+        "condition": "OemAcpiPlatform and AcpiOverride initialize their shared DXE checkpoint lists",
+        "effect": "Both bind the same shared list protocol and the same checkpoint token as the AcpiSupportDxe dispatcher. The native registrations supply callbacks 0x9c4 and 0xc54. Both can set action 2 on the in-progress replacement structure."
+      },
+      {
+        "condition": "OemAcpiPlatform reaches its metadata helper with a non-FACS table whose OEM table ID differs from Hetero",
+        "effect": "The scoped callback can rewrite OEM ID, OEM table ID, creator ID and creator revision. CAM1 through CAM11 and UPEP are SSDT assets distinct from the field exemption."
+      },
+      {
+        "condition": "AcpiOverride reaches the ordinary header branch for SSDT",
+        "effect": "The isolated predicate admits SSDT and distinguishes the separate SCTT, WPBT and FACS exclusions. It replaces OEM ID, OEM table ID and OEM revision on the presented working candidate. Hook registration and call status determine whether this branch executes."
+      },
+      {
+        "condition": "Both callbacks can address the same accepted candidate",
+        "effect": "Their effects can overlap in the header. Final registration and dispatch order on the board, accepted bytes, AML behavior and the OS-selected table remain unknown."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:1ae20c",
+        "rva": 26656,
+        "guid": "f4540d21-18c6-4e74-bc2d-3c6fa08d8bc6"
+      },
+      {
+        "module": "PE:decoded-main:1160bf4",
+        "rva": 7072,
+        "guid": "f4540d21-18c6-4e74-bc2d-3c6fa08d8bc6"
+      },
+      {
+        "module": "PE:decoded-main:11c2624",
+        "rva": 7760,
+        "guid": "f4540d21-18c6-4e74-bc2d-3c6fa08d8bc6"
+      },
+      {
+        "module": "PE:decoded-main:1160bf4",
+        "rva": 7056,
+        "guid": "8b7bd4f9-11e1-43e0-83f3-f1042c6aac54"
+      },
+      {
+        "module": "PE:decoded-main:11c2624",
+        "rva": 7680,
+        "guid": "8b7bd4f9-11e1-43e0-83f3-f1042c6aac54"
+      },
+      {
+        "module": "PE:decoded-main:1160bf4",
+        "rva": 7168,
+        "width": 8,
+        "value": 122537119081800
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:1160bf4",
+        "rva": 747,
+        "target_rva": 1660
+      },
+      {
+        "module": "PE:decoded-main:1160bf4",
+        "rva": 1780,
+        "target_rva": 3040
+      },
+      {
+        "module": "PE:decoded-main:1160bf4",
+        "rva": 2557,
+        "target_rva": 2160
+      },
+      {
+        "module": "PE:decoded-main:11c2624",
+        "rva": 867,
+        "target_rva": 3672
+      },
+      {
+        "module": "PE:decoded-main:11c2624",
+        "rva": 3213,
+        "target_rva": 2068
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:1160bf4",
+        "rva": 2500,
+        "description": "OEM ACPI replacement callback"
+      },
+      {
+        "module": "PE:decoded-main:11c2624",
+        "rva": 3156,
+        "description": "ACPI Override replacement callback"
+      }
+    ],
+    "protocols": [
+      "f4540d21-18c6-4e74-bc2d-3c6fa08d8bc6",
+      "8b7bd4f9-11e1-43e0-83f3-f1042c6aac54",
+      "AcpiTable"
+    ]
+  },
+  {
+    "id": "S56-ACPI-DSDT-ONLY-OVERRIDE",
+    "kind": "protocol",
+    "status": "STATIC_VERIFIED",
+    "summary": "The independent OverrideAcpiTable installer wrapper is scoped to DSDT and forwards the reviewed SSDT shape to the saved original protocol member.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:1870cd8",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            776,
+            796
+          ],
+          [
+            2407,
+            2534
+          ],
+          [
+            1844,
+            1915
+          ],
+          [
+            1664,
+            1843
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "S56-CAMERA-SSDT",
+      "S56-D3-UPEP",
+      "FFS:decoded-main:e6d6b0",
+      "FFS:decoded-main:da84c0",
+      "S56-ACPI-TABLE-PROVIDER"
+    ],
+    "open": [
+      "U56-CAMERA-LIVE",
+      "U56-UPEP-LIVE"
+    ],
+    "subsystems": [
+      "ACPI"
+    ],
+    "decisions": [
+      {
+        "condition": "The module locates the ACPI Table protocol or receives its notification",
+        "effect": "Save the first member and replace the live current instance slot with 0x680. Direct success and notify initialization use the same wrapper."
+      },
+      {
+        "condition": "The table pointer has original DSDT signature",
+        "effect": "Only this signature enters the native AML byte matcher and subsequent branch. It requires the matched HQNV marker and its preceding opcode."
+      },
+      {
+        "condition": "The input has SSDT signature",
+        "effect": "The wrapper passes the caller inputs through to the saved original member without entering its own DSDT rewrite. The distinct OEM replacement checkpoint remains a separate possibility."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:1870cd8",
+        "rva": 3136,
+        "guid": "ffe06bdd-6107-46a6-7bb2-5a9c7ec5275c"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:1870cd8",
+        "rva": 785,
+        "target_rva": 2096
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:1870cd8",
+        "rva": 1664,
+        "description": "DSDT-scoped ACPI wrapper"
+      },
+      {
+        "module": "PE:decoded-main:1870cd8",
+        "rva": 1844,
+        "description": "ACPI protocol notify handler"
+      }
+    ],
+    "protocols": [
+      "AcpiTable",
+      "ffe06bdd-6107-46a6-7bb2-5a9c7ec5275c"
+    ]
+  },
+  {
+    "id": "S56-AOD-SMM-APOB-PROFILE",
+    "kind": "platform_policy",
+    "status": "STATIC_VERIFIED",
+    "summary": "AodSmm resolves the SMM working-profile descriptor through the previously identified APOB GUID HOB and a locally selected record.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            19624,
+            19671
+          ],
+          [
+            19672,
+            19760
+          ],
+          [
+            33024,
+            33158
+          ],
+          [
+            33168,
+            33321
+          ],
+          [
+            33321,
+            33384
+          ],
+          [
+            33525,
+            33571
+          ],
+          [
+            33640,
+            33650
+          ],
+          [
+            27436,
+            27540
+          ],
+          [
+            6832,
+            6880
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "S56-AOD-SMM-PROFILE-OVERRIDE",
+      "S55-AOD-NBIO-QUERY",
+      "Q:decoded-main:df5773"
+    ],
+    "open": [
+      "U55-AOD"
+    ],
+    "subsystems": [
+      "AMD CBS / AOD"
+    ],
+    "decisions": [
+      {
+        "condition": "Find matching type-4 HOB",
+        "effect": "The native reader at 0x4cd8 uses both halves of the same APOB GUID and returns the matching node. The helper at 0x8100 reads the payload starting at node +0x18. Require nonzero support byte and use the 64-bit address from payload +0x08."
+      },
+      {
+        "condition": "The selected data has APOB signature, non-sentinel length and version at least 5",
+        "effect": "Scan using the original first-record offset and per-record stride. This consumer looks for record identifiers 1 and 0x1c and counts records with instance zero."
+      },
+      {
+        "condition": "Exactly one instance-zero record is present",
+        "effect": "Publish the matching raw record pointer through the original output. The profile availability helper caches it and requires its capability byte nonzero before publishing the working descriptor. The earlier native caller clears its working cache on a negative result."
+      },
+      {
+        "condition": "No unique valid record is delivered",
+        "effect": "The descriptor is unavailable to the already reviewed memory-profile path. Actual APOB contents, original source inside silicon programming and board-specific live selection remain open."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 37360,
+        "guid": "30b174f3-7712-4cca-bd13-d0b8a8801997"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 33089,
+        "target_rva": 19672
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 19681,
+        "target_rva": 19624
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 27475,
+        "target_rva": 33024
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 6839,
+        "target_rva": 27436
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 33024,
+        "description": "AOD SMM APOB profile record selector"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 19672,
+        "description": "AOD SMM GUID HOB search"
+      }
+    ],
+    "hobs": [
+      "30b174f3-7712-4cca-bd13-d0b8a8801997"
+    ]
   }
 ]

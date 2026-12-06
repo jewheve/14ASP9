@@ -1,5 +1,7 @@
 # Stage 56 — in progress
 
+Checkpoint 13 traces Camera and UPEP through the native ACPI provider and two independently registered OEM header writers. It also joins the AOD SMM profile descriptor to an APOB GUID HOB. [Checkpoint 13](docs/setup/STAGE56_BATCH13.md)
+
 Checkpoint 12 joins AodSmm named callback registration to the original SMM variable service and the working-profile replacement after submission. Scoped lifecycle evidence covers 232 questions, including 203 field reads and 208 identified consumers. [Checkpoint 12](docs/setup/STAGE56_BATCH12.md)
 
 Checkpoint 11 joins the BDS Cloud title at boot option creation to the native selection and consent branch. It also binds the independent Setup read and the original Boot and BootOrder maintenance write attempts. [Checkpoint 11](docs/setup/STAGE56_BATCH11.md)

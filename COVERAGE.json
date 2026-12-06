@@ -661,7 +661,7 @@
     "static_formset_records": 41,
     "interface_inventory_records": 57,
     "whole_firmware_semantic_coverage": null,
-    "checkpoint": "AOD SMM variable ABI and post-submission working-profile replacement",
+    "checkpoint": "ACPI table provider and OEM header writers, plus AOD SMM APOB provenance",
     "metrics": {
       "denominators": {
         "interface_inventory_records": 57,
@@ -751,6 +751,7 @@
     "checkpoint_9_input_commit": "c58c8482d9c0aaeef630c01da551084db09ca763",
     "checkpoint_10_input_commit": "4eb9cde41bee258ee05914cb9c312957a1576e44",
     "checkpoint_11_input_commit": "0a57927f7cd01c821144a754cc302de85d99db45",
-    "checkpoint_12_input_commit": "709c08e1d1383dae4c7e7942ec167291407f3aa8"
+    "checkpoint_12_input_commit": "709c08e1d1383dae4c7e7942ec167291407f3aa8",
+    "checkpoint_13_input_commit": "21cbd19a7b7f8d55c5084f64ba8bfdd0e6cf9e9b"
   }
 }

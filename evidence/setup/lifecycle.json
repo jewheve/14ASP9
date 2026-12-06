@@ -2434,6 +2434,40 @@
       ],
       "board_applicability": "UNKNOWN",
       "value_state": "OVERWRITTEN"
+    },
+    {
+      "id": "L56-ACPI-PUBLICATION-SCOPE",
+      "questions": [
+        "Q:decoded-main:d9ae57",
+        "Q:decoded-main:d993f2",
+        "Q:decoded-main:d99042",
+        "Q:decoded-main:d990f3",
+        "Q:decoded-main:d99114"
+      ],
+      "fields": [],
+      "scope": "Standard ACPI protocol instance and eligible OEM header writers",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-ACPI-TABLE-PROVIDER",
+        "S56-ACPI-OEM-SSDT-HEADERS",
+        "S56-ACPI-DSDT-ONLY-OVERRIDE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "delivery",
+          "state": "VERIFIED",
+          "detail": "Camera and UPEP submissions use the standard ACPI Table interface published by AcpiSupportDxe. Its installed member consumes the selected table and can publish the installed entry."
+        },
+        {
+          "checkpoint": "consumer_acceptance",
+          "state": "UNKNOWN",
+          "detail": "The board protocol status and final installed AML and headers remain open. The header paths can modify the candidate after a consuming call receives it."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "AcpiSupportDxe InstallAcpiTable"
+      ]
     }
   ],
   "dependencies": [
@@ -2574,7 +2608,7 @@
       ],
       "question": "Which camera SSDT and sensors are enumerated on 14ASP9?",
       "last_verified": "AmdIspCamera 0x9c8 submits the chosen matching table.",
-      "missing": "Runtime FV2 enumeration, actual consumer status and selected camera hardware.",
+      "missing": "Runtime FV2 enumeration, actual callback ordering and installed headers or AML, consumer status and selected camera hardware.",
       "evidence_needed": "Correlate read-only installed ACPI table headers and device identities to the original 11 assets and the selected platform policy."
     },
     {

@@ -39,6 +39,10 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "pbs_typec" -> pbsTypeC(emu);
                 case "pmf_pei" -> pmfPei(emu);
                 case "aod_shape" -> aodShape(emu);
+                case "acpi_override_scope" -> acpiOverrideScope(emu);
+                case "acpi_provider_scope" -> acpiProviderScope(emu);
+                case "acpi_oem_header" -> acpiOemHeader(emu);
+                case "acpi_override_header" -> acpiOverrideHeader(emu);
                 case "camera_install" -> cameraInstall(emu);
                 case "ip4_route" -> ip4Route(emu);
                 case "ip6_route" -> ip6Route(emu);
@@ -1343,6 +1347,107 @@ public class Stage56DecisionAudit extends GhidraScript {
             }
             long end = stepTo(emu, gate, rva(enabled), rva(disabled));
             require(end == rva(value == 0 ? disabled : enabled), "USB4 consumer boolean gate");
+            checked++;
+        }
+        return checked;
+    }
+
+    private int acpiOverrideScope(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int sig : new int[] {0x54445344, 0x54445353, 0x50434146}) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RCX", BUFFER + 0x800);
+            emu.writeRegister("RDX", BUFFER);
+            emu.writeRegister("R8", 0x40);
+            emu.writeRegister("R9", BUFFER + 0x900);
+            put32(emu, BUFFER, sig);
+            put32(emu, BUFFER + 4, 0x40);
+            long end = stepTo(emu, 0x680, rva(0x6ab), rva(0x72c));
+            require(end == rva(sig == 0x54445344 ? 0x6ab : 0x72c), "ACPI wrapper signature scope");
+            if (end == rva(0x72c)) {
+                require(emu.readRegister("RDX").longValue() == BUFFER
+                        && emu.readRegister("R8").longValue() == 0x40,
+                        "ACPI wrapper tail call preserves the SSDT or other table argument");
+            }
+            checked++;
+        }
+        for (boolean marker : new boolean[] {false, true}) {
+            for (boolean opcode : new boolean[] {false, true}) {
+                emu.writeRegister("RDX", BUFFER + 6);
+                putByte(emu, BUFFER - 1, opcode ? 0x80 : 0x81);
+                put32(emu, BUFFER, marker ? 0x564e5148 : 0);
+                put64(emu, rva(0x10c0), BUFFER + 0x600);
+                long end = stepTo(emu, 0x6bf, rva(0x6ce), rva(0x6e2));
+                require(end == rva(marker && opcode ? 0x6ce : 0x6e2), "ACPI DSDT marker and opcode");
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int acpiProviderScope(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (boolean table : new boolean[] {false, true}) {
+            for (boolean key : new boolean[] {false, true}) {
+                for (boolean length : new boolean[] {false, true}) {
+                    emu.writeRegister("RSI", key ? BUFFER + 0x300 : 0);
+                    emu.writeRegister("RDX", table ? BUFFER : 0);
+                    emu.writeRegister("R8", 0x40);
+                    put32(emu, BUFFER + 4, length ? 0x40 : 0x44);
+                    long end = stepTo(emu, 0xe7e, rva(0xe9c), rva(0xf7a));
+                    require(end == rva(table && key && length ? 0xe9c : 0xf7a),
+                            "ACPI provider validates pointers and supplied table length");
+                    checked++;
+                }
+            }
+        }
+        for (int action : new int[] {0, 1, 2, 3}) {
+            for (int replacementSize : new int[] {0x3c, 0x40, 0x44}) {
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("RDI", BUFFER);
+                emu.writeRegister("RBX", BUFFER + 0x100);
+                emu.writeRegister("R14", BUFFER + 0x400);
+                emu.writeRegister("RSI", BUFFER + 0x500);
+                put32(emu, STACK + 0x24, action);
+                put32(emu, BUFFER + 4, 0x40);
+                put32(emu, BUFFER + 0x104, replacementSize);
+                put64(emu, BUFFER + 0x400, BUFFER);
+                putByte(emu, BUFFER + 0x500, 0);
+                stepTo(emu, 0x2232, rva(0x2258), rva(0x225b));
+                boolean useReplacement = action == 2 && replacementSize <= 0x40;
+                require(get64(emu, BUFFER + 0x400) == BUFFER + (useReplacement ? 0x100 : 0),
+                        "ACPI provider replacement is conditional");
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int acpiOemHeader(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (String tableId : new String[] {"CAM1    ", "CAM11   ", "UPEP\0\0\0\0", "Hetero\0\0"}) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RCX", BUFFER);
+            put32(emu, BUFFER, 0x54445353);
+            emu.writeMemory(absolute(BUFFER + 0x10),
+                            tableId.getBytes(java.nio.charset.StandardCharsets.US_ASCII));
+            long end = stepTo(emu, 0x870, rva(0x8f4), rva(0x9b0));
+            require(end == rva(tableId.startsWith("Hetero") ? 0x9b0 : 0x8f4),
+                    "OEM header callback uses a distinct table-ID exemption");
+            checked++;
+        }
+        return checked;
+    }
+
+    private int acpiOverrideHeader(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int signature : new int[] {0x54445353, 0x54544353, 0x53434146, 0x54425057}) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RCX", BUFFER);
+            put32(emu, BUFFER, signature);
+            long end = stepTo(emu, 0x814, rva(0x876), rva(0x8a8));
+            require(end == rva(signature == 0x54445353 ? 0x8a8 : 0x876),
+                    "ACPI Override checkpoint treats SSDT and SCTT signatures separately");
             checked++;
         }
         return checked;

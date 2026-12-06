@@ -1378,9 +1378,9 @@
     "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
     "hardware_tests": 0,
     "source_registry_promotions": 0,
-    "native_report": "verification/stage56-checkpoint12-setup.json",
+    "native_report": "verification/stage56-checkpoint13-setup.json",
     "native_tools_report": "verification/stage56-checkpoint6-tools.json",
-    "unified_report": "verification/stage56-checkpoint12-suite.json",
+    "unified_report": "verification/stage56-checkpoint13-suite.json",
     "regression": {
       "passed": 56,
       "skipped": 4,
@@ -1407,6 +1407,10 @@
       "pbs_typec": 768,
       "pmf_pei": 768,
       "aod_shape": 216,
+      "acpi_override_scope": 7,
+      "acpi_provider_scope": 20,
+      "acpi_oem_header": 4,
+      "acpi_override_header": 4,
       "camera_install": 1030,
       "ip4_route": 266,
       "ip6_route": 8,
@@ -1433,7 +1437,7 @@
       "usb4_pei_gate": 4,
       "usb4_dxe_gate": 4
     },
-    "native_paths": 50,
+    "native_paths": 54,
     "reproduced_stage55_reference": {
       "byte_identical": true,
       "sha256": "1840f1fa9778deaae6ad8bf089fd669a14dad5f95900c289bffb33252476ac75",
@@ -1445,7 +1449,7 @@
       "native_tools_report": "verification/stage56-tools.json",
       "unified_report": "verification/stage56-suite.json"
     },
-    "native_instruction_windows": 265,
+    "native_instruction_windows": 307,
     "query_join_checks": "PASS",
     "candidate_pass": {
       "status": "CANDIDATE",
@@ -1515,6 +1519,12 @@
       "native_tools_report": "verification/stage56-checkpoint6-tools.json",
       "unified_report": "verification/stage56-checkpoint11-suite.json"
     },
-    "checkpoint_12_input_commit": "709c08e1d1383dae4c7e7942ec167291407f3aa8"
+    "checkpoint_12_input_commit": "709c08e1d1383dae4c7e7942ec167291407f3aa8",
+    "checkpoint_12_reports": {
+      "native_report": "verification/stage56-checkpoint12-setup.json",
+      "native_tools_report": "verification/stage56-checkpoint6-tools.json",
+      "unified_report": "verification/stage56-checkpoint12-suite.json"
+    },
+    "checkpoint_13_input_commit": "21cbd19a7b7f8d55c5084f64ba8bfdd0e6cf9e9b"
   }
 }

@@ -118,3 +118,10 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 | Record | Last verified | Missing evidence |
 | --- | --- | --- |
 | `U55-AOD`, `U56-AOD-PEI-SHAPE`, `U55-PERSIST` | Named `AodSetupStx` SMM storage processing reaches a primary and a snapshot write. The post-submit callback can replace working memory profile fields. | Source and actual contents of the SMM profile descriptor, storage acceptance, a snapshot reader and the final hardware response. The local read minimum does not establish the input shape for every callback. |
+
+## Checkpoint 13
+
+| Record | Last verified | Missing evidence |
+| --- | --- | --- |
+| `U56-CAMERA-LIVE`, `U56-UPEP-LIVE` | Native ACPI provider consumes the table and contains a replacement checkpoint with two OEM header writers. | Actual callback sequence, final installed table contents and board behavior. |
+| `U55-AOD` | AodSmm searches the original APOB GUID HOB and selects a profile descriptor by identifiers and instance. | Actual APOB contents, downstream consumers and hardware acceptance. |
