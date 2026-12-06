@@ -6349,5 +6349,403 @@
         "attributes": 7
       }
     ]
+  },
+  {
+    "id": "S56-AOD-SMM-VARIABLES",
+    "kind": "variable_access",
+    "status": "STATIC_VERIFIED",
+    "summary": "AodSmm registers a named storage callback and uses the SMM variable protocol for separate AodSetupStx reads and paired primary and snapshot writes.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            4902,
+            4922
+          ],
+          [
+            9732,
+            9792
+          ],
+          [
+            9957,
+            10004
+          ],
+          [
+            10273,
+            10325
+          ],
+          [
+            21740,
+            21796
+          ],
+          [
+            27052,
+            27120
+          ],
+          [
+            8576,
+            8916
+          ],
+          [
+            7776,
+            7815
+          ],
+          [
+            7841,
+            8143
+          ],
+          [
+            8151,
+            8522
+          ],
+          [
+            7616,
+            7644
+          ],
+          [
+            9520,
+            9614
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:df3009",
+      "V56-AOD-SETUP-LAST",
+      "S56-AOD-DXE-PERSISTENCE"
+    ],
+    "open": [
+      "U55-AOD",
+      "U56-AOD-PEI-SHAPE",
+      "U55-PERSIST"
+    ],
+    "subsystems": [
+      "AMD CBS / AOD"
+    ],
+    "decisions": [
+      {
+        "condition": "SMM setup locates the required protocols and enters the callback registration chain",
+        "effect": "The original module publishes registration method 0x2180. Its first table member binds the registration at 0x69ac to original AodSetupStx and callback 0x5dfc. The type 2 list node retains the name, callback and probed variable length."
+      },
+      {
+        "condition": "A type 2 storage read runs with the original named node",
+        "effect": "Resolve EFI_SMM_VARIABLE_PROTOCOL and call slot +0x00 with zero length and null data. Exact EFI_BUFFER_TOO_SMALL enables allocation and a second read using the same node name and namespace."
+      },
+      {
+        "condition": "Second read reaches returned-size validation",
+        "effect": "Require nonnegative status, returned size at least 0x2c and original UINT16 header length equal to returned size. Success attaches the buffer and its length to the node. An invalid result frees the candidate and clears the working output. This is the local helper minimum, not proof every callback can consume all its fields at that size."
+      },
+      {
+        "condition": "A cached buffer reaches the storage write path",
+        "effect": "Require both the earlier probed length and current header-derived length to be nonzero and equal. Slot +0x10 submits the primary store with attributes 7 and the current buffer."
+      },
+      {
+        "condition": "The primary write is nonnegative",
+        "effect": "The SMM routine locates the service again and submits the same bytes and count under the %sLast-derived name. It branches using the saved primary result. The independent event and variable service outcomes remain scoped."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 36880,
+        "guid": "5ed15dc0-edef-4161-9151-6014c4cc630c"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 37152,
+        "guid": "ed32d533-99e6-4209-9cc0-2d72cdd998a7"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 40896,
+        "utf16": "AodSetupStx"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 40880,
+        "utf16": "%sLast"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 37552,
+        "width": 8,
+        "value": 8576
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 37892,
+        "width": 4,
+        "value": 196608
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 37896,
+        "width": 8,
+        "value": 27052
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 4912,
+        "target_rva": 9732
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 10301,
+        "target_rva": 21596
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 8785,
+        "target_rva": 10336
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 7939,
+        "target_rva": 15124
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 8067,
+        "target_rva": 15280
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 8394,
+        "target_rva": 10336
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 8451,
+        "target_rva": 7468
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 9569,
+        "target_rva": 7712
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 27052,
+        "description": "AOD SMM named callback registration"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 8576,
+        "description": "AOD SMM registration method"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 7712,
+        "description": "AOD SMM storage transfer"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 24060,
+        "description": "AOD SMM type 2 working-store callback"
+      }
+    ],
+    "protocols": [
+      "ed32d533-99e6-4209-9cc0-2d72cdd998a7",
+      "EFI_SMM_VARIABLE_PROTOCOL"
+    ],
+    "variable_access": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 8830,
+        "store": "VS:decoded-main:df3009",
+        "operation": "probe",
+        "service": "EFI_SMM_VARIABLE_PROTOCOL",
+        "buffer": "null",
+        "operation_detail": "registration size"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 7908,
+        "store": "VS:decoded-main:df3009",
+        "operation": "probe",
+        "service": "EFI_SMM_VARIABLE_PROTOCOL",
+        "buffer": "null"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 8034,
+        "store": "VS:decoded-main:df3009",
+        "operation": "read",
+        "service": "EFI_SMM_VARIABLE_PROTOCOL",
+        "buffer": "allocated"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 8314,
+        "store": "VS:decoded-main:df3009",
+        "operation": "write",
+        "service": "EFI_SMM_VARIABLE_PROTOCOL",
+        "buffer": "working_aod",
+        "attributes": 7
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 8428,
+        "store": "V56-AOD-SETUP-LAST",
+        "operation": "write",
+        "service": "EFI_SMM_VARIABLE_PROTOCOL",
+        "buffer": "same_as_primary",
+        "attributes": 7
+      }
+    ]
+  },
+  {
+    "id": "S56-AOD-SMM-PROFILE-OVERRIDE",
+    "kind": "settings_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "AodSmm can replace a memory policy group in its working AodSetupStx copy after the variable submission, then tests the resulting control byte.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            6832,
+            6880
+          ],
+          [
+            27436,
+            27540
+          ],
+          [
+            8449,
+            8474
+          ],
+          [
+            7562,
+            7616
+          ],
+          [
+            27324,
+            27433
+          ],
+          [
+            27120,
+            27207
+          ],
+          [
+            26776,
+            26837
+          ],
+          [
+            26837,
+            26988
+          ],
+          [
+            26988,
+            27042
+          ],
+          [
+            27290,
+            27303
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:df3009",
+      "Q:decoded-main:df5773",
+      "Q:decoded-main:df5479",
+      "Q:decoded-main:df54fd",
+      "Q:decoded-main:df5546",
+      "Q:decoded-main:df55b7",
+      "Q:decoded-main:df55f6",
+      "Q:decoded-main:df56dd",
+      "S56-AOD-SMM-VARIABLES"
+    ],
+    "open": [
+      "U55-AOD",
+      "U56-AOD-PEI-SHAPE",
+      "U55-PERSIST"
+    ],
+    "subsystems": [
+      "AMD CBS / AOD"
+    ],
+    "decisions": [
+      {
+        "condition": "The native primary write is nonnegative and the storage path invokes the registered apply callback",
+        "effect": "Pass the same working buffer to the type 5 callback list at 0x2103. The original registration uses 0x6ab4 which transfers the third argument to 0x69f0. The profile transformation at 0x6a2f is downstream of the earlier variable submissions."
+      },
+      {
+        "condition": "The prior profile-load function returns a platform descriptor or clears the cache",
+        "effect": "The earlier code supplies the output of 0x6b2c to global 0xac78 when its status is nonnegative. The profile helper requires the exact stored +0x38 value 1, a nonnull descriptor and its +0x30 byte nonzero."
+      },
+      {
+        "condition": "The profile-specific branch is selected",
+        "effect": "Use stored +0x39 as a table index. Replace working +0x198 with value 1 and replace +0x199, +0x19b and +0x19d with descriptor-derived words. The selected table row separately determines whether +0x1a2 is set or cleared. These are post-write working fields."
+      },
+      {
+        "condition": "The expected profile data is unavailable",
+        "effect": "A selector other than 1 or a missing descriptor bypasses the scoped overrides. The disabled descriptor flag selects EFI_UNSUPPORTED for the helper. Its caller still reaches its own test of the current +0x198 field."
+      },
+      {
+        "condition": "The final working byte at +0x198 is given to the next branch",
+        "effect": "Values 1 and 2 enter the conditional translation of +0x19d. Other values skip that branch; the common downstream call still occurs. Applied hardware values and later policy are open."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 37904,
+        "width": 4,
+        "value": 458752
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 37908,
+        "width": 8,
+        "value": 27324
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 6839,
+        "target_rva": 27436
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 8451,
+        "target_rva": 7468
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 27183,
+        "target_rva": 26748
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 27298,
+        "target_rva": 28708
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 27120,
+        "description": "AOD SMM working policy callback"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 26748,
+        "description": "Profile descriptor projection"
+      },
+      {
+        "module": "PE:decoded-main:df9d2c",
+        "rva": 27436,
+        "description": "Profile descriptor availability check"
+      }
+    ]
   }
 ]

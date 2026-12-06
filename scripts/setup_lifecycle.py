@@ -261,18 +261,23 @@ def reverse_lookup(kind, key, tables, records, lifecycle, paths):
 
     if kind == "variable":
         names = {wanted}
+        access_stores = set()
         for row in tables["runtime-variables"]:
             if not any(str(row.get(k, "")).casefold() == wanted for k in ("id", "name", "guid")):
                 continue
             matched.add(row["id"])
-            ids = set(row.get("related_stores", [])) | set(row.get("inputs", []))
+            ids = set(row.get("related_stores", []))
             if row.get("varstore"):
                 ids.add(row["varstore"])
+            access_stores.update(ids | {row["id"]})
+            ids.update(row.get("inputs", []))
             names.update(records[i]["name"].casefold() for i in ids if records[i].get("name"))
             matched.update(ids)
         for row in tables["varstores"]:
             if any(str(row.get(k, "")).casefold() in names for k in ("id", "name", "guid")):
                 matched.add(row["id"])
+            if any(str(row.get(k, "")).casefold() == wanted for k in ("id", "name", "guid")):
+                access_stores.add(row["id"])
         for identifier in matched:
             declared.update(groups[identifier])
         for xref in tables["xrefs"]:
@@ -344,7 +349,7 @@ def reverse_lookup(kind, key, tables, records, lifecycle, paths):
         result["verified_variable_access"] = [
             dict(access, path=path["id"]) for path in paths if path["id"] in path_ids
             for access in path.get("variable_access", [])
-            if (kind != "variable" or access["store"] in matched)
+            if (kind != "variable" or access["store"] in access_stores)
             and (kind != "module" or access["module"] in matched)
         ]
     return result

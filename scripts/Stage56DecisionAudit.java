@@ -50,6 +50,7 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "pxe_uri_gate" -> pxeUriGate(emu);
                 case "dialog_callback" -> dialogCallback(emu);
                 case "uma_sync" -> umaSync(emu);
+                case "aod_smm_storage" -> aodSmmStorage(emu);
                 case "aod_dxe_routes" -> aodDxeRoutes(emu);
                 case "system_config_mirror" -> systemConfigMirror(emu);
                 case "front_bds_checkpoint" -> frontBdsCheckpoint(emu);
@@ -1345,6 +1346,104 @@ public class Stage56DecisionAudit extends GhidraScript {
             checked++;
         }
         return checked;
+    }
+
+    private int aodSmmStorage(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        long[] statuses = {0, 1, NOT_FOUND};
+        emu.writeRegister("RSP", STACK);
+        emu.writeRegister("RCX", BUFFER);
+        stepTo(emu, 0x69ac, rva(0x69e9));
+        long sp = emu.readRegister("RSP").longValue();
+        require(emu.readRegister("RDX").longValue() == 2
+                && emu.readRegister("R9").longValue() == rva(0x5dfc)
+                && get64(emu, sp + 0x20) == rva(0x9fc0), "AOD SMM type 2 registration identity");
+        checked++;
+        emu.writeRegister("RSP", STACK);
+        emu.writeRegister("RBP", BUFFER);
+        emu.writeRegister("R12", 0);
+        emu.writeRegister("R15", BUFFER + 0x100);
+        stepTo(emu, 0x1ec3, rva(0x1ee4));
+        require(emu.readRegister("RCX").longValue() == BUFFER + 0x100
+                && emu.readRegister("RDX").longValue() == rva(0x9010)
+                && get64(emu, BUFFER + 0x50) == 0 && get64(emu, STACK + 0x20) == 0,
+                "AOD SMM variable probe arguments");
+        checked++;
+        for (long status : statuses) {
+            for (int size : new int[] {0x2b, 0x2c, 0x320}) {
+                for (boolean match : new boolean[] {false, true}) {
+                    emu.writeRegister("RSP", STACK);
+                    emu.writeRegister("RBP", BUFFER);
+                    emu.writeRegister("RBX", BUFFER + 0x100);
+                    put32(emu, BUFFER + 0x100, size + (match ? 0 : 1));
+                    put64(emu, BUFFER + 0x50, size);
+                    emu.writeRegister("RAX", status);
+                    long end = stepTo(emu, 0x1f64, rva(0x1f80), rva(0x1f9c));
+                    require(end == rva(status >= 0 && size >= 0x2c && match ? 0x1f9c : 0x1f80),
+                            "AOD SMM second read status and header size");
+                    checked++;
+                }
+            }
+        }
+        emu.writeRegister("RSP", STACK);
+        emu.writeRegister("RBP", BUFFER);
+        emu.writeRegister("R12", BUFFER + 0x100);
+        emu.writeRegister("R14", 0x320);
+        emu.writeRegister("R15", BUFFER + 0x500);
+        emu.writeMemory(absolute(BUFFER + 0x100),
+                        ("AodSetupStx" + '\0').getBytes(java.nio.charset.StandardCharsets.UTF_16LE));
+        stepTo(emu, 0x205e, rva(0x207a));
+        requireAodSmmWrite(emu, BUFFER + 0x100);
+        checked++;
+        stepTo(emu, 0x20a9, rva(0x20ec));
+        requireAodSmmWrite(emu, BUFFER - 0x48);
+        byte[] name = ("AodSetupStxLast" + '\0').getBytes(java.nio.charset.StandardCharsets.UTF_16LE);
+        require(java.util.Arrays.equals(name, emu.readMemory(absolute(BUFFER - 0x48), name.length)),
+                "AOD SMM snapshot format");
+        checked++;
+        long descriptor = BUFFER + 0x700;
+        for (int selector : new int[] {0, 1, 2}) {
+            for (int available : new int[] {0, 1, 2}) {
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("R8", BUFFER);
+                put64(emu, rva(0xac78), available == 0 ? 0 : descriptor);
+                putByte(emu, descriptor + 0x30, available == 2 ? 1 : 0);
+                putByte(emu, BUFFER + 0x38, selector);
+                putByte(emu, BUFFER + 0x39, 1);
+                putByte(emu, BUFFER + 0x198, 2);
+                put32(emu, BUFFER + 0x199, 0x22221111);
+                put32(emu, BUFFER + 0x19d, 0x00003333);
+                putByte(emu, descriptor + 0x7e, 3);
+                putByte(emu, descriptor + 0x7f, 5);
+                long end = stepTo(emu, 0x687c, rva(0x69a2), rva(0x69a4));
+                boolean applied = selector == 1 && available == 2;
+                boolean rejected = selector == 1 && available == 1;
+                require(end == rva(rejected ? 0x69a4 : 0x69a2), "AOD SMM profile gate");
+                require(Byte.toUnsignedInt(emu.readMemory(absolute(BUFFER + 0x198), 1)[0])
+                        == (applied ? 1 : 2), "AOD SMM profile replaces the working control mode");
+                require(read32(emu, BUFFER + 0x199) == (applied ? 0x00fa0096 : 0x22221111)
+                        && (read32(emu, BUFFER + 0x19d) & 0xffff) == (applied ? 150 : 0x3333),
+                        "AOD SMM profile derives working fields from a separate descriptor");
+                checked++;
+            }
+        }
+        for (int mode : new int[] {0, 1, 2, 3, 255}) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RBX", BUFFER);
+            putByte(emu, BUFFER + 0x198, mode);
+            long end = stepTo(emu, 0x6a34, rva(0x6a40), rva(0x6a9a));
+            require(end == rva(mode == 1 || mode == 2 ? 0x6a40 : 0x6a9a), "AOD SMM consumer selector");
+            checked++;
+        }
+        return checked;
+    }
+
+    private void requireAodSmmWrite(EmulatorHelper emu, long name) throws Exception {
+        require(emu.readRegister("RCX").longValue() == name
+                && emu.readRegister("RDX").longValue() == rva(0x9010)
+                && emu.readRegister("R8").longValue() == 7
+                && emu.readRegister("R9").longValue() == 0x320
+                && get64(emu, STACK + 0x20) == BUFFER + 0x500, "AOD SMM write arguments");
     }
 
     private int cloudSelectedOption(EmulatorHelper emu) throws Exception {

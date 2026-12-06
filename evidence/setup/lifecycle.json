@@ -2341,6 +2341,99 @@
       "consumers": [
         "BDS boot option maintenance scan"
       ]
+    },
+    {
+      "id": "L56-AOD-SMM-PROFILE-SELECTOR",
+      "questions": [
+        "Q:decoded-main:df5773"
+      ],
+      "fields": [],
+      "scope": "Profile selection on the post-submit SMM working copy",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-AOD-SMM-VARIABLES",
+        "S56-AOD-SMM-PROFILE-OVERRIDE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "AodSmm 0x6898 tests +0x38 for exact value 1. The elected path reads the selector +0x39 at 0x68c8."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "A viable profile descriptor is required before any of the reviewed working writes."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "AOD SMM profile descriptor projection"
+      ]
+    },
+    {
+      "id": "L56-AOD-SMM-VDDIO",
+      "questions": [
+        "Q:decoded-main:df5479"
+      ],
+      "fields": [],
+      "scope": "Post-submit replacement and subsequent scoped consumer",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-AOD-SMM-PROFILE-OVERRIDE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "The descriptor-qualified branch writes 1 to +0x198, replacing the current working mode."
+        },
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The later 0x6a34 load checks the resulting working mode."
+        },
+        {
+          "checkpoint": "continuing_effect",
+          "state": "VERIFIED",
+          "detail": "Only values 1 and 2 reach the distinct translation branch."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "AOD SMM working policy callback"
+      ],
+      "value_state": "OVERWRITTEN"
+    },
+    {
+      "id": "L56-AOD-SMM-DIMM-OVERRIDES",
+      "questions": [
+        "Q:decoded-main:df54fd",
+        "Q:decoded-main:df5546",
+        "Q:decoded-main:df55b7",
+        "Q:decoded-main:df55f6",
+        "Q:decoded-main:df56dd"
+      ],
+      "fields": [],
+      "scope": "Descriptor projection into the post-submit SMM working copy",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-AOD-SMM-PROFILE-OVERRIDE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Working VDD and VDDQ words at +0x199 and +0x19b and memory control byte at +0x1a2 are replaced in the selected profile branch."
+        },
+        {
+          "checkpoint": "retention",
+          "state": "UNKNOWN",
+          "detail": "These replacements occur after the audited variable submissions. No later writeback or reboot retention is established."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "value_state": "OVERWRITTEN"
     }
   ],
   "dependencies": [

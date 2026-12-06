@@ -1378,9 +1378,9 @@
     "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
     "hardware_tests": 0,
     "source_registry_promotions": 0,
-    "native_report": "verification/stage56-checkpoint11-setup.json",
+    "native_report": "verification/stage56-checkpoint12-setup.json",
     "native_tools_report": "verification/stage56-checkpoint6-tools.json",
-    "unified_report": "verification/stage56-checkpoint11-suite.json",
+    "unified_report": "verification/stage56-checkpoint12-suite.json",
     "regression": {
       "passed": 56,
       "skipped": 4,
@@ -1425,6 +1425,7 @@
       "cloud_maint": 12,
       "cloud_confirm": 10,
       "aod_dxe_routes": 16,
+      "aod_smm_storage": 36,
       "front_bds_checkpoint": 3,
       "front_enrollment": 9,
       "system_config_mirror": 13,
@@ -1432,7 +1433,7 @@
       "usb4_pei_gate": 4,
       "usb4_dxe_gate": 4
     },
-    "native_paths": 48,
+    "native_paths": 50,
     "reproduced_stage55_reference": {
       "byte_identical": true,
       "sha256": "1840f1fa9778deaae6ad8bf089fd669a14dad5f95900c289bffb33252476ac75",
@@ -1444,7 +1445,7 @@
       "native_tools_report": "verification/stage56-tools.json",
       "unified_report": "verification/stage56-suite.json"
     },
-    "native_instruction_windows": 243,
+    "native_instruction_windows": 265,
     "query_join_checks": "PASS",
     "candidate_pass": {
       "status": "CANDIDATE",
@@ -1508,6 +1509,12 @@
       "native_tools_report": "verification/stage56-checkpoint6-tools.json",
       "unified_report": "verification/stage56-checkpoint10-suite.json"
     },
-    "checkpoint_11_input_commit": "0a57927f7cd01c821144a754cc302de85d99db45"
+    "checkpoint_11_input_commit": "0a57927f7cd01c821144a754cc302de85d99db45",
+    "checkpoint_11_reports": {
+      "native_report": "verification/stage56-checkpoint11-setup.json",
+      "native_tools_report": "verification/stage56-checkpoint6-tools.json",
+      "unified_report": "verification/stage56-checkpoint11-suite.json"
+    },
+    "checkpoint_12_input_commit": "709c08e1d1383dae4c7e7942ec167291407f3aa8"
   }
 }

@@ -112,3 +112,9 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 | Record | Last verified | Missing evidence |
 | --- | --- | --- |
 | `U56-APP-ENTRY` | Exact Cloud title selects the BDS confirmation path from a supplied boot object. The separate maintenance path uses its own Setup +0x293 read and submits a Boot variable deletion request and a BootOrder write attempt. | The supported presentation context and producer of the selected object, service acceptance and the CbmrDriver and text renderer joins. |
+
+## Checkpoint 12
+
+| Record | Last verified | Missing evidence |
+| --- | --- | --- |
+| `U55-AOD`, `U56-AOD-PEI-SHAPE`, `U55-PERSIST` | Named `AodSetupStx` SMM storage processing reaches a primary and a snapshot write. The post-submit callback can replace working memory profile fields. | Source and actual contents of the SMM profile descriptor, storage acceptance, a snapshot reader and the final hardware response. The local read minimum does not establish the input shape for every callback. |

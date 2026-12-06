@@ -7,6 +7,8 @@ Work directly on main. Read [AGENTS.md](../AGENTS.md), [RESEARCH_DIRECTION.md](R
 
 Start with [Stage 56](STAGE56.md), the [setup database](../evidence/setup/README.md) and [open evidence](setup/UNKNOWN.md). Stage 55 is closed as the engineering reference baseline. Its structural catalog, reviewed paths, scoped tests and owner observations remain historical evidence. Every unresolved U55 record remains active in Stage 56 under its original ID.
 
+Checkpoint 12 verifies AOD SMM reads and submissions and the post-submit profile transformation. Continue at AodSmm `0x8100` for the platform descriptor, `0x7024` for the downstream common consumer, and look for the reader of `AodSetupStxLast`. [AOD SMM storage and profile](setup/STAGE56_BATCH12.md)
+
 Checkpoint 11 verifies the Cloud dispatch and maintenance routes independently. At BdsDxe `0xad20`, bind the actual producer of the selected boot object. The exact title at `0x91d4`, the consent at `0x9507` and the independent cleanup caller at `0x1befa` are now pinned. [Cloud selection and removal](setup/STAGE56_BATCH11.md)
 
 Checkpoint 10 binds the native CBS USB4 overrides to AmdSetup and their dependent PCD reads. For ordering start at AmdSocFp8StxKrkPei `0x57d`, CbsBasePeiSTX `0x801` and the separate FCH PBS writer. Follow the USB4 DXE consumer calls at `0x1a10` and `0x28cc`. [USB4 policy paths](setup/STAGE56_BATCH10.md)

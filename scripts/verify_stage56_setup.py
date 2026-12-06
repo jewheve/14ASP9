@@ -55,6 +55,7 @@ FIXTURES = {
     "cloud_maint": ("PE:decoded-main:3edda0", 12),
     "cloud_confirm": ("PE:decoded-main:87d168", 10),
     "aod_dxe_routes": ("PE:decoded-main:dca124", 16),
+    "aod_smm_storage": ("PE:decoded-main:df9d2c", 36),
     "front_bds_checkpoint": ("PE:decoded-main:13ac30", 3),
     "front_enrollment": ("PE:decoded-main:f14c28", 9),
     "system_config_mirror": ("PE:decoded-main:87d168", 13),
@@ -330,6 +331,12 @@ def check_query_joins(tables, records, lifecycle, paths):
     require({(r["operation"], r["rva"]) for r in ip6["verified_variable_access"]}
             == {("write", 0x79f2), ("probe", 0x76f5), ("read", 0x7748), ("write", 0x786a)},
             "IPv6 dynamic variable identity lost")
+    aod_snapshot = reverse_lookup("variable", "AodSetupStxLast", tables, records, lifecycle, all_paths)
+    require({(r["operation"], r["rva"]) for r in aod_snapshot["verified_variable_access"]}
+            == {("write", 0x6cc8), ("write", 0x20ec)}, "AOD snapshot writers lost phase separation")
+    aod_mode = query("Q:decoded-main:df5479", tables, records, lifecycle, all_paths)
+    require("S56-AOD-SMM-PROFILE-OVERRIDE" in aod_mode["evidence"]
+            and aod_mode["unscoped_checkpoints"]["retention"] == "UNKNOWN", "AOD working overwrite scope")
     details = breakdown(tables, records, lifecycle, all_paths)
     front = records["I55-10ec710"]
     require("S56-FRONT-ENROLLMENT" in front["registration_paths"]

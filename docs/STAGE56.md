@@ -175,3 +175,7 @@ The CBS callback supplies five original AmdSetup bytes to separately typed USB4 
 ## Checkpoint 11 — Cloud option title dispatch and removal
 
 BDS reuses the original option title in the duplicate scan and selected-option launch dispatch. The exact title reaches the existing consent branch. The independent boot-option maintenance scan also matches the title, reads Setup +0x293 and can submit Boot and BootOrder changes through the original variable service. The supported board presentation and source of the selected launch request remain open. [Native decisions](setup/STAGE56_BATCH11.md) · [Unified replay](../verification/stage56-checkpoint11-suite.json)
+
+## Checkpoint 12 — AOD SMM storage and working-profile replacement
+
+AodSmm reads the primary store through the named SMM variable protocol and has a separate pair of original storage submissions. The apply callback can override the working VDDIO mode and DIMM fields after the submission boundary. Its descriptor source and the physical outcome remain open. [Native decisions](setup/STAGE56_BATCH12.md) · [Unified replay](../verification/stage56-checkpoint12-suite.json)

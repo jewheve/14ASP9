@@ -2,6 +2,8 @@
 
 ## Current research scope (Stage 56 in progress)
 
+- AOD SMM profile replacement follows the variable submissions. The profile descriptor source and live contents, snapshot reader and effective board behavior are open. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-12)
+- The selected Cloud boot object dispatches by its exact title. The supported board presentation and actual launch request producer remain open. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-11)
 - CBS and FCH can write the same two USB4 router tokens. Actual PEI dispatch order, the effective handoff and adapter acceptance are open. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-10)
 - Front Page enrollment now has a proved BDS checkpoint. The producer of the root LoadFile request and supported menu entry remain open. The SystemConfig shadow copy is separate from eventual Setup persistence. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-9)
 - Checkpoint 8 resolves the native Cloud confirmation result. Board-level Boot option selection and IPv6 reboot retention remain unknown, as do the later AOD snapshot reader and final consumers. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-8)

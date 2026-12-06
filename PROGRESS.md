@@ -1,5 +1,7 @@
 # Stage 56 — in progress
 
+Checkpoint 12 joins AodSmm named callback registration to the original SMM variable service and the working-profile replacement after submission. Scoped lifecycle evidence covers 232 questions, including 203 field reads and 208 identified consumers. [Checkpoint 12](docs/setup/STAGE56_BATCH12.md)
+
 Checkpoint 11 joins the BDS Cloud title at boot option creation to the native selection and consent branch. It also binds the independent Setup read and the original Boot and BootOrder maintenance write attempts. [Checkpoint 11](docs/setup/STAGE56_BATCH11.md)
 
 Checkpoint 10 joins the CBS AmdSetup staging callback to five USB4 policy fields and two pre-CM consumers. It identifies two router tokens with competing FCH writers. Scoped lifecycle evidence covers 226 questions, including 202 with field reads and 207 with identified consumers. [Checkpoint 10](docs/setup/STAGE56_BATCH10.md)
