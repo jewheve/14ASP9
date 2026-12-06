@@ -45,3 +45,11 @@ Lenovo's graphical simulator identifies Yoga Pro 7 14ASP9 (83HN), has five main 
 The model guide supports the normal Setup interface. Effective browser state needs evidence from the corresponding machine and firmware build.
 
 [Lenovo product reference](https://psref.lenovo.com/syspool/Sys/PDF/Yoga/Yoga_Pro_7_14ASP9/Yoga_Pro_7_14ASP9_Spec.pdf) · [Lenovo graphical simulator](https://download.lenovo.com/bsco/index.html#/graphicalsimulator/Yoga%20Pro%207%2014ASP9%20%2883HN%29)
+
+## Cloud recovery option cleanup
+
+The original BDS cleanup distinguishes the existing cloud recovery option by its exact description and reads the corresponding Setup byte from a separately requested buffer. A zero byte selects the cleanup branch. Other tested values skip it. In the original-instruction replay, the branch used the existing output byte even when the mocked variable read failed without writing that byte.
+
+The cleanup helper compacts the in-memory boot order and submits deletion of the matching boot option. The containing function subsequently submits the resulting order by a separate variable operation. The scoped replay passed 29 cases and stopped at firmware service boundaries. Board variable acceptance and supported cloud recovery availability remain open.
+
+Stage 56 remains in progress. Resume cloud recovery from the option producer and the effective variable outcomes. Priority cross-checks remain the Front Page and CbmrApp root callers, the remaining settings stores, and the UEFI variable outcomes and controller behavior identified in the CBS and USB4 paths above.
