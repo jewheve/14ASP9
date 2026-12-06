@@ -1,0 +1,84 @@
+{
+  "scope": "Pinned offline data inspection, bounded original instruction execution, and cross-engine checks. Local analyzer output may contain vendor-derived listings and paths; only hashes and reviewed metadata appear here.",
+  "input_commit": "e8a4caaf886aab37849786acc89f347d6e9addc4",
+  "input_pe": {
+    "module": "PE:decoded-main:dab324",
+    "sha256": "62ebbbe8ee50cc41b7f523138329e13ef5aea3470edf06be4dde73d06b28e736"
+  },
+  "rea": {
+    "version": "7.0.0",
+    "source_commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+    "package_sha256": "a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea",
+    "uefi_replay": "Fresh FD, decoded main, AMD PEI, NVRAM inventory and two offline extraction operations. Pin validation is the unified stage30-rea check.",
+    "mcp": {
+      "status": "OFFLINE_TESTED",
+      "tools": 274,
+      "prompts": 6,
+      "target_free_request": "binary_session",
+      "local_report_sha256": "6f041efeb7275b80419a0f4b8076eee01eb503ee6ec67f885c42b9f5f1d6ac35"
+    },
+    "pe": {
+      "imports": 0,
+      "delay_imports": 0,
+      "exception_directory": "absent",
+      "imports_report_sha256": "15e5e455819e8cd995a143c67cad831ba3b3a3343dc4e828be30ba5f97adb810",
+      "unwind_report_sha256": "3904095cd7343bc600775c2d2770b066205ad306568097a3330bf98bdd15b032"
+    },
+    "kuna_provider": {
+      "reader_rva": 9684,
+      "assembly_rows": 78,
+      "scope": "Selected provider returned assembly and pseudocode. The returned inventory extent is an upper bound.",
+      "local_report_sha256": "00ae1cfef08f167dfd02d12e4819abce821de09bf88ad61cf48eb1f0bde71111"
+    },
+    "managed_ghidra": {
+      "status": "FAILED",
+      "error": "execution_failure",
+      "reason": "The pinned Linux provider attempts the Unix domain socket and Java reported Operation not permitted.",
+      "local_report_sha256": "ea030082c01020260f17ff8efb8420641bfe4fa5c732a2e2bb979d42c89c5d0f"
+    }
+  },
+  "kuna": {
+    "version": "1.1000",
+    "source_commit": "a42c0364798cec80c4363fee0519f0f65b86d5e1",
+    "archive_sha256": "21655687410a8e5782ac0c28b38417406127286b4dd49b35b9f109d85b621099",
+    "binary_sha256": "be2664ed0a727fdef33300706aec1a1bd73b1f1cd58de094bcb8e29bf6576530",
+    "standalone_callback_rva_range": [
+      4892,
+      5364
+    ],
+    "raw_pcode_instructions": 132,
+    "agreement": "All 132 starts match standalone Ghidra and their widths match GNU and LLVM.",
+    "local_report_sha256": "da5316ac4527739ea54b5ff79c0d0de5f7564fe70ccc1b50e54737ce1960cd83"
+  },
+  "standalone_ghidra": {
+    "version": "12.2",
+    "jdk": "Temurin 25.0.5.1+2",
+    "seed_script_sha256": "27892a70bf0fbc72d1edc9bf070ddb21268f8d0e4edea074164488e68f45d51a",
+    "seed_input_sha256": "067751d0383551af95ee4f590a88cb3931b877e75a097179a93eb66664d9f570",
+    "seeded_and_decompiled_functions": {
+      "0x109c": 145,
+      "0x131c": 132,
+      "0x25d4": 67
+    },
+    "starts_crosschecked_with_gnu_and_llvm": 344,
+    "local_log_sha256": "b070ac131bad1c1759c7065d06b51ae01b85b148ca5bb30818f76f42167ad7b4"
+  },
+  "independent_ifr": {
+    "version": "1.6.1",
+    "archive_sha256": "5a18e253e560270387657d0165f317d7319cf6296cd5e58b1f13074557514c57",
+    "binary_sha256": "0c26953bd3b30bf9e44f4cc1babcec6c938816ccd3637946586f33602caf2d83",
+    "opcodes": 19025,
+    "reference_replay_sha256": "1840f1fa9778deaae6ad8bf089fd669a14dad5f95900c289bffb33252476ac75",
+    "byte_identical": true
+  },
+  "native_decoders": {
+    "gnu_objdump": "2.44",
+    "gnu_binary_sha256": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+    "llvm_objdump": "19.1.7",
+    "llvm_library_sha256": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a"
+  },
+  "acpica": {
+    "iasl_sha256": "f2239c601513fae20b5db321ca046a354e25de43292b44d207a25c43cf826e26",
+    "acpiexec_sha256": "ed34c85d909778c833abed6be817dc3f46cf917b2e11a18bb6f6ec7e04776ad3"
+  }
+}

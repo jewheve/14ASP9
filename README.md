@@ -23,14 +23,14 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Partial behavioral models | 60 |
 | Registered C source files | 43 |
 | Stage 55 offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
-| Stage 56 offline regression | [55 passed, 4 skipped, 0 failed](verification/stage56-suite.json) |
+| Stage 56 offline regression | [55 passed, 4 skipped, 0 failed](verification/stage56-checkpoint3-suite.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
 | Bootable reconstructed firmware | Not verified |
 
 Stage 54 recovered the original PEI lookup service and composed it with the recovered CCX consumers using synthetic descriptor lists. The [Stage 55 setup reference](docs/STAGE55.md) now links the original catalog to executable browser selection, three separate BDS request/input paths, the internal Front Page to Device Manager edge, and selected AMD and Lenovo power-policy consumers. The [evidence database](evidence/setup/README.md) includes branch and original-byte records plus separately scoped owner observations. Stage 55 was closed by the owner as the engineering reference baseline. Its remaining interface and setting questions continue in Stage 56 under the same IDs.
 
-The latest Stage 56 checkpoints trace storage and boot gates, the AMD PBS working-buffer defaults, and the internal capsule and recovery application routes. [Stage 56 findings](docs/STAGE56.md) · [Setting queries](docs/setup/LIFECYCLE.md)
+Stage 56 traces storage and boot gates, internal application routes, and six AMD PBS DXE consumers across graphics, audio, camera, WWAN, Lid and Modern Standby. The central query also joins all 24 directly cited Stage 55 question records to their lifecycle evidence. [Stage 56 findings](docs/STAGE56.md) · [Setting queries](docs/setup/LIFECYCLE.md)
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 

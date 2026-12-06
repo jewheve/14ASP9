@@ -66,3 +66,7 @@ BDS locates the protocol installed by `MonitorKeyDxe`, plus optional SimpleTextI
 `UNKNOWN`. BootOrderSmm's EC mailbox validation and protected-variable path, the SMM manufacturing branches, self-healing and the logo checkpoint are distinct state machines. They have not yielded an authorized engineering menu. The documented Novo diagnostic choice is the validated maintenance entry at this level. See `S55-SMM-MODES`, `S55-NOVO-BDS` and `U55-MFG`.
 
 UEFI Boot Services, Runtime Services and standard protocol slots are cross-checked against [UefiSpec.h](https://github.com/tianocore/edk2/blob/d46aa46c8361194521391aa581593e556c707c6e/MdePkg/Include/Uefi/UefiSpec.h), [LoadFile.h](https://github.com/tianocore/edk2/blob/d46aa46c8361194521391aa581593e556c707c6e/MdePkg/Include/Protocol/LoadFile.h) and [FormBrowser2.h](https://github.com/tianocore/edk2/blob/d46aa46c8361194521391aa581593e556c707c6e/MdePkg/Include/Protocol/FormBrowser2.h).
+
+### Checkpoint 3 literal search
+
+The complete 24-byte Front Page vendor device path was found in BdsDxe and FrontPageDxe across 489 hash-checked original PE files. The BDS operand supplies the previously audited path classifier. The CBMR file GUID has one literal hit, within CbmrApp. A caller can assemble a device path, receive it from another component, or use a protocol; these negative literal results leave the corresponding entry producers open. [Replay and exact offsets](../../verification/stage56-checkpoint3-setup.json)

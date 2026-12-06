@@ -1378,9 +1378,9 @@
     "baseline_commit": "13adf02d80e772a94a1f7bb543ddb33cbe381c4f",
     "hardware_tests": 0,
     "source_registry_promotions": 0,
-    "native_report": "verification/stage56-setup.json",
-    "native_tools_report": "verification/stage56-tools.json",
-    "unified_report": "verification/stage56-suite.json",
+    "native_report": "verification/stage56-checkpoint3-setup.json",
+    "native_tools_report": "verification/stage56-checkpoint3-tools.json",
+    "unified_report": "verification/stage56-checkpoint3-suite.json",
     "regression": {
       "passed": 55,
       "skipped": 4,
@@ -1396,14 +1396,40 @@
       "bds": 56,
       "delay": 36,
       "raid": 46,
-      "pbs": 53
+      "pbs": 53,
+      "audio": 46,
+      "wwan": 7,
+      "camera": 57,
+      "edp": 20,
+      "lid": 12,
+      "d3cold": 93
     },
-    "native_paths": 8,
+    "native_paths": 14,
     "reproduced_stage55_reference": {
       "byte_identical": true,
       "sha256": "1840f1fa9778deaae6ad8bf089fd669a14dad5f95900c289bffb33252476ac75",
       "ifr_opcode_ranges": 19025,
       "native_paths": 54
-    }
+    },
+    "checkpoint_2_reports": {
+      "native_report": "verification/stage56-setup.json",
+      "native_tools_report": "verification/stage56-tools.json",
+      "unified_report": "verification/stage56-suite.json"
+    },
+    "native_instruction_windows": 68,
+    "query_join_checks": "PASS",
+    "candidate_pass": {
+      "status": "CANDIDATE",
+      "limits": "Fixed x64 stack base after a direct call; both branch edges considered. No reaching-store proof, type recovery, branch feasibility, callee effects or indirect dispatch. Indexed operands may be unresolved. Exact offsets and overlaps are declaration joins.",
+      "varstore_declarations": 47,
+      "reader_seeds": 6,
+      "fixed_frame_calls": 11,
+      "unresolved_argument_calls": 1,
+      "candidate_uses": 28,
+      "exact_question_matches": 11,
+      "audited_candidate_replays": 9,
+      "report_sha256": "905456324cbb999d300c028158f7b474ee880ff6daa1350872ff0c7070ef888d"
+    },
+    "exact_interface_literal_sweep_pe_count": 489
   }
 }

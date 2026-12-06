@@ -991,16 +991,22 @@
       "U55-PROVIDERS"
     ],
     "artifacts": {
-      "docs/setup/LIFECYCLE.md": "fb0414b060d854dcef0c57b4c129dfd8f3177279828fee375fca67c8a982c023",
-      "evidence/setup/lifecycle.json": "31ae033a0c4bc5c30d0906832571fddeb0a1a8c8129d079c9d874550213a0595",
-      "evidence/setup/paths-stage56.json": "d448b4a0e67bc325347fdd16e8d498e7036aaec6ef6e93a1326067c438b677bd",
+      "docs/setup/LIFECYCLE.md": "c5233e08371bc2127d18b18b58e1a90724a3ab8dacd2328d3cf5c5b102e17c8b",
+      "evidence/setup/lifecycle.json": "7bce9ebf7ab8fca0c1e9ff74716eba3f5901950c3512267e8f57d31198bd785a",
+      "evidence/setup/paths-stage56.json": "a2486a4d237dd14870b42b8db448e0cc6966528aeced9a283c9dc11e03bebccb",
       "verification/stage56-setup.json": "37b7b8b4db68ae444234f6643b640f044c308a94160ae95242746043eef49f1d",
       "verification/stage56-tools.json": "dfe1c0d0e90a5f985c0792fca48a8edab6ed989e53197e9c1c1567b3423f3601",
       "verification/stage56-suite.json": "987b0bee3789e75995004bfcc12884e55d581abd7a6635cf5db4167b96a6111d",
-      "scripts/Stage56DecisionAudit.java": "38d3b48df348ad84ed3f8b283c05d0a4194ec815f6801c6337d4da011ea9601f",
-      "scripts/verify_stage56_setup.py": "75a8666c97554a2b87de61b0f31d5ca48165bb08a667f825295e9f4aa2c96214",
-      "evidence/setup/app-interfaces.json": "5d485533823f8fdf7ddacbd4aead765def86b4f6bdf39ea21f2a677131679822"
+      "scripts/Stage56DecisionAudit.java": "972bd156e448289dfe08a75c53f991b8fd27d2ec8a151400c791a159c6ef4008",
+      "scripts/verify_stage56_setup.py": "d6f37fdf06c69b76652c8b41684427c23bc340680f27317f089669321c9e39b1",
+      "evidence/setup/app-interfaces.json": "5d485533823f8fdf7ddacbd4aead765def86b4f6bdf39ea21f2a677131679822",
+      "scripts/setup_field_candidates.py": "14f6d632dec3e970179f160e96b84f176c4413110d9a6cec810c19d9d47fbfc4",
+      "scripts/setup_lifecycle.py": "268b23f7387ba9b15e26d278da268ddeb6e83bad33dbbc608d6aece1b4191a4b",
+      "verification/stage56-checkpoint3-setup.json": "cdbe150b9d17739c977ddf9860b9afd718a8968ff87c62445a5a3ade4e1841cf",
+      "verification/stage56-checkpoint3-suite.json": "955906a4a46a03360c6d9506a7bbf8e7cf7d314b9584def42862310d745e64fc",
+      "verification/stage56-checkpoint3-tools.json": "75b79feaaf8e8967d3f72c29536b1e8f302066ec9063a271ad6df948339da90b"
     },
-    "checkpoint_1_commit": "3a24b2a91df868e71eb46bcb2a674bf0acf8b66c"
+    "checkpoint_1_commit": "3a24b2a91df868e71eb46bcb2a674bf0acf8b66c",
+    "checkpoint_2_commit": "e8a4caaf886aab37849786acc89f347d6e9addc4"
   }
 }

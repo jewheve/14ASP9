@@ -1007,5 +1007,477 @@
         "effect": "The title bytes flow through the local text helpers to SystemTable->ConOut slot +8 OutputString. The renderer also calls SetCursorPosition and EnableCursor on the same interface. This title path uses the text protocol even though initialization probes HII Database."
       }
     ]
+  },
+  {
+    "id": "S56-PBS-AUDIO",
+    "kind": "setting_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "Audio DXE reads two independent PBS bytes in separate CPM calls; its reader can synthesize and adjust a fallback buffer.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:dbb7b0",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            986,
+            1095
+          ],
+          [
+            1154,
+            1222
+          ],
+          [
+            1232,
+            1516
+          ],
+          [
+            1516,
+            1561
+          ],
+          [
+            1589,
+            2154
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:dbb7b0",
+        "rva": 2320,
+        "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226"
+      },
+      {
+        "module": "PE:decoded-main:dbb7b0",
+        "rva": 2400,
+        "value": 502176280336262987456881656046516811773803600162840938086465,
+        "width": 28
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:dbb7b0",
+        "rva": 991,
+        "target_rva": 1232
+      },
+      {
+        "module": "PE:decoded-main:dbb7b0",
+        "rva": 1159,
+        "target_rva": 1232
+      },
+      {
+        "module": "PE:decoded-main:dbb7b0",
+        "rva": 1435,
+        "target_rva": 608
+      },
+      {
+        "module": "PE:decoded-main:dbb7b0",
+        "rva": 1458,
+        "target_rva": 1516
+      }
+    ],
+    "records": [
+      "Q:decoded-main:d9a2d9",
+      "Q:decoded-main:d9a378",
+      "Q:decoded-main:d9a662",
+      "Q:decoded-main:d9a68b",
+      "VS:decoded-main:d98929"
+    ],
+    "open": [
+      "U56-PBS-DELIVERY"
+    ],
+    "decisions": [
+      {
+        "condition": "Caller receives non-error PBS status",
+        "effect": "At 0x3e9 the byte at +0x43 is zero-extended to dword 0 of the callback context. Subsequent CPM submission passes the address of that context."
+      },
+      {
+        "condition": "The second audio path receives non-error PBS status and +0xe6 is nonzero",
+        "effect": "Issue the CPM member +0x420 call on this branch. Zero bypasses that call."
+      },
+      {
+        "condition": "The probe is not buffer-too-small with size 0x180 and initialization returns non-error",
+        "effect": "The initializer itself writes RAM byte +0x33 to 1 and +0x86 to zero. The wrapper then sets +0x33 to 1 and has a 255-to-zero branch for +0x86, which the audited initializer leaves ineligible."
+      }
+    ],
+    "buffer_reader_rva": 1232
+  },
+  {
+    "id": "S56-PBS-WWAN",
+    "kind": "setting_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "WWAN DXE reaches its CPM hook only when unsigned PBS byte +0xa5 is at most 2 on the selected path.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:db0470",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1740,
+            1887
+          ],
+          [
+            2304,
+            2566
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:db0470",
+        "rva": 3536,
+        "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226"
+      },
+      {
+        "module": "PE:decoded-main:db0470",
+        "rva": 3776,
+        "value": 502176280336262987456881656046516811773803600162840938086465,
+        "width": 28
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:db0470",
+        "rva": 1745,
+        "target_rva": 2304
+      }
+    ],
+    "records": [
+      "Q:decoded-main:d98eb8",
+      "VS:decoded-main:d98929"
+    ],
+    "open": [
+      "U56-PBS-DELIVERY"
+    ],
+    "decisions": [
+      {
+        "condition": "PBS reader and subsequent CPM lookup succeed without an EFI error",
+        "effect": "Read +0xa5 after the CPM +0x390 query."
+      },
+      {
+        "condition": "Unsigned byte +0xa5 is at most 2",
+        "effect": "Submit CPM member +0x420 with an address-taken callback and its context. Values 3 through 255 bypass submission."
+      }
+    ],
+    "buffer_reader_rva": 2304
+  },
+  {
+    "id": "S56-PBS-CAMERA",
+    "kind": "setting_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "ISP camera DXE compares an adjacent byte and word before its optional register-operation block. A separate selector schedules an event and is read again by its callback.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:e6d708",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            1744,
+            1817
+          ],
+          [
+            1976,
+            2208
+          ],
+          [
+            1896,
+            1964
+          ],
+          [
+            3252,
+            3514
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 4464,
+        "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226"
+      },
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 4720,
+        "value": 502176280336262987456881656046516811773803600162840938086465,
+        "width": 28
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 1769,
+        "target_rva": 3252
+      },
+      {
+        "module": "PE:decoded-main:e6d708",
+        "rva": 2044,
+        "target_rva": 3252
+      }
+    ],
+    "records": [
+      "Q:decoded-main:d99e83",
+      "Q:decoded-main:d99eac",
+      "VS:decoded-main:d98929",
+      "Q:decoded-main:d9ae57"
+    ],
+    "open": [
+      "U56-PBS-DELIVERY"
+    ],
+    "decisions": [
+      {
+        "condition": "PBS returns a negative EFI status",
+        "effect": "Exit this branch before reading the input tuple."
+      },
+      {
+        "condition": "Non-error status with +0xea nonzero and little-endian uint16 +0xeb nonzero",
+        "effect": "Enter the register-operation block. A zero in either field skips it."
+      },
+      {
+        "condition": "At 0x768, PBS +0xd3 (ISP Camera Module List) is nonzero",
+        "effect": "Reach the boot-service +0x170 event submission with callback 0x7b8. This predicate is reached either after the register block or after either zero test bypasses it."
+      },
+      {
+        "condition": "The callback looks up CPM and re-reads PBS without an EFI error",
+        "effect": "Map 1 through 11 to CAM1 through CAM11 in RBX. Zero and 12 through 255 produce a zero selector. Later table processing is separate."
+      }
+    ],
+    "buffer_reader_rva": 3252
+  },
+  {
+    "id": "S56-PBS-EDP",
+    "kind": "setting_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "Graphics DXE can swap the first and last entries in a working candidate-mode list.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:dbc334",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            2019,
+            2055
+          ],
+          [
+            2567,
+            2646
+          ],
+          [
+            3320,
+            3582
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:dbc334",
+        "rva": 4448,
+        "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226"
+      },
+      {
+        "module": "PE:decoded-main:dbc334",
+        "rva": 4568,
+        "value": 502176280336262987456881656046516811773803600162840938086465,
+        "width": 28
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:dbc334",
+        "rva": 2027,
+        "target_rva": 3320
+      }
+    ],
+    "records": [
+      "Q:decoded-main:d9a29c",
+      "VS:decoded-main:d98929"
+    ],
+    "open": [
+      "U56-PBS-DELIVERY"
+    ],
+    "decisions": [
+      {
+        "condition": "The candidate count is greater than 1 and PBS +0xce equals 1",
+        "effect": "Swap the first and last dwords of this list."
+      },
+      {
+        "condition": "Count is at most 1 or +0xce differs from 1",
+        "effect": "Leave this list ordering alone on the selected path."
+      }
+    ],
+    "buffer_reader_rva": 3320
+  },
+  {
+    "id": "S56-PBS-LID",
+    "kind": "setting_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "Dynamic Lid DXE gates two callback registrations on its working PBS byte +0xdf.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:e72fe8",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            785,
+            807
+          ],
+          [
+            808,
+            1130
+          ],
+          [
+            1153,
+            1202
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:e72fe8",
+        "rva": 4512,
+        "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226"
+      },
+      {
+        "module": "PE:decoded-main:e72fe8",
+        "rva": 4624,
+        "value": 502176280336262987456881656046516811773803600162840938086465,
+        "width": 28
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:e72fe8",
+        "rva": 797,
+        "target_rva": 808
+      },
+      {
+        "module": "PE:decoded-main:e72fe8",
+        "rva": 1026,
+        "target_rva": 608
+      },
+      {
+        "module": "PE:decoded-main:e72fe8",
+        "rva": 1089,
+        "target_rva": 3432
+      },
+      {
+        "module": "PE:decoded-main:e72fe8",
+        "rva": 1125,
+        "target_rva": 3432
+      },
+      {
+        "module": "PE:decoded-main:e72fe8",
+        "rva": 1158,
+        "target_rva": 3636
+      }
+    ],
+    "records": [
+      "Q:decoded-main:d98c3a",
+      "VS:decoded-main:d98929"
+    ],
+    "open": [
+      "U56-PBS-DELIVERY"
+    ],
+    "decisions": [
+      {
+        "condition": "Successful working configuration and byte +0xdf is nonzero",
+        "effect": "Invoke both registration-helper calls with distinct GUIDs and original callback pointers."
+      },
+      {
+        "condition": "Byte zero or negative read status",
+        "effect": "Skip both registration calls on this path."
+      }
+    ],
+    "buffer_reader_rva": 808
+  },
+  {
+    "id": "S56-PBS-D3COLD",
+    "kind": "setting_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "Modern Standby DXE widens four PBS D3 Cold selectors and submits their context to a callback that can patch matching table tags.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:dab324",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            4282,
+            4367
+          ],
+          [
+            9684,
+            9946
+          ],
+          [
+            4252,
+            4282
+          ],
+          [
+            4804,
+            4874
+          ],
+          [
+            4892,
+            5166
+          ],
+          [
+            5262,
+            5281
+          ],
+          [
+            5351,
+            5364
+          ]
+        ]
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:dab324",
+        "rva": 13712,
+        "guid": "a339d746-f678-49b3-9fc7-54ce0f9df226"
+      },
+      {
+        "module": "PE:decoded-main:dab324",
+        "rva": 15008,
+        "value": 502176280336262987456881656046516811773803600162840938086465,
+        "width": 28
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:dab324",
+        "rva": 4324,
+        "target_rva": 9684
+      }
+    ],
+    "records": [
+      "Q:decoded-main:d993f2",
+      "VS:decoded-main:d98929",
+      "Q:decoded-main:d99042",
+      "Q:decoded-main:d990f3",
+      "Q:decoded-main:d99114"
+    ],
+    "open": [
+      "U56-PBS-DELIVERY"
+    ],
+    "decisions": [
+      {
+        "condition": "The prior CPM lookup and PBS helper return non-error",
+        "effect": "Zero-extend +0xb8 into stack context +0x34, after clearing the preceding dword. The first CPM call follows."
+      },
+      {
+        "condition": "A later call at 0x1304 passes a local context to the CPM hook",
+        "effect": "Context +0x04, +0x50, +0x54 and +0x58 carry +0xb8, +0x7e, +0xf5 and +0xf6 as separate dwords."
+      },
+      {
+        "condition": "Callback 0x131c receives SLX4, NVD3, LOD3 or SDD3, a preceding byte 0x08, and a nonzero corresponding context dword",
+        "effect": "Write only its low byte at tag pointer +5. An unmatching tag, zero corresponding value or wrong preceding byte skips that field patch."
+      }
+    ],
+    "buffer_reader_rva": 9684
   }
 ]

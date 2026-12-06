@@ -6,7 +6,7 @@
 
 Inventory HII, dynamically created forms, internal applications, and non-HII interfaces. For each route trace dispatch and installation, registration and removal, filters, physical and firmware inputs, mode and hardware dependencies, and the eventual display call. Confirm official engineering or diagnostic entry only with model-specific evidence and within the documented authorization boundary.
 
-Record each question or internal field in its own execution context. The independent lifecycle checkpoints are firmware presence, interface registration, visibility, editability, validation, save, retention across reboot, native read, application gates, delivery to a consumer, consumer acceptance, and the continuing effect after later policy. A value-class record must specify its route and evidence. Distinguish UI declarations from Config Access, runtime storage and controller effects.
+Record each question or internal field in its own execution context. The independent lifecycle checkpoints are firmware presence, interface registration, visibility, editability, validation, save, retention across reboot, initialization, native read, application gates, delivery to a consumer, consumer acceptance, and the continuing effect after later policy. A value-class record must specify its route and evidence. Distinguish UI declarations from Config Access, runtime storage and controller effects.
 
 Track effective boot/event order, shared writers, dependencies and board applicability alongside the decision. Cover CPU, memory, graphics, power/thermal/fans, charging and battery, PCIe, USB/USB4, storage/RAID, networking, ACPI, boot/resume, platform management, diagnostics/service and security policies. Trace Lenovo, AMD and Insyde paths across these areas.
 
@@ -74,8 +74,44 @@ The byte load at BDS RVA `0x29b87` is a coordinate trap. The copy begins at `RBP
 
 The application inventory joins the four original EFI application PEs to their FFS type and entry records. Two were already indexed as interfaces. The two additional entries extend the same database. The recovery title link follows CbmrApp RVAs `0x835b` → `0x843a` → `0x8bbd` → `0x8aca` → `0x888a`. The protocol dependency is separately corroborated by the application's lookup at `0x64eb` and CbmrDriver's install and uninstall operands. Lenovo's public Connected System Recovery article describes applicable ThinkPad models. A supported 14ASP9 launch or recovery workflow remains unresolved. [Application records](../evidence/setup/app-interfaces.json) · [UEFI 2.11 console protocol](https://uefi.org/specs/UEFI/2.11/12_Protocols_Console_Support.html#simple-text-output-protocol) · [EDK II SimpleTextOut.h](https://github.com/tianocore/edk2/blob/d46aa46c8361194521391aa581593e556c707c6e/MdePkg/Include/Protocol/SimpleTextOut.h) · [Lenovo HT517006](https://pcsupport.lenovo.com/us/en/solutions/ht517006)
 
-## Current verification and coverage
+### Checkpoint 2 verification and coverage
 
 `OFFLINE_TESTED`. The unified suite passed 55 checks, with four documented skips and zero failures. Three original PEs ran the 191 bounded cases in four scopes. The new PBS scope contributes 53 cases for read shape, read status, synthetic sentinel behavior and default fields. The 44 selected original instruction windows cover eight paths, with original PE and byte hashes. The independent IFR replay and the unchanged Stage 55 native verifier reproduced the reference report byte-for-byte. [Unified result](../verification/stage56-suite.json) · [Native report](../verification/stage56-setup.json) · [Reproduced Stage 55 reference](../verification/stage55-setup.json)
 
 Eight IFR records are linked to verified native field reads, and seven distinct PBS question records are linked to a verified whole-store copy and working defaults. The whole-store result supplies no per-field consumer count. One question has a scoped Config Access routing rejection and a scoped callback ignore. The current cases provide zero board-verified hardware applications, board incompatibility proofs or complete value-domain acceptance decisions. All 11 inherited and four new open records remain active. [Reproducible denominators](../COVERAGE.json) · [Open evidence](setup/UNKNOWN.md)
+
+## Checkpoint 3 — inherited lifecycles and DXE consumers
+
+The lifecycle query now resolves all 24 IFR records directly cited by Stage 55. It also projects the inherited AOD PBO navigation predicate and CBS SPL pair from their precise paths. Source IDs, original scopes and owner observations remain available. The query returns conditions and original form and store records alongside decision evidence. Reverse queries cover variable, declared field, PCD, consumer and module. [Lifecycle records](../evidence/setup/lifecycle.json) · [Query and candidate scanner](setup/LIFECYCLE.md)
+
+```mermaid
+flowchart TD
+    A["AMD_PBS_SETUP"] --> B["DXE working copy"]
+    C["Local fallback initializer"] --> B
+    B --> D["GOP candidate ordering"]
+    B --> E["Camera and audio decisions"]
+    B --> F["WWAN and Lid hooks"]
+    B --> G["Modern Standby context"]
+    G --> H["Four ACPI tag patches"]
+```
+
+Each edge applies to the PEs, coordinates and conditions in the following table. The six native paths retain their own module SHA-256 and half-open instruction ranges. The source for the matching layout is the original AMD PBS declaration, `VS:decoded-main:d98929`.
+
+| Original consumer | Verified field behavior | Evidence |
+| --- | --- | --- |
+| AMD graphics GOP configuration | `+0xce` equal to 1 with more than one candidate swaps the first and last entries of a local mode-index list. Count at most one or any other byte skips that swap. | `S56-PBS-EDP`, RVAs `0x7eb`, `[0xa07,0xa56)` |
+| AMD CPM audio | `+0x43` is widened into a wake-on-voice callback context. `+0xe6` gates the separate USB audio submission on nonzero. The initializer writes fallback bytes `+0x33=1`, `+0x86=0`, `+0x43=1` and `+0xe6=0`. Its wrapper clears 255 for `+0x86` in a synthetic output fixture. The audited initializer supplies zero, and a successful stored-buffer copy bypasses the wrapper. | `S56-PBS-AUDIO`, RVAs `0x3e9`, `0x491`, `0x5bf`, `[0x635,0x86a)` |
+| AMD CPM WWAN | An unsigned `+0xa5` of 0–2 permits submission to the CPM hook after the working copy and protocol prerequisites. 3–255 skip the submission. | `S56-PBS-WWAN`, RVAs `0x6d1`, `0x718`, `0x752` |
+| AMD ISP camera | Read success followed by nonzero `+0xea` and nonzero uint16 `+0xeb` enters a register-operation block. The later event gate tests byte `+0xd3` for nonzero. Its callback re-reads the store and maps 1–11 to CAM1–CAM11. Zero and 12–255 produce a zero selector in that callback. | `S56-PBS-CAMERA`, RVAs `0x6fd`, `0x707`, `0x768`, `[0x7b8,0x8a0)` |
+| AMD Dynamic Lid | A nonnegative read result and nonzero `+0xdf` allow two callback registration calls. An error or a zero input skips both on this route. | `S56-PBS-LID`, RVAs `[0x328,0x46a)` |
+| AMD CPM Modern Standby | `+0xb8`, `+0x7e`, `+0xf5` and `+0xf6` become separate dwords in the hook context. The original callback maps them to the respective SLX4, NVD3, LOD3 and SDD3 tags. A matching tag, preceding byte `0x08` and nonzero dword allow a write of the low byte at tag +5. | `S56-PBS-D3COLD`, RVAs `0x10f2`, `[0x12c4,0x130a)`, `0x131c`, `0x142b` |
+
+The grouped candidate scan covers all 47 declarations in the database. Its bounded Win64 pass resolves 11 direct callsites across six reader seeds and reports 28 candidate uses. One direct call has an unresolved argument shape. It surfaced the additional camera selector and the three D3 Cold fields. A manual trace bound the camera callback's different frame base and the four D3 Cold context words. GNU and LLVM checked original byte ranges, and Ghidra p-code exercised the original predicates and stores. Test branches stop before actual service calls and camera register transactions. [Candidate script](../scripts/setup_field_candidates.py) · [Original paths](../evidence/setup/paths-stage56.json) · [Replay](../verification/stage56-checkpoint3-setup.json)
+
+An exact sweep of the 489 original PE files found the serialized Front Page root device path only in BDS and FrontPageDxe. The existing BDS reference is a classifier comparison. The CbmrApp file GUID occurred in CbmrApp itself. These results bound direct literal references in those PE files. Dynamically constructed paths, FV discovery, protocol-driven application dispatch and an authorized board root remain open. [Entry-point limits](setup/ENTRY_POINTS.md) · [Literal inventory](../verification/stage56-checkpoint3-setup.json)
+
+### Current coverage
+
+55 of the 2,339 IFR question records have at least one scoped semantic result and 2,284 are outside that set. The 43 records with a verified executable field read group into 38 distinct declared coordinates. Forty-four question records have an identified native consumer in a documented scope. Seven questions have a scoped whole-store read, and one has a verified attempt on a save route. One AOD navigation REF has a scoped visibility predicate. One RAID question has both a scoped routing rejection and a separate callback ignore. Complete value acceptance, reboot retention, actual later overwrite of a stored setting, application and board incompatibility remain unresolved in the measured scopes. [Deduplicated metrics](../COVERAGE.json)
+
+The unified regression passed 55 checks, skipped four historical checks and had zero failures. Ghidra executed 426 bounded fixtures in ten scopes, including 235 new cases. The native comparison covered 68 original instruction windows. The tools and test evidence are in the [checkpoint tool report](../verification/stage56-checkpoint3-tools.json), [original-byte and p-code replay](../verification/stage56-checkpoint3-setup.json), and [unified result](../verification/stage56-checkpoint3-suite.json). The full Stage 55 independent IFR and native verification report reproduced byte-for-byte. Stage 56 continues with the open code and board edges in [the handoff](RESUME.md).

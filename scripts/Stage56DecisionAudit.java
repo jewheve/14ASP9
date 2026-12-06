@@ -18,7 +18,7 @@ public class Stage56DecisionAudit extends GhidraScript {
     public void run() throws Exception {
         String[] args = getScriptArgs();
         if (args.length != 1) {
-            throw new IllegalArgumentException("expected bds, delay, raid, or pbs");
+            throw new IllegalArgumentException("expected a single decision scope");
         }
         EmulatorHelper emu = new EmulatorHelper(currentProgram);
         try {
@@ -27,6 +27,12 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "delay" -> delay(emu);
                 case "raid" -> raid(emu);
                 case "pbs" -> pbs(emu);
+                case "audio" -> audio(emu);
+                case "wwan" -> wwan(emu);
+                case "camera" -> camera(emu);
+                case "edp" -> edp(emu);
+                case "lid" -> lid(emu);
+                case "d3cold" -> d3cold(emu);
                 default -> throw new IllegalArgumentException("unknown scope");
             };
             println("STAGE56_DECISIONS " + args[0] + " " + count);
@@ -190,6 +196,223 @@ public class Stage56DecisionAudit extends GhidraScript {
                 && defaults[0x45] == 0 && defaults[0x84] == 0 && defaults[0x85] == 1
                 && defaults[0x86] == 0, "PBS fallback defaults");
         return checked + 1;
+    }
+
+    private int audio(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            for (int value : new int[] {0, 1, 2, 254, 255}) {
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("RAX", status);
+                put64(emu, STACK + 0x1d8, BUFFER);
+                put64(emu, STACK + 0x1d0, -1);
+                putByte(emu, STACK + 0x73, value);
+                long end = stepTo(emu, 0x3e4, rva(0x405), rva(0x448));
+                require(end == rva(status < 0 ? 0x448 : 0x405), "audio context read status");
+                require((int) get64(emu, STACK + 0x1d0) == (status < 0 ? -1 : value),
+                        "audio context dword value");
+                checked++;
+
+                emu.writeRegister("RAX", status);
+                put64(emu, STACK + 0x1d0, BUFFER);
+                putByte(emu, STACK + 0x116, value);
+                end = stepTo(emu, 0x48c, rva(0x4b9), rva(0x4bf), rva(0x4c6));
+                require(end == rva(status < 0 ? 0x4c6 : value == 0 ? 0x4bf : 0x4b9),
+                        "USB sideband audio predicate");
+                checked++;
+
+                emu.writeRegister("RAX", status);
+                emu.writeRegister("RBX", BUFFER);
+                putByte(emu, BUFFER + 0x33, 0x7f);
+                putByte(emu, BUFFER + 0x86, value);
+                stepTo(emu, 0x5b7, rva(0x5d3));
+                require(readByte(emu, BUFFER + 0x33) == (status < 0 ? 0x7f : 1),
+                        "audio fallback sensor policy");
+                require(readByte(emu, BUFFER + 0x86) == (status >= 0 && value == 255 ? 0 : value),
+                        "audio fallback sentinel");
+                checked++;
+            }
+        }
+        byte[] defaults = new byte[0x180];
+        java.util.Arrays.fill(defaults, (byte) 0x7f);
+        emu.writeMemory(absolute(BUFFER), defaults);
+        emu.writeRegister("RDI", BUFFER);
+        emu.writeRegister("RAX", 0x1234);
+        emu.writeRegister("RBX", 0x5678);
+        stepTo(emu, 0x635, rva(0x86a));
+        require(readByte(emu, BUFFER + 0x33) == 1 && readByte(emu, BUFFER + 0x86) == 0
+                && readByte(emu, BUFFER + 0x43) == 1 && readByte(emu, BUFFER + 0xe6) == 0,
+                "audio original initializer values");
+        return checked + 1;
+    }
+
+    private int wwan(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int value : new int[] {0, 1, 2, 3, 127, 128, 255}) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RAX", 0x12345678);
+            put64(emu, STACK + 0x1d8, BUFFER);
+            putByte(emu, STACK + 0xd5, value);
+            long end = stepTo(emu, 0x718, rva(0x752), rva(0x758));
+            require(end == rva(value <= 2 ? 0x752 : 0x758), "WWAN unsigned threshold");
+            require((int) get64(emu, STACK + 0x1d0) == 0x12345678, "WWAN preserves query result");
+            if (value <= 2) {
+                require(get64(emu, STACK + 0x20) == STACK + 0x1d0, "WWAN context pointer");
+            }
+            checked++;
+        }
+        return checked;
+    }
+
+    private int camera(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            for (int support : new int[] {0, 1, 255}) {
+                for (int device : new int[] {0, 1, 0x100, 0xffff}) {
+                    emu.writeRegister("RSP", STACK);
+                    emu.writeRegister("RAX", status);
+                    emu.writeMemory(absolute(STACK + 0x11a),
+                                    new byte[] {(byte) support, (byte) device, (byte) (device >> 8)});
+                    long end = stepTo(emu, 0x6ee, rva(0x712), rva(0x768), rva(0x7ac));
+                    require(end == rva(status < 0 ? 0x7ac : support != 0 && device != 0 ? 0x712 : 0x768),
+                            "camera byte/word gate");
+                    checked++;
+                }
+            }
+        }
+        for (int value : new int[] {0, 1, 2, 11, 12, 255}) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("R9", 0);
+            putByte(emu, STACK + 0x103, value);
+            long end = stepTo(emu, 0x768, rva(0x7ac), rva(0x7a3));
+            require(end == rva(value == 0 ? 0x7ac : 0x7a3), "camera module event predicate");
+            if (value != 0) {
+                require(emu.readRegister("R8").longValue() == rva(0x7b8), "camera module event callback");
+            }
+            checked++;
+        }
+        for (int value : new int[] {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 128, 255}) {
+            emu.writeRegister("RBP", BUFFER);
+            putByte(emu, BUFFER + 0x23, value);
+            stepTo(emu, 0x80a, rva(0x8a0));
+            long expected = 0;
+            if (value >= 1 && value <= 11) {
+                ByteBuffer bytes = ByteBuffer.allocate(8).order(ByteOrder.LITTLE_ENDIAN);
+                bytes.put(("CAM" + value).getBytes(java.nio.charset.StandardCharsets.US_ASCII));
+                expected = bytes.getLong(0);
+            }
+            require(emu.readRegister("RBX").longValue() == expected, "camera selector result");
+            checked++;
+        }
+        return checked;
+    }
+
+    private int edp(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int count : new int[] {0, 1, 2, 3, 4}) {
+            for (int value : new int[] {0, 1, 2, 255}) {
+                emu.writeRegister("RSP", STACK);
+                put64(emu, STACK + 0x48, count);
+                putByte(emu, STACK + 0x1be, value);
+                emu.writeMemory(absolute(STACK + 0x58),
+                                new byte[] {11,0,0,0, 22,0,0,0, 33,0,0,0, 44,0,0,0});
+                stepTo(emu, 0xa07, rva(0xa56));
+                boolean swap = count > 1 && value == 1;
+                for (int i = 0; i < 4; i++) {
+                    int expected = 11 * (swap && i == 0 ? count : swap && i == count - 1 ? 1 : i + 1);
+                    require(readByte(emu, STACK + 0x58 + 4 * i) == expected, "GOP candidate order");
+                }
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int lid(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            for (int value : new int[] {0, 1, 2, 255}) {
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("RBP", BUFFER);
+                emu.writeRegister("RBX", status);
+                putByte(emu, BUFFER + 0xf, value);
+                long end = stepTo(emu, 0x417, rva(0x441), rva(0x46a));
+                boolean send = status >= 0 && value != 0;
+                require(end == rva(send ? 0x441 : 0x46a), "Dynamic Lid predicate");
+                if (send) {
+                    require(emu.readRegister("R8").longValue() == rva(0x5c0),
+                            "Dynamic Lid callback pointer");
+                }
+                checked++;
+            }
+        }
+        return checked;
+    }
+
+    private int d3cold(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (long status : new long[] {0, 1, NOT_FOUND}) {
+            for (int value : new int[] {0, 1, 2, 127, 128, 255}) {
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("RBP", BUFFER);
+                emu.writeRegister("RAX", status);
+                put64(emu, STACK + 0x30, -1);
+                put64(emu, BUFFER + 0x130, BUFFER + 0x300);
+                putByte(emu, BUFFER + 0x48, value);
+                long end = stepTo(emu, 0x10e9, rva(0x110f), rva(0x1311));
+                require(end == rva(status < 0 ? 0x1311 : 0x110f), "D3 Cold read status");
+                require(get64(emu, STACK + 0x30) == (status < 0 ? -1 : (long) value << 32),
+                        "D3 Cold context dword projection");
+                checked++;
+            }
+        }
+        int[] tags = {0x34584c53, 0x3344564e, 0x33444f4c, 0x33444453, 0x55555555};
+        int[] offsets = {4, 0x50, 0x54, 0x58};
+        for (int i = 0; i < tags.length; i++) {
+            for (int value : new int[] {0, 1, 2, 128, 255}) {
+                emu.writeRegister("RSP", STACK);
+                emu.writeRegister("RBP", STACK + 0x100);
+                put64(emu, STACK + 0x230, BUFFER + 0x200);
+                putByte(emu, STACK + 0x10e, value);
+                putByte(emu, STACK + 0x185, value ^ 0x5a);
+                putByte(emu, STACK + 0x186, value ^ 0xa5);
+                stepTo(emu, 0x12c4, rva(0x1304));
+                require((int) get64(emu, STACK + 0x80) == value, "NVMe D3 Cold context");
+                require((int) get64(emu, STACK + 0x84) == (value ^ 0x5a), "LOM D3 Cold context");
+                require((int) get64(emu, STACK + 0x88) == (value ^ 0xa5), "SD D3 Cold context");
+                require(get64(emu, STACK + 0x20) == STACK + 0x30, "D3 Cold callback context pointer");
+                require(emu.readRegister("R9").longValue() == rva(0x131c), "D3 Cold callback entry");
+                checked++;
+                for (int kind : new int[] {7, 8}) {
+                    emu.writeRegister("RSP", STACK);
+                    put64(emu, STACK, RETURN);
+                    put64(emu, BUFFER + 0x100, tags[i]);
+                    putByte(emu, BUFFER + 0xff, kind);
+                    putByte(emu, BUFFER + 0x105, 0x37);
+                    for (int offset : offsets) {
+                        emu.writeMemory(absolute(BUFFER + offset), new byte[] {0, 0, 0, 0});
+                    }
+                    if (i < offsets.length) {
+                        putByte(emu, BUFFER + offsets[i], value);
+                    }
+                    emu.writeRegister("RDX", BUFFER + 0x100);
+                    emu.writeRegister("R8", BUFFER);
+                    stepTo(emu, 0x131c, RETURN);
+                    int expected = i < offsets.length && kind == 8 && value != 0 ? value : 0x37;
+                    require(readByte(emu, BUFFER + 0x105) == expected, "D3 Cold callback tag result");
+                    checked++;
+                }
+            }
+        }
+        return checked;
+    }
+
+    private void putByte(EmulatorHelper emu, long address, int value) {
+        emu.writeMemory(absolute(address), new byte[] {(byte) value});
+    }
+
+    private int readByte(EmulatorHelper emu, long address) {
+        return Byte.toUnsignedInt(emu.readMemory(absolute(address), 1)[0]);
     }
 
     private long stepTo(EmulatorHelper emu, long start, long... stops) throws Exception {

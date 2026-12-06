@@ -11,7 +11,7 @@ The active report is [Stage 56](../../docs/STAGE56.md). [Stage 55](../../docs/ST
 | `interfaces.json`, `paths.json`, `activation-tables.json`, `runtime-variables.json`, `unknowns.json` | Reviewed hypotheses and verified relationships, path windows, variables, table rows, and non-IFR interface roles. Runtime reachability and support are independent fields. |
 | `app-interfaces.json` | All four PE Subsystem 10 applications joined to FFS file type 9 and reviewed entry/consumer evidence. Two extend the prior interface inventory. |
 | `paths-stage56.json` | Additional native members, decisions and byte/call evidence keyed to the same module, question, interface and open IDs as the Stage 55 pins. |
-| `lifecycle.json` | Twelve checkpoints, scoped value classes and three state axes, additional native fields, order/dependency edges and open observations. The query script resolves joins against all 2,339 original question IDs. |
+| `lifecycle.json` | Thirteen checkpoints, scoped value classes and three state axes, additional native fields, order/dependency edges and open observations. Inherited decisions carry their original path IDs and evidence status. The query script resolves joins against all 2,339 original question IDs. |
 | `observations.json` | Board-specific owner observations with their own IDs and edges into executable/store evidence. |
 | `xrefs.json`, `xref-summary.json` | Exact literal matches and operand evidence. Each instruction row is `[start_rva, end_rva, interpretation]`. Preferred VA in IA-32 is heuristic. An occurrence by itself does not identify an executed reader or writer. |
 | [stage55-setup.json](../../verification/stage55-setup.json) | Hashes and coordinates for all reviewed native windows, independent IFR check, and structural assertions. |
@@ -27,21 +27,12 @@ The question `range` stores integer minimum, maximum and step in that order. A O
 
 Use the [lifecycle query](../../docs/setup/LIFECYCLE.md#query-and-replay) for Stage 56 decision contexts, raw question records and derived coverage.
 
-Find the thermal-limit question, resolve its storage, and list the reviewed paths that reference it. From the repository root, this example uses existing JSON files.
+The lifecycle query returns the Stage 55 AOD writer, the NBIO reader, and the original PCD evidence together. The field and consumer reverse queries use the same source records.
 
 ```fish
-jq -rs '
-  .[0][] as $q |
-  select($q.prompt == "Platform Thermal Throttle Limit") |
-  {
-    question: $q.id,
-    form: $q.form,
-    question_id: $q.question_id,
-    varstore: (.[1][] | select(.id == $q.varstore) | {name,guid,size}),
-    conditions: $q.conditions,
-    paths: [.[2][] | select(.records | index($q.id)) | .id]
-  }
-' evidence/setup/questions.json evidence/setup/varstores.json evidence/setup/paths.json
+python3 scripts/verify_stage56_setup.py --question Q:decoded-main:df4fa8
+python3 scripts/verify_stage56_setup.py --lookup variable AMD_PBS_SETUP
+python3 scripts/verify_stage56_setup.py --lookup consumer 'CPM WWAN ACPI hook'
 ```
 
 To query a profile, use its ID in `activation-tables.json`, then join each `rows[].formset` into `formsets.json`. Join a FormSet into its package owner and module to retrieve FFS identity and image hash. For reviewed executable behavior continue through `interfaces.json` and `paths.json`, then `verification/stage55-setup.json` for the exact ranges.

@@ -10,16 +10,30 @@ An IFR question always has a package/stream offset ID. Resolve its FormSet and p
 | Value processing | `ACCEPTED`, `REJECTED`, `NORMALIZED`, `CLAMPED`, `RESET_TO_DEFAULT`, `OVERWRITTEN`, `UNKNOWN` | Select the phase, question/value class and calling path. Record the status, effective value, save and later readback separately. |
 | Application | `APPLIED`, `CONDITIONAL_APPLIED`, `STORED_ONLY`, `IGNORED`, `NO_CONSUMER_FOUND`, `UNSUPPORTED_ON_BOARD`, `SUPERSEDED`, `UNKNOWN` | Select the actual consumer and platform context. An install, transport call or hardware command establishes attempted delivery. Application requires independent consumer evidence. |
 
-A lifecycle projection supplies the twelve checkpoints with scoped facts. Its default view marks firmware presence from the original catalog and leaves the subsequent outcomes unresolved unless a matching context contains evidence. Value classes are stored per decision with their prerequisites. In particular, the RAID early main package can reject generic routing and ignore a value in a callback while the browser may handle its working buffer through other calls.
+A lifecycle projection supplies thirteen checkpoints, including initialization with scoped facts. Its default view marks firmware presence from the original catalog and leaves the subsequent outcomes unresolved unless a matching context contains evidence. Value classes are stored per decision with their prerequisites. In particular, the RAID early main package can reject generic routing and ignore a value in a callback while the browser may handle its working buffer through other calls.
 
 ## Query and replay
 
-Run from the repository root. This fetches the original question and store joins plus its reviewed decision paths. Use any existing IFR question ID or an internal field ID such as `FIELD:Setup:a2:1`.
+Run from the repository root. The query returns the original question, FormSet and form, all linked interface records, storage, declared option and default values, and original condition expressions. It includes scoped decisions, evidence roles, owner observations, dependencies and the remaining open IDs. Use any existing IFR question ID or an internal field ID such as `FIELD:Setup:a2:1`.
 
 ```fish
 python3 scripts/verify_stage56_setup.py --question Q:decoded-main:e59ba9
 python3 scripts/verify_stage56_setup.py --metrics
+python3 scripts/verify_stage56_setup.py --lookup variable Setup
+python3 scripts/verify_stage56_setup.py --lookup consumer 'GOP mode list'
+python3 scripts/verify_stage56_setup.py --lookup module AmdCpmModernStandbyInitDxe
+python3 scripts/verify_stage56_setup.py --lookup pcd 7788adf0-9788-4a3f-83fa-cb512e7cf8dd:0x41284
 ```
+
+For a field lookup, pass the `declared_coordinate` returned by a question query to `--lookup field`. The key carries storage kind, GUID, name and declared size plus unit, start and width. Internal field IDs also work. Names, IDs and the qualified PCD key are compared exactly aside from case. A numeric PCD token without a namespace can group evidence with unresolved identity. Variable lookup can return several declaration IDs and a runtime link. A module lookup separates its IFR ownership from reviewed consumption in its code. Literal candidates are indexed independently.
+
+Run the grouped native candidate scan from the same extraction. It resolves a direct Win64 first-argument stack address at reviewed variable-reader callsites and follows in-range branch edges. The output joins exact field spans and overlapping spans independently. Pass `--seed` followed by an existing VarStore ID, PE ID and reader RVA to extend the pass.
+
+```fish
+python3 scripts/setup_field_candidates.py ../stage56-input ../stage56-candidates.json
+```
+
+The candidate pass assumes a stable RSP or RBP base. Indexed operands, implicit aliases, writes by a callee, status feasibility, path mergers and protocol dispatch require review. The verification report preserves examples that were independently checked against the original instructions. All 47 declarations receive a literal inventory; literal hits and candidate field spans carry their own scope.
 
 With the pinned extraction and restored tools, set `work`, `fd`, `llvm_library`, `headless`, and `rea_source` to their absolute paths. Configure the pinned JDK as in [TOOLCHAIN.lock](../../TOOLCHAIN.lock). The output path must be new.
 
@@ -35,7 +49,7 @@ Include the ordinary runner options and omit `--only` for the full regression. W
 
 The 2,339 IFR records give 1,952 questions with mapped byte-buffer coordinates. The 1,635 distinct declared coordinates group by store kind, GUID, name, declared size, starting byte and width. Field overlaps, actions, name/value IDs and aliases across runtime stores are separate cases. The full unique setting denominator and live interface denominator remain unknown.
 
-Report visibility, editing, value acceptance, persistence, whole-store copies, verified field reads, consumer dispatch, actual application, known ignores, unsupported cases and later overrides independently. Scope reported numerators to context. A scoped `IGNORED` callback contributes to callback coverage only.
+Count each IFR record, declared coordinate and internal field once per axis. A single decision can contain several questions and a question may have several decisions. Report visibility, editing, value acceptance, persistence, initialization, whole-store copies, field reads, consumer dispatch, actual application, documented ignores, unsupported cases and value overrides independently. A record with only unknown outcomes contributes zero. Questions with some scoped evidence can still contain many unresolved outcomes. Scope reported numerators to context. A scoped `IGNORED` callback contributes to callback coverage only.
 
 ## Board evidence boundaries
 

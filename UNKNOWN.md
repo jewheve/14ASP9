@@ -2,6 +2,8 @@
 
 ## Current research scope (Stage 56 in progress)
 
+- Checkpoint 3 binds six PBS DXE paths to original fields and callback contexts. Board application and the later table install/select outcomes remain open. The Front Page and CBMR search bounds exact literals across 489 PEs. Dynamic entry producers remain open. [Scoped open evidence](docs/setup/UNKNOWN.md#checkpoint-3)
+
 - BDS PBS working-buffer selection is verified. Downstream USB4, sensor, graphics and storage effects still require field-level consumers and board evidence. CbmrApp renders its recovery title through UEFI console output. Its supported 14ASP9 root launcher and actual enrollment remain open. [Exact evidence gaps](evidence/setup/lifecycle.json)
 
 - RAIDXpert2 effective DEPEX and controller policy, the later RAID Level value consumer, and the root Front Page producer remain open after the first Stage 56 checkpoint. [Stage 56 unresolved evidence](docs/setup/UNKNOWN.md#stage-56-checkpoint-updates)

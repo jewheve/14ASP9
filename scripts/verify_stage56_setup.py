@@ -5,8 +5,11 @@ import json
 from pathlib import Path
 import re
 import subprocess
+from uuid import UUID
 
+from setup_field_candidates import build_report
 from setup_ifr_map import read, sha, write
+from setup_lifecycle import metrics, query, reverse_lookup
 from verify_setup_map import check_database, decode_windows, require
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,6 +21,12 @@ FIXTURES = {
     "delay": ("PE:decoded-main:3c29f8", 36),
     "raid": ("PE:decoded-main:e06440", 46),
     "pbs": ("PE:decoded-main:13ac30", 53),
+    "audio": ("PE:decoded-main:dbb7b0", 46),
+    "wwan": ("PE:decoded-main:db0470", 7),
+    "camera": ("PE:decoded-main:e6d708", 57),
+    "edp": ("PE:decoded-main:dbc334", 20),
+    "lid": ("PE:decoded-main:e72fe8", 12),
+    "d3cold": ("PE:decoded-main:dab324", 93),
 }
 
 
@@ -56,6 +65,9 @@ def load_database():
                 f"unbound lifecycle record {row['id']}")
         require(row["status"] in EVIDENCE_STATES and row["scope"] and row["evidence"],
                 f"unscoped lifecycle claim {row['id']}")
+        for artifact in row.get("historical_artifacts", []):
+            source = (ROOT / artifact).resolve()
+            require(source.is_relative_to(ROOT) and source.is_file(), "missing historical evidence artifact")
         for axis in ("visibility", "value", "application"):
             require(row.get(axis + "_state", "UNKNOWN") in lifecycle[axis + "_states"],
                     f"unknown {axis} state in {row['id']}")
@@ -68,86 +80,110 @@ def load_database():
             require(any(f["checkpoint"] == "consumer_acceptance" and f["state"] == "VERIFIED"
                         for f in row["facts"]),
                     f"application claim needs consumer evidence in {row['id']}")
+    direct = {}
+    for path in tables["paths"]:
+        direct[path["id"]] = questions.intersection(path.get("records", []))
+    for path, expected in direct.items():
+        inherited = [row for row in lifecycle["decisions"] if row.get("inherited_from") == path]
+        linked = {q for row in inherited for q in row["questions"]}
+        require(expected <= linked, f"missing inherited direct references in {path}")
+        require(all(row["status"] == records[path]["status"] and path in row["evidence"]
+                    for row in inherited), f"inherited evidence scope changed in {path}")
     for edge in lifecycle["dependencies"]:
         require(edge["producer"] in records and edge["consumer"] in records, "unknown dependency edge")
     return tables, records, lifecycle, paths
 
 
-def field_coordinate(question, records):
-    store = records.get(question.get("varstore"))
-    if not store or store["kind"] not in {"buffer", "efi_buffer"} or "byte_offset" not in question:
-        return None
-    # This groups declaration coordinates. Runtime buffer aliases need separate proof.
-    return (store["kind"], store["guid"], store["name"], store["size"],
-            question["byte_offset"], question["width_bytes"])
+def check_query_joins(tables, records, lifecycle, paths):
+    all_paths = tables["paths"] + paths
+    sources = query("Q:decoded-main:df4fa8", tables, records, lifecycle, all_paths)
+    require({"S55-AOD-PCD", "S55-NBIO-SMU", "V55-TJ-PCD"} <= sources["evidence"].keys(),
+            "AOD inherited lifecycle query lost evidence")
+    reported = query("Q:decoded-main:df57f8", tables, records, lifecycle, all_paths)
+    require(reported["observation_roles"].get("O55-AOD-BYTE4") == "direct"
+            and reported["observation_roles"].get("O55-CRB") != "direct",
+            "owner observation lost its original scope")
+    wwan = query("Q:decoded-main:d98eb8", tables, records, lifecycle, all_paths)
+    require(any(r["id"] == "U56-PBS-DELIVERY" for r in wwan["open"]), "missing linked blocker")
+    coordinate = reverse_lookup("field", wwan["declared_coordinate"], tables, records, lifecycle, all_paths)
+    require(coordinate["declared_question_ids"] == coordinate["reviewed_path_question_ids"]
+            == ["Q:decoded-main:d98eb8"], "exact field reverse join")
+    store = reverse_lookup("variable", "Setup", tables, records, lifecycle, all_paths)
+    require({"V55-SETUP", "VS:decoded-main:ed5c8d", "VS:decoded-main:f0870d"} <= set(store["matched_records"]),
+            "both Setup declarations must retain their distinct IDs")
+    require("Q:decoded-main:d98eb8" not in store["reviewed_path_question_ids"], "distinct store aliases")
+    raid = query("Q:decoded-main:e59ba9", tables, records, lifecycle, all_paths)
+    require(raid["unscoped_checkpoints"]["consumer_acceptance"] == "UNKNOWN", "RAID scope inflated")
+    result = reverse_lookup("consumer", "GOP mode list", tables, records, lifecycle, all_paths)
+    require(result["reviewed_path_question_ids"] == ["Q:decoded-main:d9a29c"]
+            and result["related_path_ids"] == ["S56-PBS-EDP"], "GOP consumer reverse join")
+    result = reverse_lookup("pcd", "7788adf0-9788-4a3f-83fa-cb512e7cf8dd:0x41284",
+                            tables, records, lifecycle, all_paths)
+    require("Q:decoded-main:df4fa8" in result["reviewed_path_question_ids"], "PCD reverse join")
+    return "PASS"
 
 
-def metrics(tables, records, lifecycle):
-    coordinates = [field_coordinate(q, records) for q in tables["questions"]]
-    decisions = lifecycle["decisions"]
-
-    def question_count(predicate):
-        return len({q for row in decisions if predicate(row) for q in row["questions"]})
-
-    return {
-        "denominators": {
-            "interface_inventory_records": len(tables["interfaces"]),
-            "static_formset_instances": len(tables["formsets"]),
-            "efi_application_pe_records": sum(m["subsystem"] == 10 for m in tables["modules"]),
-            "ifr_question_records": len(coordinates),
-            "varstore_declarations": len(tables["varstores"]),
-            "questions_with_buffer_coordinates": sum(c is not None for c in coordinates),
-            "distinct_declared_buffer_coordinates": len({c for c in coordinates if c is not None}),
-            "runtime_unique_setting_denominator": None,
-            "reviewed_internal_fields_this_checkpoint": len(lifecycle["internal_fields"]),
-        },
-        "checkpoint_counts": {
-            "questions_with_scoped_route_rejection": question_count(lambda row: row.get("value_state") == "REJECTED"),
-            "questions_with_verified_field_read": question_count(lambda row: any(
-                f["checkpoint"] == "native_read" and f["state"] == "VERIFIED"
-                and f.get("read_scope", "FIELD") == "FIELD" for f in row["facts"])),
-            "questions_with_verified_store_copy": question_count(lambda row: any(
-                f["checkpoint"] == "native_read" and f["state"] == "VERIFIED"
-                and f.get("read_scope") == "STORE_COPY" for f in row["facts"])),
-            "questions_with_scoped_callback_ignore": question_count(lambda row: row.get("application_state") == "IGNORED"),
-            "questions_with_full_value_domain_acceptance": question_count(
-                lambda row: row.get("value_domain_resolved") is True and row.get("value_state") == "ACCEPTED"),
-            "questions_with_verified_board_application": question_count(
-                lambda row: row.get("board_applicability") == "VERIFIED" and row.get("application_state") == "APPLIED"),
-            "questions_with_verified_board_incompatibility": question_count(
-                lambda row: row.get("application_state") == "UNSUPPORTED_ON_BOARD"),
-            "questions_with_overwrite_evidence": question_count(
-                lambda row: row.get("value_state") == "OVERWRITTEN" or row.get("application_state") == "SUPERSEDED"),
-            "questions_with_verified_application_predicates": question_count(lambda row: any(
-                f["checkpoint"] == "application_gate" and f["state"] == "VERIFIED" for f in row["facts"])),
-            "questions_with_working_default_fallback": question_count(
-                lambda row: row.get("value_state") == "RESET_TO_DEFAULT"),
-            "questions_with_scoped_visibility": question_count(
-                lambda row: row.get("visibility_state", "UNKNOWN") != "UNKNOWN"),
-            "inherited_open_records": len(tables["unknowns"]),
-            "new_open_records": len(lifecycle["open"]),
-        },
+def candidate_audit(work, tables, records, paths):
+    report = build_report(work, tables, records, paths)
+    checks = {
+        ("S56-PBS-AUDIO", 0x3e9, 0x43, 1),
+        ("S56-PBS-AUDIO", 0x491, 0xe6, 1),
+        ("S56-PBS-WWAN", 0x718, 0xa5, 1),
+        ("S56-PBS-CAMERA", 0x707, 0xeb, 2),
+        ("S56-PBS-CAMERA", 0x768, 0xd3, 1),
+        ("S56-PBS-EDP", 0xa0f, 0xce, 1),
+        ("S56-PBS-D3COLD", 0x12cb, 0x7e, 1),
+        ("S56-PBS-D3COLD", 0x12dc, 0xf5, 1),
+        ("S56-PBS-D3COLD", 0x12e6, 0xf6, 1),
     }
+    readers = report["readers"]
+    uses = [(r["reader_evidence"], u) for r in readers for c in r["calls"] for u in c["uses"]]
+    actual = {(key, use["rva"], use["byte_offset"], use["width"]) for key, use in uses
+              if use["kind"] == "read" and use["exact_declared_questions"]}
+    require(checks <= actual, "candidate scanner missed an audited example")
+    require({r["varstore"] for r in report["declarations"]} == {s["id"] for s in tables["varstores"]},
+            "candidate scanner lost a VarStore declaration")
+    return {"status": "CANDIDATE", "limits": report["limits"],
+            "varstore_declarations": len(report["declarations"]),
+            "reader_seeds": len(readers), "fixed_frame_calls": sum(len(r["calls"]) for r in readers),
+            "unresolved_argument_calls": sum(len(r["unresolved_argument_call_rvas"]) for r in readers),
+            "candidate_uses": len(uses),
+            "exact_question_matches": len({q for _, u in uses for q in u["exact_declared_questions"]}),
+            "audited_candidate_replays": len(checks),
+            "report_sha256": sha((json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode())}
 
 
-def query(identifier, tables, records, lifecycle):
-    item = records.get(identifier)
-    if item is None or not (item in tables["questions"] or item in lifecycle["internal_fields"]):
-        raise ValueError(f"unknown question or internal field {identifier}")
-    checkpoint_states = {point: "UNKNOWN" for point in lifecycle["checkpoints"]}
-    checkpoint_states["presence"] = "STATIC_VERIFIED"
-    formset = item.get("formset")
-    return {
-        "item": item,
-        "declared_storage": records.get(item.get("varstore") or item.get("variable")),
-        "containing_interface": next((interface for interface in tables["interfaces"]
-                                      if formset is not None and interface["formset"] == formset), None),
-        "unscoped_checkpoints": checkpoint_states,
-        "unscoped_axes": {axis: "UNKNOWN" for axis in ("visibility", "value", "application")},
-        "scoped_decisions": [row for row in lifecycle["decisions"]
-                             if identifier in row["questions"] or identifier in row["fields"]],
-        "related_baseline_paths": [row["id"] for row in tables["paths"] if identifier in row.get("records", [])],
+def interface_literal_audit(work, tables, records):
+    root_guid = UUID("e0ba9b98-dd2d-4434-bb94-599cc9e4305d").bytes_le
+    cbmr = records["IF56-CbmrApp"]["module"]
+    app_guid = UUID(records[cbmr]["ffs_guid"]).bytes_le
+    needles = {
+        "front_page_vendor_path": bytes.fromhex("01041400") + root_guid + bytes.fromhex("7fff0400"),
+        "front_page_vendor_guid": root_guid,
+        "cbmr_app_file_guid": app_guid,
     }
+    found = {key: [] for key in needles}
+    for module in tables["modules"]:
+        path = work / "inventory/local-only/pe" / (module["sha256"] + ".efi")
+        binary = path.read_bytes()
+        require(sha(binary) == module["sha256"], "wrong interface scan input PE")
+        for key, needle in needles.items():
+            start = 0
+            while (offset := binary.find(needle, start)) >= 0:
+                found[key].append({"module": module["id"], "pe_offset": offset})
+                start = offset + 1
+    front = "PE:decoded-main:f14c28"
+    bds = "PE:decoded-main:13ac30"
+    expected = {
+        "front_page_vendor_path": {(bds, 0x35040), (front, 0x1d8688)},
+        "front_page_vendor_guid": {(bds, 0x35044), (front, 0x1d868c)},
+        "cbmr_app_file_guid": {(cbmr, 0x8c80)},
+    }
+    for key, hits in found.items():
+        require({(h["module"], h["pe_offset"]) for h in hits} == expected[key],
+                f"interface literal inventory changed for {key}")
+    return {"scope": "Exact on-disk PE literal search; assembled paths and other dispatch roots remain open.",
+            "images": len(tables["modules"]), "hits": found}
 
 
 def pcode(work, records, headless, rea_scripts, output):
@@ -182,8 +218,11 @@ def pcode(work, records, headless, rea_scripts, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--question", help="exact IFR question or internal field ID")
-    parser.add_argument("--metrics", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--question", help="exact IFR question or internal field ID")
+    mode.add_argument("--metrics", action="store_true")
+    mode.add_argument("--lookup", nargs=2, metavar=("KIND", "KEY"),
+                      help="reverse join by variable, field, pcd, consumer, or module")
     parser.add_argument("--work", type=Path)
     parser.add_argument("--llvm-library", type=Path)
     parser.add_argument("--report", type=Path)
@@ -191,8 +230,15 @@ def main():
     parser.add_argument("--rea-ghidra-scripts", type=Path)
     args = parser.parse_args()
     tables, records, lifecycle, paths = load_database()
+    all_paths = tables["paths"] + paths
     if args.question is not None:
-        print(json.dumps(query(args.question, tables, records, lifecycle), indent=2))
+        print(json.dumps(query(args.question, tables, records, lifecycle, all_paths), indent=2))
+        return
+    if args.lookup:
+        kind, key = args.lookup
+        if kind not in {"variable", "field", "pcd", "consumer", "module"}:
+            parser.error("lookup kind must be variable, field, pcd, consumer, or module")
+        print(json.dumps(reverse_lookup(kind, key, tables, records, lifecycle, all_paths), indent=2))
         return
     counts = metrics(tables, records, lifecycle)
     if args.metrics:
@@ -208,6 +254,9 @@ def main():
             "wrong decoded stream")
     audit = decode_windows(work, paths, records, args.llvm_library.resolve())
     report = {"status": "OFFLINE_TESTED", "path_audit": audit, "metrics": counts,
+              "query_join_checks": check_query_joins(tables, records, lifecycle, paths),
+              "field_candidates": candidate_audit(work, tables, records, paths),
+              "interface_literals": interface_literal_audit(work, tables, records),
               "bounded_pcode": {"status": "NOT_RUN"}}
     if args.headless:
         report["bounded_pcode"] = {"status": "OFFLINE_TESTED",

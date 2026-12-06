@@ -7,6 +7,7 @@
     "validation",
     "save",
     "retention",
+    "initialization",
     "native_read",
     "application_gate",
     "delivery",
@@ -115,6 +116,12 @@
       "board_applicability": "UNKNOWN",
       "risks": [
         "Boot and storage enumeration can change with policy. No hardware test."
+      ],
+      "consumers": [
+        "BDS RAID marker"
+      ],
+      "pcds": [
+        "0x20000034"
       ]
     },
     {
@@ -163,7 +170,10 @@
           "outcome": "Attempt this marker install."
         }
       ],
-      "board_applicability": "UNKNOWN"
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "DxePlatform RAID marker"
+      ]
     },
     {
       "id": "L56-DELAY-RAID",
@@ -216,7 +226,10 @@
           "outcome": "Return false. Caller at 0x1f30 writes that result to the state byte."
         }
       ],
-      "board_applicability": "UNKNOWN"
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "DelayUefiRaidOprom state"
+      ]
     },
     {
       "id": "L56-RAID-ROUTE",
@@ -301,6 +314,11 @@
           "state": "VERIFIED",
           "detail": "A size-probe and re-read can load the packed 0x180-byte PBS variable. The fallback initializes RAM instead.",
           "read_scope": "STORE_COPY"
+        },
+        {
+          "checkpoint": "initialization",
+          "state": "VERIFIED",
+          "detail": "The original BDS fallback synthesizes the selected values into the working buffer."
         }
       ],
       "board_applicability": "UNKNOWN",
@@ -327,7 +345,884 @@
           },
           "outcome": "Use local defaults. Reserved Memory For MP2 Disabled (255) is distinct from default size 0 (128 KiB). No continued effect or variable rewrite is shown."
         }
+      ],
+      "initialization_scope": "BDS working RAM"
+    },
+    {
+      "id": "L56-AOD-THERMAL-WRITER",
+      "questions": [
+        "Q:decoded-main:df4fa8",
+        "Q:decoded-main:df4f6f",
+        "Q:decoded-main:df4b5c"
+      ],
+      "fields": [],
+      "scope": "AOD PEI on the bounded valid-buffer branch",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-AOD-PCD"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Original branch reads PBO and Thermal Control and conditionally zero-extends Thermal Limit."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "PBO 2 and Thermal Control 1 qualify this branch after the buffer checks."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "Set32 receives the zero-extended thermal-limit byte."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "inherited_from": "S55-AOD-PCD",
+      "consumers": [
+        "AMD PCD"
+      ],
+      "pcds": [
+        "7788adf0-9788-4a3f-83fa-cb512e7cf8dd:0x41284"
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "pbo": 2,
+            "thermal_control": 1
+          },
+          "outcome": "Issue the selected PCD set."
+        },
+        {
+          "when": {
+            "selection": "all other pairs"
+          },
+          "outcome": "This PCD set branch is skipped."
+        }
       ]
+    },
+    {
+      "id": "L56-AOD-THERMAL-NBIO",
+      "questions": [
+        "Q:decoded-main:df4fa8"
+      ],
+      "fields": [],
+      "scope": "NBIO PEI read and nonzero SMU mailbox route",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-NBIO-SMU",
+        "S55-AOD-PCD",
+        "V55-TJ-PCD"
+      ],
+      "facts": [
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "The branch requires a nonzero token read and then uses its second read as the candidate payload. The payload is independently tested for nonzero."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "The thermal-limit dword reaches SMU message helper command 0x19."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "inherited_from": "S55-NBIO-SMU",
+      "consumers": [
+        "SMU",
+        "AmdNbioPei"
+      ],
+      "pcds": [
+        "7788adf0-9788-4a3f-83fa-cb512e7cf8dd:0x41284"
+      ]
+    },
+    {
+      "id": "L56-PMF-POLICY",
+      "questions": [
+        "Q:decoded-main:db6faf",
+        "Q:decoded-main:db7667",
+        "Q:decoded-main:db76b5",
+        "Q:decoded-main:db74f7",
+        "Q:decoded-main:db7a7b",
+        "Q:decoded-main:db7aa0"
+      ],
+      "fields": [],
+      "scope": "CPM board PEIM publication and board DXE work-table projection",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-PMF-APPLY",
+        "S55-PMF-REGISTER-DECISIONS",
+        "V55-AE0"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The PEIM tests support byte 0. Board DXE reads the named fields for the bounded policy-table path."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "PEIM skips publication on successful support read of zero. DXE has a successful table lookup requirement and member-specific conditions."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "VERIFIED",
+          "detail": "DXE projects selected values into the CPM table in the audited branches."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "inherited_from": "S55-PMF-APPLY",
+      "consumers": [
+        "CPM $AE0"
+      ]
+    },
+    {
+      "id": "L56-CBS-THERMAL-INIT",
+      "questions": [
+        "Q:decoded-main:1ae5729",
+        "Q:decoded-main:1ae5756"
+      ],
+      "fields": [],
+      "scope": "Original CBS initialization leaves in three firmware images",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-CBS-THERMAL-DEFAULTS"
+      ],
+      "facts": [
+        {
+          "checkpoint": "initialization",
+          "state": "VERIFIED",
+          "detail": "Original byte and dword stores match the Thermal Control and TjMax layout."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "inherited_from": "S55-CBS-THERMAL-DEFAULTS"
+    },
+    {
+      "id": "L56-AOD-CAPABILITY-PROJECTION",
+      "questions": [
+        "Q:decoded-main:df57f8"
+      ],
+      "fields": [],
+      "scope": "DXE effective capability projection and PBO link in its AOD FormSet",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-AOD-CAPABILITY",
+        "S55-AOD-PEI-CAPABILITY",
+        "S55-AOD-REMOVE",
+        "V55-AOD-SUPPORT"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The IFR predicate reads the byte-4 question, after the separate DXE projection.",
+          "read_scope": "IFR_EXPRESSION"
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "DXE selects the NBIO reply or cached HOB subject to the original status, writeback and nonzero-word checks."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "VERIFIED",
+          "detail": "The effective word supplies the projected HII byte."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "inherited_from": "S55-AOD-CAPABILITY",
+      "consumers": [
+        "AOD HII capability predicate"
+      ],
+      "related": [
+        "O55-AOD-BYTE4",
+        "C:decoded-main:df310b"
+      ],
+      "pcds": [
+        "7788adf0-9788-4a3f-83fa-cb512e7cf8dd:0x27008"
+      ]
+    },
+    {
+      "id": "L56-CBS-PPT-PROJECTION",
+      "questions": [
+        "Q:decoded-main:1ae5f47",
+        "Q:decoded-main:1ae5f74",
+        "Q:decoded-main:1ae5faa",
+        "Q:decoded-main:1ae5fdd",
+        "Q:decoded-main:1ae6010",
+        "Q:decoded-main:1ae6043",
+        "Q:decoded-main:1ae5629",
+        "Q:decoded-main:1ae5656"
+      ],
+      "fields": [],
+      "scope": "CBS PEI and DXE and NBIO staged SmartShift and STT decisions",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-CBS-SMARTSHIFT-PPT"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Original CBS paths read the listed SmartShift and STAPM/STT inputs."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Manual SmartShift and the STAPM/STT checks govern their respective projections. NBIO separately gates its sends."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "inherited_from": "S55-CBS-SMARTSHIFT-PPT",
+      "consumers": [
+        "AMD PCD"
+      ],
+      "pcds": [
+        "0x4f34c",
+        "0x4f324",
+        "0x4f34d",
+        "0x4f34e",
+        "0xa6021",
+        "0x4f001",
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0x4f34c",
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0x4f324",
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0x4f34d",
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0x4f34e",
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0xa6021",
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0x4f001"
+      ]
+    },
+    {
+      "id": "L56-CBS-AOD-PPT-ORDER",
+      "questions": [
+        "Q:decoded-main:df4b5c",
+        "Q:decoded-main:df4b97",
+        "Q:decoded-main:df4bde"
+      ],
+      "fields": [],
+      "scope": "Competing CBS/AOD PCD path and ordered NBIO sends",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-CBS-AOD-PPT-ORDER"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "AOD reads PBO and PBO Limits, and reads its PPT field on the manual branch."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "PBO equals 1 or manual with board limits takes the CBS-source path. Manual PBO with manual limits takes the AOD field path."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "The later nonzero AOD group reaches the two SMU sends after the SmartShift group in this reader."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "inherited_from": "S55-CBS-AOD-PPT-ORDER",
+      "consumers": [
+        "AMD PCD",
+        "SMU"
+      ],
+      "pcds": [
+        "0x4f34c",
+        "7788adf0-9788-4a3f-83fa-cb512e7cf8dd:0x41280",
+        "d4d8435f-fffb-4acb-a04d-ff0fad677fe9:0x4f34c"
+      ]
+    },
+    {
+      "id": "L56-PMF-FAN-ACPI",
+      "questions": [
+        "Q:decoded-main:db7a7b"
+      ],
+      "fields": [],
+      "scope": "Separately verified original PMF policy projection and Stage 14 AML APMF function 7",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-FAN-POLICY-ACPI",
+        "S55-PMF-APPLY"
+      ],
+      "facts": [
+        {
+          "checkpoint": "delivery",
+          "state": "VERIFIED",
+          "detail": "PMF projects fan indices to CPM policy. The AML independently decodes and forwards the mode and index from its request. No continuous field-to-AML data edge is established."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "inherited_from": "S55-FAN-POLICY-ACPI",
+      "consumers": [
+        "CPM $AE0"
+      ],
+      "historical_artifacts": [
+        "verification/pmf7-check.json"
+      ]
+    },
+    {
+      "id": "L56-EC-USB-CHARGE",
+      "questions": [
+        "Q:decoded-main:ed608f"
+      ],
+      "fields": [],
+      "scope": "SetupUtility persistence and board-gated EC charge policy",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-EC-SETUP-POLICY",
+        "S55-SETUP-SAVE"
+      ],
+      "facts": [
+        {
+          "checkpoint": "save",
+          "state": "ATTEMPTED",
+          "detail": "The SystemConfig routing helper attempts to write the Setup variable, before this EC projection. Save and EC-helper statuses are separate."
+        },
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "SetupUtility reads the working SystemConfig byte +0x222."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Cleared DynamicEx board flag rejects the EC helper route. Eligible requests have the observed retry and fallback order."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "The EC helper merges and tries the charge-policy transaction."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "inherited_from": "S55-EC-SETUP-POLICY",
+      "consumers": [
+        "EC charge policy"
+      ],
+      "pcds": [
+        "0x19000012"
+      ]
+    },
+    {
+      "id": "L56-EC-BATTERY-ACTION",
+      "questions": [
+        "Q:decoded-main:ed60ce"
+      ],
+      "fields": [],
+      "scope": "SetupUtility confirmation callback and shutdown request",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-EC-SETUP-POLICY"
+      ],
+      "facts": [
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Enter enters the action. The platform flag governs the EC attempt and the path subsequently requests shutdown."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "EC transaction on the eligible branch; then shutdown request on the confirmed branch."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "inherited_from": "S55-EC-SETUP-POLICY",
+      "consumers": [
+        "EC battery action"
+      ],
+      "pcds": [
+        "0x19000012"
+      ]
+    },
+    {
+      "id": "L56-PBS-WAKE-VOICE",
+      "questions": [
+        "Q:decoded-main:d9a2d9"
+      ],
+      "fields": [],
+      "scope": "Audio DXE wake-on-voice callback context after successful store handling",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-AUDIO"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Read +0x43 and zero-extend it to the callback-context dword."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "CPM member +0x420 receives the callback context after a distinct protocol lookup."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "CPM audio callback context"
+      ]
+    },
+    {
+      "id": "L56-PBS-USB-AUDIO",
+      "questions": [
+        "Q:decoded-main:d9a378"
+      ],
+      "fields": [],
+      "scope": "Audio DXE conditional CPM submission",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-AUDIO"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Compare byte +0xe6 against zero after the reader returns non-error."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Zero skips the call. Every nonzero byte enters the selected submission branch."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "Attempt CPM member +0x420 with the selected table identifier."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "CPM USB sideband audio"
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "value": 0
+          },
+          "outcome": "Bypasses the selected table submission."
+        },
+        {
+          "when": {
+            "value": "1..255"
+          },
+          "outcome": "Reaches the selected submission, subject to prior protocol and store status."
+        }
+      ]
+    },
+    {
+      "id": "L56-PBS-AUDIO-FALLBACK-SENSOR",
+      "questions": [
+        "Q:decoded-main:d9a662"
+      ],
+      "fields": [],
+      "scope": "Audio DXE synthesized PBS RAM only",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-AUDIO"
+      ],
+      "facts": [
+        {
+          "checkpoint": "initialization",
+          "state": "VERIFIED",
+          "detail": "Non-error fallback sets byte +0x33 to 1."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "value_state": "RESET_TO_DEFAULT"
+    },
+    {
+      "id": "L56-PBS-AUDIO-FALLBACK-MP2",
+      "questions": [
+        "Q:decoded-main:d9a68b"
+      ],
+      "fields": [],
+      "scope": "Audio DXE synthesized PBS RAM only",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-AUDIO"
+      ],
+      "facts": [
+        {
+          "checkpoint": "initialization",
+          "state": "VERIFIED",
+          "detail": "The fallback initializer itself writes zero at +0x86 at RVA 0x83e after clearing EDX."
+        },
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The wrapper tests synthesized +0x86 for 255, but this initializer already writes zero."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "value_state": "RESET_TO_DEFAULT",
+      "value_classes": [
+        {
+          "when": {
+            "fallback_status": "non-error",
+            "value": 255
+          },
+          "outcome": "The original wrapper instruction clears a synthetic 255. The audited prior initializer produces zero; the stored read-success path bypasses this predicate."
+        }
+      ]
+    },
+    {
+      "id": "L56-PBS-WWAN",
+      "questions": [
+        "Q:decoded-main:d98eb8"
+      ],
+      "fields": [],
+      "scope": "AmdCpmWwanInitDxe submission following the known one-time, store and protocol predicates",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-WWAN"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Unsigned byte comparator reads PBS +0xa5."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Values 0 through 2 allow the local branch. Values 3 through 255 skip it."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "Attempt the CPM +0x420 callback registration."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "CPM WWAN ACPI hook"
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "value": "0..2"
+          },
+          "outcome": "Reach the downstream call when preceding gates permit."
+        },
+        {
+          "when": {
+            "value": "3..255"
+          },
+          "outcome": "Skip this call. No Config Access validation outcome follows from the skip."
+        }
+      ]
+    },
+    {
+      "id": "L56-PBS-CAMERA",
+      "questions": [
+        "Q:decoded-main:d99e83",
+        "Q:decoded-main:d99eac"
+      ],
+      "fields": [],
+      "scope": "AmdIspCamera DXE pre-transaction predicate",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-CAMERA"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Non-error read permits tests of byte +0xea and, conditionally, word +0xeb."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Any nonzero byte and any nonzero word allow the gated block. Either zero skips it."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "Camera DXE register policy"
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "byte": "1..255",
+            "word": "1..65535"
+          },
+          "outcome": "Enter the selected register-operation block."
+        },
+        {
+          "when": {
+            "byte_or_word": 0
+          },
+          "outcome": "Skip the block."
+        }
+      ]
+    },
+    {
+      "id": "L56-PBS-EDP",
+      "questions": [
+        "Q:decoded-main:d9a29c"
+      ],
+      "fields": [],
+      "scope": "GOP DXE working graphics vector after store and protocol prerequisites",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-EDP"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Compare +0xce after the list-size condition, when more than one candidate exists."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Only byte 1 enables this swap."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "VERIFIED",
+          "detail": "The first and last selected mode-index entries are exchanged in local RAM."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "GOP mode list"
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "value": 1,
+            "count": ">1"
+          },
+          "outcome": "First and last entries exchanged."
+        },
+        {
+          "when": {
+            "value": "0 or 2..255, or count <=1"
+          },
+          "outcome": "Skip this swap."
+        }
+      ]
+    },
+    {
+      "id": "L56-PBS-LID",
+      "questions": [
+        "Q:decoded-main:d98c3a"
+      ],
+      "fields": [],
+      "scope": "Dynamic Lid DXE callback-registration preparation",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-LID"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Reads +0xdf in its working buffer after its read handling."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Nonzero passes if the read result did not take the prior error branch."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "Prepare the two callback registration requests."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "Dynamic Lid registration"
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "value": 0
+          },
+          "outcome": "Skip both registration calls."
+        },
+        {
+          "when": {
+            "value": "1..255"
+          },
+          "outcome": "Reach both calls subject to preceding read and dispatch behavior."
+        }
+      ]
+    },
+    {
+      "id": "L56-PBS-D3COLD",
+      "questions": [
+        "Q:decoded-main:d993f2",
+        "Q:decoded-main:d99042",
+        "Q:decoded-main:d990f3",
+        "Q:decoded-main:d99114"
+      ],
+      "fields": [],
+      "scope": "Modern Standby DXE local ACPI context projection and original CPM patch callback",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-D3COLD"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "Original DXE reads PBS +0xb8/+0x7e/+0xf5/+0xf6 from the same working copy."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "Each tag branch checks its own context dword for nonzero and the preceding tag byte for 0x08."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "VERIFIED",
+          "detail": "Four zero-extended dwords reach the CPM hook context. The original callback can write the corresponding low byte at tag +5."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "Modern Standby ACPI context"
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "value": 0
+          },
+          "outcome": "Callback leaves that tag payload byte unchanged."
+        },
+        {
+          "when": {
+            "value": "1..255",
+            "preceding_tag_byte": "0x08",
+            "tag": "matching"
+          },
+          "outcome": "Callback writes the selected byte."
+        }
+      ]
+    },
+    {
+      "id": "L56-AOD-PBO-LINK",
+      "questions": [
+        "Q:decoded-main:df3117"
+      ],
+      "fields": [],
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-AOD-CAPABILITY",
+        "C:decoded-main:df310b"
+      ],
+      "scope": "Static eligibility of the AOD root PBO navigation REF within its registered AOD package",
+      "visibility_state": "CONDITIONAL",
+      "facts": [
+        {
+          "checkpoint": "visibility",
+          "state": "VERIFIED",
+          "detail": "Original SuppressIf compares question 171 to 1 and negates the result. The REF is suppressed when capability byte 4 differs from 1."
+        }
+      ],
+      "board_applicability": "UNKNOWN"
+    },
+    {
+      "id": "L56-CBS-SPL-TABLE",
+      "questions": [
+        "Q:decoded-main:1ae551b",
+        "Q:decoded-main:1ae5548"
+      ],
+      "fields": [],
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S55-CBS-SPL-TABLE",
+        "S55-PEI-POWER-SCHEDULE"
+      ],
+      "inherited_from": "S55-CBS-SPL-TABLE",
+      "scope": "CBS PEI manual SPL and eligible NBIO policy table insertion",
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "CBS PEI tests +419 and reads the dword at +420 on its manual path."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "NBIO requires nonzero effective value, bit 14 clear and successful table allocation."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "SPL is staged in the policy table and eligible code submits its address."
+        }
+      ],
+      "board_applicability": "UNKNOWN",
+      "consumers": [
+        "AMD PCD",
+        "NBIO policy table"
+      ],
+      "pcds": [
+        "0x4f0ac"
+      ]
+    },
+    {
+      "id": "L56-PBS-CAMERA-MODULE",
+      "questions": [
+        "Q:decoded-main:d9ae57"
+      ],
+      "fields": [],
+      "scope": "Camera DXE event gate and independent callback read",
+      "status": "STATIC_VERIFIED",
+      "evidence": [
+        "S56-PBS-CAMERA"
+      ],
+      "facts": [
+        {
+          "checkpoint": "native_read",
+          "state": "VERIFIED",
+          "detail": "The outer check at 0x768 and the callback at 0x80a read the same +0xd3 storage coordinate from separate working buffers."
+        },
+        {
+          "checkpoint": "application_gate",
+          "state": "VERIFIED",
+          "detail": "The outer path queues the event for any nonzero byte. The callback maps just 1 through 11 to nonzero CAM selectors."
+        },
+        {
+          "checkpoint": "delivery",
+          "state": "ATTEMPTED",
+          "detail": "An eligible zero/nonzero result changes the event decision; the re-read can change the selector before table processing."
+        }
+      ],
+      "value_classes": [
+        {
+          "when": {
+            "value": 0
+          },
+          "outcome": "Outer gate skips event submission; a callback that independently reads 0 selects zero."
+        },
+        {
+          "when": {
+            "value": "1..11"
+          },
+          "outcome": "Outer gate allows event submission; on re-read the same class maps to CAM1 through CAM11."
+        },
+        {
+          "when": {
+            "value": "12..255"
+          },
+          "outcome": "Outer gate allows event submission; a callback that reads this class selects zero."
+        }
+      ],
+      "consumers": [
+        "Camera DXE event callback"
+      ],
+      "board_applicability": "UNKNOWN"
     }
   ],
   "dependencies": [
@@ -402,6 +1297,22 @@
         "S55-NOVO-BDS"
       ],
       "evidence_needed": "Find the root device path or dynamic boot-option producer for CbmrApp, the driver installation conditions, and which driver/service events reach the verified text renderer on the board. A read-only observation may record presence of the documented menu label only. Do not launch recovery or submit a capsule."
+    },
+    {
+      "id": "U56-PBS-DELIVERY",
+      "status": "UNKNOWN",
+      "question": "Which of the newly traced AMD PBS DXE deliveries are reachable and effective on 14ASP9?",
+      "related": [
+        "S56-PBS-AUDIO",
+        "S56-PBS-WWAN",
+        "S56-PBS-CAMERA",
+        "S56-PBS-EDP",
+        "S56-PBS-LID",
+        "S56-PBS-D3COLD"
+      ],
+      "last_verified": "The named DXE PEs consume selected bytes from their own AMD_PBS_SETUP read or initialization and enter distinct native branches.",
+      "missing": "Consumer-side acceptance, active protocol instances, board PCI/ACPI topology and final policy precedence.",
+      "evidence_needed": "Follow the specific CPM table-hook provider, GOP mode-list clients, ACPI table/notification builders and existing board feature predicates in the pinned image. Establish branch reachability before a read-only board observation is needed."
     }
   ]
 }

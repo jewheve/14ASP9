@@ -43,3 +43,11 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 - The documented F1 user entry differs from the F1 result in the isolated original MonitorKey-to-BDS bitmap test. BDS also accepts a separate dynamic key facility. An observed setup screen would establish physical support for a key without establishing which input producer was used.
 - The AOD, SetupUtility and RAIDXpert2 lookups of FormBrowser2 alone appeared to provide extra display call sites. Their reviewed +8 member is BrowserCallback, scoped to browser state exchange.
 - Earlier descriptions paired SetupMenuService with the request field. The BDS constructor and the Lenovo callback's store at `0x1a4c` establish independent request and status fields.
+
+### Checkpoint 3
+
+| Open ID | Last verified | Missing evidence and acquisition |
+| --- | --- | --- |
+| `U56-PBS-DELIVERY` | Native graphics ordering, WWAN/audio/Lid branch preparation, camera re-read and Modern Standby tag patches. | Trace the remaining original table selections, protocol implementation outcomes and device-feature predicates. A known-boot read-only observation can corroborate installed table and device state after the offline trace. |
+| `U56-PBS-CONSUMERS` | Six DXE paths consume their own working PBS buffers. The BDS copy and seven defaults retain separate evidence. | Trace remaining BDS, PPI, chipset, NVMe and USB4 uses with reviewed reader/transfer coordinates. |
+| `U56-APP-ENTRY`, `U55-DYNAMIC` | CbmrApp rendering and Front Page provider remain verified. An exact sweep located only the expected PE literals. | Continue the original constructed-path and protocol producer paths. For supported board access, use Lenovo's documented setup and diagnostics behavior. An authorized model-specific root still needs source evidence. |
