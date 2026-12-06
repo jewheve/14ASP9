@@ -51,4 +51,6 @@ The separate Stage 57 preparation metrics are in [the coverage report](../verifi
 
 ### Sol review queue and continuation
 
+The [review priorities](setup/STAGE57_REVIEW_PRIORITIES.md) combine the published stop counts, IFR catalog and review packet index so a reviewer can select the next batch and locate its source records.
+
 Start with [the queue index](../evidence/setup/review-queue/index.json). Published detailed indexes and packet bodies are stored as deterministic `.json.gz` files and are read transparently by the query script. The unresolved-site and IFR-condition detail indexes were withheld after automated upload review rejected their opaque compressed payloads. Each packet groups questions by VarStore, FormSet, source module and possible consumer IDs, and points back to the central database and candidate indexes. Review unresolved sites by their stable `US57-*` IDs, exact module SHA-256, function entry and stop RVA. Prioritize service identity and dispatch for `Setup`, `SystemConfig`, `AmdSetup`, `AMD_PBS_SETUP`, `AodSetupStx`, `PmfSetupVar` and `HTTP_BOOT_URI_LIST`, then follow protocol and hidden-interface leads only where call data or registration evidence connects the reference. Dynamic GUID construction, callback control flow and hardware acceptance remain open. No Stage 56 unknown was closed by this preparation batch.
