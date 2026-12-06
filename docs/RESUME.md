@@ -7,6 +7,8 @@ Work directly on main. Read [AGENTS.md](../AGENTS.md), [RESEARCH_DIRECTION.md](R
 
 Start with [Stage 56](STAGE56.md), the [setup database](../evidence/setup/README.md) and [open evidence](setup/UNKNOWN.md). Stage 55 is closed as the engineering reference baseline. Its structural catalog, reviewed paths, scoped tests and owner observations remain historical evidence. Every unresolved U55 record remains active in Stage 56 under its original ID.
 
+Checkpoint 9 links BDS `0x2fda` to FrontPageDxe `0x1edc` for HII enrollment. For the root request trace the incoming device path beyond BDS `0x4926` and `0x91c9`. H2O SystemConfig shadow writes reach `0x7b3d`; continue at the question descriptor constructor and SetupUtility save route. [Enrollment and shadow buffers](setup/STAGE56_BATCH9.md)
+
 Checkpoint 8 ties the Cloud dialog provider to BDS and corrects the IPv6 name at the shared startup/writer boundary. Continue from the selected HBLO producer, IPv6 `0xe958` and the post-restore consumers. For AOD continue from `0xe2ec`, the snapshot reader and private SMM callback dispatcher. [Proved edges](setup/STAGE56_BATCH8.md)
 
 Checkpoint 7 locates three Cloud Recovery producers and a conditional BDS launch. The next checkpoint resolves the vendor service at BDS `0x95d9`. The dynamic display filter for the written Boot#### record remains open. IPv6 reaches native SetData and an attempted write. Continue its advanced converter at `0xe958` and its startup read at `0x76b0`. The Front Page root request remains a separate open producer. [Original paths and boundaries](setup/STAGE56_BATCH7.md)

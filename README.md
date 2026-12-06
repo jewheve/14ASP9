@@ -23,7 +23,7 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Partial behavioral models | 60 |
 | Registered C source files | 43 |
 | Stage 55 offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
-| Stage 56 offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint8-suite.json) |
+| Stage 56 offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint9-suite.json) |
 | IFR questions with scoped lifecycle evidence | [221 of 2,339](COVERAGE.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |
@@ -42,6 +42,8 @@ The variable-call pass traced raw p-code across 86 PEs and identified 193 scoped
 Cloud Recovery now has three firmware-side producers and a conditional BDS launch. IPv6 general save reaches ordered SetData calls and a per-interface variable write attempt. [Checkpoint 7](docs/setup/STAGE56_BATCH7.md)
 
 The Cloud consent handoff, IPv6 startup reader and AOD snapshot write now have linked native evidence. [Checkpoint 8](docs/setup/STAGE56_BATCH8.md)
+
+BDS checkpoint dispatch reaches the Front Page HII enrollment callback. The browser uses per-target bounds for SystemConfig shadow copies. [Checkpoint 9](docs/setup/STAGE56_BATCH9.md)
 
 For the authoritative detailed history, verification counts, coverage and continuation instructions, see [PROGRESS.md](PROGRESS.md), [VERIFICATION_STATUS.json](VERIFICATION_STATUS.json), [COVERAGE.json](COVERAGE.json), [UNKNOWN.md](UNKNOWN.md) and [docs/RESUME.md](docs/RESUME.md). Keep this status and the stage history below synchronized with those records whenever a stage is completed.
 

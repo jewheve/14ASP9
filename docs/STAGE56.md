@@ -163,3 +163,7 @@ Three native producers in BdsDxe, BootManagerDxe and BootMaintDxe assemble the C
 ## Checkpoint 8 — confirmation, IPv6 readback and AOD persistence
 
 The native Cloud consent handoff, the IPv6 allocating reader and two AOD DXE field consumers extend the reviewed lifecycle records. The IPv6 variable identity is bound through its shared controller-derived name pointer. The AOD primary and optional snapshot writers use the same staged bytes. Actual service acceptance and reboot retention remain open. [Native decisions](setup/STAGE56_BATCH8.md) · [Unified replay](../verification/stage56-checkpoint8-suite.json)
+
+## Checkpoint 9 — Front Page enrollment and SystemConfig mirrors
+
+The shared BDS checkpoint now reaches the Front Page enrollment callback before the conditional browser package registration. The root display request remains open. In H2OFormBrowserDxe, the SystemConfig name and GUID identify eligible browser storage contexts for a length-bounded shadow copy. [Enrollment and mirror decisions](setup/STAGE56_BATCH9.md) · [Unified replay](../verification/stage56-checkpoint9-suite.json)

@@ -5077,5 +5077,311 @@
         "target_rva": 27360
       }
     ]
+  },
+  {
+    "id": "S56-FRONT-ENROLLMENT",
+    "kind": "entry",
+    "status": "STATIC_VERIFIED",
+    "summary": "BDS runs a shared checkpoint that carries the Front Page HII enrollment callback.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            2822,
+            3023
+          ],
+          [
+            12195,
+            12255
+          ],
+          [
+            78088,
+            78144
+          ],
+          [
+            78528,
+            79018
+          ]
+        ]
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            2918,
+            3119
+          ],
+          [
+            1278,
+            1417
+          ],
+          [
+            17616,
+            17672
+          ],
+          [
+            17672,
+            18046
+          ],
+          [
+            18048,
+            18228
+          ],
+          [
+            5456,
+            5655
+          ],
+          [
+            7864,
+            7923
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "I55-10ec710",
+      "S55-FRONT",
+      "S55-INTERNAL-LOADFILE",
+      "DX:decoded-main:f14b84"
+    ],
+    "open": [
+      "U55-DYNAMIC",
+      "U55-HII"
+    ],
+    "subsystems": [
+      "Interfaces",
+      "Boot"
+    ],
+    "decisions": [
+      {
+        "condition": "FrontPageDxe reaches its initialized entry path",
+        "effect": "The entry registers a priority-8 callback 0x1edc under the same checkpoint name BDS triggers. A nonnegative registration result allows the separate LoadFile and DevicePath interface publication call."
+      },
+      {
+        "condition": "BDS initialization reaches 0x2fda",
+        "effect": "Run the checkpoint callback list under the matching GUID. Both modules resolve the shared list pointer using the same list protocol GUID. The BDS dispatcher skips nodes marked for removal and calls the callback with a null first argument and its registration handle as the second."
+      },
+      {
+        "condition": "Front Page receives the callback",
+        "effect": "It requests removal of its callback and enters 0x1550 with the enrollment flag. The removal marks the node when the list is dispatching, and BDS can free the marked node after dispatch."
+      },
+      {
+        "condition": "Required browser service can be obtained",
+        "effect": "Attempt publication of the separate browser-facing interfaces and add the package. Store the returned HII handle at RVA 0x1d7a88. The LoadFile callback enters the display path only when this cached handle is nonnull."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 199864,
+        "guid": "d74ef78e-c75b-4786-ba79-d2c2b6725250"
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 209008,
+        "guid": "f4540d21-18c6-4e74-bc2d-3c6fa08d8bc6"
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 35800,
+        "guid": "d74ef78e-c75b-4786-ba79-d2c2b6725250"
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 1932560,
+        "guid": "f4540d21-18c6-4e74-bc2d-3c6fa08d8bc6"
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 1931728,
+        "guid": "b9d4c360-bcfb-4f9b-9298-53c136982258"
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 35512,
+        "guid": "56ec3091-954c-11d2-8e3f-00a0c969723b"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 12250,
+        "target_rva": 78528
+      },
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 78577,
+        "target_rva": 78088
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 1303,
+        "target_rva": 17672
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 7907,
+        "target_rva": 18048
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 5634,
+        "target_rva": 24904
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 7878,
+        "target_rva": 7160
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:13ac30",
+        "rva": 78528,
+        "description": "BDS shared checkpoint dispatcher"
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 7900,
+        "description": "Front Page enrollment callback"
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 5456,
+        "description": "Front Page enrollment and refresh"
+      },
+      {
+        "module": "PE:decoded-main:f14c28",
+        "rva": 7864,
+        "description": "Front Page LoadFile"
+      }
+    ],
+    "protocols": [
+      "f4540d21-18c6-4e74-bc2d-3c6fa08d8bc6",
+      "d74ef78e-c75b-4786-ba79-d2c2b6725250",
+      "b9d4c360-bcfb-4f9b-9298-53c136982258",
+      "LoadFile",
+      "DevicePath"
+    ]
+  },
+  {
+    "id": "S56-SYSTEMCONFIG-HII-MIRROR",
+    "kind": "settings_consumer",
+    "status": "STATIC_VERIFIED",
+    "summary": "The H2O browser recognizes matching SystemConfig storage descriptors and mirrors bounded edited byte ranges into other browser buffers.",
+    "locations": [
+      {
+        "module": "PE:decoded-main:87d168",
+        "coordinate": "PE_RVA",
+        "windows": [
+          [
+            23728,
+            23801
+          ],
+          [
+            31358,
+            31567
+          ],
+          [
+            23888,
+            23947
+          ],
+          [
+            24847,
+            24875
+          ]
+        ]
+      }
+    ],
+    "records": [
+      "VS:decoded-main:ed5c8d",
+      "VS:decoded-main:f0870d",
+      "S55-SETUP-SAVE"
+    ],
+    "open": [
+      "U55-PERSIST",
+      "U55-HII"
+    ],
+    "subsystems": [
+      "Storage",
+      "Interfaces"
+    ],
+    "decisions": [
+      {
+        "condition": "A descriptor is supplied and its kind, GUID and name match",
+        "effect": "Require kind byte zero, both halves of the original GUID, and exact UTF-16 SystemConfig. This identifies HII browser storage metadata."
+      },
+      {
+        "condition": "The ordinary browser operation exposes the cross-context gate and matches SystemConfig",
+        "effect": "Iterate peer descriptors. Skip if the offset is at or beyond the target length, or the target fails the same type/name/GUID predicate."
+      },
+      {
+        "condition": "The target overlaps the edited byte range",
+        "effect": "Use the source offset and cap the byte count to the remaining size of the target. Copy into target working buffer +0x50 unless the pointers coincide or the byte count is zero."
+      },
+      {
+        "condition": "Later browser save is available",
+        "effect": "The verified native copy updates working memory. The separate SetupUtility persistence route is still governed by its own validation and service status."
+      }
+    ],
+    "data_checks": [
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 226472,
+        "guid": "a04a27f4-df00-4d42-b552-39511302113d"
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 233392,
+        "utf16": "SystemConfig"
+      }
+    ],
+    "call_checks": [
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 23780,
+        "target_rva": 174724
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 23914,
+        "target_rva": 23728
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 24855,
+        "target_rva": 23728
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 31442,
+        "target_rva": 23728
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 31493,
+        "target_rva": 23728
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 31549,
+        "target_rva": 672
+      }
+    ],
+    "functions": [
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 23728,
+        "description": "SystemConfig HII storage predicate"
+      },
+      {
+        "module": "PE:decoded-main:87d168",
+        "rva": 23804,
+        "description": "SystemConfig peer storage route"
+      }
+    ]
   }
 ]

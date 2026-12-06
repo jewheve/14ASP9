@@ -54,6 +54,9 @@ FIXTURES = {
     "cloud_maint": ("PE:decoded-main:3edda0", 12),
     "cloud_confirm": ("PE:decoded-main:87d168", 10),
     "aod_dxe_routes": ("PE:decoded-main:dca124", 16),
+    "front_bds_checkpoint": ("PE:decoded-main:13ac30", 3),
+    "front_enrollment": ("PE:decoded-main:f14c28", 9),
+    "system_config_mirror": ("PE:decoded-main:87d168", 13),
 }
 
 FCH_PCD = {
@@ -300,6 +303,12 @@ def check_query_joins(tables, records, lifecycle, paths):
             == {("write", 0x79f2), ("probe", 0x76f5), ("read", 0x7748), ("write", 0x786a)},
             "IPv6 dynamic variable identity lost")
     details = breakdown(tables, records, lifecycle, all_paths)
+    front = records["I55-10ec710"]
+    require("S56-FRONT-ENROLLMENT" in front["registration_paths"]
+            and front["supported_entry"] == front["runtime_visibility"] == "UNKNOWN", "Front Page evidence scope")
+    mirror = reverse_lookup("function", "PE:decoded-main:87d168@0x5cb0", tables, records, lifecycle, all_paths)
+    require(mirror["related_path_ids"] == ["S56-SYSTEMCONFIG-HII-MIRROR"]
+            and not mirror["verified_variable_access"], "SystemConfig memory route is distinct from a variable service call")
     require(set(details["by_varstore_declaration"]) == {r["id"] for r in tables["varstores"]},
             "per-declaration breakdown lost a VarStore")
     require(details["by_varstore_declaration"]["VS:decoded-main:b9f383"]["questions_by_axis"]

@@ -51,6 +51,9 @@ public class Stage56DecisionAudit extends GhidraScript {
                 case "dialog_callback" -> dialogCallback(emu);
                 case "uma_sync" -> umaSync(emu);
                 case "aod_dxe_routes" -> aodDxeRoutes(emu);
+                case "system_config_mirror" -> systemConfigMirror(emu);
+                case "front_bds_checkpoint" -> frontBdsCheckpoint(emu);
+                case "front_enrollment" -> frontEnrollment(emu);
                 case "cloud_confirm" -> cloudConfirm(emu);
                 case "ip6_restore" -> ip6Restore(emu);
                 case "cloud_bds" -> cloudProducer(emu, new CloudProducer(
@@ -1173,6 +1176,100 @@ public class Stage56DecisionAudit extends GhidraScript {
                 require(end == rva(status >= 0 && backup != 0 ? 0x6c7f : 0x6ccb), "AOD secondary write gate");
                 checked++;
             }
+        }
+        return checked;
+    }
+
+    private int frontBdsCheckpoint(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        long node = BUFFER + 8;
+        for (int removed : new int[] {0, 1, 255}) {
+            emu.writeRegister("R15", node);
+            putByte(emu, node + 0x58, removed);
+            long end = stepTo(emu, 0x133ed, rva(0x133fa), rva(0x13405));
+            require(end == rva(removed == 0 ? 0x133fa : 0x13405), "BDS skips disabled checkpoint callback nodes");
+            if (removed == 0) {
+                require(emu.readRegister("RCX").longValue() == 0
+                        && emu.readRegister("RDX").longValue() == BUFFER,
+                        "BDS invokes the callback with its owning checkpoint handle");
+            }
+            checked++;
+        }
+        return checked;
+    }
+
+    private int frontEnrollment(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        emu.writeRegister("RSP", STACK);
+        stepTo(emu, 0x4fe, rva(0x517));
+        require(emu.readRegister("RCX").longValue() == rva(0x8bd8)
+                && emu.readRegister("RDX").longValue() == rva(0x1edc)
+                && emu.readRegister("R8").longValue() == 8
+                && emu.readRegister("R9").longValue() == STACK + 0x68,
+                "Front Page checkpoint GUID, callback and priority");
+        checked++;
+        for (long status : new long[] {0, 5, NOT_FOUND}) {
+            emu.writeRegister("RAX", status);
+            long end = stepTo(emu, 0x51c, rva(0x524), rva(0x56b));
+            require(end == rva(status < 0 ? 0x56b : 0x524), "Front Page checkpoint registration precedes LoadFile");
+            checked++;
+            emu.writeRegister("RAX", status);
+            end = stepTo(emu, 0x1592, rva(0x159b), rva(0x18ce));
+            require(end == rva(status < 0 ? 0x18ce : 0x159b), "Front Page browser protocol prerequisite");
+            checked++;
+        }
+        for (long handle : new long[] {0, BUFFER}) {
+            put64(emu, rva(0x1d7a88), handle);
+            long end = stepTo(emu, 0x1ebc, rva(0x1ec6), rva(0x1ecb));
+            require(end == rva(handle == 0 ? 0x1ecb : 0x1ec6), "Front Page LoadFile cached HII handle gate");
+            checked++;
+        }
+        return checked;
+    }
+
+    private int systemConfigMirror(EmulatorHelper emu) throws Exception {
+        int checked = 0;
+        for (int variant = 0; variant < 6; variant++) {
+            emu.writeRegister("RSP", STACK);
+            emu.writeRegister("RCX", variant == 0 ? 0 : BUFFER);
+            putByte(emu, BUFFER + 0x18, variant == 1 ? 1 : 0);
+            put64(emu, BUFFER + 0x28, get64(emu, rva(0x374a8)) + (variant == 2 ? 1 : 0));
+            put64(emu, BUFFER + 0x30, get64(emu, rva(0x374b0)) + (variant == 3 ? 1 : 0));
+            put64(emu, BUFFER + 0x38, BUFFER + 0x600);
+            long end = stepTo(emu, 0x5cb0, rva(0x5ce4), rva(0x5cf2));
+            require(end == rva(variant < 4 ? 0x5cf2 : 0x5ce4), "SystemConfig descriptor GUID and type gate");
+            if (variant >= 4) {
+                require(emu.readRegister("RCX").longValue() == BUFFER + 0x600
+                        && emu.readRegister("RDX").longValue() == rva(0x38fb0),
+                        "SystemConfig descriptor name comparison");
+                emu.writeRegister("RAX", variant == 4 ? 0 : 1);
+                stepTo(emu, 0x5ce9, rva(0x5cf4));
+                require((emu.readRegister("RAX").longValue() & 0xff) == (variant == 4 ? 1 : 0),
+                        "SystemConfig equality accepts only exact name");
+            }
+            checked++;
+        }
+        int[][] slices = {{230, 224, 4}, {230, 226, 6}, {230, 229, 1}, {230, 230, 4},
+                          {700, 226, 6}, {700, 699, 2}, {700, 700, 0}};
+        for (int[] slice : slices) {
+            emu.writeRegister("R9", BUFFER);
+            emu.writeRegister("R15", slice[1]);
+            emu.writeRegister("R14", slice[2]);
+            emu.writeRegister("RDI", BUFFER + 0x800);
+            put32(emu, BUFFER + 0x40, slice[0]);
+            put64(emu, BUFFER + 0x50, BUFFER + 0xa00);
+            long end = stepTo(emu, 0x7afb, rva(0x7b05), rva(0x7b45));
+            require(end == rva(slice[1] < slice[0] ? 0x7b05 : 0x7b45),
+                    "SystemConfig destination extent gate");
+            if (slice[1] < slice[0]) {
+                emu.writeRegister("RAX", 1);
+                stepTo(emu, 0x7b0a, rva(0x7b3d));
+                require(emu.readRegister("RCX").longValue() == BUFFER + 0xa00 + slice[1]
+                        && emu.readRegister("RDX").longValue() == BUFFER + 0x800
+                        && emu.readRegister("R8").longValue() == Math.min(slice[0] - slice[1], slice[2]),
+                        "SystemConfig bounded shadow copy operands");
+            }
+            checked++;
         }
         return checked;
     }

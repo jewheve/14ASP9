@@ -661,7 +661,7 @@
     "static_formset_records": 41,
     "interface_inventory_records": 57,
     "whole_firmware_semantic_coverage": null,
-    "checkpoint": "Native Cloud confirmation, IPv6 readback identity and AOD DXE persistence",
+    "checkpoint": "Front Page HII enrollment and SystemConfig bounded shadow propagation",
     "metrics": {
       "denominators": {
         "interface_inventory_records": 57,
@@ -747,6 +747,7 @@
     "checkpoint_5_input_commit": "9aacf244dc27c51078514371bd63dce18b953a44",
     "checkpoint_6_input_commit": "06eca543b8e117df37ded265de263feab60e1fc7",
     "checkpoint_7_input_commit": "9b2f2849149454f35d9fd716e1ab260b968985b6",
-    "checkpoint_8_input_commit": "3e8a10208d16e0ea33a3c8bc4817166a22515573"
+    "checkpoint_8_input_commit": "3e8a10208d16e0ea33a3c8bc4817166a22515573",
+    "checkpoint_9_input_commit": "c58c8482d9c0aaeef630c01da551084db09ca763"
   }
 }

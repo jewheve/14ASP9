@@ -93,3 +93,10 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 | `U56-APP-ENTRY` | H2OFormBrowserDxe produces the key result used by BDS after its recovery confirmation. | Selection of the serialized Boot#### entry and actual 14ASP9 menu availability. |
 | `U56-IP6-CALLBACK` | The writer and startup reader share the address-derived variable name. The original reader validates the serialized value. | Advanced-list save, later policy restoration for real interfaces and any observed reboot retention. |
 | `U55-AOD`, `U56-AOD-PEI-SHAPE` | AodDxe publishes two new field reads and a conditional `AodSetupStxLast` write. | Source of the valid PEI header beyond the traced DXE paths, snapshot reader, SMM consumer and board policy. |
+
+## Checkpoint 9
+
+| Record | Last verified | Missing evidence |
+| --- | --- | --- |
+| `U55-DYNAMIC`, `U55-HII` | BDS dispatches the checkpoint registered by FrontPageDxe, which can enroll and cache the HII handle. | The producer of the root LoadFile request, supported menu selection, and live HII presence. |
+| `U55-PERSIST` | H2OFormBrowserDxe mirrors edited SystemConfig ranges only within peer descriptor bounds. | Per-field downstream firmware consumption and actual retention after the separate Setup save route. |
