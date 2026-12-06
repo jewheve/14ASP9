@@ -1574,7 +1574,36 @@
     },
     "preparation_metrics_are_separate_from_stage56_semantic_coverage": true,
     "tests_run": 0,
-    "toolchain_restore": "NOT_RUN",
-    "technical_batches_published": 0
+    "toolchain_restore": {
+      "status": "OFFLINE_TESTED",
+      "report": "verification/stage57-tools.json"
+    },
+    "technical_batches_published": 1,
+    "current_status": "TOOLCHAIN_RESTORED_AND_OFFLINE_REPLAYED; STAGE_57_REMAINS_IN_PROGRESS",
+    "preparation_coverage": {
+      "status": "OFFLINE_TESTED",
+      "report": "verification/stage57-coverage.json"
+    },
+    "regression": {
+      "pass": 55,
+      "skipped": 5,
+      "fail": 0,
+      "report": "verification/stage57-tests.json"
+    },
+    "stage56_native_replay": {
+      "status": "PASS",
+      "paths": 54,
+      "instruction_windows": 307,
+      "bounded_pcode_scopes": 43,
+      "bounded_pcode_cases": 5441
+    },
+    "stage55_replay": {
+      "status": "PASS",
+      "ifr_exports": 2993,
+      "formset_packages": 41,
+      "opcode_ranges": 19025,
+      "instruction_windows": 307
+    },
+    "hardware_tests": 0
   }
 }

@@ -1,0 +1,112 @@
+{
+  "status": "OFFLINE_TESTED",
+  "stage": 57,
+  "scope": "Pinned isolated tool restore, read-only original firmware extraction and offline analyses only. No updater or firmware was run.",
+  "firmware_inputs": {
+    "updater_sha256": "1db5bd13ad8e623c5df646aa8dbd3468e9838d58785e1d638326945a5e20f0a2",
+    "fd_sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+    "decoded_main_sha256": "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a",
+    "binary_inputs_published": false
+  },
+  "installer": {
+    "script": "scripts/setup_analysis_tools.py",
+    "manifest": "evidence/analysis-tools-stage36.json",
+    "manifest_sha256": "c86bba61e73b743710458c3dfed38c5d64695c15f035e87dcb82c6263b2113bd",
+    "isolation": "local scratch paths outside the repository"
+  },
+  "versions": {
+    "node": "v24.22.3",
+    "npm": "11.19.1",
+    "ghidra": "12.2",
+    "java": "openjdk version \"25.0.5.1\" 2026-11-17 LTS",
+    "kuna": "1.1000",
+    "ifrextractor": "1.6.1 (release identity; CLI does not implement --version)",
+    "gnu_objdump": "GNU objdump (GNU Binutils for Debian) 2.44",
+    "llvm_objdump": "Debian LLVM version 19.1.7",
+    "llvm_library": "LLVM 19.1.7",
+    "iasl": "",
+    "acpiexec": "ACPICA 20260929"
+  },
+  "artifact_sha256": {
+    "node_binary": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+    "ghidra_archive": "2c2cd776db3c1f6a097ba418922378ac3649cadd5e844a6f5f088ae628a7be67",
+    "temurin_archive": "760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0",
+    "gnu_objdump_binary": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+    "llvm_objdump_binary": "c904a20cf0caeb812b542b69488e5c79738951a92ca99098fbb8941505eb789d",
+    "llvm_shared_library": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+    "iasl_binary": "f2239c601513fae20b5db321ca046a354e25de43292b44d207a25c43cf826e26",
+    "acpiexec_binary": "ed34c85d909778c833abed6be817dc3f46cf917b2e11a18bb6f6ec7e04776ad3",
+    "ifrextractor_release_archive": "5a18e253e560270387657d0165f317d7319cf6296cd5e58b1f13074557514c57",
+    "ifrextractor_binary": "0c26953bd3b30bf9e44f4cc1babcec6c938816ccd3637946586f33602caf2d83",
+    "kuna_release_archive": "21655687410a8e5782ac0c28b38417406127286b4dd49b35b9f109d85b621099",
+    "kuna_binary": "be2664ed0a727fdef33300706aec1a1bd73b1f1cd58de094bcb8e29bf6576530"
+  },
+  "rea": {
+    "package": "rea-agents@7.0.0",
+    "tag": "rea-agents-7.0.0",
+    "source_commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+    "npm_tarball_sha256": "a416261db3116c5c2b8c6696562d12477afd76dc0ff33fb75a5a46284355d5ea",
+    "source_lock_sha256": "5925d51d8d6448e92f8691174e1c59b977d11789fce867de2037c02fa24f2fc5",
+    "production_packages_installed": 166,
+    "npm_install_scripts_enabled": false,
+    "cli_replays": {
+      "firmware_volume_files": 1700,
+      "amd_pei_files": 512,
+      "pe_modules": 489,
+      "central_pe_hash_matches": 489,
+      "inventory_mismatches": 0
+    },
+    "mcp_stdio": {
+      "doctor": "PASS",
+      "tools": 274,
+      "prompts": 6,
+      "binary_session": "PASS",
+      "inspect_pe_resources": "PASS",
+      "search_strings": "PASS (query ran; no target-pattern matches)",
+      "analyze_function": "PASS at HddSpinDownDxe RVA 0x1080"
+    },
+    "target_module": {
+      "id": "PE:decoded-main:1160",
+      "name": "HddSpinDownDxe",
+      "sha256": "9c3fa4ce7a7a638c5c984092c59d5014bb3da46310cb62890138b53ea2959b17"
+    },
+    "ghidra_bridge": "FAILED at AF_UNIX bind with Operation not permitted; no repeated retry. Direct Ghidra Headless used.",
+    "seed_adapter": {
+      "source_file_sha256": "27892a70bf0fbc72d1edc9bf070ddb21268f8d0e4edea074164488e68f45d51a",
+      "seed_payload_sha256": "fcbf9bfbb5d50dd67113acbabc9d3f0f0f8a72d668eb125e6731178bb5c71fca",
+      "seed_entries_created": 3,
+      "function_failures": 0
+    }
+  },
+  "analysis": {
+    "kuna_function_discovery": {
+      "modules_requested": 489,
+      "modules_succeeded": 489,
+      "modules_failed": 0,
+      "functions_found": 39125,
+      "elapsed_seconds": 22.0,
+      "report": "verification/stage57-kuna-functions.json"
+    },
+    "ghidra_pcode_export": {
+      "candidate_modules": 95,
+      "modules_with_anchors": 93,
+      "candidate_modules_without_anchors": 2,
+      "rva_anchors": 1072,
+      "pcode_exports": 93,
+      "abstract_state_rows": 245,
+      "source": "scripts/SetupPcodeExport.java"
+    },
+    "ifrextractor_replay": {
+      "status": "PASS",
+      "exported_ifr_files": 2993,
+      "opcode_rva_prefixes_present": 2993,
+      "distinct_formsets": 41,
+      "opcode_ranges": 19025
+    }
+  },
+  "limitations": [
+    "The REA Ghidra bridge could not bind a Unix socket under the environment policy; direct Headless and REA Seed Adapter were used.",
+    "Kuna function discovery is a candidate function inventory, not proof of exact function boundaries or semantics.",
+    "No physical setup changes, firmware execution, hardware tests, or firmware writes occurred."
+  ]
+}

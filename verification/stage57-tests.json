@@ -1,0 +1,346 @@
+{
+  "status": "OFFLINE_TESTED",
+  "stage": 57,
+  "tools_report": "verification/stage57-tools.json",
+  "input_sha256": {
+    "updater_sha256": "1db5bd13ad8e623c5df646aa8dbd3468e9838d58785e1d638326945a5e20f0a2",
+    "fd_sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+    "decoded_main_sha256": "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a",
+    "binary_inputs_published": false
+  },
+  "unified_regression": {
+    "status": "PASS",
+    "passed": 55,
+    "skipped": 5,
+    "failed": 0,
+    "full_stdout_logs_retained_locally_only": true,
+    "checks": {
+      "source-tree": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage8-xrefs": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage8-hii": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage8-models": {
+        "status": "SKIPPED",
+        "missing": [
+          "--z3-library"
+        ]
+      },
+      "stage9-pcd-negative": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage10-directories": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage11-apcb": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage11-fan": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage12-native": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage13-gate": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage14-aml": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage14-pmf": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage15-spd": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage16-wmi": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage17-ec-inventory": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage17-reply": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage18-pmc": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage19-speed": {
+        "status": "SKIPPED",
+        "missing": [
+          "--emulator-sources",
+          "--ghidra-tsv"
+        ]
+      },
+      "stage21-alu32": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage22-compare": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage22-compare-proof": {
+        "status": "SKIPPED",
+        "missing": [
+          "--z3-library"
+        ]
+      },
+      "stage22-registry-negative": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage23-code-access": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage24-match": {
+        "status": "SKIPPED",
+        "missing": [
+          "--matching-seeds"
+        ]
+      },
+      "stage24-match-negative": {
+        "status": "SKIPPED",
+        "missing": [
+          "--matching-seeds"
+        ]
+      },
+      "stage25-hob": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage25-claims": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage25-claims-negative": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage25-fan-input-negative": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage26-spd-cache-read": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage27-spd-read-request": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage27-spd-memory-links": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage30-apob-model": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage30-rea": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage31-apob-memory-map": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage32-amd-map-builder": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage33-pei-memory-selection": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage34-pei-memory-placement": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage35-stage1-reservation": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage36-apob-writer": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage37-apob-hob-build": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage38-pei-core-hob": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage39-pei-core-phit": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage40-pei-core-memory": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage41-pei-core-relocation": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage42-pei-core-allocation": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage43-pei-core-pages": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage44-pei-core-free": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage45-pei-core-pool": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage46-pei-core-aligned": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage47-pei-core-guid": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage48-amd-soc-heap": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage49-amd-soc-heap-get": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage50-amd-soc-sci2": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage51-amd-soc-apob-query": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage52-amd-soc-sci2-full": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage53-amd-ccx-provider": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage54-pei-core-ppi": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage56-setup": {
+        "status": "PASS",
+        "missing": []
+      },
+      "stage56-flow-negative": {
+        "status": "PASS",
+        "missing": []
+      }
+    }
+  },
+  "focused_checks": [
+    {
+      "name": "Stage 55 native setup and IFR replay",
+      "status": "PASS",
+      "report": "verification/stage55-setup.json",
+      "cases": {
+        "reviewed_paths": 54,
+        "instruction_windows": 307,
+        "ifr_exports": 2993,
+        "formset_packages": 41,
+        "opcode_ranges": 19025
+      }
+    },
+    {
+      "name": "Stage 56 native setup",
+      "status": "PASS",
+      "report": "verification/stage56-checkpoint13-setup.json",
+      "cases": {
+        "reviewed_paths": 54,
+        "instruction_windows": 307,
+        "bounded_pcode_scopes": 43,
+        "bounded_pcode_cases": 5441
+      }
+    },
+    {
+      "name": "Raw p-code flow negative tests",
+      "status": "PASS",
+      "report": "tests/test_setup_pcode_flow.py",
+      "cases": {
+        "tests_run": 8,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "REA extraction replay",
+      "status": "PASS",
+      "report": "verification/stage30-rea-apob.json",
+      "cases": {
+        "firmware_files": 1700,
+        "AMD_PEI_files": 512,
+        "PE_modules_hash_matched": 489
+      }
+    }
+  ],
+  "skips": [
+    {
+      "check": "stage8-models",
+      "reason": "--z3-library"
+    },
+    {
+      "check": "stage19-speed",
+      "reason": "--emulator-sources, --ghidra-tsv"
+    },
+    {
+      "check": "stage22-compare-proof",
+      "reason": "--z3-library"
+    },
+    {
+      "check": "stage24-match",
+      "reason": "--matching-seeds"
+    },
+    {
+      "check": "stage24-match-negative",
+      "reason": "--matching-seeds"
+    }
+  ],
+  "initial_attempt_corrections": [
+    {
+      "attempt": "Initial Stage 57 unified replay",
+      "issue": "llvm-objdump was not on PATH for three inherited checks; raw-pcode helper return shape also changed during instrumentation.",
+      "resolution": "Set pinned LLVM 19 bin directory on PATH and preserved the original three-value find_calls interface by making detailed observations opt-in. Final full rerun passed."
+    }
+  ],
+  "hardware_tests": 0,
+  "scope": "Offline deterministic fixtures and native instruction verification. Passing fixtures do not establish physical setting application."
+}

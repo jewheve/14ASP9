@@ -1,0 +1,3435 @@
+{
+  "status": "OFFLINE_TESTED",
+  "tool": "Kuna 1.1000",
+  "scope": "all 489 exact SHA-256 verified PE images; function-discovery only; no decompilation",
+  "modules_requested": 489,
+  "modules_succeeded": 489,
+  "modules_failed": 0,
+  "functions_total": 39125,
+  "elapsed_seconds": 22.0,
+  "modules": [
+    {
+      "module": "PE:amd-pei-2fd38-15158:4",
+      "name": "CrisisRecoveryPei",
+      "sha256": "d6b340bcdae8623f59763d16a0b5811024c91caba25279d228e10d28db3b11ba",
+      "returncode": 0,
+      "function_count": 119
+    },
+    {
+      "module": "PE:amd-pei-2fd38-18b34:4",
+      "name": "AhciBusPei",
+      "sha256": "7e3c60121db75702bdd345d96f6a5701dd32140e73a35dc8b55539d4ee4b87d4",
+      "returncode": 0,
+      "function_count": 82
+    },
+    {
+      "module": "PE:amd-pei-2fd38-1ad74:4",
+      "name": "NvmExpressPei",
+      "sha256": "7571d26d4ca4c3c9220b1a736be9be78c54b2f2a7ce28bdd5eede33e0f91253d",
+      "returncode": 0,
+      "function_count": 63
+    },
+    {
+      "module": "PE:amd-pei-2fd38-1c75c:4",
+      "name": "FatPei",
+      "sha256": "3ece6227937d9aadc64f2518e201c0088c1d5160daae0cd10fb9b6dce6b55bf5",
+      "returncode": 0,
+      "function_count": 41
+    },
+    {
+      "module": "PE:amd-pei-2fd38-1d5bc:4",
+      "name": "CdExpressPei",
+      "sha256": "ed19c09b73cb5ee7c91cab2a82c335c4ece556ff44383c42347ae84fdfb1f17f",
+      "returncode": 0,
+      "function_count": 25
+    },
+    {
+      "module": "PE:amd-pei-2fd38-1dfe8:4",
+      "name": "FirmwareAuthenticationPei",
+      "sha256": "bd442f8d8eb2de0ac2ec0aa092ca23b367e5888666e02a6f527ba086b76e483b",
+      "returncode": 0,
+      "function_count": 15
+    },
+    {
+      "module": "PE:amd-pei-2fd38-1e618:4",
+      "name": "EhciPei",
+      "sha256": "ae41cb00ac67ee0013d30afa9f4212af9400308b720a4f2eebffff2cd4324453",
+      "returncode": 0,
+      "function_count": 30
+    },
+    {
+      "module": "PE:amd-pei-2fd38-1f728:4",
+      "name": "XhciPei",
+      "sha256": "756f8a84a8d0e36a136320a0aafa228da96d31a83eb4a67156195d4850cdd65c",
+      "returncode": 0,
+      "function_count": 34
+    },
+    {
+      "module": "PE:amd-pei-2fd38-21b6c:4",
+      "name": "UsbBusPei",
+      "sha256": "df6db4de655a9f98223dd1d08e4b98596f8f5a6bb46aa8f29398cafe5039ecb2",
+      "returncode": 0,
+      "function_count": 36
+    },
+    {
+      "module": "PE:amd-pei-2fd38-229a8:4",
+      "name": "UsbMassStoragePei",
+      "sha256": "663759329360143eda9f0fd28ec3d677c9ad57f106f698bade12af15b2a21f00",
+      "returncode": 0,
+      "function_count": 25
+    },
+    {
+      "module": "PE:amd-pei-2fd38:141c0",
+      "name": "RemapIommuPei",
+      "sha256": "f5901fab9c80be7983befed0e2875159c6808640355e38ef464c78552a1e8877",
+      "returncode": 0,
+      "function_count": 21
+    },
+    {
+      "module": "PE:amd-pei-2fd38:1a0",
+      "name": "H2OCryptoServicesPostMemPei",
+      "sha256": "34b8a08c77b2c479097fc6558c607112aba720db7b8cc6177bda6c39e283f9ed",
+      "returncode": 0,
+      "function_count": 146
+    },
+    {
+      "module": "PE:amd-pei-4adac:4",
+      "name": "HddPasswordPei",
+      "sha256": "4b489ddaee63c156d7af116ba87a313aa4829c2b2dcc8555813fb62a25f846a4",
+      "returncode": 0,
+      "function_count": 59
+    },
+    {
+      "module": "PE:amd-pei:10420",
+      "name": "ReportStatusCodeRouterPei",
+      "sha256": "d8a9455865262ce449abb175b30a858ef6c42698375814b2c88ecea1652f4bce",
+      "returncode": 0,
+      "function_count": 13
+    },
+    {
+      "module": "PE:amd-pei:104fe0",
+      "name": "AmdCcxZen5Pei",
+      "sha256": "a14e60ca9802c59d18fce0abcbcfc4c9060954e286c8943dd54bba1092a9a351",
+      "returncode": 0,
+      "function_count": 184
+    },
+    {
+      "module": "PE:amd-pei:10e20",
+      "name": "H2OCryptoServicesPreMemPei",
+      "sha256": "91688df32b8c95250bbeee4d82cf531688e04c6ee38aa57e242de0373cc33662",
+      "returncode": 0,
+      "function_count": 30
+    },
+    {
+      "module": "PE:amd-pei:10e520",
+      "name": "AmdVersionPei",
+      "sha256": "814c2b07bbc2a871050f9ca19f5a212f421fd61581423f71bfdea5095c765376",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:amd-pei:10e9c0",
+      "name": "AmdMemChanXLatDummyPei",
+      "sha256": "38f1a6318f49b232e8a92c686ac049fc887e54acaa2de8f9a8f2a791baa0aeca",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:amd-pei:10edc0",
+      "name": "AmdMemoryHobInfoPeim",
+      "sha256": "2fa53333a2fb5166d85a12513425e9c3a3bc6594a471accdb85a315d081a7f04",
+      "returncode": 0,
+      "function_count": 26
+    },
+    {
+      "module": "PE:amd-pei:110400",
+      "name": "AmdMemSmbiosV2StxLpd5Pei",
+      "sha256": "066b44c33612bd73a5c52b772c97461779b80113d32557ba88fed886a04bb3e4",
+      "returncode": 0,
+      "function_count": 57
+    },
+    {
+      "module": "PE:amd-pei:112e80",
+      "name": "AmdMemSmbiosV2StxD5Pei",
+      "sha256": "7f66955d5b2f7e3515541c094ad34cd23dc1f175786e1c5471f5e8381e14bcce",
+      "returncode": 0,
+      "function_count": 53
+    },
+    {
+      "module": "PE:amd-pei:1155c0",
+      "name": "AmdMemRestorePei",
+      "sha256": "d20f7d1aaafd2e648e78648fd1b3642cc43d0d58e7dc44d49e8581c55aa5d595",
+      "returncode": 0,
+      "function_count": 27
+    },
+    {
+      "module": "PE:amd-pei:116460",
+      "name": "AmdUsb4Pei",
+      "sha256": "8ca0954c9c45a61a9a9c4c86a2a13958a77b4fb8f16d146a445a98ff6f6e069c",
+      "returncode": 0,
+      "function_count": 34
+    },
+    {
+      "module": "PE:amd-pei:117420",
+      "name": "CbsBasePeiSTX",
+      "sha256": "5f60e507d5c589960301e64c87c78f5364bf99f15b2dc014431bda66c86ff8f5",
+      "returncode": 0,
+      "function_count": 22
+    },
+    {
+      "module": "PE:amd-pei:119de0",
+      "name": "GfxInitPei",
+      "sha256": "587917e05bb246715af9a486ab11d00b1406768baa243869bd1496adf6f11f42",
+      "returncode": 0,
+      "function_count": 53
+    },
+    {
+      "module": "PE:amd-pei:1220",
+      "name": "PeiCore",
+      "sha256": "335c8fdf3f9b4fa69df7db36c0da2dafc264743c7a03322efe43293d1c973874",
+      "returncode": 0,
+      "function_count": 100
+    },
+    {
+      "module": "PE:amd-pei:13b40",
+      "name": "FdmInitPei",
+      "sha256": "1b2b010424d8581c3207a0cf3409837b20bee589471c1abf6f93c5ecd426c90d",
+      "returncode": 0,
+      "function_count": 58
+    },
+    {
+      "module": "PE:amd-pei:14a4a0",
+      "name": null,
+      "sha256": "b49a8dbc4d29cc304778694c1cd7cf797c9b02162c3d5483ee8cf4d1263bb9e1",
+      "returncode": 0,
+      "function_count": 288
+    },
+    {
+      "module": "PE:amd-pei:15ea0",
+      "name": "StatusCodeLoggerPei",
+      "sha256": "ca4ced90a4f4cc236fa3d704f77ff14cf92da80d34c03cb3ad3240e983f34efc",
+      "returncode": 0,
+      "function_count": 18
+    },
+    {
+      "module": "PE:amd-pei:167c0",
+      "name": "PlatformBoardIdPei",
+      "sha256": "4efc63ac34b0e99094c1ff32d614e18a6c81b04cf64c725736a47862a49ec4b0",
+      "returncode": 0,
+      "function_count": 6
+    },
+    {
+      "module": "PE:amd-pei:16da0",
+      "name": "DebugMaskPei",
+      "sha256": "22023baef098b7656cc0a25526e00b141d71332bf150c972a9c26c977297107f",
+      "returncode": 0,
+      "function_count": 6
+    },
+    {
+      "module": "PE:amd-pei:172c0",
+      "name": "PeiVariable",
+      "sha256": "e39c2f9070b8c749d27c36c7b34196db4b773a7f6a520b789f273c823568e71e",
+      "returncode": 0,
+      "function_count": 50
+    },
+    {
+      "module": "PE:amd-pei:18b40",
+      "name": "FirmwareRevisionSyncPei",
+      "sha256": "b9310244a77c293ad7e9344741890e455c3eaea28d9071c0b838086b362a1d44",
+      "returncode": 0,
+      "function_count": 39
+    },
+    {
+      "module": "PE:amd-pei:1acc0",
+      "name": "SecureFlashPei",
+      "sha256": "480e1cdbabf1fa7668f763ba44234c8b649f24c6c647cc0f615aa0e92c612e3d",
+      "returncode": 0,
+      "function_count": 9
+    },
+    {
+      "module": "PE:amd-pei:1b560",
+      "name": "PlatformStage1Pei",
+      "sha256": "355ec9a0efe05f9cc1a4b8d44d69ffff42634de3902bd2118e39e392dbad4cf6",
+      "returncode": 0,
+      "function_count": 106
+    },
+    {
+      "module": "PE:amd-pei:1c0",
+      "name": "InitPortConfigPei",
+      "sha256": "286ad18fd59fd77126814e5bebae059519caa9bd9fd40380ce9439b90016cb85",
+      "returncode": 0,
+      "function_count": 12
+    },
+    {
+      "module": "PE:amd-pei:1f700",
+      "name": "PlatformStage2Pei",
+      "sha256": "5a9763674b5a656b097c0d93e012c70d8ee6cc020b6a868c367736a604b6233f",
+      "returncode": 0,
+      "function_count": 25
+    },
+    {
+      "module": "PE:amd-pei:20360",
+      "name": "ProgClkGenPeim",
+      "sha256": "d2a8010e9c805f426cd20b522c9194ac6bf40561b57805a70f4b855224daa01c",
+      "returncode": 0,
+      "function_count": 4
+    },
+    {
+      "module": "PE:amd-pei:208c0",
+      "name": "TrEEConfigPei",
+      "sha256": "27b7e62275a499b23661b3b4d35a18c9cf10dacdfa51f3aae0a85903da5a6092",
+      "returncode": 0,
+      "function_count": 31
+    },
+    {
+      "module": "PE:amd-pei:21ae0",
+      "name": "PhysicalPresencePei",
+      "sha256": "a6ca22e63571134bb1182dc4951f19d284789fef117e0984b655b56edcfb01e4",
+      "returncode": 0,
+      "function_count": 3
+    },
+    {
+      "module": "PE:amd-pei:21fe0",
+      "name": "TcgPei",
+      "sha256": "5cb491e4a7ed78f9246a57c8a12fae1893beeebf53d9087ab5ab43b856e6354f",
+      "returncode": 0,
+      "function_count": 54
+    },
+    {
+      "module": "PE:amd-pei:23ac0",
+      "name": "TisPei",
+      "sha256": "245c0c8fad8f3121b32f1d7951ca3b0d879d92e5e6f0c871c8c1bad133498f9c",
+      "returncode": 0,
+      "function_count": 28
+    },
+    {
+      "module": "PE:amd-pei:24b80",
+      "name": "Tcg2Pei",
+      "sha256": "e2d6a12dde50a3495bb1964a31d692c5e90132c9ae822e7dfb26de732dd0950e",
+      "returncode": 0,
+      "function_count": 108
+    },
+    {
+      "module": "PE:amd-pei:29c40",
+      "name": "S3Resume2Pei",
+      "sha256": "02f33ca85e98c6dd4cd6057a2ae47dd759498dc7adb28caa30f3e890d041cc5d",
+      "returncode": 0,
+      "function_count": 39
+    },
+    {
+      "module": "PE:amd-pei:2b340",
+      "name": "S3RestoreAcpiPei",
+      "sha256": "eee95a9eed0a65fd12d62e7d62cd91bc25dce61c26b9da1c52379b0da3891a41",
+      "returncode": 0,
+      "function_count": 3
+    },
+    {
+      "module": "PE:amd-pei:2b880",
+      "name": "DxeIpl",
+      "sha256": "c5588055e8fc5c00d25ba619ac661ede81345373c4400c9cfe98cc86a16f75dd",
+      "returncode": 0,
+      "function_count": 88
+    },
+    {
+      "module": "PE:amd-pei:46f40",
+      "name": "FileAccessPei",
+      "sha256": "80de273b9b6e9e753e53192a90abb5c42207966d5e24986dfb55f572199e07df",
+      "returncode": 0,
+      "function_count": 65
+    },
+    {
+      "module": "PE:amd-pei:4c2c0",
+      "name": "SecurityEventPei",
+      "sha256": "4f9ec20affbe01b9d5a7be74e2e6408fbf13f439cdd5844ccf443f80ecac51ab",
+      "returncode": 0,
+      "function_count": 19
+    },
+    {
+      "module": "PE:amd-pei:4cf40",
+      "name": "AmdCpmOemInitPeim",
+      "sha256": "a3a22be31a6308326288e109e1aeed33492b11c8070f7feaa96be5b0438ebb40",
+      "returncode": 0,
+      "function_count": 33
+    },
+    {
+      "module": "PE:amd-pei:55140",
+      "name": "AmdCpmFwMessageInfoPei",
+      "sha256": "22e215ae8f481752136cb74b1396fb0875294ba5c7a71ced42d2f2e30982623f",
+      "returncode": 0,
+      "function_count": 10
+    },
+    {
+      "module": "PE:amd-pei:55840",
+      "name": "AmdCpmModernStandbyInitPei",
+      "sha256": "19ddb9b7cf2b39dc7e069ef05a9a1e431606d5a2deb08728ad9b6a2ea117dafb",
+      "returncode": 0,
+      "function_count": 9
+    },
+    {
+      "module": "PE:amd-pei:56440",
+      "name": "AmdCpmPmfBoardPeim",
+      "sha256": "64341e37a999966bdb8fe00f0d69cfc705980381fb20d3f4e2e4d0b437370b3f",
+      "returncode": 0,
+      "function_count": 2
+    },
+    {
+      "module": "PE:amd-pei:56aa0",
+      "name": "AmdCpmInitPeim",
+      "sha256": "760ae8e419dfff15ce86bf05bd725295e8a09f4b53e39212f69a7c14652438ed",
+      "returncode": 0,
+      "function_count": 141
+    },
+    {
+      "module": "PE:amd-pei:5fca0",
+      "name": "AmdCpmGpioInitPeim",
+      "sha256": "ec8307b29e4387fd565ebe5de841761e23eb721de589101de0d2b9da14b76dd0",
+      "returncode": 0,
+      "function_count": 12
+    },
+    {
+      "module": "PE:amd-pei:61b20",
+      "name": "AmdCpmDisplayFeaturePeim",
+      "sha256": "0992022e50798702e1c69f740d7a20c80fdeff09fb1685056b92268e50f9c6f1",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:amd-pei:622a0",
+      "name": "AmdCpmPcieInitPeim",
+      "sha256": "07431744eb6398d9be9dd2c54ad38005cb8ec0713de3ec11f974ac4443fe13ee",
+      "returncode": 0,
+      "function_count": 3
+    },
+    {
+      "module": "PE:amd-pei:63340",
+      "name": "AmdCpmUcsiPeim",
+      "sha256": "d628c8481b659a924f9c5a6305a33aa5c13d51ea8f459090b4aaa1459e261c59",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:amd-pei:63840",
+      "name": "PlatformCustomizePei",
+      "sha256": "749991460d566251a6285d8d13e5b5fd5567605323dc2dd35e68a5e4e4a05b9f",
+      "returncode": 0,
+      "function_count": 77
+    },
+    {
+      "module": "PE:amd-pei:674c0",
+      "name": "AmdAgesaParameterGroupPei",
+      "sha256": "dfec5fceb0560be658c1271429f78576529227658a44442efb447c29b18a54fa",
+      "returncode": 0,
+      "function_count": 16
+    },
+    {
+      "module": "PE:amd-pei:6a140",
+      "name": "AodPei",
+      "sha256": "f596595c890533aecb01e93f8e911c37d6e6d672b2936e684d5a9f41da31e7ea",
+      "returncode": 0,
+      "function_count": 39
+    },
+    {
+      "module": "PE:amd-pei:6cb80",
+      "name": "AmdCpmABRecoveryPeim",
+      "sha256": "6a11ac287e6261360cb6f27973b341cfc1618ffbd3564dd71b24996ed6ec7a92",
+      "returncode": 0,
+      "function_count": 136
+    },
+    {
+      "module": "PE:amd-pei:72740",
+      "name": "AmdCpmPSPFWCrisisRecovery",
+      "sha256": "ae9502c3d5ee41c1fd1446a28f3150aa3a22558c49d24e3a7592936d793095a1",
+      "returncode": 0,
+      "function_count": 28
+    },
+    {
+      "module": "PE:amd-pei:73500",
+      "name": "AmdCpmSharedBPei",
+      "sha256": "928131960c288875ef3b8e9a2b6036b2808c2d1d5ae7ae22b9fccdfe5ef0cee9",
+      "returncode": 0,
+      "function_count": 111
+    },
+    {
+      "module": "PE:amd-pei:776c0",
+      "name": "AmdRAIDCorePei",
+      "sha256": "337de0703da55a6e79505a2f06dc6f2b59bcb3f95aa552b9cd7a58b51d76804f",
+      "returncode": 0,
+      "function_count": 174
+    },
+    {
+      "module": "PE:amd-pei:84e40",
+      "name": "ChipsetSvcPei",
+      "sha256": "a895b387165514538b11b12039d05db6f7fa8081f9c72d8847525335909e0ef9",
+      "returncode": 0,
+      "function_count": 125
+    },
+    {
+      "module": "PE:amd-pei:8a640",
+      "name": "PlatformSpdReadPei",
+      "sha256": "1ed20987816edd1d3c86782ec38f7a4242229333bd76fa039bc1199509b2f957",
+      "returncode": 0,
+      "function_count": 15
+    },
+    {
+      "module": "PE:amd-pei:8af40",
+      "name": "CpuInstallEfiMemoryPei",
+      "sha256": "24d3da6e4def856cdd21d9725fa9e5c53685f4cd4c38382013f5c34524ed190f",
+      "returncode": 0,
+      "function_count": 19
+    },
+    {
+      "module": "PE:amd-pei:8bfc0",
+      "name": "CrisisMemoryInitPei",
+      "sha256": "8b13e845f58bc90162fb4feb8014ef87a368a2f2811c0fe95ceae4186fb9322c",
+      "returncode": 0,
+      "function_count": 16
+    },
+    {
+      "module": "PE:amd-pei:8cec0",
+      "name": "SmmAccessPei",
+      "sha256": "4d93cae1c28e46c638e707eb83ae3ee07c69b9b14755e90a9a1a245253a9bb91",
+      "returncode": 0,
+      "function_count": 11
+    },
+    {
+      "module": "PE:amd-pei:8d540",
+      "name": "SmmControlPei",
+      "sha256": "15501d28342818fcafad269524bedec4ac3a8210c00d2eaa5dbd7204a3301f58",
+      "returncode": 0,
+      "function_count": 4
+    },
+    {
+      "module": "PE:amd-pei:8da40",
+      "name": "S3NotifyDispatchPei",
+      "sha256": "f80b453bd4d685dec2cbe06fd4524075e3674dd1a96d746dbe06e8d1d21ec885",
+      "returncode": 0,
+      "function_count": 4
+    },
+    {
+      "module": "PE:amd-pei:8e020",
+      "name": "RecoveryCpuInitPei",
+      "sha256": "263db502f5586caeaf5a035a61f2abc1a0fb9a318b3efac73c9d94d815f4af8a",
+      "returncode": 0,
+      "function_count": 3
+    },
+    {
+      "module": "PE:amd-pei:8e560",
+      "name": "RecoveryFchInitPei",
+      "sha256": "41892a3a4effdfb5d92623a0711df68abf89e6a310da1429e26dd76cf94ae7e1",
+      "returncode": 0,
+      "function_count": 83
+    },
+    {
+      "module": "PE:amd-pei:91e40",
+      "name": null,
+      "sha256": "477b38d0563d38990419eb2515096ecd52878325a709e2b6e62ab03d6ad44aca",
+      "returncode": 0,
+      "function_count": 98
+    },
+    {
+      "module": "PE:amd-pei:97820",
+      "name": "CpuMpPei",
+      "sha256": "9d8175ba599561c973b7b6ccfb152d2288b012b5c27a8aeaec50f7b07d4363fa",
+      "returncode": 0,
+      "function_count": 161
+    },
+    {
+      "module": "PE:amd-pei:a0420",
+      "name": "SpiAccessPei",
+      "sha256": "ff185a3e7a8a39210d95faa3cec1fe5261b38d08d5f8043f7857463aab37d60e",
+      "returncode": 0,
+      "function_count": 37
+    },
+    {
+      "module": "PE:amd-pei:a2220",
+      "name": "GpioCfgPei",
+      "sha256": "919b3bc36e0d34ba32e42d07a4891c221687148ac3282fa62fb1d783a24e9f85",
+      "returncode": 0,
+      "function_count": 2
+    },
+    {
+      "module": "PE:amd-pei:a2620",
+      "name": "fTPMTisPei",
+      "sha256": "ac52a910abdd5e99708309f0cf7bbb77292638d76b1c876b8f8771add8ea6979",
+      "returncode": 0,
+      "function_count": 18
+    },
+    {
+      "module": "PE:amd-pei:a2ec0",
+      "name": "SpdDataReadPei",
+      "sha256": "0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01",
+      "returncode": 0,
+      "function_count": 11
+    },
+    {
+      "module": "PE:amd-pei:a3840",
+      "name": "LegacySpeakerPei",
+      "sha256": "bc2cb2e66616cb37db008b49ae656acf1b4fc8e3c3d8767e02f3f2f60340433c",
+      "returncode": 0,
+      "function_count": 4
+    },
+    {
+      "module": "PE:amd-pei:a3fa0",
+      "name": "SetSsidSvidPei",
+      "sha256": "31fd4ec33a4a750ea6ffa450f87a6345cbaed3bb8caa566729fc6edfac77141a",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:amd-pei:a4340",
+      "name": "BiosSelfHealingPei",
+      "sha256": "db3c2be41f1f0dce44df883a2c9f8d2a678b6d0c9a91817edaceef816848ded9",
+      "returncode": 0,
+      "function_count": 77
+    },
+    {
+      "module": "PE:amd-pei:a64c0",
+      "name": "PlutonPei",
+      "sha256": "04cfb122f0833a7295770352bb8e3ef594fedb3dae9097d2edaf07aa216a6cf0",
+      "returncode": 0,
+      "function_count": 86
+    },
+    {
+      "module": "PE:amd-pei:a700",
+      "name": "PcdPeim",
+      "sha256": "fd5bdf9bfac198ebdc2cddf5d5502dc40c0269813fe9fba6fbc21d2f77ad8b27",
+      "returncode": 0,
+      "function_count": 57
+    },
+    {
+      "module": "PE:amd-pei:a96a0",
+      "name": "HQPeiService",
+      "sha256": "91d0f10e79d623aa5b99fc30496fccd412f7c12298842656237ab19bb6296b4d",
+      "returncode": 0,
+      "function_count": 3
+    },
+    {
+      "module": "PE:amd-pei:a9b40",
+      "name": "HQCbsPcdHookPei",
+      "sha256": "ef03a2eb4f41cdd7e788b57c6a94f09c6cf6bce119253de3504f75814fd8fbe7",
+      "returncode": 0,
+      "function_count": 8
+    },
+    {
+      "module": "PE:amd-pei:aa2a0",
+      "name": "AmdIdsDebugPrintPei",
+      "sha256": "5a44a7bdc6fd7128e026cb38fc640cde86aa9b7bfddbe32060d102c75b5b881b",
+      "returncode": 0,
+      "function_count": 37
+    },
+    {
+      "module": "PE:amd-pei:ab480",
+      "name": "AmdPspPeiV2StxKrk",
+      "sha256": "0648a786a82c8047ffb9644b1661e625466b4d63a6f023f1f4f5653cf96bde1d",
+      "returncode": 0,
+      "function_count": 118
+    },
+    {
+      "module": "PE:amd-pei:b0c40",
+      "name": "AmdPspFtpmPei",
+      "sha256": "d3f745104ecfe73975a0c944b8ccc49aa9c8c5a4c1768a4ebf77f22f6c0288f3",
+      "returncode": 0,
+      "function_count": 92
+    },
+    {
+      "module": "PE:amd-pei:b4900",
+      "name": "AmdHspFtpmPei",
+      "sha256": "17ca58086eae352e47b2d00b7cb21028306ae673e597c08f666ca0085fe20fd9",
+      "returncode": 0,
+      "function_count": 135
+    },
+    {
+      "module": "PE:amd-pei:bc0c0",
+      "name": "AmdHspConfigPei",
+      "sha256": "aada0f6c5616d783ea0d851bc309650e38c3e28eaca92aa2c2924e78759b1a05",
+      "returncode": 0,
+      "function_count": 82
+    },
+    {
+      "module": "PE:amd-pei:bf3e0",
+      "name": "AmdApcbPeiV3",
+      "sha256": "ae23b6ccd110ada1b537ae913a7c11d59376f53ff6ee2dad5adc3acc09334377",
+      "returncode": 0,
+      "function_count": 96
+    },
+    {
+      "module": "PE:amd-pei:c1a0",
+      "name": "PcatSingleSegmentPciCfg2Pei",
+      "sha256": "628b1086b19b69a5ac17b959d4c40b88fbaddaf81b4abbbe2d5564946c2b3714",
+      "returncode": 0,
+      "function_count": 12
+    },
+    {
+      "module": "PE:amd-pei:c3cc0",
+      "name": "ApobStxKrkPei",
+      "sha256": "f587dfc21cc525eec674c5a1c3d46f0eb9dbe6556e5a0e02e72c981317f28f85",
+      "returncode": 0,
+      "function_count": 49
+    },
+    {
+      "module": "PE:amd-pei:c5ac0",
+      "name": "AmdPspIntrusionDetectionPei",
+      "sha256": "f742e03560c9157b72262e4af0c8b8c17786d802dd11423aaa7623bed2d87e52",
+      "returncode": 0,
+      "function_count": 31
+    },
+    {
+      "module": "PE:amd-pei:c6b00",
+      "name": "MpmPei",
+      "sha256": "ac600231fc00d4cea40f0041908776e85506aa6c5fc21c0ba2237377886a5c32",
+      "returncode": 0,
+      "function_count": 86
+    },
+    {
+      "module": "PE:amd-pei:c9c0",
+      "name": "FirmwarePerformancePei",
+      "sha256": "b7db081c263bc749fa6cea70b1151d6e2f16287a8afb83d661d178a639f523d6",
+      "returncode": 0,
+      "function_count": 24
+    },
+    {
+      "module": "PE:amd-pei:cb080",
+      "name": "MpmAsfPei",
+      "sha256": "85143a6b1083dcddebd2252b7b68622c56d1409659518fb714870d5531dffb5b",
+      "returncode": 0,
+      "function_count": 67
+    },
+    {
+      "module": "PE:amd-pei:cfa00",
+      "name": "AmdMemFp8StxPei",
+      "sha256": "cb21466792475ba4c90c542f9b10d896a268ce5d39f61777de500ff4ed985d44",
+      "returncode": 0,
+      "function_count": 32
+    },
+    {
+      "module": "PE:amd-pei:d0c60",
+      "name": "AmdSocFp8StxKrkPei",
+      "sha256": "48265d505fcbd63f60a63a7f15de92d0ff72b04fe83425117d07802bf5757aaa",
+      "returncode": 0,
+      "function_count": 152
+    },
+    {
+      "module": "PE:amd-pei:d740",
+      "name": "CapsulePei",
+      "sha256": "4265ce1ae96a116a086a5354ce42c4ebf47907ec0762db9010fd75f12e74b909",
+      "returncode": 0,
+      "function_count": 41
+    },
+    {
+      "module": "PE:amd-pei:db540",
+      "name": "AmdErrorPei",
+      "sha256": "1849ddec836047d63b9f8ae31445c3b673524bdeff9561a0bcaa6ff2b70bad9d",
+      "returncode": 0,
+      "function_count": 34
+    },
+    {
+      "module": "PE:amd-pei:dcb00",
+      "name": "AmdFabricStxKrkPei",
+      "sha256": "2ac3a6d130d9877b1c900a3d3b9fbafddbaa7dae04ff4d1a06ce77808032e9ec",
+      "returncode": 0,
+      "function_count": 68
+    },
+    {
+      "module": "PE:amd-pei:df800",
+      "name": "FchHuangshanPei",
+      "sha256": "867b28ca9480bfa97386dfa31f1dcd49f9bda02ad8223799a5fcca29a60e7a1f",
+      "returncode": 0,
+      "function_count": 163
+    },
+    {
+      "module": "PE:amd-pei:e9c60",
+      "name": "FchSmbusPei",
+      "sha256": "13bbaa32ac5042929e10cf0e6db16999ae19ef88df2a8255d76cb5c25ebb2360",
+      "returncode": 0,
+      "function_count": 28
+    },
+    {
+      "module": "PE:amd-pei:eb360",
+      "name": "FchI3cHciPei",
+      "sha256": "7e59e183c2962f148ef7cd5251b7888e7dc1f268d51628a6d9a612238bb7accf",
+      "returncode": 0,
+      "function_count": 54
+    },
+    {
+      "module": "PE:amd-pei:ed8a0",
+      "name": "FchI2cMasterPei",
+      "sha256": "fba89f667ce9ae6bcbf43675a279c262fa4e32f07268957a392915a67cd2dc5f",
+      "returncode": 0,
+      "function_count": 41
+    },
+    {
+      "module": "PE:amd-pei:eda0",
+      "name": "SecMigrationPei",
+      "sha256": "6d9f3d1f40cc61a168bc8b0a960156dc6482e359e3a246ebe0efec2a4ab8bf56",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:amd-pei:ef820",
+      "name": "AmdNbioPei",
+      "sha256": "f6a5d1ddc0695fa1c714c29dc55bfe8e30478bfe11a358c2183ab3c0dc2d2674",
+      "returncode": 0,
+      "function_count": 302
+    },
+    {
+      "module": "PE:amd-pei:f1a0",
+      "name": "CpuIoPei",
+      "sha256": "2536febe9942312566e3884160a1548150937e5f584209e889ae28b43c5c2c39",
+      "returncode": 0,
+      "function_count": 13
+    },
+    {
+      "module": "PE:amd-pei:fc60",
+      "name": "PiSmmCommunicationPei",
+      "sha256": "6c11e7ab928ccc43bfad7ea83330255f383d3203c18e47bc84bfe276830245df",
+      "returncode": 0,
+      "function_count": 14
+    },
+    {
+      "module": "PE:decoded-main:102750",
+      "name": "TcgSmm",
+      "sha256": "948cbdc1242aab66fdf1eedb85c463df4e14b82864723393fa9467b51e8f9a38",
+      "returncode": 0,
+      "function_count": 40
+    },
+    {
+      "module": "PE:decoded-main:105774",
+      "name": "TisDxe",
+      "sha256": "d7877b9b36ed81948fe6b0f22d931c98c0dd3e92fd4c6cabd16bec5ffdf8c67d",
+      "returncode": 0,
+      "function_count": 28
+    },
+    {
+      "module": "PE:decoded-main:107438",
+      "name": "Tcg2Dxe",
+      "sha256": "3e7985d3899d795b996b5a3230ce578412ac6223881300eb056759815b1628c9",
+      "returncode": 0,
+      "function_count": 131
+    },
+    {
+      "module": "PE:decoded-main:10ef060",
+      "name": "LegacyRegion2Dxe",
+      "sha256": "405ecfd119815570835ccd0a5fae4a4a552f48e54b4e4988330e273941ab5f5c",
+      "returncode": 0,
+      "function_count": 18
+    },
+    {
+      "module": "PE:decoded-main:10f08f8",
+      "name": "PciHostBridgeDxe",
+      "sha256": "c680387bdf242b8ad77e978f0f9931a06b83afc0f29d31cb6bb9ed28edf665e1",
+      "returncode": 0,
+      "function_count": 54
+    },
+    {
+      "module": "PE:decoded-main:10f5308",
+      "name": "I2cPlatformSpecificDxe",
+      "sha256": "9834f66f11712554b79cb6fc3e93eb6d6dd76163fb7f35627845c5682aec5115",
+      "returncode": 0,
+      "function_count": 12
+    },
+    {
+      "module": "PE:decoded-main:10f6138",
+      "name": "I2cMasterDxe",
+      "sha256": "ef3683bb780471757e66e7282a1f101d175a514ce01790563b04d4d82a99cbf1",
+      "returncode": 0,
+      "function_count": 66
+    },
+    {
+      "module": "PE:decoded-main:10f94a0",
+      "name": "HstiDxe",
+      "sha256": "225082c02e3490cf836d1854defaf3f66cb6bc2669221de91b341fc9105a5418",
+      "returncode": 0,
+      "function_count": 58
+    },
+    {
+      "module": "PE:decoded-main:10fcdc0",
+      "name": "SataControllerLite",
+      "sha256": "037c4320490d1b157b2efd9a65e41eddeac180862dd492f074741e65e6ce5096",
+      "returncode": 0,
+      "function_count": 37
+    },
+    {
+      "module": "PE:decoded-main:10ff9fc",
+      "name": "OemBadgingSupportDxe",
+      "sha256": "be90cfd9075023dd7c40f0acf6757cdb42674dd3b0b01782214d07010669971c",
+      "returncode": 0,
+      "function_count": 83
+    },
+    {
+      "module": "PE:decoded-main:1106604",
+      "name": "UnexpectedIrqWA",
+      "sha256": "8caf21937a60b92841593c65a39a44e9209192625350103d64be35edcfab0ee5",
+      "returncode": 0,
+      "function_count": 2
+    },
+    {
+      "module": "PE:decoded-main:1106a84",
+      "name": "IhisiSmm",
+      "sha256": "c68c1260ac23e4b0b950e7040ab2c11ad8c1802e3e1b4a524939be9c5ba6a95c",
+      "returncode": 0,
+      "function_count": 117
+    },
+    {
+      "module": "PE:decoded-main:110ef50",
+      "name": "SmmPlatform",
+      "sha256": "287a8fea679ebd80f447c736dd30221360fe1664e920875344b46cec1711d354",
+      "returncode": 0,
+      "function_count": 96
+    },
+    {
+      "module": "PE:decoded-main:1118b0",
+      "name": "Tcg2PhysicalPresenceDxe",
+      "sha256": "db5d5d52ab6f5e8852cf5bbefca15ce6f4b0cacdf428a93713fe28273eb529b3",
+      "returncode": 0,
+      "function_count": 103
+    },
+    {
+      "module": "PE:decoded-main:112670c",
+      "name": "DxePlatform",
+      "sha256": "fdf73788f3813cc60fb8256f987c90be98767fc2ec264a407a4a852b6be2530e",
+      "returncode": 0,
+      "function_count": 80
+    },
+    {
+      "module": "PE:decoded-main:112c974",
+      "name": "LegacyBiosPlatformHookDxe",
+      "sha256": "b9ebd1380908889ad9cccbc9bd47f574e748a6285bf62c4567989995c6ee6c90",
+      "returncode": 0,
+      "function_count": 3
+    },
+    {
+      "module": "PE:decoded-main:112d258",
+      "name": "OemInt15CallbackSmm",
+      "sha256": "0958ff15f33d62cd8720dda259f4a1891dd516e046a8567161d231b9fc8bd3cd",
+      "returncode": 0,
+      "function_count": 36
+    },
+    {
+      "module": "PE:decoded-main:112f8f0",
+      "name": "CmosChecksum",
+      "sha256": "19a2875b3eb1c4414b10c41a52c2a89ca653eede9de128801c1be8786d3e0a8b",
+      "returncode": 0,
+      "function_count": 6
+    },
+    {
+      "module": "PE:decoded-main:112ff30",
+      "name": "RestoreCbsDxe",
+      "sha256": "8b9d4b21a5a409e970a15b1cdfea74ec69729f6343e00042edec9eddf4b3cf45",
+      "returncode": 0,
+      "function_count": 64
+    },
+    {
+      "module": "PE:decoded-main:1139c14",
+      "name": null,
+      "sha256": "d8e9b102c0679f181f6f02f48892c1c9028128e33fa75c570b1d4a3e8ecef233",
+      "returncode": 0,
+      "function_count": 324
+    },
+    {
+      "module": "PE:decoded-main:11515a0",
+      "name": "StibpFeatureDxe",
+      "sha256": "ba2fec6812a4e23b165f0ddaf9d30631fe12fc6a36f33ba0eebf31bc2794bb1c",
+      "returncode": 0,
+      "function_count": 78
+    },
+    {
+      "module": "PE:decoded-main:11573c0",
+      "name": "AcpiSdevAcpiTable",
+      "sha256": "2bb39c55556aaa58b8ab128b721fb28d4793b71e05ca715ff1233b7762c6345a",
+      "returncode": 0,
+      "function_count": 32
+    },
+    {
+      "module": "PE:decoded-main:1159650",
+      "name": "SecureFlashEspFlagSmm",
+      "sha256": "1d3025c6f23140ed35d71f8420b65df9e5c67b1ef1ca43bfcc3d7fbe8bc57c02",
+      "returncode": 0,
+      "function_count": 34
+    },
+    {
+      "module": "PE:decoded-main:115bd20",
+      "name": "SpiLockSmi",
+      "sha256": "8a6c68aecfaa9834022eda1127514d8f810722e498ff4e5361492d57f8365da2",
+      "returncode": 0,
+      "function_count": 50
+    },
+    {
+      "module": "PE:decoded-main:115eba8",
+      "name": "BiosRegionLockEntry",
+      "sha256": "33750f341af035ce194ad434908de67128bcc78970c7eb0f886e928d0c6b616c",
+      "returncode": 0,
+      "function_count": 32
+    },
+    {
+      "module": "PE:decoded-main:1160",
+      "name": "HddSpinDownDxe",
+      "sha256": "9c3fa4ce7a7a638c5c984092c59d5014bb3da46310cb62890138b53ea2959b17",
+      "returncode": 0,
+      "function_count": 42
+    },
+    {
+      "module": "PE:decoded-main:1160bf4",
+      "name": "OemAcpiPlatform",
+      "sha256": "b009f02aded5b9f4d9e70d03aa6d5b8b2918a9dcd85a6799184aa08c3644b044",
+      "returncode": 0,
+      "function_count": 34
+    },
+    {
+      "module": "PE:decoded-main:1162c90",
+      "name": "AcpiDsdtDynamicCpu",
+      "sha256": "017e43f632c3df6e1587cb417a9e92424921892b59d5b653435cd127bdaa8f27",
+      "returncode": 0,
+      "function_count": 37
+    },
+    {
+      "module": "PE:decoded-main:11671f8",
+      "name": "InstallMadtDxe",
+      "sha256": "e00875068577a2c695c4114b2429f950f6e52c097277693ca42b6fd1ca1dc40d",
+      "returncode": 0,
+      "function_count": 50
+    },
+    {
+      "module": "PE:decoded-main:116acb4",
+      "name": "ProcessVideoOpromDxe",
+      "sha256": "e052f8916c52265d5bc189b3ddbd7bf370ffb21892d9253ce55941211f3b43b6",
+      "returncode": 0,
+      "function_count": 32
+    },
+    {
+      "module": "PE:decoded-main:116ca90",
+      "name": "SioDummyDxe",
+      "sha256": "17a8c70e02d434488da38c2e2677ee6df3deac50dcc1957960f5dcb300b8e516",
+      "returncode": 0,
+      "function_count": 33
+    },
+    {
+      "module": "PE:decoded-main:116e44c",
+      "name": "fTPMTisDxe",
+      "sha256": "2f7e230f2f9248d738868057d20a5f10b6afc2aa371aca8eb4780d2908458ed6",
+      "returncode": 0,
+      "function_count": 25
+    },
+    {
+      "module": "PE:decoded-main:116fd28",
+      "name": "fTPMTcg2Smm",
+      "sha256": "27511ac0eaeecf354119e2bc3b92f8926293d6b553fe207a7fd7ed210a245171",
+      "returncode": 0,
+      "function_count": 71
+    },
+    {
+      "module": "PE:decoded-main:1174808",
+      "name": "PspFactoryReset",
+      "sha256": "a434e238e909e91b06170560bd300901faf1b62da703285f6b10e875c3bb27c4",
+      "returncode": 0,
+      "function_count": 94
+    },
+    {
+      "module": "PE:decoded-main:117a22c",
+      "name": "HSPfTPMAcpi",
+      "sha256": "758def80a22ec5b5e3443e2feae52a766d8d1a62ddc6e8db205041352883c094",
+      "returncode": 0,
+      "function_count": 91
+    },
+    {
+      "module": "PE:decoded-main:11800ac",
+      "name": "HSPfTPMAcpi",
+      "sha256": "5e9b37ba568c09372d5341845d721636016816709cc14c62ad573b3e44a5e274",
+      "returncode": 0,
+      "function_count": 88
+    },
+    {
+      "module": "PE:decoded-main:1185678",
+      "name": "HpetTimerDxe",
+      "sha256": "4e5a9b11a23c0306e9eb203ab36470aa603cb492c402cbea621a11bb4c771721",
+      "returncode": 0,
+      "function_count": 22
+    },
+    {
+      "module": "PE:decoded-main:1186d64",
+      "name": "SaveSpdToRomDxe",
+      "sha256": "3e98c6d3a50a804ebe85e6af05ecb0c5f672f3d8325037cb2620e638146ce571",
+      "returncode": 0,
+      "function_count": 61
+    },
+    {
+      "module": "PE:decoded-main:118afcc",
+      "name": "LegacySpeakerDxe",
+      "sha256": "343d439713afbe91b3307c467ddeb4648ecb734e3905d5d383b0ec19b7f9304a",
+      "returncode": 0,
+      "function_count": 3
+    },
+    {
+      "module": "PE:decoded-main:118b510",
+      "name": "SetSsidSvidDxe",
+      "sha256": "44221201b2b7dc293f428ab20a431515e3510e373891a7b9320f657e4586a9f0",
+      "returncode": 0,
+      "function_count": 44
+    },
+    {
+      "module": "PE:decoded-main:118e280",
+      "name": "SwSmiInterfaceCoreSmm",
+      "sha256": "d1ca2f105ea21974c5161cd01bd5079cd1c2da246019d08cd7a5ee92f0ab0955",
+      "returncode": 0,
+      "function_count": 24
+    },
+    {
+      "module": "PE:decoded-main:118ff04",
+      "name": "VariableRuntimeProtectionDxe",
+      "sha256": "79d4a2120551286790c6262ffee33dc7bc60fece0d584e8a5a68d4b08baca540",
+      "returncode": 0,
+      "function_count": 6
+    },
+    {
+      "module": "PE:decoded-main:11915d4",
+      "name": "L05SmbiosOverride",
+      "sha256": "6d25b2fdb0afa0f698bfc179bc60c1bc98009fc58eb581647e56bddc5b2b905c",
+      "returncode": 0,
+      "function_count": 75
+    },
+    {
+      "module": "PE:decoded-main:1197a08",
+      "name": "WirelessDeviceSupportDxe",
+      "sha256": "5f8432b2446c0770b2e599ea2956ef152c9dc754109e47ee636ed6e3534fffe9",
+      "returncode": 0,
+      "function_count": 34
+    },
+    {
+      "module": "PE:decoded-main:1199ee4",
+      "name": "L05DxeServiceBody",
+      "sha256": "e5119cd98aaad08d7aac0886ec95d959ca63604954268b87a43b896a6f20e4c8",
+      "returncode": 0,
+      "function_count": 145
+    },
+    {
+      "module": "PE:decoded-main:11a66c0",
+      "name": "OneKeyRecovery",
+      "sha256": "3fadad7d926f79a07154826b2e353ae932a80a4cd70d8ff52e6d5b5c9d0f0d4c",
+      "returncode": 0,
+      "function_count": 45
+    },
+    {
+      "module": "PE:decoded-main:11aafa0",
+      "name": "SetupMenuService",
+      "sha256": "7a03fe6f68cd23f2f39ee9e9189f8d88f7d0d85a854d972f58a732537fc623ae",
+      "returncode": 0,
+      "function_count": 138
+    },
+    {
+      "module": "PE:decoded-main:11b345c",
+      "name": "SecureBootService",
+      "sha256": "a47f8558ea040f42d690d6626dd4d9314e14871143d58aa9afe729ab9ffb7e49",
+      "returncode": 0,
+      "function_count": 31
+    },
+    {
+      "module": "PE:decoded-main:11b5664",
+      "name": "BootOptionService",
+      "sha256": "7d48972a344f0e012a3e52875d9edfd368514153e4929cf5720f5bbe6029de40",
+      "returncode": 0,
+      "function_count": 161
+    },
+    {
+      "module": "PE:decoded-main:11c2624",
+      "name": "AcpiOverride",
+      "sha256": "19d8dc23ce9110ea0a61116687ee682d42a0f1814ee6a3cafe6ad5f600532f54",
+      "returncode": 0,
+      "function_count": 37
+    },
+    {
+      "module": "PE:decoded-main:11c49a0",
+      "name": "ConfigurationVariable",
+      "sha256": "2648427e71707309491bc41d2225c39d61b6790ca49f97e2895d55edcc2c86c6",
+      "returncode": 0,
+      "function_count": 3
+    },
+    {
+      "module": "PE:decoded-main:11c4fb0",
+      "name": "VariableServiceSmm",
+      "sha256": "7c9bca52cf373363a75b7bf00ee20b7fb891c06bcc08433163e1f9de50099f3d",
+      "returncode": 0,
+      "function_count": 105
+    },
+    {
+      "module": "PE:decoded-main:11cac48",
+      "name": "VariableServiceDxe",
+      "sha256": "2037ff9387d94419d97178c25ed93b97af774eddb36e2dda2c10790d5b9564c9",
+      "returncode": 0,
+      "function_count": 31
+    },
+    {
+      "module": "PE:decoded-main:11cc6d4",
+      "name": "L05UefiDriveIdentification",
+      "sha256": "f630132d80eaa6927063fcec1c7b54d3c3c2e231effa4b4f53e41fa09432cdff",
+      "returncode": 0,
+      "function_count": 97
+    },
+    {
+      "module": "PE:decoded-main:11d3008",
+      "name": "HddSpinDownSmm",
+      "sha256": "cd2ac5d815c2848dc1f55748ae280e2715c5a86b81d16ab75d7cc8f4beec8a91",
+      "returncode": 0,
+      "function_count": 22
+    },
+    {
+      "module": "PE:decoded-main:11d4898",
+      "name": "BiosPostLogoDiyDxe",
+      "sha256": "524477284dbbc7a0d1419ebc398954f1f7c67fa043a9f22c5eebb4b0361193f1",
+      "returncode": 0,
+      "function_count": 55
+    },
+    {
+      "module": "PE:decoded-main:11d8efc",
+      "name": "ModernPreloadDxe",
+      "sha256": "4aca6cde7d039d726a105388de96dbbddc99f5177016b87f63bef50b86845283",
+      "returncode": 0,
+      "function_count": 27
+    },
+    {
+      "module": "PE:decoded-main:11da8b8",
+      "name": "ModernPreloadSmm",
+      "sha256": "68d348026d6f90617e2ebf97bce1b51724e09b9086e5c3c4914523cecc255273",
+      "returncode": 0,
+      "function_count": 45
+    },
+    {
+      "module": "PE:decoded-main:11dd334",
+      "name": "OneKeyBatteryDxe",
+      "sha256": "e9dcee7583da42da6e2621743d3d22b5be23366012639714749098a346196890",
+      "returncode": 0,
+      "function_count": 52
+    },
+    {
+      "module": "PE:decoded-main:11e104c",
+      "name": "UefiDiagnosticsApp",
+      "sha256": "04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:decoded-main:11e164",
+      "name": "Tcg2Smm",
+      "sha256": "b0646628d87db6204da5b5c9db6001a482a99568f447a6785241ce820c1b1513",
+      "returncode": 0,
+      "function_count": 74
+    },
+    {
+      "module": "PE:decoded-main:12414c",
+      "name": "JpegDecoderDxe",
+      "sha256": "c26d0e97e1b38091475b2bd601a995257501f816b51d10bab603306219d55dc2",
+      "returncode": 0,
+      "function_count": 57
+    },
+    {
+      "module": "PE:decoded-main:129404",
+      "name": "TgaDecoderDxe",
+      "sha256": "8296387c3f9650822c3870f7782553279c0d88ac88da386592390dc216f82cba",
+      "returncode": 0,
+      "function_count": 31
+    },
+    {
+      "module": "PE:decoded-main:12bb1c",
+      "name": "PcxDecoderDxe",
+      "sha256": "5208a3a9481e90a96894ce1834025f5f5cf7e9a2667d825a9cd7cd3e71fd06cb",
+      "returncode": 0,
+      "function_count": 33
+    },
+    {
+      "module": "PE:decoded-main:12ddb4",
+      "name": "GifDecoderDxe",
+      "sha256": "d650ae9a75b83ade63bc79c1fc6b56221310b136bccd5aafb15902b75c59a476",
+      "returncode": 0,
+      "function_count": 49
+    },
+    {
+      "module": "PE:decoded-main:13192c",
+      "name": "BmpDecoderDxe",
+      "sha256": "c2c0c4cde4df16addbc5a50749f06f640068a379683b617725e371230d4f809d",
+      "returncode": 0,
+      "function_count": 33
+    },
+    {
+      "module": "PE:decoded-main:1342c4",
+      "name": "PngDecoderDxe",
+      "sha256": "4282b4b48e251ff4aad14f648165aa4c672f69de5b3bc8a2164b53f3bc70afbb",
+      "returncode": 0,
+      "function_count": 102
+    },
+    {
+      "module": "PE:decoded-main:134f030",
+      "name": "BiosSelfHealingDxe",
+      "sha256": "1a149a592eb8ca7ebd3db54bd5692ec478db30b9d4af05fa4554b97a61277b22",
+      "returncode": 0,
+      "function_count": 151
+    },
+    {
+      "module": "PE:decoded-main:135ac44",
+      "name": "BiosSelfHealingSmm",
+      "sha256": "8ecf63f39ff1e0d3e71aeee014770c4d615fbd1e8c8bf17c04eaaa850058ec75",
+      "returncode": 0,
+      "function_count": 96
+    },
+    {
+      "module": "PE:decoded-main:13602b4",
+      "name": "CbmrDriver",
+      "sha256": "58ce7ca957b745a54c32ea78f681aaa10c62eb65b5b2d783df6d8d9ca889f0e4",
+      "returncode": 0,
+      "function_count": 219
+    },
+    {
+      "module": "PE:decoded-main:138661c",
+      "name": "CbmrApp",
+      "sha256": "e5f437135114f5223f98925e100dfdd3470318404c3f76e70ce7ba5d5e1dc958",
+      "returncode": 0,
+      "function_count": 165
+    },
+    {
+      "module": "PE:decoded-main:1391a84",
+      "name": "HiiStringLanguageService",
+      "sha256": "c9ea05885df1f12b84b02fe3d1947e02c50e40dda14bebe413a4f6d56fa73ed2",
+      "returncode": 0,
+      "function_count": 25
+    },
+    {
+      "module": "PE:decoded-main:13ac30",
+      "name": "BdsDxe",
+      "sha256": "b50f6f6e5c36b2834ef8adb74dbef060b7ce06d81c3e9d0efefd36f651eacb18",
+      "returncode": 0,
+      "function_count": 583
+    },
+    {
+      "module": "PE:decoded-main:176464",
+      "name": "BootOptionPolicyDxe",
+      "sha256": "bb695bc5d465d17ab1932a79138ee1b50dba5d1c80ed0796245464dc17269168",
+      "returncode": 0,
+      "function_count": 40
+    },
+    {
+      "module": "PE:decoded-main:17a014",
+      "name": "FaultTolerantWriteLiteDxe",
+      "sha256": "0ac9b99415a23c8150e901cc00b474c40710ed766bbae1138d0da7a41178999b",
+      "returncode": 0,
+      "function_count": 72
+    },
+    {
+      "module": "PE:decoded-main:183128",
+      "name": "VariableRuntimeDxe",
+      "sha256": "742e5b7b8e6c24a82cef00e6444c10025fb8378e06b025d5a94110196e59bfab",
+      "returncode": 0,
+      "function_count": 268
+    },
+    {
+      "module": "PE:decoded-main:1858ee8",
+      "name": "VariableProtectDxe",
+      "sha256": "2cb86d674d472af2626b1d29cf23e612266aad5ba8392ec342a58bfa6b557e27",
+      "returncode": 0,
+      "function_count": 36
+    },
+    {
+      "module": "PE:decoded-main:185b2b0",
+      "name": "HQDxeService",
+      "sha256": "fb581fe9bd303f487591009fbcf6de6aecc1259dc3ce4f007345550ddb0a631a",
+      "returncode": 0,
+      "function_count": 47
+    },
+    {
+      "module": "PE:decoded-main:185df38",
+      "name": "HQEepromDxe",
+      "sha256": "772324ccc3bcc2ea06d7124480b66c98132951e686b2f8cf7c15b4a32a8638cb",
+      "returncode": 0,
+      "function_count": 95
+    },
+    {
+      "module": "PE:decoded-main:1863cd4",
+      "name": "HQEepromSmm",
+      "sha256": "978c8241a6e8d2921955fda299e472899e2388745a6d6884caec3a84c9c30285",
+      "returncode": 0,
+      "function_count": 122
+    },
+    {
+      "module": "PE:decoded-main:186ad44",
+      "name": "BootOrderDxe",
+      "sha256": "de9700d0960bc0abe660f0604d76d801aa1fadbba83b712075054f3815548789",
+      "returncode": 0,
+      "function_count": 48
+    },
+    {
+      "module": "PE:decoded-main:186d560",
+      "name": "BootOrderSmm",
+      "sha256": "66a7c2a5a4e5481dc559fa0398da80fa8dd59955fc34bcce001ce1c2398277e6",
+      "returncode": 0,
+      "function_count": 33
+    },
+    {
+      "module": "PE:decoded-main:186f850",
+      "name": "HQSmmBuffer",
+      "sha256": "2dba8274c266405d3072828c80e50c033aaf9cae27db88c0d5b5a7d75940f58f",
+      "returncode": 0,
+      "function_count": 14
+    },
+    {
+      "module": "PE:decoded-main:1870cd8",
+      "name": "OverrideAcpiTable",
+      "sha256": "005db18ae54c403513305fad8fb40f46c5cc9d218eed69f8b9043ee6c5547b1a",
+      "returncode": 0,
+      "function_count": 9
+    },
+    {
+      "module": "PE:decoded-main:1871c",
+      "name": "Metronome",
+      "sha256": "fdf418490827b7c233b595d7145d70c6e8fc457958c301a91df1d5aa8bc95524",
+      "returncode": 0,
+      "function_count": 6
+    },
+    {
+      "module": "PE:decoded-main:1871f94",
+      "name": "AcAdapterWarnDxe",
+      "sha256": "0579fe75004e6eda49019de2de31c3bb92deb928168bc8432cc5ff671f297d9e",
+      "returncode": 0,
+      "function_count": 39
+    },
+    {
+      "module": "PE:decoded-main:1876c98",
+      "name": "HQUcsiDriver",
+      "sha256": "444f02f023a10e63637af16b4c6834fd629d5dfe6efdf3375d7029f1109eb93b",
+      "returncode": 0,
+      "function_count": 16
+    },
+    {
+      "module": "PE:decoded-main:1877b64",
+      "name": "PDFWCapsule",
+      "sha256": "6f194e64e160dd82532ba67e36b75c3c501c910c72ed7dd6e6a24b5e37ed277a",
+      "returncode": 0,
+      "function_count": 102
+    },
+    {
+      "module": "PE:decoded-main:187eb60",
+      "name": "BatteryFwUpdateDxe",
+      "sha256": "a392d9271b55ff8a55745e66cf9de883702aa37d9c6c3841f790638e17cf3779",
+      "returncode": 0,
+      "function_count": 42
+    },
+    {
+      "module": "PE:decoded-main:1883df8",
+      "name": "L05BatFwUpdateProtocol",
+      "sha256": "7ec295c68c0475263abde7f7988c741c4289603b63ee856f7c51c14fac99dfa8",
+      "returncode": 0,
+      "function_count": 97
+    },
+    {
+      "module": "PE:decoded-main:188a464",
+      "name": "Ax88772UefiDriver",
+      "sha256": "d02af7ee01ed2b030c50f9ff2ef290fd9149f9d8409450091403271dee3a960f",
+      "returncode": 0,
+      "function_count": 95
+    },
+    {
+      "module": "PE:decoded-main:1890e24",
+      "name": "Ax88772UsbNetDriver",
+      "sha256": "7302cc303fe66506b7965f6670b2caebaf65bf3eef0807ed452e77c20791fdf4",
+      "returncode": 0,
+      "function_count": 42
+    },
+    {
+      "module": "PE:decoded-main:18949b4",
+      "name": "AX88179UsbNetDriver",
+      "sha256": "2a790b7ae042ab0eb97dfb01c1f16b7ea1792685903680c5a8f6561e8f4b79ed",
+      "returncode": 0,
+      "function_count": 53
+    },
+    {
+      "module": "PE:decoded-main:189ea24",
+      "name": "RtkUsbUndiDxe",
+      "sha256": "f29a3a8f36b54356fbb1db73dfc070e4df75da6d4746de953fbbdad57aebd5c9",
+      "returncode": 0,
+      "function_count": 112
+    },
+    {
+      "module": "PE:decoded-main:18ae2b4",
+      "name": "HQCameraDetect",
+      "sha256": "be8591318f5bb40f320750a16ee2834a6f8e7f3cba98299fa9e5b25a42d22234",
+      "returncode": 0,
+      "function_count": 7
+    },
+    {
+      "module": "PE:decoded-main:18aed40",
+      "name": "RtsFmpDriver",
+      "sha256": "cbdca4084f4131c7fd74578d8dda26dbcf2bc2ce366e4700f34506695bfc4b02",
+      "returncode": 0,
+      "function_count": 85
+    },
+    {
+      "module": "PE:decoded-main:18c2180",
+      "name": "HQFmpDxe",
+      "sha256": "a3c984869345252c8c0242e21c7a3f40118a21fa8d7ee68ffcfaa24081a580c7",
+      "returncode": 0,
+      "function_count": 1025
+    },
+    {
+      "module": "PE:decoded-main:1910c",
+      "name": "RuntimeDxe",
+      "sha256": "65e42b1594830f75037e412f985b4a63b899ff9c5e330c35b04614a9f4eb3f14",
+      "returncode": 0,
+      "function_count": 20
+    },
+    {
+      "module": "PE:decoded-main:1935090",
+      "name": "Parade_Retimer_FmpDxe_FwUpd",
+      "sha256": "a12f6c1f1df369352d7ef90b4c693f9490410ddfaa083632482034eee3414750",
+      "returncode": 0,
+      "function_count": 77
+    },
+    {
+      "module": "PE:decoded-main:193b724",
+      "name": "AmdIdsDebugPrintDxe",
+      "sha256": "be56466a4be32c2f59278713f4bcbfff53cc36ccccad5bf50033f8a26f0cfd2c",
+      "returncode": 0,
+      "function_count": 24
+    },
+    {
+      "module": "PE:decoded-main:193d078",
+      "name": "AmdMemFp8StxDxe",
+      "sha256": "e90fdd06ab44b1e2cad7db916750c1de71745473d1f9b367ff6afb008e7fc982",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:decoded-main:193d514",
+      "name": "AmdSocFp8StxKrkDxe",
+      "sha256": "ae033e7b341414c9b281f6b0b73d38cc29431b4ef9bc9e653f182a606ddc86dc",
+      "returncode": 0,
+      "function_count": 51
+    },
+    {
+      "module": "PE:decoded-main:1941548",
+      "name": "AmdErrorLogDxe",
+      "sha256": "1e658a3c2dbfe47840f79e9c3f75ebda21d54f0b4efdd0d92b001ecfe32ccf15",
+      "returncode": 0,
+      "function_count": 17
+    },
+    {
+      "module": "PE:decoded-main:1942678",
+      "name": "AmdPspFtpmDxe",
+      "sha256": "c638475caf6e6b8e3820498186a089883a7a87e5228ec5f79b7b018ea6cb0a0b",
+      "returncode": 0,
+      "function_count": 33
+    },
+    {
+      "module": "PE:decoded-main:1944a10",
+      "name": "AmdHspFtpmDxe",
+      "sha256": "d281fff03c46ce2d1103c4f263808b4ffb5f57e33a3b1c3d872941b1b54ed540",
+      "returncode": 0,
+      "function_count": 140
+    },
+    {
+      "module": "PE:decoded-main:195112c",
+      "name": "PlutonSecurityProcessorV2",
+      "sha256": "5fa027a2cef70e448bdeb6df1ce976d7f5f0aa1b149d81dc27939daad7faebf6",
+      "returncode": 0,
+      "function_count": 93
+    },
+    {
+      "module": "PE:decoded-main:1957128",
+      "name": "AmdPspDxeV2StxKrk",
+      "sha256": "9fd92f33673546740dc743219d86ba43ac272097638ba80d6fd434d7e6dfa85c",
+      "returncode": 0,
+      "function_count": 178
+    },
+    {
+      "module": "PE:decoded-main:1966d84",
+      "name": "AmdPspP2CmboxV2",
+      "sha256": "7b026c60096d7a3675e72c05329d83f0f8744a7b929445d8caf03a6a1812cd30",
+      "returncode": 0,
+      "function_count": 142
+    },
+    {
+      "module": "PE:decoded-main:196fe20",
+      "name": "AmdPspP2CmboxV2SmmBuffer",
+      "sha256": "206a287a56d86ddc6d0a86ab7b447b017251ea1f1ecd1971c8336b14f7b19402",
+      "returncode": 0,
+      "function_count": 44
+    },
+    {
+      "module": "PE:decoded-main:19728f4",
+      "name": "AmdPspRomArmor3Smm",
+      "sha256": "84ef18020c85a98212ae5ecda2a8b6c92c00fadf4ff2ecdf7822afb2380daf9c",
+      "returncode": 0,
+      "function_count": 152
+    },
+    {
+      "module": "PE:decoded-main:197be18",
+      "name": "AmdPspSmmV2",
+      "sha256": "de157789200e1e75f530ccd1ae2f7f9838507ea40203a0b240add560a8f16b95",
+      "returncode": 0,
+      "function_count": 94
+    },
+    {
+      "module": "PE:decoded-main:1983000",
+      "name": "AmdHstiV2",
+      "sha256": "8d5294af385c4f361da6ef3f767bff26985f59655c30d3101553e9a466a42ba0",
+      "returncode": 0,
+      "function_count": 38
+    },
+    {
+      "module": "PE:decoded-main:1985490",
+      "name": "ApobStxKrkDxe",
+      "sha256": "d5b3474f4c30bd611acf8b82dc5e070a0c5829f02fabf7d3d02bad420037d2b9",
+      "returncode": 0,
+      "function_count": 59
+    },
+    {
+      "module": "PE:decoded-main:198987c",
+      "name": "AmdPspIntrusionDetectionDxe",
+      "sha256": "f8a50207191933176cb0b011272715e003c176644aba71c7ec71449c28903458",
+      "returncode": 0,
+      "function_count": 61
+    },
+    {
+      "module": "PE:decoded-main:198dcfc",
+      "name": "AmdPspIntrusionDetectionSmm",
+      "sha256": "88916a0d50875b283879cf82a9295365a2a8860e64fecd3ade521914a1c040ff",
+      "returncode": 0,
+      "function_count": 88
+    },
+    {
+      "module": "PE:decoded-main:19925c4",
+      "name": "MpmDxe",
+      "sha256": "d3a5ec1ad3009444454db57dbd48cac8a20383ced6f0a3662597150a79b3de27",
+      "returncode": 0,
+      "function_count": 162
+    },
+    {
+      "module": "PE:decoded-main:199c444",
+      "name": "MpmKvm",
+      "sha256": "e40d284c7b617f526b3226e0938046f4378b7aece299adf32414660129874b95",
+      "returncode": 0,
+      "function_count": 185
+    },
+    {
+      "module": "PE:decoded-main:19a8bd0",
+      "name": "MpmAsfDxe",
+      "sha256": "9cd923f3a4bee9577c278a496c0a6478b3be8999590c61bff30f77a33b347496",
+      "returncode": 0,
+      "function_count": 79
+    },
+    {
+      "module": "PE:decoded-main:19afde0",
+      "name": "MpmBatteryInfoDxe",
+      "sha256": "60f531309a46bd49f873a7437f089d40f9933f724f4f450cba06b1c0023b8ce3",
+      "returncode": 0,
+      "function_count": 70
+    },
+    {
+      "module": "PE:decoded-main:19b1ac",
+      "name": "FdmInitDxe",
+      "sha256": "46fc492b5cf7a8f6ef027baed64916fddc38a738d897c788b4fba73e726065b6",
+      "returncode": 0,
+      "function_count": 56
+    },
+    {
+      "module": "PE:decoded-main:19b4514",
+      "name": "MpmPldmBase",
+      "sha256": "e004ff472e0ba4c3973d5cc04a518a40354fb4a9c6a9c23e20e714c5ca454c2f",
+      "returncode": 0,
+      "function_count": 78
+    },
+    {
+      "module": "PE:decoded-main:19b93bc",
+      "name": "PldmSmbios",
+      "sha256": "be731b9cca62ab323c2198a28e596db7f065489567da1107bf8847f90b566b51",
+      "returncode": 0,
+      "function_count": 104
+    },
+    {
+      "module": "PE:decoded-main:19c1390",
+      "name": "PldmBcc",
+      "sha256": "f66f43977f24b961a1d7fba6187a4f2d25853c454efebac085ef415def683466",
+      "returncode": 0,
+      "function_count": 70
+    },
+    {
+      "module": "PE:decoded-main:19c88b4",
+      "name": "MpmSensorInfoDxe",
+      "sha256": "5dbd12de0146b9d7b106a3098dcbc2459dccc16bb03be82938f3f3cc596144b5",
+      "returncode": 0,
+      "function_count": 48
+    },
+    {
+      "module": "PE:decoded-main:19cbc08",
+      "name": "MpmSerialIoDxe",
+      "sha256": "3ed83aed5fc0e5c3b8331f239e183813e0de595914ffbbda594bd3e2dde3f730",
+      "returncode": 0,
+      "function_count": 134
+    },
+    {
+      "module": "PE:decoded-main:19d3a1c",
+      "name": "AmdFabricStxKrkDxe",
+      "sha256": "1ceb635e74adea5df5922db6a8208748315925b8a1db243bd2bc72c3759594e7",
+      "returncode": 0,
+      "function_count": 109
+    },
+    {
+      "module": "PE:decoded-main:19de900",
+      "name": "AmdFabricStxKrkSmm",
+      "sha256": "1a31200ae8c90553680f91d86190817c254905db985c4ca160ae79280c8c1e8f",
+      "returncode": 0,
+      "function_count": 50
+    },
+    {
+      "module": "PE:decoded-main:19e1cd8",
+      "name": "AmdCcxZen5Dxe",
+      "sha256": "f94730ee2d3fe1c61afc6a5a5ec8f06e288759e7498198ef1040ce72b1aa064d",
+      "returncode": 0,
+      "function_count": 124
+    },
+    {
+      "module": "PE:decoded-main:19ebc68",
+      "name": "AmdCcxZen5Smm",
+      "sha256": "cd1318247289aa17c88f4081189603a472191cd4bc88106a3c30441c0256394e",
+      "returncode": 0,
+      "function_count": 55
+    },
+    {
+      "module": "PE:decoded-main:19eef44",
+      "name": "AmdMcaZen5Dxe",
+      "sha256": "4e3e5db87eb1833cf20bc96c8a372a2ea08fd6105f6968476b5b64d1702b0887",
+      "returncode": 0,
+      "function_count": 43
+    },
+    {
+      "module": "PE:decoded-main:19f2430",
+      "name": "AmdMemSmbiosV2Dxe",
+      "sha256": "5fb100d224a907858f5416e05bfaaf7ad3366aadd8116ba64447c0edd11511a4",
+      "returncode": 0,
+      "function_count": 19
+    },
+    {
+      "module": "PE:decoded-main:19f37c0",
+      "name": "AmdMemRestoreDxe",
+      "sha256": "aee7c9bc4713c4f8768d054adc1d403faefce0c64161d6f34300004c9dca6d88",
+      "returncode": 0,
+      "function_count": 18
+    },
+    {
+      "module": "PE:decoded-main:19f3e0",
+      "name": "VariableDefaultUpdate",
+      "sha256": "d70e7cec97252bf619db3ed4ae8b302801d2940f8def69fde98ccf594f82baa5",
+      "returncode": 0,
+      "function_count": 41
+    },
+    {
+      "module": "PE:decoded-main:19f4b74",
+      "name": "AmdMemRestoreDxeV2",
+      "sha256": "0bd2fd89abbb1d4e88488c21e8b88eaa2ce78afc679e3a1e7a2f04d3732a66c0",
+      "returncode": 0,
+      "function_count": 19
+    },
+    {
+      "module": "PE:decoded-main:19f60ec",
+      "name": "AmdMemMcsrUserPreferenceDxe",
+      "sha256": "f1c598e19556cf9d8c9e65d2b7168436ffeffb7184bb551fce1ff30a4ff83621",
+      "returncode": 0,
+      "function_count": 21
+    },
+    {
+      "module": "PE:decoded-main:19f797c",
+      "name": "AmdAblPerformanceDxe",
+      "sha256": "d0b400ada5e3496657e7bce69488ce13a3227b8a53b5833f828da8a331be00a7",
+      "returncode": 0,
+      "function_count": 9
+    },
+    {
+      "module": "PE:decoded-main:19f8eb0",
+      "name": "AmdNbioDxe",
+      "sha256": "f42d0cc25c08a9e1b4fff61efc3029d949c2217e62d71b33a6bbf82d7b5cf6f3",
+      "returncode": 0,
+      "function_count": 296
+    },
+    {
+      "module": "PE:decoded-main:1a1fbdc",
+      "name": "FchHuangshanDxe",
+      "sha256": "f6a9d2d5ebdab9b2a953ef5d3eb2312659a1ef3852032ac769169507709d9320",
+      "returncode": 0,
+      "function_count": 109
+    },
+    {
+      "module": "PE:decoded-main:1a22c4",
+      "name": "SecurityStubDxe",
+      "sha256": "dc1800bf093972831fd561e105db42369661e0f53c14d973440a47b0790c51ce",
+      "returncode": 0,
+      "function_count": 83
+    },
+    {
+      "module": "PE:decoded-main:1a28f50",
+      "name": "FchHuangshanSsdt",
+      "sha256": "2db43ea0ea7f88d0b0d341264022e7de2f857c6735f79aff69da9d91001498b7",
+      "returncode": 0,
+      "function_count": 48
+    },
+    {
+      "module": "PE:decoded-main:1a2cc1c",
+      "name": "FchHuangshanSmmInit",
+      "sha256": "fd42d8c9bdb8c85eb653793d96f181f1bfe1db3b9792b317f356f97e05e9f9d1",
+      "returncode": 0,
+      "function_count": 145
+    },
+    {
+      "module": "PE:decoded-main:1a360d4",
+      "name": "FchSmbusDxe",
+      "sha256": "4fba7bcad3c60ec87b88693495f90201ec79373c86725f528ef6409192159d40",
+      "returncode": 0,
+      "function_count": 28
+    },
+    {
+      "module": "PE:decoded-main:1a37e48",
+      "name": "Cf9Reset",
+      "sha256": "4d6b2c72ba52493298188a1cce66d3e859d30d9aba34d5e2ce94012f1d6925a0",
+      "returncode": 0,
+      "function_count": 35
+    },
+    {
+      "module": "PE:decoded-main:1a3a4ec",
+      "name": "AmdSmmControl",
+      "sha256": "33b30414e3a4a3e4a31a4839bd33294ecc507b25325f9a72720a6c06f091543a",
+      "returncode": 0,
+      "function_count": 39
+    },
+    {
+      "module": "PE:decoded-main:1a3d19c",
+      "name": "FchSmmDiagDispatcher",
+      "sha256": "e1d90ff609a45842173c5f956665bb9cde80c2c6d131d3fdf08fb634af150b11",
+      "returncode": 0,
+      "function_count": 28
+    },
+    {
+      "module": "PE:decoded-main:1a3f26c",
+      "name": "FchSmmDispatcher",
+      "sha256": "88cc4b9a190dbaedacf4073b44d59bdfeffc42543095e136a035c17097dc5c65",
+      "returncode": 0,
+      "function_count": 130
+    },
+    {
+      "module": "PE:decoded-main:1a47f34",
+      "name": "FchI3cHciDxe",
+      "sha256": "8671830fd65ed0040fb48eda4391791b25a7b69a32f28332aafbd158d2aa3805",
+      "returncode": 0,
+      "function_count": 73
+    },
+    {
+      "module": "PE:decoded-main:1a4cb44",
+      "name": "FchI2cMasterDxe",
+      "sha256": "ad78dbced918c5a625fa28345ce2bb3b899390a4a525b716d3fcc89dd08869be",
+      "returncode": 0,
+      "function_count": 47
+    },
+    {
+      "module": "PE:decoded-main:1a504d4",
+      "name": "AmdApcbDxeV3",
+      "sha256": "fbdde4795f7dba786cf5d316ed6586aa438f08d1a3c5c157fe8c320c7ab136e1",
+      "returncode": 0,
+      "function_count": 179
+    },
+    {
+      "module": "PE:decoded-main:1a640b8",
+      "name": "AmdApcbSmmV3",
+      "sha256": "7712b537bf023b322fbded91c00153b2fc5d9356c81b0d408485a02ae9294905",
+      "returncode": 0,
+      "function_count": 195
+    },
+    {
+      "module": "PE:decoded-main:1a74798",
+      "name": "AmdSmbiosDxe",
+      "sha256": "9816b38b6406ce165a2abf1b3b192b5de8b5166bd7856927d9d511764508085d",
+      "returncode": 0,
+      "function_count": 92
+    },
+    {
+      "module": "PE:decoded-main:1a7cfc8",
+      "name": "AmdAcpiDxe",
+      "sha256": "9b2233a1e6dbfbe380ed3c6351c012b2c422c473e4d5760b4075dc6f062953da",
+      "returncode": 0,
+      "function_count": 65
+    },
+    {
+      "module": "PE:decoded-main:1a9df20",
+      "name": "AmdSmmCommunication",
+      "sha256": "e362c92f352ba7e8c1e91821ca4b467c304aa4c001a6d20822211aece8e819ee",
+      "returncode": 0,
+      "function_count": 79
+    },
+    {
+      "module": "PE:decoded-main:1aa2f94",
+      "name": "AmdVersionDxe",
+      "sha256": "a26af2783ee9ab235fefeaa3355e31167bc97b42ef4bac0faa80640763fb9283",
+      "returncode": 0,
+      "function_count": 2
+    },
+    {
+      "module": "PE:decoded-main:1aa3530",
+      "name": "AmdUsb4Dxe",
+      "sha256": "6e8e5f10a19f9aa5e992a86fe9f440460011a1c1a73e7e09cc08230244ee7b09",
+      "returncode": 0,
+      "function_count": 113
+    },
+    {
+      "module": "PE:decoded-main:1aa4d0",
+      "name": "H2OVarCheckRuntimeDxe",
+      "sha256": "25da84397df6d655a09f5ff3b21134d7e1039f2560f502c0a4a6345af5c65e81",
+      "returncode": 0,
+      "function_count": 11
+    },
+    {
+      "module": "PE:decoded-main:1ab529c",
+      "name": "SecureBioDxe",
+      "sha256": "0d4d2ccf27dc7e916c5c19d17f7fc3cb8df1ee93cf444c23b8cb65832f26f22e",
+      "returncode": 0,
+      "function_count": 57
+    },
+    {
+      "module": "PE:decoded-main:1ab978",
+      "name": "MonotonicCounterRuntimeDxe",
+      "sha256": "8aff45bc719e1623484ecf4a2c6852e4e69b9f228f7041d9cc9cb2a3fe77d944",
+      "returncode": 0,
+      "function_count": 45
+    },
+    {
+      "module": "PE:decoded-main:1ab9814",
+      "name": "AmdNbioSmm",
+      "sha256": "a8aa40d9f96219311289443b62258c71b74bb22141f7a68c151dfa34585ec9e2",
+      "returncode": 0,
+      "function_count": 82
+    },
+    {
+      "module": "PE:decoded-main:1abe314",
+      "name": "CbsSetupDxeSTX",
+      "sha256": "2980f65cdb879f78925bec2e369ca33417be238c7a325f7d07887c1d7f0a8339",
+      "returncode": 0,
+      "function_count": 175
+    },
+    {
+      "module": "PE:decoded-main:1ae20c",
+      "name": "AcpiSupportDxe",
+      "sha256": "86bbd0c0e3ada2c01647ab81c4bdb35b1f0bdec629afd518650b04eb6ea5129c",
+      "returncode": 0,
+      "function_count": 78
+    },
+    {
+      "module": "PE:decoded-main:1ae9e0c",
+      "name": "CbsBaseDxeSTX",
+      "sha256": "7d6f716b1ef1cff0487d9590ee5e103d524a01a687bd9d44dbb327def953da22",
+      "returncode": 0,
+      "function_count": 15
+    },
+    {
+      "module": "PE:decoded-main:1aebe2c",
+      "name": "BctBaseSmmSTX",
+      "sha256": "bb36c1efede17e9c36da193e3523b6cb731a5ef9b0fa22d53aeef89db84ec003",
+      "returncode": 0,
+      "function_count": 68
+    },
+    {
+      "module": "PE:decoded-main:1af10b8",
+      "name": "CbsSetupSmmSTX",
+      "sha256": "e53eb3b791ab2833a55bb26325dda6299389e5153532f4c3b34a1e8a3bb67eac",
+      "returncode": 0,
+      "function_count": 29
+    },
+    {
+      "module": "PE:decoded-main:1af45c0",
+      "name": "b57undix64",
+      "sha256": "eb5a0eb1d80388a8cd7c559741a4325f6ad58a4ed5cdb64d2e8b0a9d4b7209d8",
+      "returncode": 0,
+      "function_count": 282
+    },
+    {
+      "module": "PE:decoded-main:1b190",
+      "name": "WatchdogTimer",
+      "sha256": "8f73c0279ab841c893f04488dedc335b142dd596511e729e45be6b3d1b90851a",
+      "returncode": 0,
+      "function_count": 3
+    },
+    {
+      "module": "PE:decoded-main:1b40940",
+      "name": "RtkUndiDxe",
+      "sha256": "6e2dd29f159edf01187fb6b518dbafa388c2c0512f4beeb1c25d2f5613b4ea75",
+      "returncode": 0,
+      "function_count": 236
+    },
+    {
+      "module": "PE:decoded-main:1b5350",
+      "name": "AcpiPlatform",
+      "sha256": "66865955275d08e6be0919ae40acb4eaf3077cec8500199eb3139edf410187da",
+      "returncode": 0,
+      "function_count": 79
+    },
+    {
+      "module": "PE:decoded-main:1b6a194",
+      "name": "SmmSupervisorBinRelease",
+      "sha256": "cf888154b0601b3c609b53654fa432c82879d2784f41246f3ff2ce4317965a31",
+      "returncode": 0,
+      "function_count": 127
+    },
+    {
+      "module": "PE:decoded-main:1b8b8",
+      "name": "FirmwarePerformanceDxe",
+      "sha256": "5e07aa6cdb264317a842710f9905cb3f48e085b477264a261e371f2688b1738a",
+      "returncode": 0,
+      "function_count": 19
+    },
+    {
+      "module": "PE:decoded-main:1b93a2c",
+      "name": "L05RtkUsbUndiDxe",
+      "sha256": "0a91fc199913ef142ec757958e4c6b8d995e5a8d4fb85780dd9e42b855b3444b",
+      "returncode": 0,
+      "function_count": 135
+    },
+    {
+      "module": "PE:decoded-main:1ba6c8",
+      "name": "BootScriptExecutorDxe",
+      "sha256": "838cd42a8adb194ee4a841796c0540b19fca32deecc4a664d03bab553daf4c82",
+      "returncode": 0,
+      "function_count": 109
+    },
+    {
+      "module": "PE:decoded-main:1bae124",
+      "name": "L05DlUefiUndi",
+      "sha256": "e07e31a56d6b0f721e6f4bd568724ef8c44427b8e809cb088600879ff68d3c81",
+      "returncode": 0,
+      "function_count": 38
+    },
+    {
+      "module": "PE:decoded-main:1bb234c",
+      "name": "ElanTPFWUpdateDxe",
+      "sha256": "51ffa80c468bb33ca4b6d1c46c0a9b6b9d89db4c995e1ba6b626814ee13c1a36",
+      "returncode": 0,
+      "function_count": 37
+    },
+    {
+      "module": "PE:decoded-main:1bcf33c",
+      "name": "SynapticsTPFWUpdateDxe",
+      "sha256": "3b19a55077d9831da3d60a21b8415a9cf1fd445920f2859e901b0077dba84479",
+      "returncode": 0,
+      "function_count": 72
+    },
+    {
+      "module": "PE:decoded-main:1bdd494",
+      "name": "CirqueTPFWUpdateDxe",
+      "sha256": "46dd8efe8801841223e1f685d232087bb0b729562d74d69e0693b351645e090d",
+      "returncode": 0,
+      "function_count": 35
+    },
+    {
+      "module": "PE:decoded-main:1be27c0",
+      "name": "Wpa2pskMtkWiFiDex",
+      "sha256": "7f82e7ea5e42ab16266eb116fc40293dde606ed42df979c9713d20e507557135",
+      "returncode": 0,
+      "function_count": 1186
+    },
+    {
+      "module": "PE:decoded-main:1c34fc0",
+      "name": "Wpa2pskMtkSuppDex",
+      "sha256": "2bec4abaf2f731cbeeec5f14e808733a7ce08e72d98ca07783bc7bc980bbe459",
+      "returncode": 0,
+      "function_count": 905
+    },
+    {
+      "module": "PE:decoded-main:1c88140",
+      "name": "Wpa2pskEntMtkWiFiDex",
+      "sha256": "0d197febad88d0f64b2e1a54d60db42b2df41536e5382073690277d058c7c429",
+      "returncode": 0,
+      "function_count": 1186
+    },
+    {
+      "module": "PE:decoded-main:1caea0",
+      "name": "S3SaveStateDxe",
+      "sha256": "6c3ef4b87bc05df8d1d7abd5e78a232740169a7447eecf25c5033d2d5fad5870",
+      "returncode": 0,
+      "function_count": 45
+    },
+    {
+      "module": "PE:decoded-main:1cda940",
+      "name": "Wpa2pskEntMtkSuppDex",
+      "sha256": "43e6fb5592c552edef8ba1607dc49caf7aa4be016864381b1fa283d665cd27cc",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:decoded-main:1ce3e4",
+      "name": "AcpiS3SaveDxe",
+      "sha256": "86bddc969ed8f6d9945d358ced453ce74c14dcdc2a4728053b3d61778cce881f",
+      "returncode": 0,
+      "function_count": 41
+    },
+    {
+      "module": "PE:decoded-main:1d09f4",
+      "name": "BootGraphicsResourceTableDxe",
+      "sha256": "1fb9a8ac30ad09db74769ff65ae7b22c85f1d9f4f9ea312bf90f55f7ddc3b5bf",
+      "returncode": 0,
+      "function_count": 61
+    },
+    {
+      "module": "PE:decoded-main:1d5484",
+      "name": "WpbtDxe",
+      "sha256": "65bdf70bb96644b0c7ff0f5fa784bd121cb6fc28ab9ab505c18d339100d88bc0",
+      "returncode": 0,
+      "function_count": 31
+    },
+    {
+      "module": "PE:decoded-main:1d594",
+      "name": "DevicePathDxe",
+      "sha256": "d06f3fa532d35d1201e4b3b6b6759feddb4439564236ec02bf3151b87ee32485",
+      "returncode": 0,
+      "function_count": 126
+    },
+    {
+      "module": "PE:decoded-main:1d72f4",
+      "name": "InstallMsdm",
+      "sha256": "dceedaeef11a7908d53cb33ceabd99f7d00e9fece64831145263e2a74a22c14b",
+      "returncode": 0,
+      "function_count": 43
+    },
+    {
+      "module": "PE:decoded-main:1da198",
+      "name": "InstallWsmtDxe",
+      "sha256": "a984634d5a95be8beef207bfd4bc33b767fb92f1345bc9e125e642e627522444",
+      "returncode": 0,
+      "function_count": 26
+    },
+    {
+      "module": "PE:decoded-main:1dbc08",
+      "name": "UefiTableDxe",
+      "sha256": "a1971d02a187595a366806c4835703ca00f3dac1b860c1123e840c1b6e2fd711",
+      "returncode": 0,
+      "function_count": 27
+    },
+    {
+      "module": "PE:decoded-main:1dd734",
+      "name": "Ps2KeyboardDxe",
+      "sha256": "f48920af41e7d96a0d852fb4cac04542dd5698167023471d243ea6b0e588376c",
+      "returncode": 0,
+      "function_count": 75
+    },
+    {
+      "module": "PE:decoded-main:1e2c84",
+      "name": "Ps2MouseDxe",
+      "sha256": "990e4a52e87629038eccb1f29bf3495268c99dd4c6b7d29a235ed32eebfe4d54",
+      "returncode": 0,
+      "function_count": 52
+    },
+    {
+      "module": "PE:decoded-main:1e652c",
+      "name": "PciBusDxe",
+      "sha256": "a024f12b395f9eaf3c51fa899bb0c46b5fa3eb9494e9df101914981ffbe4691f",
+      "returncode": 0,
+      "function_count": 171
+    },
+    {
+      "module": "PE:decoded-main:1ed3140",
+      "name": "RtkSupplicant",
+      "sha256": "6c68394a8848b1c3b0d78b0800d078d6adcab43c99ff9cd788edabadb77bfea3",
+      "returncode": 0,
+      "function_count": 930
+    },
+    {
+      "module": "PE:decoded-main:1f4c340",
+      "name": "RtlWlanUndi8852ce",
+      "sha256": "21e461e042b31c168426bf9d4437042a21825adabe05547bf5400663002924ee",
+      "returncode": 0,
+      "function_count": 26
+    },
+    {
+      "module": "PE:decoded-main:1f6ef4",
+      "name": "IsaSerialDxe",
+      "sha256": "ac1ed41df0662262096e76a5fbade6f56e4cd65bf442a2fae5a32df1f3d9d538",
+      "returncode": 0,
+      "function_count": 50
+    },
+    {
+      "module": "PE:decoded-main:1fb3b8",
+      "name": "AhciBusDxe",
+      "sha256": "1e3935a2fe52178ab734e37b07b7d0988b5aa362ce4f05f974a65a40a7abcb66",
+      "returncode": 0,
+      "function_count": 188
+    },
+    {
+      "module": "PE:decoded-main:2104b8",
+      "name": "NvmExpressDxe",
+      "sha256": "dc7b8957fb0dbf24d4abea966cce7fbab9b72f50e32ee0fc2a9e86856ed24654",
+      "returncode": 0,
+      "function_count": 160
+    },
+    {
+      "module": "PE:decoded-main:21df54",
+      "name": "EhciDxe",
+      "sha256": "42d66145827a622b52991884ea27b39750fc133443116a2d8861ee04f100440e",
+      "returncode": 0,
+      "function_count": 88
+    },
+    {
+      "module": "PE:decoded-main:22afe4",
+      "name": "XhciDxe",
+      "sha256": "0044eb8809f2f15d7fc57787b6ae971f895916fd4ec6b49ea83dab390c4afbcb",
+      "returncode": 0,
+      "function_count": 94
+    },
+    {
+      "module": "PE:decoded-main:23a0d0",
+      "name": "UsbCoreDxe",
+      "sha256": "877e6ee04d6b2e109c18657498fe06a2448f9d1f49c7d4bf63d630aeec1dec2c",
+      "returncode": 0,
+      "function_count": 158
+    },
+    {
+      "module": "PE:decoded-main:244d6c",
+      "name": "UsbBusDxe",
+      "sha256": "cd5b9248a98bfadc4dd07b45ee5028daa0e2c4820fcc8cb33a2dcbe9ded49a04",
+      "returncode": 0,
+      "function_count": 122
+    },
+    {
+      "module": "PE:decoded-main:24d804",
+      "name": "UsbBotDxe",
+      "sha256": "03960a946e4d96cfc781c8a9d4f33ed6fa9fa348bc72314bd27cce2d73f77615",
+      "returncode": 0,
+      "function_count": 10
+    },
+    {
+      "module": "PE:decoded-main:24f49c",
+      "name": "UsbCbiDxe",
+      "sha256": "f34995f8e45216a243015313d1aa468c60d541c806a6058f2ab742d1b1a44e36",
+      "returncode": 0,
+      "function_count": 17
+    },
+    {
+      "module": "PE:decoded-main:2510e4",
+      "name": "UsbMassStorageDxe",
+      "sha256": "747bcd51f87dc478824cc90e3316b9440f0ce3e5f227d6f930e23cd2df080c31",
+      "returncode": 0,
+      "function_count": 47
+    },
+    {
+      "module": "PE:decoded-main:2555b4",
+      "name": "UsbKbDxe",
+      "sha256": "30a65a9397176f670382c2d43a11420b8f9e17db07d86491e6fe0f610db24540",
+      "returncode": 0,
+      "function_count": 105
+    },
+    {
+      "module": "PE:decoded-main:25f04c",
+      "name": "UsbMouseDxe",
+      "sha256": "88c9fb787254cad587d232f235f0d35f3ccb0e4d6b9bdae9cf0143b189d2f251",
+      "returncode": 0,
+      "function_count": 77
+    },
+    {
+      "module": "PE:decoded-main:264f84",
+      "name": "UsbTouchPanelDxe",
+      "sha256": "6cb8e4db6223df3f7491156b42b8d0a63d61bde1f33acac2549d7af7025d5a96",
+      "returncode": 0,
+      "function_count": 52
+    },
+    {
+      "module": "PE:decoded-main:2695a0",
+      "name": "FvbServicesRuntimeDxe",
+      "sha256": "6996bc49da725a7addb38dc23cb2249d39ae6570ee495a5b6238b9c308a09f8b",
+      "returncode": 0,
+      "function_count": 111
+    },
+    {
+      "module": "PE:decoded-main:273650",
+      "name": "FwBlockServiceSmm",
+      "sha256": "db4ba9f3402e3809ac094fdcf7bdaa20e190335ad92fb4e794f213241318d948",
+      "returncode": 0,
+      "function_count": 94
+    },
+    {
+      "module": "PE:decoded-main:277bc",
+      "name": "EbcDxe",
+      "sha256": "d1fc8ea2e08957d12c268680a0d987a3102dd468b0e228c88827de79a0659b21",
+      "returncode": 0,
+      "function_count": 55
+    },
+    {
+      "module": "PE:decoded-main:2784e0",
+      "name": "FlashDeviceFvbRuntimeDxe",
+      "sha256": "9b15f77a7676d61836f0e15e25be081385f632e4a1e0fe8ad2d5b39468c031cc",
+      "returncode": 0,
+      "function_count": 96
+    },
+    {
+      "module": "PE:decoded-main:27e990",
+      "name": "PciHotPlugDxe",
+      "sha256": "da781c06057471c03b450805a2da410e0bea7dc99112deae0ef054a06acf3c41",
+      "returncode": 0,
+      "function_count": 47
+    },
+    {
+      "module": "PE:decoded-main:281abc",
+      "name": "AcpiCallbacksSmm",
+      "sha256": "09c36f44a2eebb61dfc1bccd025c7609a34ee92aa990a1c4ba563a2be18d5200",
+      "returncode": 0,
+      "function_count": 51
+    },
+    {
+      "module": "PE:decoded-main:284574",
+      "name": "SetupMouseDxe",
+      "sha256": "663df87be2308946e3df93d719c96945e2e9af93ab54ba0264a02bdcf4a70042",
+      "returncode": 0,
+      "function_count": 120
+    },
+    {
+      "module": "PE:decoded-main:2a4c2c",
+      "name": "MonitorKeyDxe",
+      "sha256": "4109ed0e237136ce416d50e4d6b7913e08ed369deae8c566635ba5404559ece0",
+      "returncode": 0,
+      "function_count": 37
+    },
+    {
+      "module": "PE:decoded-main:2a7480",
+      "name": "PnpSmm",
+      "sha256": "16f782e12943bac1f057548bf4173ec911d8c8cad4e581ebc6cb98abfad7b785",
+      "returncode": 0,
+      "function_count": 89
+    },
+    {
+      "module": "PE:decoded-main:2ad124",
+      "name": "CommonSmiCallBackSmm",
+      "sha256": "616179a95df82310b4132ffb01d84dfa52a511a27de581804bd93eb556c5b176",
+      "returncode": 0,
+      "function_count": 45
+    },
+    {
+      "module": "PE:decoded-main:2af7e4",
+      "name": "SmbiosDxe",
+      "sha256": "6bd6d574f018b6c053a7d808696bf2f97264227bd4fa21b4adc114c194d572b7",
+      "returncode": 0,
+      "function_count": 76
+    },
+    {
+      "module": "PE:decoded-main:2b028",
+      "name": "PiSmmIpl",
+      "sha256": "d9091a5354a12f1369bcfd8923c240943881f442f7281536ed0d81312d104651",
+      "returncode": 0,
+      "function_count": 37
+    },
+    {
+      "module": "PE:decoded-main:2c54c8",
+      "name": "SmbiosMeasurementDxe",
+      "sha256": "63d4999475be353fb384fe325de4362163066a8018ee4f11e5a9f9235e2dbf9a",
+      "returncode": 0,
+      "function_count": 36
+    },
+    {
+      "module": "PE:decoded-main:2c7b6c",
+      "name": "HiiDatabase",
+      "sha256": "cd681faf50244e2a1628222bfbe153b977a55ef6b41589ceccea061647f0330a",
+      "returncode": 0,
+      "function_count": 210
+    },
+    {
+      "module": "PE:decoded-main:2e47a0",
+      "name": "KeyboardLayoutDxe",
+      "sha256": "94579d92f7a758f809c1b9f39d6ad7d022214dd18906ad36a2570c9c3cc84283",
+      "returncode": 0,
+      "function_count": 27
+    },
+    {
+      "module": "PE:decoded-main:2e727c",
+      "name": "HddPassword",
+      "sha256": "3dabac6fdd5bcdb4ef10aabb329f85dbd5b34fd368f64601cbdf5edbd0b353fb",
+      "returncode": 0,
+      "function_count": 317
+    },
+    {
+      "module": "PE:decoded-main:2ea6c",
+      "name": "PiSmmCore",
+      "sha256": "7e460a7242ef6df1059be0c0122f1b4d4f3c52568863cee179fe0664efd2307c",
+      "returncode": 0,
+      "function_count": 85
+    },
+    {
+      "module": "PE:decoded-main:303fa4",
+      "name": "SysPassword",
+      "sha256": "37fe4d9eea4708d9dae7fcab6349974fa256c2896c893b7d8fee11bde00fa296",
+      "returncode": 0,
+      "function_count": 106
+    },
+    {
+      "module": "PE:decoded-main:30c82c",
+      "name": "StorageSecurityCommandDxe",
+      "sha256": "95f70a9c4d81e13697d154cc8cfcf55d55314f6ca94a5f6adbce764904ac3ee5",
+      "returncode": 0,
+      "function_count": 54
+    },
+    {
+      "module": "PE:decoded-main:3178bc",
+      "name": "H2OKeyDescDxe",
+      "sha256": "840f59afc5eb40cc56e1856cb8a6078b1deff142326678dcabe9b06c023a70a9",
+      "returncode": 0,
+      "function_count": 34
+    },
+    {
+      "module": "PE:decoded-main:31b0a0",
+      "name": "TrueTypeDecoderDxe",
+      "sha256": "c88919b3009048f6a52bfc73692ff3f7a2278aaab798baa81ef950fbe132b578",
+      "returncode": 0,
+      "function_count": 290
+    },
+    {
+      "module": "PE:decoded-main:32db7c",
+      "name": "EnglishDxe",
+      "sha256": "681d24d8d37821b47632ea68b5f85c7b75cbaa4949c12141cb059e95841ce163",
+      "returncode": 0,
+      "function_count": 40
+    },
+    {
+      "module": "PE:decoded-main:330b40",
+      "name": "IsaAcpiDxe",
+      "sha256": "d929ac235be46e6e72d346c7ef1f3cd8c24710beab56e6b2f2f7700fbbdd70fd",
+      "returncode": 0,
+      "function_count": 72
+    },
+    {
+      "module": "PE:decoded-main:33528c",
+      "name": "ConSplitterDxe",
+      "sha256": "da955faee5328ec6c07649f2a6cbead1ba1cd6c96623c4005969333bffec80b4",
+      "returncode": 0,
+      "function_count": 125
+    },
+    {
+      "module": "PE:decoded-main:33e25c",
+      "name": "GraphicsConsoleDxe",
+      "sha256": "7d09c1fe8e895772f993a4e6968b65e31154ad58e93ea0a64d6f643749e9006d",
+      "returncode": 0,
+      "function_count": 76
+    },
+    {
+      "module": "PE:decoded-main:3445d4",
+      "name": "VgaDriverPolicyDxe",
+      "sha256": "afd7fe4623521356039704f07ab811d46a8c83369676dba5b14a8966232e8ceb",
+      "returncode": 0,
+      "function_count": 27
+    },
+    {
+      "module": "PE:decoded-main:3466ac",
+      "name": "EdidOverrideDxe",
+      "sha256": "7fac2ed631328d0fd41266fab2405d2caa7f68f1b91cfc6a3633f2cde17cf7c2",
+      "returncode": 0,
+      "function_count": 37
+    },
+    {
+      "module": "PE:decoded-main:348b3c",
+      "name": "PartitionDxe",
+      "sha256": "2149b323036c8c765a0231b871d46c2ddc5a2c1edd55f0a5ec6cc5a2defb59ab",
+      "returncode": 0,
+      "function_count": 51
+    },
+    {
+      "module": "PE:decoded-main:34ccb4",
+      "name": "GenericMemoryTestDxe",
+      "sha256": "410f579af0cf8093a6346a72650b03e55f955a1a7703044372cb26dd9d7f0fcb",
+      "returncode": 0,
+      "function_count": 48
+    },
+    {
+      "module": "PE:decoded-main:350800",
+      "name": "CommonPciPlatformDxe",
+      "sha256": "cd20c54f99e095b4bf6908f227ea0dfbfee7355f51f61b94ba69033a997c6a9f",
+      "returncode": 0,
+      "function_count": 72
+    },
+    {
+      "module": "PE:decoded-main:3551c0",
+      "name": "BiosProtectDxe",
+      "sha256": "d38ddab92b1193c57d50a33c3d074fd520c4b9b374915eaf1a9968671e30d94c",
+      "returncode": 0,
+      "function_count": 87
+    },
+    {
+      "module": "PE:decoded-main:35b0bc",
+      "name": "TianoCompressSmm",
+      "sha256": "cca7e0061357bd69aba2f8f76d4e4b277e269b5a31492a0b26d27596e7570c81",
+      "returncode": 0,
+      "function_count": 33
+    },
+    {
+      "module": "PE:decoded-main:36053c",
+      "name": "SecurityErrorHandlingDxe",
+      "sha256": "acabd25dcc94a1156445ad7579b34d50bcaed84301766796dcd51256db6dfa94",
+      "returncode": 0,
+      "function_count": 9
+    },
+    {
+      "module": "PE:decoded-main:361544",
+      "name": "SecureFlashDxe",
+      "sha256": "f17d1cbbae9203fd31297ae9d61b1876024510e9562db01a68e34daf99ab5837",
+      "returncode": 0,
+      "function_count": 127
+    },
+    {
+      "module": "PE:decoded-main:36b458",
+      "name": "CapsuleRuntimeDxe",
+      "sha256": "5f3637108f8729819e4023a1cd2fddad4880ef38597a0845619a3a6c5d68112e",
+      "returncode": 0,
+      "function_count": 136
+    },
+    {
+      "module": "PE:decoded-main:36d00",
+      "name": "StatusCodeHandlerSmm",
+      "sha256": "89c48ebf2a831fccf68fda8b30ab88ec1c3663e4a78e03379885e9adb9ca7e83",
+      "returncode": 0,
+      "function_count": 16
+    },
+    {
+      "module": "PE:decoded-main:381a8",
+      "name": "FirmwarePerformanceSmm",
+      "sha256": "43e2f638f98118532326d64fdffc4b3f56b62340ea1ad0fabf1b30b9cc2f4c1d",
+      "returncode": 0,
+      "function_count": 40
+    },
+    {
+      "module": "PE:decoded-main:39dc",
+      "name": "DisableUsbSmiMode",
+      "sha256": "4f33573bf2b8d4d19d7da2e6a5a8534d11c5c6e53075a35a3bd67caf8f0de133",
+      "returncode": 0,
+      "function_count": 3
+    },
+    {
+      "module": "PE:decoded-main:3a430c",
+      "name": "CapsuleProcessorDxe",
+      "sha256": "c928aafaa6023a5d8c4e2789b4a4eca3f55e1301d5f70b7d6bf57d0246055463",
+      "returncode": 0,
+      "function_count": 196
+    },
+    {
+      "module": "PE:decoded-main:3ae58",
+      "name": "SmmS3SaveState",
+      "sha256": "810d93a95bc56d804d7b9c13945a6aff6a59a3fd388906940a40fb8a3a45cdd8",
+      "returncode": 0,
+      "function_count": 62
+    },
+    {
+      "module": "PE:decoded-main:3b4324",
+      "name": "CapsuleUpdateApp",
+      "sha256": "7926b5401974330091557bac8c14b70d9044cf8b1552f8bd15b65a0f885ae698",
+      "returncode": 0,
+      "function_count": 124
+    },
+    {
+      "module": "PE:decoded-main:3c0544",
+      "name": "EsrtFmpDxe",
+      "sha256": "3e39539c96568d6c01046eb391aef8bd1000259d77a3ae532c6bba36b0ede49a",
+      "returncode": 0,
+      "function_count": 33
+    },
+    {
+      "module": "PE:decoded-main:3c29f8",
+      "name": "DelayUefiRaidOprom",
+      "sha256": "47a69183ff6ef56227acef4992c91480dba9fb68f586d08d555cabba08aaa69c",
+      "returncode": 0,
+      "function_count": 60
+    },
+    {
+      "module": "PE:decoded-main:3c6c9c",
+      "name": "ResetSystemRuntimeDxe",
+      "sha256": "d7ecea10315d7391aadc52c7cf7b0b13cd4b10c109505370152c1ebff1840ab8",
+      "returncode": 0,
+      "function_count": 41
+    },
+    {
+      "module": "PE:decoded-main:3c96fc",
+      "name": "SetupUtilityApp",
+      "sha256": "7ab59115c5fee7a75d5b8c71fd69fe67944eff0c829def3834a0df8d1823374f",
+      "returncode": 0,
+      "function_count": 38
+    },
+    {
+      "module": "PE:decoded-main:3cc210",
+      "name": "BootManagerDxe",
+      "sha256": "5a36412fddd3c2805080beb12ed79de9db3e078f692dd612f2b6cb77c8381597",
+      "returncode": 0,
+      "function_count": 271
+    },
+    {
+      "module": "PE:decoded-main:3edda0",
+      "name": "BootMaintDxe",
+      "sha256": "8c19dcccf9ae374035552a52f7ca5abfa0b80a60e03e0b277d43867e88470f4a",
+      "returncode": 0,
+      "function_count": 333
+    },
+    {
+      "module": "PE:decoded-main:3f2e8",
+      "name": "SmmLockBox",
+      "sha256": "0ce71541dfb3502746daf9fc09e2ae4a1e105787abae1d1567348e9dca27daf8",
+      "returncode": 0,
+      "function_count": 39
+    },
+    {
+      "module": "PE:decoded-main:3fd4",
+      "name": "DxeCore",
+      "sha256": "5566672f221dcb175a051a5ee546b5239a79cf48e9465de7108c6923d6cae91b",
+      "returncode": 0,
+      "function_count": 213
+    },
+    {
+      "module": "PE:decoded-main:41d34",
+      "name": "ConPlatformDxe",
+      "sha256": "155bb0b8dba35929bed9c6c582bfa247a6d2e9694b274870a10b5c02552c359d",
+      "returncode": 0,
+      "function_count": 37
+    },
+    {
+      "module": "PE:decoded-main:4499c",
+      "name": "PrintDxe",
+      "sha256": "be4daa788f8c7b8b223c7f7afc985cf20905274333458d2a7bca4395327b384c",
+      "returncode": 0,
+      "function_count": 7
+    },
+    {
+      "module": "PE:decoded-main:46784",
+      "name": "DiskIoDxe",
+      "sha256": "d90f332a1d497a47087114d000eaf6d01208f94fc0efd8da3d4bb2e283ce9f69",
+      "returncode": 0,
+      "function_count": 14
+    },
+    {
+      "module": "PE:decoded-main:4680dc",
+      "name": "DeviceManagerDxe",
+      "sha256": "7208a846435b8b1bbc7c855686e4b88acac3e2fa754d6a7f352a448cb1880529",
+      "returncode": 0,
+      "function_count": 139
+    },
+    {
+      "module": "PE:decoded-main:48634",
+      "name": "SmmCommunicationBufferDxe",
+      "sha256": "bde6b6380b278f2f1717af38eb334c81fff1e25ff39b58ff5ad2b5512ebf2607",
+      "returncode": 0,
+      "function_count": 5
+    },
+    {
+      "module": "PE:decoded-main:48c9c",
+      "name": "BootManagerPolicyDxe",
+      "sha256": "6fb2b8c77de620392d717f5aaf005a072da9e9e225a9ffa8e342dbcdabf875c4",
+      "returncode": 0,
+      "function_count": 36
+    },
+    {
+      "module": "PE:decoded-main:4b5e4",
+      "name": "TimestampDxe",
+      "sha256": "325c01e544f4e5bc8ff40314bc6fa02ba25579ce3c07a757ca7ff02b7f454466",
+      "returncode": 0,
+      "function_count": 7
+    },
+    {
+      "module": "PE:decoded-main:4c030",
+      "name": "CpuDxe",
+      "sha256": "a651485fb0711be17f3fb2ad414c7102bb2035d4d52654dfc1636c57febc7142",
+      "returncode": 0,
+      "function_count": 201
+    },
+    {
+      "module": "PE:decoded-main:4cc850",
+      "name": "DriverHealthManagerDxe",
+      "sha256": "ffcde14807265f08dc05ccbbad512ce2743023ebf533175cdc9c5f48cd0d1d87",
+      "returncode": 0,
+      "function_count": 60
+    },
+    {
+      "module": "PE:decoded-main:4d1c38",
+      "name": "SecureBootMgrDxe",
+      "sha256": "354d4a87a0a161b7754f5133908065cc789b229f338de821071d0454bca6f803",
+      "returncode": 0,
+      "function_count": 205
+    },
+    {
+      "module": "PE:decoded-main:568f34",
+      "name": "I2cDxe",
+      "sha256": "5fd3357ce1c070088088b76c81a39e788a06957aefeef77d078c20686779a761",
+      "returncode": 0,
+      "function_count": 49
+    },
+    {
+      "module": "PE:decoded-main:56d214",
+      "name": "I2cKbDxe",
+      "sha256": "f38ad284c525f15f19664d048520fd503518e3dee186d5e5c18df332095ead9e",
+      "returncode": 0,
+      "function_count": 59
+    },
+    {
+      "module": "PE:decoded-main:57285c",
+      "name": "I2cMouseDxe",
+      "sha256": "8be5674787c730a7e40da7ec1aa031898736821dcf8ea5af588b0a47386b0ea2",
+      "returncode": 0,
+      "function_count": 46
+    },
+    {
+      "module": "PE:decoded-main:576384",
+      "name": "I2cTouchPanelDxe",
+      "sha256": "a4a73bb7cb773dac7f8e0d273515e129f47eb7caf17442fcf2c9363125bb559b",
+      "returncode": 0,
+      "function_count": 52
+    },
+    {
+      "module": "PE:decoded-main:57abec",
+      "name": "IhisiServicesSmm",
+      "sha256": "d0d591b86494849afeff78a519dfd35ec067b4089272e11a7dda95695e881107",
+      "returncode": 0,
+      "function_count": 291
+    },
+    {
+      "module": "PE:decoded-main:58ce84",
+      "name": "AspmOverrideDxe",
+      "sha256": "d73d07f724473fedf87eef6e527862834950923746fb01beb641098a96aa233d",
+      "returncode": 0,
+      "function_count": 45
+    },
+    {
+      "module": "PE:decoded-main:58fed4",
+      "name": "IsaBusDxe",
+      "sha256": "d7c396708efc1506daae9eecd948e0461e53509b40ff53e7781ddf997ca5d6e9",
+      "returncode": 0,
+      "function_count": 44
+    },
+    {
+      "module": "PE:decoded-main:5930bc",
+      "name": "SmmResourceCheckDxe",
+      "sha256": "d5f97ad0440c20f403d1188620879938dd8a7b6baaa641271d44e37599888400",
+      "returncode": 0,
+      "function_count": 38
+    },
+    {
+      "module": "PE:decoded-main:595a10",
+      "name": "SecurityEventDxe",
+      "sha256": "a85107a0f7a5452f31261b6942c4c1db3afd5bfbeec4ce62975192c03fa2c834",
+      "returncode": 0,
+      "function_count": 115
+    },
+    {
+      "module": "PE:decoded-main:6204c",
+      "name": "CpuIo2Dxe",
+      "sha256": "c26e3267f74745ee198bd9e882b384d1d790caf16c48819e585621621a4feb4a",
+      "returncode": 0,
+      "function_count": 2
+    },
+    {
+      "module": "PE:decoded-main:6299c",
+      "name": "CpuIo2Smm",
+      "sha256": "708bb1f93941c37b275e7dccaf4d5c6e8e1c1045db96ba18d936c1dd8e15568e",
+      "returncode": 0,
+      "function_count": 15
+    },
+    {
+      "module": "PE:decoded-main:64244",
+      "name": "PiSmmCpuDxeSmm",
+      "sha256": "ded755066d87fa48064ced91faeb771ad7be9a547d24d96a0bfe99369f31103a",
+      "returncode": 0,
+      "function_count": 209
+    },
+    {
+      "module": "PE:decoded-main:758bc",
+      "name": "CpuS3DataDxe",
+      "sha256": "6be3f47c6f678bd55acd3a3f8d80aa7efbafd822494557d51dd7c95a022de25e",
+      "returncode": 0,
+      "function_count": 14
+    },
+    {
+      "module": "PE:decoded-main:76478",
+      "name": "PiSmmCommunicationSmm",
+      "sha256": "886bd9976d64b17afba92c22c212075863c26282285177c2dcee3550f203cd79",
+      "returncode": 0,
+      "function_count": 27
+    },
+    {
+      "module": "PE:decoded-main:782fc",
+      "name": "RngDxe",
+      "sha256": "3a513cea7813655e6d3b9da4d5e287636fa8dcc765fc7447b3ced6e47f883fbe",
+      "returncode": 0,
+      "function_count": 15
+    },
+    {
+      "module": "PE:decoded-main:7993c",
+      "name": "Fat",
+      "sha256": "28299da028733bba31811a9b4aae45e547c1b6486b26597707876e4e8e892e1c",
+      "returncode": 0,
+      "function_count": 99
+    },
+    {
+      "module": "PE:decoded-main:80794",
+      "name": "SmmResetSystem",
+      "sha256": "c0a001b9d024080c274d4e25298592b73c15a53a30fd98cb1c0ec16211d2cb90",
+      "returncode": 0,
+      "function_count": 45
+    },
+    {
+      "module": "PE:decoded-main:83638",
+      "name": "DxeSmmIoLibSmm",
+      "sha256": "a5999554bd1c863b76dd61c241235377eaef7f611754ac130481d6da3956e05d",
+      "returncode": 0,
+      "function_count": 13
+    },
+    {
+      "module": "PE:decoded-main:84ab4",
+      "name": "StatusCodeLoggerDxe",
+      "sha256": "608edbfc43d4e67c324fe42fb1181832056e55c0db83ecf52d808bdfb5c2891f",
+      "returncode": 0,
+      "function_count": 41
+    },
+    {
+      "module": "PE:decoded-main:86e28",
+      "name": "StatusCodeLoggerSmm",
+      "sha256": "aaf0f8c3a4350ac17064872c14a9547a1c8b746485d6eb1824588f9191be4a8c",
+      "returncode": 0,
+      "function_count": 25
+    },
+    {
+      "module": "PE:decoded-main:87a85c",
+      "name": "DisplayTypeDxe",
+      "sha256": "43dfddb6d6462731615f29c365907fbf541bca4fd90c045484653bd7c975bc24",
+      "returncode": 0,
+      "function_count": 2
+    },
+    {
+      "module": "PE:decoded-main:87b26c",
+      "name": "HiiLayoutPkgDxe",
+      "sha256": "cfc012b3dab75846f8464da50f40f5c9010dd5129ae6aa355d88fb200cdb2f89",
+      "returncode": 0,
+      "function_count": 27
+    },
+    {
+      "module": "PE:decoded-main:87d168",
+      "name": "H2OFormBrowserDxe",
+      "sha256": "c8413a1ba49906770137b32e430bd6f8a6408754fea414487e396437657ff989",
+      "returncode": 0,
+      "function_count": 477
+    },
+    {
+      "module": "PE:decoded-main:886ac",
+      "name": "ReportStatusCodeRouterRuntimeDxe",
+      "sha256": "efe735ec0996b1a81d261967b961c1f9b49c2b572733e9ca933ee8755c90e097",
+      "returncode": 0,
+      "function_count": 44
+    },
+    {
+      "module": "PE:decoded-main:8b54c",
+      "name": "DebugDriverDxe",
+      "sha256": "82e0ee54d8069cf7dc566b52fec5356e152a56ee8531f1a8e2e384cd3a9213d3",
+      "returncode": 0,
+      "function_count": 24
+    },
+    {
+      "module": "PE:decoded-main:8b9fa0",
+      "name": "MicrowindowsDxe",
+      "sha256": "d9669c2dd69f0117dd29233c2dd0c7e8025bb96ac1f4f448ce437d222023e4d9",
+      "returncode": 0,
+      "function_count": 177
+    },
+    {
+      "module": "PE:decoded-main:8c8be4",
+      "name": "H2ODisplayEngineLocalMetroDxe",
+      "sha256": "b504b7b58cb6f36fafd98b66c5e42375d7e7a7c69578bf0612c43e55faa274c3",
+      "returncode": 0,
+      "function_count": 83
+    },
+    {
+      "module": "PE:decoded-main:9ce90",
+      "name": "PcdSmmDxe",
+      "sha256": "f809ca7dd79855ffc8de971d4aea9caaa2fdcd726c838d6c5d61cb0697213124",
+      "returncode": 0,
+      "function_count": 80
+    },
+    {
+      "module": "PE:decoded-main:a7044",
+      "name": "EsataBootControlDxe",
+      "sha256": "6107d82b7655c5a39dbb251d33f31ed2f4fc9ff662950a559877e8df93ae5509",
+      "returncode": 0,
+      "function_count": 85
+    },
+    {
+      "module": "PE:decoded-main:acc98",
+      "name": "ReportStatusCodeRouterSmm",
+      "sha256": "2482790c5e084c8c8f272fc12ca90202380caf94148568de8c709b67ce634a07",
+      "returncode": 0,
+      "function_count": 44
+    },
+    {
+      "module": "PE:decoded-main:af948",
+      "name": "PcRtc",
+      "sha256": "b542cd6de44e62173645cc33ad71b94fd796599d6f570578ecc91a31dad14640",
+      "returncode": 0,
+      "function_count": 70
+    },
+    {
+      "module": "PE:decoded-main:b27264",
+      "name": "H2OFormDialogDxe",
+      "sha256": "5e9f86f0aad8df8e9420ff1cbe89b97e6e13fcbcec0b80553777e028d6d381ff",
+      "returncode": 0,
+      "function_count": 60
+    },
+    {
+      "module": "PE:decoded-main:b37b4",
+      "name": "CryptoServiceRuntimeDxe",
+      "sha256": "a9c8acdbfed2b546b57aa26954aa4874a0a315deb8a91f8c338287abba432b2a",
+      "returncode": 0,
+      "function_count": 578
+    },
+    {
+      "module": "PE:decoded-main:b3b018",
+      "name": "NetworkLockerDxe",
+      "sha256": "07719cb5bd31fffc664e80e3c2994e47e3fc57c5775ebeeb012e71245464ee46",
+      "returncode": 0,
+      "function_count": 36
+    },
+    {
+      "module": "PE:decoded-main:b3d08c",
+      "name": "DhcpDummyDxe",
+      "sha256": "5be3e91bffd5252a85d4f3a090d5cd8f6cca621384c882f7e0abce855e3b9d72",
+      "returncode": 0,
+      "function_count": 61
+    },
+    {
+      "module": "PE:decoded-main:b4158c",
+      "name": "PxeDummyDxe",
+      "sha256": "6021fdaa3b42023077687b9baa76dd882f5446754fc62f9217263463f3aadb9b",
+      "returncode": 0,
+      "function_count": 93
+    },
+    {
+      "module": "PE:decoded-main:b49494",
+      "name": "SnpDxe",
+      "sha256": "be2c10b706a4384d9a8b36198b7adb685db2344abb19ad6a54922a09ce97c051",
+      "returncode": 0,
+      "function_count": 77
+    },
+    {
+      "module": "PE:decoded-main:b4fecc",
+      "name": "DpcDxe",
+      "sha256": "bcfd169374dee62de3b056915f0f4f89739bb468928ac716182327a216e3c0d0",
+      "returncode": 0,
+      "function_count": 2
+    },
+    {
+      "module": "PE:decoded-main:b5090c",
+      "name": "MnpDxe",
+      "sha256": "cad2e2a78863f10fff987e89ab7afd88ef78afdacb94bbfa22fae8ccb19fdf6c",
+      "returncode": 0,
+      "function_count": 99
+    },
+    {
+      "module": "PE:decoded-main:b588c0",
+      "name": "Ip4Dxe",
+      "sha256": "9da097b6a59fbaf0e8af1302cb519d9da40fedbe9cc5bcde18e05a93c406e575",
+      "returncode": 0,
+      "function_count": 210
+    },
+    {
+      "module": "PE:decoded-main:b6aa84",
+      "name": "Udp4Dxe",
+      "sha256": "3a7de857a271bff07de7e5f465a28c52bb96be7326cb48f137e21acd5538aecd",
+      "returncode": 0,
+      "function_count": 105
+    },
+    {
+      "module": "PE:decoded-main:b72e64",
+      "name": "Dhcp4Dxe",
+      "sha256": "5547d74c2de67530789ea187211a1ae29631240cea7e02f25ecf0f84b772f989",
+      "returncode": 0,
+      "function_count": 112
+    },
+    {
+      "module": "PE:decoded-main:b7c28c",
+      "name": "Mtftp4Dxe",
+      "sha256": "eb6c78c365d448dca2e6d9f5162e14be225a5b8ee97a57e8aa0ac4300a3632e5",
+      "returncode": 0,
+      "function_count": 103
+    },
+    {
+      "module": "PE:decoded-main:b84d14",
+      "name": "ArpDxe",
+      "sha256": "e31270a57bdbde30aac5f009023035ed7f321d18de9a260d3e4608f59e8a443d",
+      "returncode": 0,
+      "function_count": 14
+    },
+    {
+      "module": "PE:decoded-main:b880a8",
+      "name": "Ip6Dxe",
+      "sha256": "79bf5d981ed92aa25156196dee68566105e32b4c0eec73baf85ba1eb01bc6f3a",
+      "returncode": 0,
+      "function_count": 268
+    },
+    {
+      "module": "PE:decoded-main:ba17ac",
+      "name": "Udp6Dxe",
+      "sha256": "b2b6e5577512b92e3f28bea412c547708c92e8b4a6337c1b2d1dd4befddde76a",
+      "returncode": 0,
+      "function_count": 102
+    },
+    {
+      "module": "PE:decoded-main:ba996c",
+      "name": "Dhcp6Dxe",
+      "sha256": "7d2f38473724201c690cdf2300a0808fe910262dda462eaa4e9744d472e5001e",
+      "returncode": 0,
+      "function_count": 122
+    },
+    {
+      "module": "PE:decoded-main:bb2e34",
+      "name": "Mtftp6Dxe",
+      "sha256": "95a71920c5224562bde408da92fa2f215e74ccd3c582da0c5e009aabb3ffa84f",
+      "returncode": 0,
+      "function_count": 110
+    },
+    {
+      "module": "PE:decoded-main:bbbdfc",
+      "name": "UefiPxeBcDxe",
+      "sha256": "886b071a31c5cd8931f5c62921089de91b22510dcd5a58997500131bbf373cc3",
+      "returncode": 0,
+      "function_count": 158
+    },
+    {
+      "module": "PE:decoded-main:bccdcc",
+      "name": "TcpDxe",
+      "sha256": "be658195294a7272698075c27bbc7e308a79291674caefb966d0828f085817ef",
+      "returncode": 0,
+      "function_count": 164
+    },
+    {
+      "module": "PE:decoded-main:bda58c",
+      "name": "HttpDxe",
+      "sha256": "f1c46b037ad0bac0413fe1e61a9f67ad19f0339580d4429c1512a9b949928e9f",
+      "returncode": 0,
+      "function_count": 121
+    },
+    {
+      "module": "PE:decoded-main:be5914",
+      "name": "HttpUtilitiesDxe",
+      "sha256": "6200f53e0c79e9b4ae9349f82d70cea4787fb84b0c78c6ff9d3ea7844ada37ae",
+      "returncode": 0,
+      "function_count": 4
+    },
+    {
+      "module": "PE:decoded-main:be6c98",
+      "name": "HttpBootDxe",
+      "sha256": "12ef4f7c294bcae0d5616b63457d9d3dabee5a1d81991b93360228ae47f5829c",
+      "returncode": 0,
+      "function_count": 178
+    },
+    {
+      "module": "PE:decoded-main:bf9444",
+      "name": "DnsDxe",
+      "sha256": "834d16606f214d83e86be77d70c1aeca035a4e2a8f63bba39ad86eb6c1f3be14",
+      "returncode": 0,
+      "function_count": 107
+    },
+    {
+      "module": "PE:decoded-main:c03544",
+      "name": "RestDxe",
+      "sha256": "5af8ce2ac6f14c7b61f1b22e5f06a4d85860283ecb27c90a71afeebc6e466ff0",
+      "returncode": 0,
+      "function_count": 40
+    },
+    {
+      "module": "PE:decoded-main:c06b68",
+      "name": "TlsDxe",
+      "sha256": "0bcfd7df490620efe578d2e0db1fef92921896d6713a3b7436fd1a2a9af58c00",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:decoded-main:d0ac50",
+      "name": "RamDiskDxe",
+      "sha256": "b9c99429cef6b7b28574cb3b414d00d28bd28c0a675f313a2445792bb4fed7a0",
+      "returncode": 0,
+      "function_count": 94
+    },
+    {
+      "module": "PE:decoded-main:d1da8c",
+      "name": "AmdCpmInitDxe",
+      "sha256": "23f6e1fd21990c5c1c9821bd31002d1f12f08bbfe07152f9d42224c4f0dd5a62",
+      "returncode": 0,
+      "function_count": 190
+    },
+    {
+      "module": "PE:decoded-main:d29748",
+      "name": "AmdCpmInitSmm",
+      "sha256": "f830f09295bc03e737cd0fb8f42c4b924583af3e09eff1ed9dd566bb936f6a3f",
+      "returncode": 0,
+      "function_count": 186
+    },
+    {
+      "module": "PE:decoded-main:d343e0",
+      "name": "AmdCpmAcpPowerGatingDxe",
+      "sha256": "838074d44a92b42499ca6b33256b3e8dc5e20cc91348459baaf057eac8c56ffe",
+      "returncode": 0,
+      "function_count": 11
+    },
+    {
+      "module": "PE:decoded-main:d3c240",
+      "name": "AmdCpmDisplayFeatureDxe",
+      "sha256": "3d80e3ac77391036d539996d3f197c9d3133465b7c9223338d761031c5bcabd2",
+      "returncode": 0,
+      "function_count": 32
+    },
+    {
+      "module": "PE:decoded-main:d54b34",
+      "name": "AmdCpmDisplayFeatureSmm",
+      "sha256": "28d3222196dceb3789e1d60968b0e680174788b4ff208b5844eae018a05484c1",
+      "returncode": 0,
+      "function_count": 56
+    },
+    {
+      "module": "PE:decoded-main:d59ed0",
+      "name": "AmdCpmPcieInitDxe",
+      "sha256": "e2b472baef4fa7bcb38ad71c71b046aac5bf49ef7731416935c2905b075cab73",
+      "returncode": 0,
+      "function_count": 9
+    },
+    {
+      "module": "PE:decoded-main:d5b970",
+      "name": "AmdCpmGpioInitDxe",
+      "sha256": "e438a059c3702fabf99df541a6c0942218a4fa173dfab16eabf862c57dd0152b",
+      "returncode": 0,
+      "function_count": 14
+    },
+    {
+      "module": "PE:decoded-main:d5cdc4",
+      "name": "AmdCpmGpioInitSmm",
+      "sha256": "242ba0ad96338b8013d53c87d0542fa045868d1ab80cf2998c7c8672746452ca",
+      "returncode": 0,
+      "function_count": 44
+    },
+    {
+      "module": "PE:decoded-main:d62780",
+      "name": "AmdCpmUcsiDxe",
+      "sha256": "ae933ac62b8f2a0eeefd3db4db7128911d17a0e5187ea9cbe87afdcc8e977ba9",
+      "returncode": 0,
+      "function_count": 11
+    },
+    {
+      "module": "PE:decoded-main:d63be0",
+      "name": "AmdCpmSensorFusionDxe",
+      "sha256": "85bc14aaf8d23dad6a591ed049183b11e63d9a3a390240b549b760bbb7993859",
+      "returncode": 0,
+      "function_count": 10
+    },
+    {
+      "module": "PE:decoded-main:d64898",
+      "name": "AmdCpmModernStandbyFeatureDxe",
+      "sha256": "6a57ec891e82ec1252a69155b2dfaf7a00c578daa23df8aa31b2a0ada5942b39",
+      "returncode": 0,
+      "function_count": 9
+    },
+    {
+      "module": "PE:decoded-main:d65940",
+      "name": "AmdCpmPlatformOscTableInstall",
+      "sha256": "c291e81b523f1373c0a87e245a7316c605c5d2be42e64a5c564260a23cafc3ea",
+      "returncode": 0,
+      "function_count": 11
+    },
+    {
+      "module": "PE:decoded-main:d67068",
+      "name": "AmdCpmModernStandbyAcpiTableInstall",
+      "sha256": "1a5206d132d5f2d7c8999058e45407c5e44594a1c32adc24c232660136177e40",
+      "returncode": 0,
+      "function_count": 10
+    },
+    {
+      "module": "PE:decoded-main:d68558",
+      "name": "AmdCpmWirelessButtonHidDxe",
+      "sha256": "8c8d0e208694bea7d2113aba6a918cd0b7b41ddfe4c08f873704f468608aee3d",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:decoded-main:d6a988",
+      "name": "AmdCpmPmfDxe",
+      "sha256": "5ce606844f97b75d0808b84a0832c5ae02e6398a1c043c8b9d82b636267abc3e",
+      "returncode": 0,
+      "function_count": 4
+    },
+    {
+      "module": "PE:decoded-main:d6b2b0",
+      "name": "AmdCpmPciHotPlugInitDxe",
+      "sha256": "1379183c644ef7a2b2c631224bf832e33a4d6f564b858141a6ef86c47ddf1c68",
+      "returncode": 0,
+      "function_count": 13
+    },
+    {
+      "module": "PE:decoded-main:d6d530",
+      "name": "AmdCpmI2cDxe",
+      "sha256": "7d0a0f9e99ea3c1fc50bfe077a377a408a02074bd2209b15d947e04d99f2cf60",
+      "returncode": 0,
+      "function_count": 11
+    },
+    {
+      "module": "PE:decoded-main:d6ff50",
+      "name": "AmdCpmUartDxe",
+      "sha256": "9d229008bc006cb5d1d41ebffd8c616f557215fc0abab55d6406ad1c9f8effbc",
+      "returncode": 0,
+      "function_count": 11
+    },
+    {
+      "module": "PE:decoded-main:d713e0",
+      "name": "AmdCpmOemAcpi",
+      "sha256": "4dafd1ad30e6ee2dc980964a059537657dfc8e9dc70c6d9b4f6644941b296d7c",
+      "returncode": 0,
+      "function_count": 17
+    },
+    {
+      "module": "PE:decoded-main:d83928",
+      "name": "PspPlatformDriver",
+      "sha256": "7e9844574a771502b366acbf7cddbe091c0ad0dba8a5c535af7cbcce9db9162a",
+      "returncode": 0,
+      "function_count": 73
+    },
+    {
+      "module": "PE:decoded-main:d88694",
+      "name": "AmdPbsSetupDxe",
+      "sha256": "a322c0a64bee94ec932e1daa67d18e4f08d1f4d6372f5963e5c7baea1d4a9c61",
+      "returncode": 0,
+      "function_count": 74
+    },
+    {
+      "module": "PE:decoded-main:d9c1ac",
+      "name": "AmdCpmOemInitDxe",
+      "sha256": "ed28d757c7cf6764fd65684332218b1d39dbac793dce36dcccb04cdb5f35c829",
+      "returncode": 0,
+      "function_count": 77
+    },
+    {
+      "module": "PE:decoded-main:da217c",
+      "name": "DeviceWa",
+      "sha256": "d94ca125a09d0899d92270e438af51e5c88fb9d6cde4e189377acebd220624cc",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:decoded-main:da2b14",
+      "name": "AmdCpmOemSmm",
+      "sha256": "0d10ca44072db3f2cd0e684df2c34a235b2ba6c0beaebd052d449e67374f4e54",
+      "returncode": 0,
+      "function_count": 50
+    },
+    {
+      "module": "PE:decoded-main:dab324",
+      "name": "AmdCpmModernStandbyInitDxe",
+      "sha256": "62ebbbe8ee50cc41b7f523138329e13ef5aea3470edf06be4dde73d06b28e736",
+      "returncode": 0,
+      "function_count": 54
+    },
+    {
+      "module": "PE:decoded-main:db0470",
+      "name": "AmdCpmWwanInitDxe",
+      "sha256": "1c1467ee8a2edd9be22354e7f5ab2f1db77ac3d52753afa30f13e6d35e7a2ca7",
+      "returncode": 0,
+      "function_count": 10
+    },
+    {
+      "module": "PE:decoded-main:db20d8",
+      "name": "AmdCpmPmfBoardDxe",
+      "sha256": "37a7a348119804a37e73081e3cb4737cbec809f392e64f5f009326cd86089e4a",
+      "returncode": 0,
+      "function_count": 59
+    },
+    {
+      "module": "PE:decoded-main:dbb7b0",
+      "name": "AmdCpmAudioFeatureDxe",
+      "sha256": "692a126965ca1a775a8133b76b6acf1565adcaf720efaa8532650a84aa652f54",
+      "returncode": 0,
+      "function_count": 2
+    },
+    {
+      "module": "PE:decoded-main:dbc334",
+      "name": "AmdGopConfigDrvDxe",
+      "sha256": "73a3b68865fd8c8d00ac32b898486896d90c22e1282d7cae26c415b5e013be55",
+      "returncode": 0,
+      "function_count": 4
+    },
+    {
+      "module": "PE:decoded-main:dbd7dc",
+      "name": "AmdDebugDataPreserve",
+      "sha256": "e1117e64d72da50f2e15225538189b0256a836588c442fa9983db08522fa66fa",
+      "returncode": 0,
+      "function_count": 65
+    },
+    {
+      "module": "PE:decoded-main:dca124",
+      "name": "AodDxe",
+      "sha256": "4cbd5af1c4ccdc6f26f88b6b170bdf346d322f10e73c3baea4d39a4a70770f79",
+      "returncode": 0,
+      "function_count": 210
+    },
+    {
+      "module": "PE:decoded-main:df9d2c",
+      "name": "AodSmm",
+      "sha256": "021c97a15e73764ecb65ec9ab1209942cc22b82758369449ed8d408212cc1985",
+      "returncode": 0,
+      "function_count": 101
+    },
+    {
+      "module": "PE:decoded-main:e03fa8",
+      "name": "NvmeRaidDxeMpio",
+      "sha256": "ad7edef38f0772d02d4250be329c4068a479fe834dd75df3e8504778d9ddfb2f",
+      "returncode": 0,
+      "function_count": 9
+    },
+    {
+      "module": "PE:decoded-main:e06440",
+      "name": "RAIDXpert2_F50_0x00",
+      "sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+      "returncode": 0,
+      "function_count": 419
+    },
+    {
+      "module": "PE:decoded-main:e62d0c",
+      "name": "BatteryInfoDxe",
+      "sha256": "7afa27d2b469de2b806cf587db8d438821cc9002c18a5745514525a9fa9330b9",
+      "returncode": 0,
+      "function_count": 52
+    },
+    {
+      "module": "PE:decoded-main:e664dc",
+      "name": "SensorInfoDxe",
+      "sha256": "7547a0deba91a2e14e8ad6c067f67a375815c277806bf4c06719b4ffae582b99",
+      "returncode": 0,
+      "function_count": 49
+    },
+    {
+      "module": "PE:decoded-main:e69ac8",
+      "name": "AmdMpmSensor",
+      "sha256": "7effbde99bd0b97220d36156abbcb76405dffd9ef6c08a688d500fb5ce1854ce",
+      "returncode": 0,
+      "function_count": 51
+    },
+    {
+      "module": "PE:decoded-main:e6d708",
+      "name": "AmdIspCamera",
+      "sha256": "a820e1fade1be59bdc480c6b58c153efb7e841a2be734969373452134df1feb8",
+      "returncode": 0,
+      "function_count": 16
+    },
+    {
+      "module": "PE:decoded-main:e72fe8",
+      "name": "AmdDynamicLid",
+      "sha256": "d41e41eabcd727a5558546474a0eceaf997b8db76dfc71e5a9222e928c26e057",
+      "returncode": 0,
+      "function_count": 20
+    },
+    {
+      "module": "PE:decoded-main:e74534",
+      "name": "AmdCpmABRecoverySmm",
+      "sha256": "38ffc8570bef0b7e05496aa973f6a256a0e54ee921da1b11563791023d5fe521",
+      "returncode": 0,
+      "function_count": 95
+    },
+    {
+      "module": "PE:decoded-main:e79bc8",
+      "name": "AmdCpmABRecoveryDxe",
+      "sha256": "96ceaff9680ce1ae171623336eeba12694502b9a7a6dce106aaac6f78d80691c",
+      "returncode": 0,
+      "function_count": 70
+    },
+    {
+      "module": "PE:decoded-main:e7e260",
+      "name": "SecureBioXhci",
+      "sha256": "5da6bbd91f96d94f35518e91d01b4f9e4af2d90d6f0294dccdb6bd4dff1c530d",
+      "returncode": 0,
+      "function_count": 8
+    },
+    {
+      "module": "PE:decoded-main:e7ef54",
+      "name": "Amd3rdPartyDxe",
+      "sha256": "8a2b636349f83afb789ed4f8459fe900b43960b8374999a921f38d08e43a0097",
+      "returncode": 0,
+      "function_count": 9
+    },
+    {
+      "module": "PE:decoded-main:e7fb20",
+      "name": "AmdIncompatiblePci",
+      "sha256": "2d35e50eb9725c559c074b02d81bd063f217b6e7156eb8d8006e150ad46f2c32",
+      "returncode": 0,
+      "function_count": 2
+    },
+    {
+      "module": "PE:decoded-main:e802b8",
+      "name": "AmdVariableProtection",
+      "sha256": "0c290dc954c5020a45a38f2aac535800f4a42822f1e2f4857ab757a45cb1594c",
+      "returncode": 0,
+      "function_count": 26
+    },
+    {
+      "module": "PE:decoded-main:e82f3c",
+      "name": "SpiAccessDxe",
+      "sha256": "b0acf406d06816cfa470877b6a602908426eb505f637a8728c0a073bd190ebdf",
+      "returncode": 0,
+      "function_count": 47
+    },
+    {
+      "module": "PE:decoded-main:e8622c",
+      "name": "SpiAccessSmm",
+      "sha256": "2897fe4c18f87509d09510783244628597453f041fe44d463851c5878d9c2805",
+      "returncode": 0,
+      "function_count": 76
+    },
+    {
+      "module": "PE:decoded-main:e8884",
+      "name": "TcgMor",
+      "sha256": "31185a4a4e34eb5a41ddd1027e049f3ebcc7e0c8efabc926dc638d15b2d1d01e",
+      "returncode": 0,
+      "function_count": 76
+    },
+    {
+      "module": "PE:decoded-main:e8acdc",
+      "name": "ChipsetSvcDxe",
+      "sha256": "6a2548eb806c5395ee7d0d1abbfff51b58601c1e6818a0f1dd27113d3304fb9a",
+      "returncode": 0,
+      "function_count": 99
+    },
+    {
+      "module": "PE:decoded-main:e916c8",
+      "name": "ChipsetSvcSmm",
+      "sha256": "e4af9f5b759a80e68095df5a069bd5939884e7db4a3d6769b5e30bc1fefbc2ca",
+      "returncode": 0,
+      "function_count": 70
+    },
+    {
+      "module": "PE:decoded-main:e95074",
+      "name": "SetupUtility",
+      "sha256": "8944684132d408caa11bc75451e4874d4985efd05afbde7a1d5b3ebc76a310f4",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:decoded-main:ed9b4",
+      "name": "TrEEConfigDxe",
+      "sha256": "02bb9f08804353261d0cdc4b5bf79be3af3e780d41cd09a0e90c57daa6512591",
+      "returncode": 0,
+      "function_count": 39
+    },
+    {
+      "module": "PE:decoded-main:f0950",
+      "name": "TpmEsrtInfoDxe",
+      "sha256": "27a026ac3da2c2646ee51e6a5d03100e9053bb9e507a488500f03e6d4204437e",
+      "returncode": 0,
+      "function_count": 38
+    },
+    {
+      "module": "PE:decoded-main:f14c28",
+      "name": "FrontPageDxe",
+      "sha256": "19454454f647cb1682b4944240b859e4f0d07c1d4934da06eafe49f4db8ff093",
+      "returncode": 0,
+      "function_count": 1
+    },
+    {
+      "module": "PE:decoded-main:f2ecc",
+      "name": "TcgDxe",
+      "sha256": "d21369f5ae553b8a3213da6eeef48b0af3e260a9cc0d329cc5416f9fd30818c5",
+      "returncode": 0,
+      "function_count": 66
+    },
+    {
+      "module": "PE:decoded-main:f7fd0",
+      "name": "PhysicalPresenceDxe",
+      "sha256": "92cc6e663b0124aff05a2fbccbba3bb28328dc93a165c05a34f53e26572ec452",
+      "returncode": 0,
+      "function_count": 87
+    }
+  ]
+}

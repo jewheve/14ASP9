@@ -1,6 +1,6 @@
 # Unknowns
 
-## Current research scope (Stage 56 in progress)
+## Current research scope (Stage 57 in progress)
 
 - AOD SMM profile replacement follows the variable submissions. The profile descriptor source and live contents, snapshot reader and effective board behavior are open. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-12)
 - The selected Cloud boot object dispatches by its exact title. The supported board presentation and actual launch request producer remain open. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-11)
