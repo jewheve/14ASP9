@@ -52,4 +52,16 @@ The original BDS cleanup distinguishes the existing cloud recovery option by its
 
 The cleanup helper compacts the in-memory boot order and submits deletion of the matching boot option. The containing function subsequently submits the resulting order by a separate variable operation. The scoped replay passed 29 cases and stopped at firmware service boundaries. Board variable acceptance and supported cloud recovery availability remain open.
 
-Stage 56 remains in progress. Resume cloud recovery from the option producer and the effective variable outcomes. Priority cross-checks remain the Front Page and CbmrApp root callers, the remaining settings stores, and the UEFI variable outcomes and controller behavior identified in the CBS and USB4 paths above.
+## Recorded coverage and resume point
+
+| Scoped measure | Start of this session | Current local verification |
+| --- | ---: | ---: |
+| IFR questions linked to lifecycle evidence | 55 | 110 |
+| IFR questions with verified field reads | 43 | 96 |
+| IFR questions with an identified native consumer | 44 | 98 |
+| Stage 56 original execution paths audited | 14 | 45 |
+| Bounded original-instruction cases | 426 | 7,122 |
+
+The last unified invocation passed 52 checks, skipped four historical checks, and hit four environment failures. The retry used the pinned LLVM executable and the extraction directory expected by the REA check. All four retried checks passed. The 7,122 execution cases include 7,093 in the unified run and 29 in the separate cloud replay.
+
+Stage 56 remains in progress. Resume cloud recovery from the option producer and the effective variable outcomes. Priority questions remain the Front Page and CbmrApp root callers, the remaining settings stores, and the UEFI variable outcomes and controller behavior identified in the CBS and USB4 paths above.
