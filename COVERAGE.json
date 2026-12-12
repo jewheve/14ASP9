@@ -936,6 +936,33 @@
       "new_scope_notes": 5,
       "confirmed_supported_settings_added": 0,
       "stage56_metrics_unchanged": true
+    },
+    "raid_providers_and_rea_layout": {
+      "status": "OFFLINE_TESTED",
+      "interpretation": "NEEDS_REVIEW",
+      "provider_report": "verification/stage57-raid-providers.json",
+      "rea_report": "verification/stage57-rea-layout.json",
+      "new_lifecycle_credits": 0,
+      "scope": "Static provider and layout paths with synthetic lower requests. Instruction starts deduplicated by module and RVA.",
+      "provider_windows": 23,
+      "provider_instruction_starts": 3452,
+      "instruction_starts_across_raid_reports": {
+        "previous": 10430,
+        "shared": 1336,
+        "additional": 2116,
+        "union": 12546
+      },
+      "layout_modules": 3,
+      "layout_windows": 25,
+      "layout_instruction_starts": 1261,
+      "literal_search_pe_images": 489,
+      "guid_reference_sites": 25,
+      "stream_only_strings_with_candidate_loader": 2,
+      "stream_packages_reassigned_to_pe": 0,
+      "raid_scope_notes_added": 3,
+      "layout_review_notes": 4,
+      "confirmed_supported_settings_added": 0,
+      "stage56_metrics_unchanged": true
     }
   }
 }

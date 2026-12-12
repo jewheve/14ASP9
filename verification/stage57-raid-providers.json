@@ -1,0 +1,295 @@
+{
+  "status": "OFFLINE_TESTED",
+  "interpretation": "NEEDS_REVIEW",
+  "scope": "Fixed RAID windows, modes 1 and 2. Lower calls are synthetic.",
+  "module": "PE:decoded-main:e06440",
+  "sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+  "native": {
+    "ranges": [
+      {
+        "rva": [
+          7466,
+          7506
+        ],
+        "pe_offset": 7466,
+        "sha256": "7a91d6616f2ecb5339d943cb1c023cd978892a086367e68a84a26d7b7ab7e99e",
+        "instruction_count": 7
+      },
+      {
+        "rva": [
+          7647,
+          9244
+        ],
+        "pe_offset": 7647,
+        "sha256": "886c635210f9ba7338fd5b65bfb47a6f5c5e701810f04aed2278d2d9b6815e23",
+        "instruction_count": 340
+      },
+      {
+        "rva": [
+          37105,
+          37263
+        ],
+        "pe_offset": 37105,
+        "sha256": "a41b5d56390b29f74fb370d4767ef3fc7a7f543bb2cf0f4272a0a98c5efd485b",
+        "instruction_count": 32
+      },
+      {
+        "rva": [
+          46701,
+          46853
+        ],
+        "pe_offset": 46701,
+        "sha256": "280a241897431029585cca06aa1994d5d93f3b6c4808491a3ebb27734dc3e442",
+        "instruction_count": 31
+      },
+      {
+        "rva": [
+          54056,
+          54590
+        ],
+        "pe_offset": 54056,
+        "sha256": "9030cb49b529c356b9c8115a2b8d4a19b1d6ef66263c252b3f439a59edefa6ae",
+        "instruction_count": 121
+      },
+      {
+        "rva": [
+          54937,
+          55956
+        ],
+        "pe_offset": 54937,
+        "sha256": "9d9a292188ee79dd06de5efee07d1e90d60cef8e69b35680bd5acec6a5c1437c",
+        "instruction_count": 229
+      },
+      {
+        "rva": [
+          59164,
+          59470
+        ],
+        "pe_offset": 59164,
+        "sha256": "c7150335bc2d3300cd5e59a38d94d8d6a8402a02caddd435a49cac53c3261420",
+        "instruction_count": 66
+      },
+      {
+        "rva": [
+          61912,
+          62594
+        ],
+        "pe_offset": 61912,
+        "sha256": "40d3cae7c67fa733f33b238edde46789a6ae0276f77f0621160bc88261cbd112",
+        "instruction_count": 133
+      },
+      {
+        "rva": [
+          67424,
+          67562
+        ],
+        "pe_offset": 67424,
+        "sha256": "f2bee925ec3669b780a40e0cd16d5777655586e595dc61e9acfd00e8bc1854a3",
+        "instruction_count": 34
+      },
+      {
+        "rva": [
+          68748,
+          69171
+        ],
+        "pe_offset": 68748,
+        "sha256": "52ea0d4ab69d985b589b8a8a4fc6dbd0bf3bdc5838763f1c94e79eacfabc5281",
+        "instruction_count": 84
+      },
+      {
+        "rva": [
+          69808,
+          71117
+        ],
+        "pe_offset": 69808,
+        "sha256": "0fa8feca09e58fa92f64dc8217c2e1ca0840bb4e0c5473456b4726c62f52083d",
+        "instruction_count": 323
+      },
+      {
+        "rva": [
+          71120,
+          72214
+        ],
+        "pe_offset": 71120,
+        "sha256": "36f76b4814ff13c186cb17cdde6daab05b4515be1672c51fb16ed227e857c661",
+        "instruction_count": 255
+      },
+      {
+        "rva": [
+          115524,
+          117126
+        ],
+        "pe_offset": 115524,
+        "sha256": "694576efa76ab9c9bf5ff411d40b91814852561625ea8d959b33af658065dd7c",
+        "instruction_count": 348
+      },
+      {
+        "rva": [
+          117708,
+          118027
+        ],
+        "pe_offset": 117708,
+        "sha256": "5bd4287841458a85a64d76de96f0f2ad71d5eab3539527d161905c6fd493ea9e",
+        "instruction_count": 65
+      },
+      {
+        "rva": [
+          134708,
+          135253
+        ],
+        "pe_offset": 134708,
+        "sha256": "c6b31975d71d7b658335d8a0fd7004ebe6429b2891e4551acd841ce4c8d4a2dc",
+        "instruction_count": 113
+      },
+      {
+        "rva": [
+          148508,
+          150366
+        ],
+        "pe_offset": 148508,
+        "sha256": "dc7358d848bc820f4ada67a5ca4fe2a65f9137b54a80b770a1b9f1b4a6cc9f21",
+        "instruction_count": 388
+      },
+      {
+        "rva": [
+          151068,
+          152490
+        ],
+        "pe_offset": 151068,
+        "sha256": "4a1939f6e81011a30b97575c677dbf7c7d9c9f150dc91987f3364b37ef156d0e",
+        "instruction_count": 272
+      },
+      {
+        "rva": [
+          176660,
+          177471
+        ],
+        "pe_offset": 176660,
+        "sha256": "2e3a743b57e231452a365bea6e839ab1f7d270a10e15908997189e54013f96bc",
+        "instruction_count": 217
+      },
+      {
+        "rva": [
+          177472,
+          178376
+        ],
+        "pe_offset": 177472,
+        "sha256": "19f598c3cbe391a307f8061d6f565fe20ed16cb5db24aa51594004ca68658719",
+        "instruction_count": 221
+      },
+      {
+        "rva": [
+          178376,
+          178738
+        ],
+        "pe_offset": 178376,
+        "sha256": "0ec2bd03ad8f6f74415ec7b2c4699f111b3b6a41c8bee741cdac193a9c560fa6",
+        "instruction_count": 79
+      },
+      {
+        "rva": [
+          181010,
+          181083
+        ],
+        "pe_offset": 181010,
+        "sha256": "74bec38f26459021282d54ad1a4d09e94a0b57461d6066d779d53286ee211549",
+        "instruction_count": 15
+      },
+      {
+        "rva": [
+          182758,
+          182906
+        ],
+        "pe_offset": 182758,
+        "sha256": "0a416202c62423e0b018225a9a1fecead6195d267fcc3b856c3d6fdd9e5d6644",
+        "instruction_count": 33
+      },
+      {
+        "rva": [
+          222128,
+          222293
+        ],
+        "pe_offset": 222128,
+        "sha256": "aa5fc0feebb1cdda8595de6fd6819e7f7b0ee9ba72834834ebf80db394f6eb29",
+        "instruction_count": 46
+      }
+    ],
+    "instructions": 3452,
+    "checked_direct_calls": 191,
+    "relative_branches": 333,
+    "overlap": {
+      "previous": 10430,
+      "shared": 1336,
+      "additional": 2116,
+      "union": 12546
+    }
+  },
+  "bindings": {
+    "anchors": 116,
+    "data": [
+      {
+        "rva": 253656,
+        "length": 13,
+        "sha256": "826bf8bbbafbfe628b84980f65fb9e2ded5ce9bf2bca73fe03731e3dab231d85",
+        "label": "RCB_DoDiskIo"
+      },
+      {
+        "rva": 245512,
+        "length": 18,
+        "sha256": "df25fb5e0310e6cd11a3829d57772742272ddbf0acf7c568975f8397c2f5ebfe",
+        "label": "RCB_NVME_DoIoOnly"
+      },
+      {
+        "rva": 265832,
+        "length": 18,
+        "sha256": "da2b2ebbd6933d0daa86f039561542dd328c5a2cd37381f3d2f302aef97e14b0",
+        "label": "RCB_AHCI_DoIoOnly"
+      },
+      {
+        "rva": 231920,
+        "length": 64,
+        "sha256": "902df19c1fda444e457bccbca44809f9bcf0500df2b234f4e18d25cb6dc5c9e1"
+      }
+    ],
+    "context_table": [
+      [
+        4130,
+        30981,
+        15,
+        9
+      ],
+      [
+        4130,
+        30998,
+        15,
+        9
+      ],
+      [
+        4130,
+        30999,
+        15,
+        9
+      ],
+      [
+        4130,
+        17341,
+        15,
+        9
+      ]
+    ]
+  },
+  "splitters": {
+    "success": 6552,
+    "events_on_success": 27375,
+    "upper_only": 944,
+    "retry_success": 944,
+    "retry_failure": 944,
+    "direct_guard": 8,
+    "cases": 9392
+  },
+  "composition": {
+    "word_values": 65536,
+    "synthetic_transfers": 1260,
+    "composed_cases": 315
+  }
+}

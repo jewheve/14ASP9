@@ -31,7 +31,7 @@ Expose query keys for module, function, RVA, GUID/protocol, variable, field, que
 
 Publish each complete work package in an independent commit with updated evidence, reports, progress, verification status and `docs/RESUME.md`. Preserve reports and unknowns if a tool or dataset fails, then continue with the next independent package. Stage 57 remains open; do not start Stage 58 or claim completion merely because inventories, packets or tests exist. Every supported firmware interaction remains read-only, and no updater or firmware image is executed.
 
-**Historical opening state:** the administrative opening commit ran no Stage 57 scan or test. Six technical batches now record provisional progress. Stage 57 remains open.
+**Historical opening state:** the administrative opening commit ran no Stage 57 scan or test. Seven technical batches now record provisional progress. Stage 57 remains open.
 
 ## Technical batch 1 — tools and offline replay
 
@@ -88,3 +88,11 @@ The decision audit checks 5,078 instruction starts in 25 windows and 298,397 sca
 The three Apply links share a callback. The count check for RAID 6 accepts four through eight checked positions. The initialized packing limit can exclude positions that were counted. For the same synthetic 104,857,600 bytes with unit MB, Apply shows 105 and numeric zero input yields 104 before the next gate. A separate compatibility sweep can depend on group order. A zero result from the projected dispatch can occur with neither provider called. Provider behavior and a matched output/input path remain open.
 
 GNU and LLVM agree on 4,443 instruction starts in 41 windows. The union across four reports reaches 10,430 distinct starts. Bounded checks cover 169,809 comparisons. REA resolves the 41 windows and the mapped HII spans. Two IFR walks agree on 19,025 opcodes. Catalog checks include 2,339 questions, 1,852 conditions and 2,081 question-to-condition links. Two additional strings packages match only by stream coordinates and digest. All 54 mutations were rejected. The suite passed 65 checks with nine skips and no failures. Five new annotations await review. The 232 questions with scoped lifecycle evidence and the historical recovery registry remain unchanged. [Next review](RESUME.md).
+
+## Technical batch 7 — from RAID buffers and HII packages to their consumers
+
+[RAID providers](setup/STAGE57_RAID_PROVIDERS.md) · [Layout loader and replay](setup/STAGE57_REA_LAYOUT.md) · [Regression](../verification/stage57-batch7-suite.json)
+
+Two open questions from batch 6 now have explicit conditional links. The AHCI and NVMe paths can split a partial operation into a read, a bounded copy and an optional further request. With a common 512-byte view, a one-unit header at 0x5001 aligns with the fields inspected by a 16-unit read at 0x5000. The input retains seven count bits. In a separate cross-module path, the RAW section containing both stream-only language packages can supply an HII list. The list request and consumer references are visible in code. The effective device state and browser visibility are unknown.
+
+The five RAID reports cover 12,546 distinct module/RVA starts after adding 2,116. The three layout modules contribute a separate 1,261 starts in 25 windows. REA checked all 48 window occurrences plus the package framing and literals across 489 PEs. The 75,243 RAID cases are independent of the suite and mutation counts. Three [RAID annotations](../evidence/setup/stage57/scope-reviews.json) and four [layout review records](../evidence/setup/stage57/layout-review.json) are provisional. The final suite has 69 passes, nine skips and zero failures. All 74 batch 6 records match and both new reports replayed with LLVM 17 and 19. Historical metrics, supported settings and recovery claims are unchanged. [Next review](RESUME.md).

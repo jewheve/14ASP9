@@ -436,5 +436,81 @@
     "note": "Two output passes use different buffer pairs. A late status can replace the running result. In the projected modes an unmatched context can return zero with neither provider called. The input length and import limit can set the later output veto. No matched round trip or retention.",
     "report": "docs/setup/STAGE57_RAID_SELECTION.md",
     "verification": "verification/stage57-raid-selection.json"
+  },
+  {
+    "id": "S57-RAID-CONTEXT",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59ba9",
+      "Q:decoded-main:e5e861",
+      "Q:decoded-main:e59dbe"
+    ],
+    "related": [
+      "U56-RAID-GATES",
+      "U56-RAID-LEVEL"
+    ],
+    "function_rvas": [
+      5248,
+      54056,
+      59164,
+      61912,
+      68748,
+      178376,
+      117708
+    ],
+    "note": "Context +6 can receive 0x16 directly or 9 from one of four rows. Separate attachment paths place an object at T+0x50 and a one-based key at T. Object +0x80 and +0x98 are distinct from fields of the parallel table. Active devices and later changes remain open.",
+    "report": "docs/setup/STAGE57_RAID_PROVIDERS.md",
+    "verification": "verification/stage57-raid-providers.json"
+  },
+  {
+    "id": "S57-RAID-PROVIDERS",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59b5b",
+      "Q:decoded-main:e59dbe",
+      "Q:decoded-main:e59d64",
+      "Q:decoded-main:e59d85"
+    ],
+    "related": [
+      "U55-PERSIST",
+      "U56-RAID-GATES"
+    ],
+    "function_rvas": [
+      115524,
+      71120,
+      69808,
+      177472,
+      176660
+    ],
+    "note": "The AHCI and NVMe splitters use different buffer members. A partial mode 2 operation can request a block in mode 1 first. A nonzero low word can repeat completed work under stable inputs. No controller operation or successful transfer is implied.",
+    "report": "docs/setup/STAGE57_RAID_PROVIDERS.md",
+    "verification": "verification/stage57-raid-providers.json"
+  },
+  {
+    "id": "S57-RAID-HEADER",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59b5b",
+      "Q:decoded-main:e59dbe",
+      "Q:decoded-main:e59cf9",
+      "Q:decoded-main:e59d64",
+      "Q:decoded-main:e59d85"
+    ],
+    "related": [
+      "U55-PERSIST",
+      "U55-DYNAMIC"
+    ],
+    "function_rvas": [
+      148508,
+      151068,
+      134708,
+      115524
+    ],
+    "note": "Under a shared linear 512-byte view, 0x5001 lies inside the 16-unit input at 0x5000. Fields +8 and +12 line up with +0x208 and +0x20c. Reading a word before shifting retains only seven count bits. Synthetic correspondence leaves device persistence unresolved.",
+    "report": "docs/setup/STAGE57_RAID_PROVIDERS.md",
+    "verification": "verification/stage57-raid-providers.json"
   }
 ]

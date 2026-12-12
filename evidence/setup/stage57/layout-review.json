@@ -1,0 +1,149 @@
+[
+  {
+    "id": "S57-LAYOUT-RAW",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:87b26c",
+    "module_name": "HiiLayoutPkgDxe",
+    "sha256": "cfc012b3dab75846f8464da50f40f5c9010dd5129ae6aa355d88fb200cdb2f89",
+    "phase": "DXE candidate",
+    "package_ids": [
+      "HS:decoded-main:87a442",
+      "HS:decoded-main:87a720"
+    ],
+    "protocol_names": [
+      "ReadSection"
+    ],
+    "guids": [
+      "0e8b5f41-6845-484d-8d53-efa3174d0a0c",
+      "220e73b6-6bdb-4413-8405-b974b108619a"
+    ],
+    "site_rva": [
+      1604,
+      1716,
+      1777,
+      1835,
+      2010,
+      2131,
+      2194,
+      2340
+    ],
+    "note": "The sole matching file supplies a RAW section. HiiLayoutPkgDxe can separate layout bytes and group an image package with two string packages.",
+    "unresolved": "Which volume handle and instance are present at callback time?",
+    "report": "docs/setup/STAGE57_REA_LAYOUT.md",
+    "verification": "verification/stage57-rea-layout.json"
+  },
+  {
+    "id": "S57-LAYOUT-REGISTER",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:87b26c",
+    "module_name": "HiiLayoutPkgDxe",
+    "sha256": "cfc012b3dab75846f8464da50f40f5c9010dd5129ae6aa355d88fb200cdb2f89",
+    "phase": "DXE candidate",
+    "package_ids": [
+      "HS:decoded-main:87a442",
+      "HS:decoded-main:87a720"
+    ],
+    "protocol_names": [
+      "NewPackageList",
+      "RegisterProtocolNotify"
+    ],
+    "guids": [
+      "ef9fc172-a1b2-4693-b327-6d32fc416042",
+      "27f4ffbe-6c7f-4814-b27d-a165b36e3d9c",
+      "a7958683-3242-4963-b642-a7c977343fd4"
+    ],
+    "site_rva": [
+      736,
+      802,
+      857,
+      2420,
+      2540,
+      2576,
+      2589,
+      2769,
+      2787,
+      5940,
+      6244
+    ],
+    "note": "The notification callback can store layout data at +0x20 and a package-list handle or zero at +0x18.",
+    "unresolved": "Can notification repeat? Establish registration result and handle lifetime.",
+    "report": "docs/setup/STAGE57_REA_LAYOUT.md",
+    "verification": "verification/stage57-rea-layout.json"
+  },
+  {
+    "id": "S57-LAYOUT-BROWSER",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:87d168",
+    "module_name": "H2OFormBrowserDxe",
+    "sha256": "c8413a1ba49906770137b32e430bd6f8a6408754fea414487e396437657ff989",
+    "phase": "DXE candidate",
+    "package_ids": [
+      "HS:decoded-main:87a442",
+      "HS:decoded-main:87a720"
+    ],
+    "protocol_names": [
+      "GetString",
+      "GetImage"
+    ],
+    "guids": [
+      "27f4ffbe-6c7f-4814-b27d-a165b36e3d9c",
+      "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+      "31a6406a-6bdf-4e46-b2a2-ebaa89c40920"
+    ],
+    "site_rva": [
+      174216,
+      174392,
+      174469,
+      178033,
+      180471,
+      180561,
+      182218,
+      182284,
+      182407,
+      191240
+    ],
+    "note": "H2OFormBrowserDxe has four selected string helper calls and two image requests with the candidate handle. The layout cache uses a different member.",
+    "unresolved": "Bind a caller token and language to one concrete layout element.",
+    "report": "docs/setup/STAGE57_REA_LAYOUT.md",
+    "verification": "verification/stage57-rea-layout.json"
+  },
+  {
+    "id": "S57-LAYOUT-METRO",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:8c8be4",
+    "module_name": "H2ODisplayEngineLocalMetroDxe",
+    "sha256": "b504b7b58cb6f36fafd98b66c5e42375d7e7a7c69578bf0612c43e55faa274c3",
+    "phase": "DXE candidate",
+    "package_ids": [
+      "HS:decoded-main:87a442",
+      "HS:decoded-main:87a720"
+    ],
+    "protocol_names": [
+      "GetString",
+      "GetImage"
+    ],
+    "guids": [
+      "27f4ffbe-6c7f-4814-b27d-a165b36e3d9c",
+      "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+      "31a6406a-6bdf-4e46-b2a2-ebaa89c40920"
+    ],
+    "site_rva": [
+      8969,
+      60329,
+      189820,
+      189998,
+      190102,
+      194874,
+      200276,
+      200366,
+      201899,
+      201962,
+      202085,
+      209072
+    ],
+    "note": "The local display engine has five selected string helper calls and three image requests. It can also read the layout cache.",
+    "unresolved": "Check active engine selection, handle identity and token fallback separately.",
+    "report": "docs/setup/STAGE57_REA_LAYOUT.md",
+    "verification": "verification/stage57-rea-layout.json"
+  }
+]

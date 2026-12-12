@@ -1,5 +1,7 @@
 # Stage 57 evidence lookup
 
+For the [RAW layout investigation](STAGE57_REA_LAYOUT.md), `python3 scripts/query_stage57.py package HS:decoded-main:87a720 --limit 4` returns the four provisional records. The en-US ID ends in 87a442. `python3 scripts/query_stage57.py rva 0x1864` finds the list request. Use `python3 scripts/verify_stage56_setup.py --lookup function PE:decoded-main:e06440@0x115d0` for the [provider paths](STAGE57_RAID_PROVIDERS.md). These annotations remain separate from the Stage 56 lifecycle evidence.
+
 For [routing and cache policy](STAGE57_RAID_ROUTING.md), query `python3 scripts/verify_stage56_setup.py --question Q:decoded-main:e59dbe` and reverse-search `python3 scripts/verify_stage56_setup.py --lookup function PE:decoded-main:e06440@0x197e8`. The scope notes record different checks for an exact route name and an extraction prefix.
 
 For package-specific [RAID review notes](STAGE57_RAID_SELECTORS.md), use `python3 scripts/verify_stage56_setup.py --question Q:decoded-main:e59ba9` or `python3 scripts/verify_stage56_setup.py --lookup function PE:decoded-main:e06440@0x19a40`. The `scope_reviews` list is provisional and receives no lifecycle credit. The first query retains the historical early-handler results with a package-attribution warning.

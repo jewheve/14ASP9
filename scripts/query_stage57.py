@@ -12,6 +12,7 @@ STAGE57 = ROOT / "evidence/setup/stage57"
 QUEUE = ROOT / "evidence/setup/review-queue"
 
 KEYS = {
+    "package": re.compile(r"^(package|package_ids)$"),
     "module": re.compile(r"^(module|module_name|source_module|source_module_name)$"),
     "function": re.compile(r"^(function|function_name|function_names|function_entry_rva|entry_rva)$"),
     "rva": re.compile(r"(^rva$|_rva$|^call_rva$|^reader_rva$)"),
@@ -29,6 +30,7 @@ KEYS = {
 
 def source_files():
     selected = [
+        STAGE57 / "layout-review.json",
         ROOT / "verification/stage57-variable-discovery.json.gz",
         ROOT / "verification/stage57-field-candidates.json.gz",
         STAGE57 / "protocol-candidates.json.gz",
@@ -101,6 +103,9 @@ def preview(chain):
         for key in selected:
             if key in record and key not in result:
                 result[key] = record[key]
+    if str(result.get("id", "")).startswith("S57-LAYOUT-"):
+        for name in ("package_ids", "note", "unresolved", "report", "verification"):
+            result[name] = chain[-1][name]
     return result
 
 

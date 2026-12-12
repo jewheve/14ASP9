@@ -174,7 +174,7 @@ def main():
     if a.stage57_raid:
         raid_args = [work, "--llvm-library", a.stage56_llvm_library.resolve()]
         for name, suffix in (("selectors", ""), ("routing", "_routing"), ("decisions", "_decisions"),
-                             ("selection", "_selection")):
+                             ("selection", "_selection"), ("providers", "_providers")):
             report = ROOT / "verification" / ("stage57-raid-" + name + ".json")
             task("stage57-raid-" + name, "verify_stage57_raid" + suffix + ".py", raid_args,
                  expected=digest(report))
@@ -188,6 +188,9 @@ def main():
             task("stage57-rea-hii", "verify_stage57_rea_hii.py", [source, work, fd],
                  expected=digest(ROOT / "verification/stage57-rea-hii.json"))
             task("stage57-rea-hii-negative", "../tests/test_stage57_rea_hii.py", [source, work, fd])
+            task("stage57-rea-layout", "verify_stage57_rea_layout.py", span_args,
+                 expected=digest(ROOT / "verification/stage57-rea-layout.json"))
+            task("stage57-rea-layout-negative", "../tests/test_stage57_rea_layout.py", span_args)
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

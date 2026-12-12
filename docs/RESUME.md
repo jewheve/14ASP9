@@ -5,6 +5,14 @@ Work directly on main. Read [AGENTS.md](../AGENTS.md), [RESEARCH_DIRECTION.md](R
 
 ## Active handoff — Stage 57
 
+Batch 7 adds [RAID provider and header paths](setup/STAGE57_RAID_PROVIDERS.md) and [the RAW layout loader, consumers and reproduction](setup/STAGE57_REA_LAYOUT.md). The [suite](../verification/stage57-batch7-suite.json) passed 69 checks, skipped nine and failed none. All 74 earlier records matched. Keep the seven new records provisional and Stage 57 open.
+
+1. In `PE:decoded-main:e06440` use `python3 scripts/verify_stage56_setup.py --lookup function PE:decoded-main:e06440@0x115d0` and `python3 scripts/verify_stage56_setup.py --question Q:decoded-main:e59dbe`. Follow 0x1124e to 0x10f70, 0x1128f to 0xf628 and 0x2b4e2 to 0x2ab28. Compare result writers and pending or completed states. Trace which controller context persists across 0x25027 and the retries. Keep all I/O synthetic.
+2. Trace 0x24747 to 0x9b80 and the size contributions to 0x24b3f. Bound the actual output counts separately from the 16-bit fixture domain. Follow +0x208 and +0x20c through validation after 0x21034, including the first unit at 0x5000 and the later sequence checks. Do not assume a shared physical store. Keep the older bound, slot reuse, 0x3418 and 0x3450 questions open.
+3. Run `python3 scripts/query_stage57.py package HS:decoded-main:87a720 --limit 4`. Follow browser 0x2eb08 to 0x2db78 and Metro 0x330b0 to 0x320f8 for parsing and cache replacement. Bind one tag 13 or 14 to a token, language and caller. Check repeated notifications and any removal path. Keep both package records under their original FFS and stream.
+
+## Previous handoff — batch 6
+
 Start with [RAID disk selection, size and return paths](setup/STAGE57_RAID_SELECTION.md) and [REA HII checks and replay](setup/STAGE57_REA_HII.md). The [batch 6 suite](../verification/stage57-batch6-suite.json) passed 65 checks, skipped nine and failed none. The five new notes are provisional. Keep Stage 57 open and preserve the earlier reports, metrics and open IDs.
 
 1. In PE:decoded-main:e06440, follow 0x1c69c to 0x115d0 and 0x1c6df to 0x2b540. Separate the modes, buffer pairs, lengths, retry conditions and result writers. Establish where the context word at +6 and the pointer at object +0x88 originate. Zero can occur without either call. Check whether the two output positions can actually supply the later input.

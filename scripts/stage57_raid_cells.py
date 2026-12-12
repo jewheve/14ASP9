@@ -41,9 +41,9 @@ def parse(arg):
     return (base, index, int(scale or 0), int(offset or '0', 0)), width
 
 
-def prepare(code):
+def prepare(code, slices=SLICES):
     rows = {}
-    for start, stop in SLICES:
+    for start, stop in slices:
         pc = start
         while pc < stop:
             end, op = code[pc]
@@ -146,6 +146,11 @@ class Cells:
             if op == 'ret':
                 require(not stops, 'early return')
                 return pc
+            if op == 'cdqe':
+                value = r['rax'] & 0xffffffff
+                r['rax'] = ((value ^ (1 << 31)) - (1 << 31)) & MASK
+                pc = end
+                continue
             a = args[0]
             if op == 'call':
                 self.call(pc, a)
@@ -181,12 +186,17 @@ class Cells:
             elif op.startswith('set'):
                 write(a, int(self.flags[op[3:]]))
             elif op in ('mul', 'div'):
-                require(a[1] == 64, 'wide arithmetic')
+                bits = a[1]
+                require(bits == 64 or (op == 'div' and bits == 32), 'wide arithmetic')
                 if op == 'mul':
                     r['rdx'], r['rax'] = divmod(r['rax'] * read(a), 1 << 64)
                 else:
-                    r['rax'], r['rdx'] = divmod((r['rdx'] << 64) | r['rax'], read(a))
-                    require(r['rax'] <= MASK, 'division range')
+                    mask = (1 << bits) - 1
+                    dividend = ((r['rdx'] & mask) << bits) | (r['rax'] & mask)
+                    divisor = read(a)
+                    require(divisor != 0, 'zero divisor')
+                    r['rax'], r['rdx'] = divmod(dividend, divisor)
+                    require(r['rax'] <= mask, 'division range')
                 self.flags = {}
             else:
                 x = read(a)

@@ -2,6 +2,11 @@
 
 ## Current research scope (Stage 57 in progress)
 
+- [RAID controller and header paths](docs/setup/STAGE57_RAID_PROVIDERS.md) explain the two positions under a shared 512-byte view. Establish the count produced by 0x9b80 and its callers, later mapping changes, lower-call outcomes and validation after 0x21034. A synthetic readback cannot establish controller acceptance, durability or a supported setting. Keep U55-DYNAMIC, U55-PERSIST, U56-RAID-GATES and U56-RAID-LEVEL open.
+- [HiiLayoutPkgDxe](docs/setup/STAGE57_REA_LAYOUT.md) supplies a candidate loader for HS:decoded-main:87a442 and HS:decoded-main:87a720. Their bytes remain outside the PE. Confirm the selected volume, notification order, list handle and lifetime, cache replacement and a concrete token-to-display path before drawing visibility conclusions. The private interface, list and file have separate identities.
+
+### Batch 6 questions at handoff
+
 - [Selection and result paths](docs/setup/STAGE57_RAID_SELECTION.md) narrow the earlier bounds, class and reset questions. The initial 48 and 22 limits, the T object lookup and a fresh allocation clear are scoped observations. Later overrides, class producers, reused slots and selection order relative to the alternate size path remain unresolved. Neither the provider context nor a successful record round trip has been established. Keep 0x3418 without a static question here and 0x3450 open. Retain U55-DYNAMIC, U55-PERSIST, U56-RAID-GATES and U56-RAID-LEVEL.
 - [REA and the HII catalog](docs/setup/STAGE57_REA_HII.md) leave the module ownership of HS:decoded-main:87a442 and HS:decoded-main:87a720 unresolved. Scope nesting alone cannot prove that the browser registers or displays the forms.
 

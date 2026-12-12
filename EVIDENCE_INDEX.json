@@ -1403,6 +1403,78 @@
         "verification/stage57-raid-selection.json": "1dea0bcb83a38714a1e537226a224f4ae38dc225591a263f2d2ff1031c314ea8",
         "verification/stage57-rea-hii.json": "0d15696eb0212a6164faae710f4351c9c8c12792624f1e336d1bd913cc85311b"
       }
+    },
+    "raid_providers_and_rea_layout": {
+      "status": "OFFLINE_TESTED",
+      "interpretation": "NEEDS_REVIEW",
+      "provider_report": "verification/stage57-raid-providers.json",
+      "rea_report": "verification/stage57-rea-layout.json",
+      "new_lifecycle_credits": 0,
+      "input_commit": "ccb7a2acdda6c2b26b247326e33ce594d858f433",
+      "module": "PE:decoded-main:e06440",
+      "module_sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+      "layout_modules": {
+        "PE:decoded-main:87b26c": "cfc012b3dab75846f8464da50f40f5c9010dd5129ae6aa355d88fb200cdb2f89",
+        "PE:decoded-main:87d168": "c8413a1ba49906770137b32e430bd6f8a6408754fea414487e396437657ff989",
+        "PE:decoded-main:8c8be4": "b504b7b58cb6f36fafd98b66c5e42375d7e7a7c69578bf0612c43e55faa274c3"
+      },
+      "layout_ffs": "FFS:decoded-main:5a0448",
+      "layout_ffs_sha256": "4fad275b5e130f3244cc9ab174eb8a6369651eb8b24fd9edc2ae0680144d5be3",
+      "rea_commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+      "rea_source_manifest": "evidence/stage57-rea-sources.json",
+      "abi_reference_edk2": "d46aa46c8361194521391aa581593e556c707c6e",
+      "analysis": [
+        "docs/setup/STAGE57_RAID_PROVIDERS.md",
+        "docs/setup/STAGE57_REA_LAYOUT.md"
+      ],
+      "setup_notes": [
+        "S57-RAID-CONTEXT",
+        "S57-RAID-PROVIDERS",
+        "S57-RAID-HEADER"
+      ],
+      "layout_review": "evidence/setup/stage57/layout-review.json",
+      "layout_notes": [
+        "S57-LAYOUT-RAW",
+        "S57-LAYOUT-REGISTER",
+        "S57-LAYOUT-BROWSER",
+        "S57-LAYOUT-METRO"
+      ],
+      "open_records": [
+        "U55-DYNAMIC",
+        "U55-PERSIST",
+        "U56-RAID-GATES",
+        "U56-RAID-LEVEL"
+      ],
+      "historical_hashes": "Batch 6 hashes remain scoped to the input commit for this review.",
+      "stage56_metrics_sha256": "dce71a42da07003ff4b0f5e39f47803dd9d86eaef670f722c390d0dfe463a0d4",
+      "files_sha256": {
+        "COVERAGE.json": "1309c90e3a276377aec0b99e2c03ac881c0321b051874b5d2562dfc07eae27f4",
+        "PROGRESS.md": "c986c046593edee1a1d30688e53d59bae1e3af04759b54b1a6404786325b67bb",
+        "README.md": "0cac6b3beadb36426a4188fc36d876273332e43303505a3a91f981e92e96b5f8",
+        "TOOLCHAIN.lock": "0e09fb341661716cbe9b44792fa338933fbf9e868781001ae69a411ff61631c0",
+        "UNKNOWN.md": "70f8c6ffea97eddd3ac7351e63d7d64ce4701f22506a8816c22118d2f9b8a80c",
+        "VERIFICATION_STATUS.json": "445b1bf61a449a0677f73d54a9f1355caebf8ce514992ca9673eb349b6fcbb11",
+        "docs/RESUME.md": "b88e86a9a66d8ad71a8c264c62cf0f1dbc0986ca207fbe6d8d012b9b6e938ad6",
+        "docs/STAGE57.md": "a63ae7fbb596cda744e48448d7b0f2b86b1ba03e317f92b1e81bb16c02f8f3f0",
+        "docs/setup/STAGE57_RAID_PROVIDERS.md": "73e7d62a42f34b6a730b3653370c450d7583970aceda21de6ab5930384ec254c",
+        "docs/setup/STAGE57_REA_LAYOUT.md": "574cc470f53bc22906bfb2f39b294df213c77aa22bfc7e58dbf42e491b122a1a",
+        "docs/setup/STAGE57_REVIEW_WORKFLOW.md": "3a10ee5645c8d383820957bfddf5bf2bc5c87e220dfc7814b9cac6fe5a602be8",
+        "evidence/setup/stage57/layout-review.json": "22c8ace95cd5ef685e8e09f67aafc6d38cbf4c090c8a28d7f1931fa726099526",
+        "evidence/setup/stage57/scope-reviews.json": "31866cd05fc64a5064207683e588c58ed180e0ae7448ef438f7f3f92bbb00ab2",
+        "scripts/query_stage57.py": "d843eb1860f13310f944681096d45bb00b58c18273ce5d9226d6b63a05533795",
+        "scripts/run_recovery_checks.py": "f46111fb3e38458f6919d8f1e08ad1a2b57fdc391da4a99dd23f98d42badd1f5",
+        "scripts/stage57_raid_cells.py": "13ceaa1e9c68ba6250246b2d86e0f7f251841182f986d7181eb420df0c596938",
+        "scripts/stage57_raid_transfers.py": "291b8a7fcd6487df86183081da7af38070cd07f7b31074b05fa88dd0eb55b562",
+        "scripts/stage57_rea_layout.mjs": "6a14bf1b643dcbdf093328251ede6e30d23ff4d2c1bebc67836c4d3a0e083500",
+        "scripts/verify_stage56_setup.py": "7263e29ae32a3a7571609b28fd75112865a3bc7dc4015b0673daa43065158319",
+        "scripts/verify_stage57_raid_providers.py": "108fb720b1e759635dc2eb42cfdd83f098f26e20c4d95610ac29f2513fe87620",
+        "scripts/verify_stage57_rea_layout.py": "2dbc164b68f60927ccc05ebf8354f0097f92565a315648dab74a009eacc6385f",
+        "tests/test_stage57_raid_providers.py": "536f0aaf86abbbe389cd968c01955ed7098991227ceba5391f02d7a34b08dfa8",
+        "tests/test_stage57_rea_layout.py": "56aff833b1c4312d3860870243a75ba2f8141eed69df33eadd38d895143dd296",
+        "verification/stage57-batch7-suite.json": "419213c9a1531ce6f6f57b14ed87be77e2581b01afcd7c095766622f5df7a94c",
+        "verification/stage57-raid-providers.json": "d891ff119606a95293a8d9e5a13612d43ac887621dbe81ae3eac4734632bb315",
+        "verification/stage57-rea-layout.json": "dcba69383713f1059a918db67e4f4b6cfe6bdff8c35af33e78f2e89360fafd81"
+      }
     }
   }
 }

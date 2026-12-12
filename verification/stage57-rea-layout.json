@@ -1,0 +1,642 @@
+{
+  "status": "OFFLINE_TESTED",
+  "interpretation": "NEEDS_REVIEW",
+  "scope": "Static RAW framing, candidate registration and protocol users only.",
+  "source_manifest_sha256": "f77ca3b91fc8068086ea7c91c7235fb6201bc50549c85bcf720f8dd709dc8105",
+  "matching_loaders": [
+    "native",
+    "memory"
+  ],
+  "parent": {
+    "stream": "decoded-main",
+    "offset": 5899336,
+    "guid": "0e8b5f41-6845-484d-8d53-efa3174d0a0c",
+    "name": null,
+    "type": 2,
+    "length": 2991052,
+    "sha256": "4fad275b5e130f3244cc9ab174eb8a6369651eb8b24fd9edc2ae0680144d5be3"
+  },
+  "parts": [
+    {
+      "offset": 5899364,
+      "length": 219813,
+      "type": 224,
+      "sha256": "5538b5811ca850dfc840443e80d9a6f0d26366823a0a196b35aa394f7fb22ab7"
+    },
+    {
+      "offset": 6119177,
+      "length": 2770188,
+      "type": 6,
+      "sha256": "9313986fccd3aea674a202c10c4b2dedb0d588472b2330c9250f4b4cf86e59f5"
+    },
+    {
+      "offset": 8889410,
+      "length": 734,
+      "type": 4,
+      "sha256": "80d1177cea7aaa0c8c379cda7792cb18650bdb50caf93f0833e0946f3217abf5"
+    },
+    {
+      "offset": 8890144,
+      "length": 244,
+      "type": 4,
+      "sha256": "5c096a13f19eeea4d5661001b646c57a88c36b51166ec5c46af5fbb604bf472b"
+    }
+  ],
+  "ids": {
+    "en-US": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33
+    ],
+    "zh-CN": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      14,
+      15,
+      16
+    ]
+  },
+  "list_length": 2771190,
+  "list_sha256": "3c7fccd0bee31f2af1ab54f0d3787601c4730abe4c4715db6898856820b8d2dd",
+  "layout_buffer_length": 219817,
+  "layout": {
+    "PE:decoded-main:87b26c": {
+      "sha256": "cfc012b3dab75846f8464da50f40f5c9010dd5129ae6aa355d88fb200cdb2f89",
+      "ranges": [
+        {
+          "rva": [
+            608,
+            668
+          ],
+          "pe_offset": 608,
+          "sha256": "4bf5f1d8df0543ebeba64bfbe5e7e79ef46905a607381c1e4c39128f443e8f84",
+          "instruction_count": 24
+        },
+        {
+          "rva": [
+            672,
+            701
+          ],
+          "pe_offset": 672,
+          "sha256": "a5f77b5ee2c7182cd97b67636ac988c3e08a40de5697b2bb65150b1a4c2fb183",
+          "instruction_count": 12
+        },
+        {
+          "rva": [
+            736,
+            870
+          ],
+          "pe_offset": 736,
+          "sha256": "fbf571b7ed3e1d4d9988878c1633ac5999ad078449fd77b36954ec093fafd45e",
+          "instruction_count": 30
+        },
+        {
+          "rva": [
+            872,
+            914
+          ],
+          "pe_offset": 872,
+          "sha256": "75800e797faf4fe4a6ac7de236751fb3e27047388329586241e9ae3a13899b5e",
+          "instruction_count": 11
+        },
+        {
+          "rva": [
+            1604,
+            2418
+          ],
+          "pe_offset": 1604,
+          "sha256": "11b34ac6a575a4dea721bd16a65a53e7949f3474a4b076ebb31479542fc925b9",
+          "instruction_count": 228
+        },
+        {
+          "rva": [
+            2420,
+            2609
+          ],
+          "pe_offset": 2420,
+          "sha256": "a8001c35404f5aa138a896986c7b867478050e1187f22e0f1e8807fd902f5ed7",
+          "instruction_count": 46
+        },
+        {
+          "rva": [
+            2704,
+            2801
+          ],
+          "pe_offset": 2704,
+          "sha256": "3f74be9e39b86d55ddbdb1d1b9eeb6f2739e81f5c1ffcc21c87a8738b3a0e02a",
+          "instruction_count": 23
+        },
+        {
+          "rva": [
+            5940,
+            6293
+          ],
+          "pe_offset": 5940,
+          "sha256": "1f19e7223d5f5a80e749aef2e558ffa518a9a3db7fe11b720f1bfe5ea1c01ae6",
+          "instruction_count": 104
+        }
+      ],
+      "guids": [
+        [
+          "0e8b5f41-6845-484d-8d53-efa3174d0a0c",
+          6672,
+          [
+            1800
+          ]
+        ],
+        [
+          "220e73b6-6bdb-4413-8405-b974b108619a",
+          6448,
+          [
+            1678,
+            1766
+          ]
+        ],
+        [
+          "ef9fc172-a1b2-4693-b327-6d32fc416042",
+          6528,
+          [
+            850,
+            2474,
+            5996
+          ]
+        ],
+        [
+          "27f4ffbe-6c7f-4814-b27d-a165b36e3d9c",
+          6416,
+          [
+            772,
+            2505
+          ]
+        ],
+        [
+          "a7958683-3242-4963-b642-a7c977343fd4",
+          6688,
+          [
+            2564
+          ]
+        ]
+      ],
+      "calls": [
+        [
+          742,
+          872
+        ],
+        [
+          857,
+          2704
+        ],
+        [
+          1949,
+          608
+        ],
+        [
+          1976,
+          608
+        ],
+        [
+          2049,
+          672
+        ],
+        [
+          2184,
+          672
+        ],
+        [
+          2312,
+          608
+        ],
+        [
+          2340,
+          608
+        ],
+        [
+          2447,
+          1604
+        ],
+        [
+          2576,
+          5940
+        ],
+        [
+          6167,
+          608
+        ],
+        [
+          6221,
+          608
+        ]
+      ],
+      "slots": [
+        [
+          838,
+          2420
+        ],
+        [
+          907,
+          6832
+        ],
+        [
+          6196,
+          6792
+        ]
+      ]
+    },
+    "PE:decoded-main:87d168": {
+      "sha256": "c8413a1ba49906770137b32e430bd6f8a6408754fea414487e396437657ff989",
+      "ranges": [
+        {
+          "rva": [
+            1520,
+            1542
+          ],
+          "pe_offset": 1520,
+          "sha256": "d377376efb4d36def55d9944269c95cf3f5d2e4546dda18d3c6bda8f42ac3f6c",
+          "instruction_count": 4
+        },
+        {
+          "rva": [
+            1629,
+            1658
+          ],
+          "pe_offset": 1629,
+          "sha256": "73bb4c40ade8e5fb2dd847359e91c362128552903efba0700d67b1548828a2cd",
+          "instruction_count": 5
+        },
+        {
+          "rva": [
+            174216,
+            174584
+          ],
+          "pe_offset": 174216,
+          "sha256": "8f05a79f1518854fecaf7661bb2153eada857cc5cae1142c9a87c0777b6498e0",
+          "instruction_count": 91
+        },
+        {
+          "rva": [
+            177978,
+            178046
+          ],
+          "pe_offset": 177978,
+          "sha256": "3dfd4b7028ef6ed6f5d01384f574195eb35ba4ef373a1ed200684d4331f49611",
+          "instruction_count": 16
+        },
+        {
+          "rva": [
+            180403,
+            180568
+          ],
+          "pe_offset": 180403,
+          "sha256": "5b0dc19f4b1c346f4e0e5d83c82f4453948e4dbe3e96306512b597073a189f32",
+          "instruction_count": 39
+        },
+        {
+          "rva": [
+            181840,
+            182441
+          ],
+          "pe_offset": 181840,
+          "sha256": "2bf792582e4c0d004a767e8d25040e40c3ced2204e0f68f1ff7b1d9642d81424",
+          "instruction_count": 163
+        },
+        {
+          "rva": [
+            191130,
+            191278
+          ],
+          "pe_offset": 191130,
+          "sha256": "d7b9de50c819e6d16fc2eff87fa92462c5c5fb117a45e665e61aa62b165a74ca",
+          "instruction_count": 36
+        }
+      ],
+      "guids": [
+        [
+          "27f4ffbe-6c7f-4814-b27d-a165b36e3d9c",
+          224744,
+          [
+            177992,
+            180416,
+            181853,
+            191143
+          ]
+        ],
+        [
+          "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          225288,
+          [
+            1529
+          ]
+        ],
+        [
+          "31a6406a-6bdf-4e46-b2a2-ebaa89c40920",
+          225192,
+          [
+            1645
+          ]
+        ]
+      ],
+      "calls": [
+        [
+          178033,
+          174216
+        ],
+        [
+          180471,
+          174216
+        ],
+        [
+          182218,
+          174216
+        ],
+        [
+          182284,
+          174216
+        ],
+        [
+          191240,
+          187256
+        ]
+      ],
+      "slots": [
+        [
+          1520,
+          237832
+        ],
+        [
+          1636,
+          237816
+        ],
+        [
+          174382,
+          237832
+        ],
+        [
+          174428,
+          237832
+        ],
+        [
+          180542,
+          237816
+        ],
+        [
+          182388,
+          237816
+        ]
+      ]
+    },
+    "PE:decoded-main:8c8be4": {
+      "sha256": "b504b7b58cb6f36fafd98b66c5e42375d7e7a7c69578bf0612c43e55faa274c3",
+      "ranges": [
+        {
+          "rva": [
+            1693,
+            1715
+          ],
+          "pe_offset": 1693,
+          "sha256": "4cd1a5d8e7eaaef041f884777bcc475754819fa42dd0c1270d684dbd1a4260dc",
+          "instruction_count": 4
+        },
+        {
+          "rva": [
+            1802,
+            1831
+          ],
+          "pe_offset": 1802,
+          "sha256": "eef8e7c5036ddbbe46ccefb6de15e281aaae96345efe0b5c6b985f7bd433713a",
+          "instruction_count": 5
+        },
+        {
+          "rva": [
+            8917,
+            8980
+          ],
+          "pe_offset": 8917,
+          "sha256": "90e955b2452d650fb942be344864d4663da37287b93d1288790aa6196c415193",
+          "instruction_count": 14
+        },
+        {
+          "rva": [
+            60221,
+            60335
+          ],
+          "pe_offset": 60221,
+          "sha256": "054f9497f99bcd4c60316165faf3dfd1743163eda1d40a997b32930c8e7e604c",
+          "instruction_count": 26
+        },
+        {
+          "rva": [
+            189820,
+            190223
+          ],
+          "pe_offset": 189820,
+          "sha256": "88780f27f4bd05065896b4c7b76aa04f79e6f6612eff053ea0b7687f68e884e9",
+          "instruction_count": 101
+        },
+        {
+          "rva": [
+            194822,
+            194885
+          ],
+          "pe_offset": 194822,
+          "sha256": "e81cc999a601c8c6385337e04ee6a3460526cc4212fa17b22397f9bcf78077bc",
+          "instruction_count": 14
+        },
+        {
+          "rva": [
+            198228,
+            198358
+          ],
+          "pe_offset": 198228,
+          "sha256": "8892176867efcfdceecb633993ea0df0e77c8ea7948e9d7a44d575ef3f89fd6c",
+          "instruction_count": 31
+        },
+        {
+          "rva": [
+            200211,
+            200373
+          ],
+          "pe_offset": 200211,
+          "sha256": "6ce114e85fe853b105713a5180c8c2d81dcd1da449f254352b94a10de7a5b9a4",
+          "instruction_count": 38
+        },
+        {
+          "rva": [
+            201524,
+            202119
+          ],
+          "pe_offset": 201524,
+          "sha256": "d54c7eb211974cf1b6ad54c33b33226854c07fdb06a32b1872749b19fed9ec1f",
+          "instruction_count": 161
+        },
+        {
+          "rva": [
+            208962,
+            209106
+          ],
+          "pe_offset": 208962,
+          "sha256": "4e4f8f0bbf70f89edf5452d50cc11520e7dca57c13dabefe2efc7899a3bd3e62",
+          "instruction_count": 35
+        }
+      ],
+      "guids": [
+        [
+          "27f4ffbe-6c7f-4814-b27d-a165b36e3d9c",
+          230464,
+          [
+            8933,
+            60271,
+            194836,
+            198318,
+            200224,
+            201537,
+            208975
+          ]
+        ],
+        [
+          "0fd96974-23aa-4cdc-b9cb-98d17750322a",
+          2325808,
+          [
+            1702
+          ]
+        ],
+        [
+          "31a6406a-6bdf-4e46-b2a2-ebaa89c40920",
+          2325712,
+          [
+            1818,
+            60235
+          ]
+        ]
+      ],
+      "calls": [
+        [
+          8969,
+          189820
+        ],
+        [
+          194874,
+          189820
+        ],
+        [
+          200276,
+          189820
+        ],
+        [
+          201899,
+          189820
+        ],
+        [
+          201962,
+          189820
+        ],
+        [
+          209072,
+          205048
+        ]
+      ],
+      "slots": [
+        [
+          1693,
+          2470936
+        ],
+        [
+          1809,
+          2470912
+        ],
+        [
+          189988,
+          2470936
+        ],
+        [
+          190081,
+          2470936
+        ],
+        [
+          200347,
+          2470912
+        ],
+        [
+          202066,
+          2470912
+        ]
+      ]
+    }
+  },
+  "provider_sha256": "d891ff119606a95293a8d9e5a13612d43ac887621dbe81ae3eac4734632bb315",
+  "layout_instructions": 1261,
+  "packages_sha256": "6469dcc2facbb16cd41b21b47171aa16ec9afe3eef7de9d46326e9a8a89ee2ba",
+  "rea": {
+    "images": 489,
+    "literal_hits": [
+      [
+        [
+          "PE:decoded-main:87b26c",
+          6672
+        ]
+      ],
+      [
+        [
+          "PE:decoded-main:87b26c",
+          6416
+        ],
+        [
+          "PE:decoded-main:87d168",
+          224744
+        ],
+        [
+          "PE:decoded-main:8c8be4",
+          230464
+        ]
+      ],
+      [
+        [
+          "PE:decoded-main:87b26c",
+          6688
+        ]
+      ]
+    ],
+    "guid_sites": 25,
+    "layout_windows": 25,
+    "raid_windows": 23,
+    "marker_bytes": 45,
+    "raw_end": 8890388,
+    "assembled_sha256": "3c7fccd0bee31f2af1ab54f0d3787601c4730abe4c4715db6898856820b8d2dd"
+  }
+}
