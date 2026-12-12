@@ -1,5 +1,7 @@
 # Stage 57 — in progress
 
+The [RAIDXpert2 review](docs/setup/STAGE57_RAID_SELECTORS.md) traces both registration objects to their own forms packages, joins 192 selector options to 128 input questions and compares the RAID level calculation across all 256 input bytes. The early rejection and ignore findings apply to the handler tested. Attributing them to the RAID forms is under review. The [focused audit](verification/stage57-raid-selectors.json) covers 1,794 native instruction boundaries and 5,084 synthetic cases. Fourteen negative checks passed. The [shared-library replay](verification/stage57-llvm-suite.json) resolved three missing-tool failures with 51 passes, nine skips and zero failures. Stage 56 metric output is unchanged.
+
 Opened on 2026-12-06 in a separate administrative commit after closing Stage 56 as the semantic-analysis baseline. The first technical batches restored the pinned toolchain, replayed Stage 55/56 checks (55 pass, 5 documented skips, 0 failures), screened all 489 PEs, and published provisional cross-module indexes plus 63 grouped review packets for 2,107 questions. These are candidate-preparation counts; no new firmware behavior was promoted to verified. [Stage 57](docs/STAGE57.md) · [Coverage](verification/stage57-coverage.json) · [Resume handoff](docs/RESUME.md)
 
 ## Stage 56 — closed as the semantic-analysis baseline (administrative)

@@ -1578,7 +1578,7 @@
       "status": "OFFLINE_TESTED",
       "report": "verification/stage57-tools.json"
     },
-    "technical_batches_published": 2,
+    "technical_batches_published": 3,
     "current_status": "OFFLINE_TESTED_CANDIDATE_PREPARATION; STAGE_57_REMAINS_IN_PROGRESS",
     "preparation_coverage": {
       "status": "OFFLINE_TESTED",
@@ -1604,6 +1604,51 @@
       "opcode_ranges": 19025,
       "instruction_windows": 307
     },
-    "hardware_tests": 0
+    "hardware_tests": 0,
+    "raid_selector_review": {
+      "report": "verification/stage57-raid-selectors.json",
+      "interpretation": "NEEDS_REVIEW",
+      "new_lifecycle_credits": 0,
+      "status": "OFFLINE_TESTED",
+      "native_ranges": 32,
+      "instructions": 1794,
+      "direct_calls": 24,
+      "rip_targets": 47,
+      "data_anchors": 19,
+      "jump_table_cases": 3,
+      "projected_cases": 5084,
+      "mutations_rejected": 14,
+      "identical_reports": [
+        "LLVM 19",
+        "LLVM 17 with python3 -O"
+      ],
+      "regression": {
+        "report": "verification/stage57-llvm-suite.json",
+        "pass": 51,
+        "skipped": 9,
+        "fail": 0,
+        "audited_native_enabled": false
+      },
+      "versions": {
+        "python3": "3.12.16",
+        "objdump": "GNU Binutils for Debian 2.44",
+        "gcc": "14.2.0",
+        "libarchive.so.13": "libarchive 3.7.4",
+        "libz3.so.4": "4.13.3.0",
+        "libLLVM-17.so": "17.0.6",
+        "libLLVM-19.so": "19.1.7"
+      },
+      "tool_sha256": {
+        "python3": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+        "objdump": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+        "gcc": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "libLLVM-19.so": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+        "libLLVM-17.so": "c9dce5a1f95cfbf16f9f873eddaf00caf894d039ba48d4318b4de96b7696f893",
+        "libz3.so.4": "7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0",
+        "libarchive.so.13": "9b8d5d966c7544aeaef792c4a3568ee9ae58f807b9d71922754d024a59ff37b9"
+      },
+      "ghidra_rerun": false,
+      "hardware_tests": 0
+    }
   }
 }

@@ -277,6 +277,20 @@ def load_database():
                     for row in inherited), f"inherited evidence scope changed in {path}")
     for edge in lifecycle["dependencies"]:
         require(edge["producer"] in records and edge["consumer"] in records, "unknown dependency edge")
+    # Keep later review notes separate from accepted paths and baseline metrics.
+    reviews = read(DATABASE / "stage57/scope-reviews.json")
+    seen = set()
+    for review in reviews:
+        require(review["id"] not in seen and review["id"] not in records
+                and review["status"] == "NEEDS_REVIEW" and review["note"]
+                and review["questions"] and set(review["questions"]) <= questions
+                and all(records[records[q]["package"]]["module"] == review["module"]
+                        for q in review["questions"])
+                and all(k in records for k in review["related"])
+                and all(0 <= rva < records[review["module"]]["image_size"]
+                        for rva in review["function_rvas"]), "unbound scope review")
+        seen.add(review["id"])
+    tables["scope_reviews"] = reviews
     return tables, records, lifecycle, paths
 
 
@@ -300,6 +314,13 @@ def check_query_joins(tables, records, lifecycle, paths):
     require("Q:decoded-main:d98eb8" not in store["reviewed_path_question_ids"], "distinct store aliases")
     raid = query("Q:decoded-main:e59ba9", tables, records, lifecycle, all_paths)
     require(raid["unscoped_checkpoints"]["consumer_acceptance"] == "UNKNOWN", "RAID scope inflated")
+    require(any(note["id"] == "S57-RAID-PACKAGES" for note in raid["scope_reviews"]),
+            "missing RAID package review")
+    callback = reverse_lookup("function", "PE:decoded-main:e06440@0x19a40", tables, records,
+                              lifecycle, all_paths)
+    require({r["id"] for r in callback["scope_reviews"]} >= {
+        "S57-RAID-PACKAGES", "S57-RAID-ARRAY", "S57-RAID-DISK", "S57-RAID-CONTROLLER"},
+        "missing RAID callback review")
     result = reverse_lookup("consumer", "GOP mode list", tables, records, lifecycle, all_paths)
     require(result["reviewed_path_question_ids"] == ["Q:decoded-main:d9a29c"]
             and result["related_path_ids"] == ["S56-PBS-EDP"], "GOP consumer reverse join")

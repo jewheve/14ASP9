@@ -1,5 +1,7 @@
 # Stage 57 progress — controller selector
 
+The [follow-up analysis](STAGE57_RAID_SELECTORS.md) now covers the controller population loop, related array and disk selectors, separate package bindings and the level calculation. The original checkpoint below records the prior run.
+
 Work resumed from the published [Stage 57 handoff](../RESUME.md). The RAIDXpert2 controller-selector review reached a documented local checkpoint.
 
 - The focused offline check passed for all 32 catalogued options. GNU and LLVM agreed on 417 selected instruction boundaries.

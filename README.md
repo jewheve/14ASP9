@@ -14,6 +14,8 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 
 ## Current status — Stage 57 in progress
 
+**Latest review.** [RAIDXpert2 package identity and selectors](docs/setup/STAGE57_RAID_SELECTORS.md) separates the File Explorer handler tested in Stage 56 from the RAID callback. The latter has a working-buffer path for RAID level. The audit checked 748 questions, 1,085 conditions, six 32-option selectors and 5,084 bounded cases. Controller acceptance and board visibility remain open. The [latest offline replay](docs/setup/STAGE57_RAID_CONTROLLER_PROGRESS.md) passed 51 checks, skipped nine and failed none. Older replay totals below retain their own input scopes.
+
 | Metric | Current verified result |
 | --- | --- |
 | Active stage | [Stage 57 cross-module evidence preparation](docs/STAGE57.md) |

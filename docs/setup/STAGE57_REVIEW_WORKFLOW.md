@@ -1,5 +1,7 @@
 # Stage 57 evidence lookup
 
+For package-specific [RAID review notes](STAGE57_RAID_SELECTORS.md), use `python3 scripts/verify_stage56_setup.py --question Q:decoded-main:e59ba9` or `python3 scripts/verify_stage56_setup.py --lookup function PE:decoded-main:e06440@0x19a40`. The `scope_reviews` list is provisional and receives no lifecycle credit. The first query retains the historical early-handler results with a package-attribution warning.
+
 Use `scripts/review_stage57.py` from the repository root with Python 3. It answers the two review lookups by joining the published evidence when you run a command. The result is JSON with source paths, matching rows and pagination. No firmware extraction or analysis tool installation is needed for the lookups.
 
 | Review question | Command mode | Evidence returned |

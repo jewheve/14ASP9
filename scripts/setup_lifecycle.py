@@ -241,6 +241,7 @@ def query(identifier, tables, records, lifecycle, paths):
         "unscoped_checkpoints": {point: "STATIC_VERIFIED" if point == "presence" else "UNKNOWN"
                                  for point in lifecycle["checkpoints"]},
         "unscoped_axes": {axis: "UNKNOWN" for axis in ("visibility", "value", "application")},
+        "scope_reviews": [r for r in tables.get("scope_reviews", []) if identifier in r["questions"]],
         "scoped_decisions": decisions,
         "evidence_roles": links,
         "evidence": {key: records[key] for key in sorted(evidence_ids)},
@@ -345,6 +346,12 @@ def reverse_lookup(kind, key, tables, records, lifecycle, paths):
     result = {"kind": kind, "key": key, "matched_records": sorted(matched),
               "declared_question_ids": sorted(declared), "reviewed_path_question_ids": sorted(scoped),
               "related_path_ids": sorted(path_ids), "literal_candidate_ids": sorted(candidates)}
+    result["scope_reviews"] = [
+        r for r in tables.get("scope_reviews", [])
+        if (declared | scoped).intersection(r["questions"])
+        or (kind == "function" and any(f'{r["module"]}@{pc:#x}'.casefold() == wanted
+                                      for pc in r["function_rvas"]))
+    ]
     if kind in {"variable", "module", "function"}:
         result["verified_variable_access"] = [
             dict(access, path=path["id"]) for path in paths if path["id"] in path_ids

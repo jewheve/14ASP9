@@ -1209,6 +1209,46 @@
     "preparation_coverage": "verification/stage57-coverage.json",
     "publication_limits": [
       "Automated upload review rejected the opaque compressed payloads for the detailed unresolved-site and IFR-condition indexes, citing possible firmware binaries or full disassembly. They were not re-encoded or retried; aggregate counts remain available."
-    ]
+    ],
+    "raid_selector_review": {
+      "report": "verification/stage57-raid-selectors.json",
+      "interpretation": "NEEDS_REVIEW",
+      "new_lifecycle_credits": 0,
+      "input_commit": "43e546a8f1ca254d77c4188ba39e80398262441c",
+      "prior_controller_checkpoint": "b24534fc11e5ec55823f45867ac78408eabee2b9",
+      "module": "PE:decoded-main:e06440",
+      "module_sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+      "formset": "FS:decoded-main:e583c8",
+      "early_formset": "FS:decoded-main:e5ffc8",
+      "analysis": "docs/setup/STAGE57_RAID_SELECTORS.md",
+      "scope_reviews": "evidence/setup/stage57/scope-reviews.json",
+      "review_ids": [
+        "S57-RAID-PACKAGES",
+        "S57-RAID-CONTROLLER",
+        "S57-RAID-ARRAY",
+        "S57-RAID-DISK"
+      ],
+      "open_ids": [
+        "U55-DYNAMIC",
+        "U55-PERSIST",
+        "U56-RAID-GATES",
+        "U56-RAID-LEVEL"
+      ],
+      "stage56_metrics_sha256": "dce71a42da07003ff4b0f5e39f47803dd9d86eaef670f722c390d0dfe463a0d4",
+      "files_sha256": {
+        "docs/setup/STAGE57_RAID_SELECTORS.md": "f65aa96ef487e1c8107b9bb457770c5d6dedb9073dd7167d196a84bdf331327b",
+        "evidence/setup/stage57/scope-reviews.json": "4111bfc2da9828ca8c22db58e7d181266147412adaf75fdffbbdd23e6d14606c",
+        "verification/stage57-raid-selectors.json": "f8e62d2da1c69bba38bee6147803162ecb690dd4d79d6e5c61cd7037709163b5",
+        "verification/stage57-llvm-suite.json": "7ffa0f0187ab381df65ac7cd18c819c3fcd959a5c956f312352d59ea9624df7b",
+        "docs/setup/STAGE57_RAID_CONTROLLER_PROGRESS.md": "8bf0a9e373390e9ccff907e3715c3bd5844e0b1454b22c0e656bc3c89c14f95a",
+        "scripts/verify_stage57_raid.py": "5b9725d1037ee3e2b02282b8da8c1711d6a62957f288f787a82b667742d185c3",
+        "tests/test_stage57_raid.py": "d4e8a6012695e28c5b9a9eae550fd0083d933ad1140d97a4c5cbe14970e29957",
+        "scripts/setup_lifecycle.py": "6b38f2ddb1da4f10db659365c32ad1925024177bafb295e8473c63b11465fdf3",
+        "scripts/verify_stage56_setup.py": "5e5a98b9802a155a2e646748101080a2b349a4ab1b20c43e4c642f1af5025761",
+        "scripts/setup_code_xrefs.py": "4def072b5eb613600eb353c93153e8eb1fc91767202d71add31898a08bc4b0b7",
+        "scripts/run_recovery_checks.py": "5c10a9db77a1f4b9714f464a477000d2ed9ff612b7c7df8bf74a0ac2f9134972",
+        "tests/test_llvm_window.py": "ae1a85f14d4d64e0d97778a642caccbf349e22f9632fc84c34a66bc503000863"
+      }
+    }
   }
 }

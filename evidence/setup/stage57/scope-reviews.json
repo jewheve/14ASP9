@@ -1,0 +1,92 @@
+[
+  {
+    "id": "S57-RAID-PACKAGES",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59ba9"
+    ],
+    "related": [
+      "L56-RAID-ROUTE",
+      "L56-RAID-CALLBACK",
+      "S56-RAID-CONFIG",
+      "S55-RAIDXPERT",
+      "FS:decoded-main:e5ffc8",
+      "U56-RAID-LEVEL"
+    ],
+    "function_rvas": [
+      199300,
+      111632,
+      105024,
+      96540
+    ],
+    "note": "Package attribution under review. The early table is paired with File Explorer at 0x4cf. Its rejection and ignored input results are scoped handler tests only. The RAID forms at the package call 0x1b653 are paired with callback 0x19a40. That callback has a 0x3416 working-buffer path. Controller acceptance remains unknown.",
+    "report": "docs/setup/STAGE57_RAID_SELECTORS.md",
+    "verification": "verification/stage57-raid-selectors.json"
+  },
+  {
+    "id": "S57-RAID-CONTROLLER",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e5850a",
+      "Q:decoded-main:e58548"
+    ],
+    "related": [
+      "VS:decoded-main:e583fb",
+      "U56-RAID-GATES"
+    ],
+    "function_rvas": [
+      105024,
+      74248,
+      82812
+    ],
+    "note": "The label loop and the slot flag test use different bounds. The initial limit of 18 and the 32 IFR options are separate from the device count.",
+    "report": "docs/setup/STAGE57_RAID_SELECTORS.md",
+    "verification": "verification/stage57-raid-selectors.json"
+  },
+  {
+    "id": "S57-RAID-ARRAY",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e5adb7",
+      "Q:decoded-main:e5d4c5",
+      "Q:decoded-main:e5b0e0",
+      "Q:decoded-main:e5b05a"
+    ],
+    "related": [
+      "VS:decoded-main:e58443",
+      "U56-RAID-LEVEL"
+    ],
+    "function_rvas": [
+      105024,
+      76780,
+      92384
+    ],
+    "note": "Three selection views share a declared byte. The 0x3450 branch can write 15 to the level byte at 0x1a519. The 0x3423 REF branches away before that store. This is outside the seven Create Array options.",
+    "report": "docs/setup/STAGE57_RAID_SELECTORS.md",
+    "verification": "verification/stage57-raid-selectors.json"
+  },
+  {
+    "id": "S57-RAID-DISK",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e5da51",
+      "Q:decoded-main:e5dfda"
+    ],
+    "related": [
+      "VS:decoded-main:e5841f",
+      "U56-RAID-GATES"
+    ],
+    "function_rvas": [
+      105024,
+      74668,
+      87576
+    ],
+    "note": "The operations scan also skips state 4. Its fallback of 1 does not prove that slot 1 was eligible. Native scans and static option counts differ.",
+    "report": "docs/setup/STAGE57_RAID_SELECTORS.md",
+    "verification": "verification/stage57-raid-selectors.json"
+  }
+]

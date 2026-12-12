@@ -826,6 +826,24 @@
     "preparation_coverage": "verification/stage57-coverage.json",
     "publication_limits": [
       "Automated upload review rejected the opaque compressed payloads for the detailed unresolved-site and IFR-condition indexes, citing possible firmware binaries or full disassembly. They were not re-encoded or retried; aggregate counts remain available."
-    ]
+    ],
+    "raid_selector_review": {
+      "report": "verification/stage57-raid-selectors.json",
+      "interpretation": "NEEDS_REVIEW",
+      "new_lifecycle_credits": 0,
+      "scope": "RAIDXpert2 structural checks and bounded projections only",
+      "formset": "FS:decoded-main:e583c8",
+      "questions": 748,
+      "conditions": 1085,
+      "options": 222,
+      "review_packets": 4,
+      "queued_questions": 747,
+      "selectors": 6,
+      "selector_option_occurrences": 192,
+      "option_local_predicates": 224,
+      "distinct_flag_questions": 128,
+      "level_options": 7,
+      "stage56_metrics_unchanged": true
+    }
   }
 }

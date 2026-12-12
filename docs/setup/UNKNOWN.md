@@ -21,7 +21,7 @@ The machine-readable rows record the attempted methods and the read-only acquisi
 ## Stage 56 checkpoint updates
 
 - `U55-DYNAMIC`, `U55-HOTKEY` and `U55-PROVIDERS` retain their original records. The BDS selector after late overrides dispatches Boot Manager rather than the Front Page root at the examined selector branch. The root Front Page producer remains open. See `S56-BDS-UI-BRANCH`.
-- `U55-PERSIST` now has a scoped RAID counterexample. The early Config Access instance rejects generic route requests and its RAID Level callback acknowledges two actions without consuming the proposed value. The later browser transfer and controller remain open. See `S56-RAID-CONFIG`.
+- `U55-PERSIST` remains open. The early handler in `S56-RAID-CONFIG` rejects generic routing and acknowledges two actions for a synthetic 0x3416 input. The [Stage 57 package audit](STAGE57_RAID_SELECTORS.md) pairs that handler with File Explorer and locates a distinct RAID level calculation. Validation, persistence and controller acceptance remain open.
 - `U56-RAID-GATES` tracks effective Setup/PCD sources and board dispatch through competing DEPEX producers. `U56-RAID-LEVEL` tracks the later browser-to-controller path and domain checks. [Evidence and required observations](../../evidence/setup/lifecycle.json)
 
 - `U56-PBS-CONSUMERS` needs field-level consumers after the verified BDS 384-byte copy and fallback. `U56-APP-ENTRY` now needs board-level service dispatch and option persistence evidence. Both are described in the [open records](../../evidence/setup/lifecycle.json).

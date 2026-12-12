@@ -2,6 +2,8 @@
 
 ## Current research scope (Stage 57 in progress)
 
+- [RAIDXpert2](docs/setup/STAGE57_RAID_SELECTORS.md) has two distinct package bindings. Scope review remains open for the historical attribution of the early handler to question 0x3416. The later callback computes working fields. Actual package lifetime, dispatch ID 0x3450, disabled-scope references, effective device counts, eligibility, validation and controller acceptance remain unresolved. Retain U55-DYNAMIC, U55-PERSIST, U56-RAID-GATES and U56-RAID-LEVEL.
+
 - AOD SMM profile replacement follows the variable submissions. The profile descriptor source and live contents, snapshot reader and effective board behavior are open. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-12)
 - The selected Cloud boot object dispatches by its exact title. The supported board presentation and actual launch request producer remain open. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-11)
 - CBS and FCH can write the same two USB4 router tokens. Actual PEI dispatch order, the effective handoff and adapter acceptance are open. [Scoped gaps](docs/setup/UNKNOWN.md#checkpoint-10)
