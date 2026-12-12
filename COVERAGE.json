@@ -844,6 +844,31 @@
       "distinct_flag_questions": 128,
       "level_options": 7,
       "stage56_metrics_unchanged": true
+    },
+    "rea_and_raid_routing": {
+      "status": "OFFLINE_TESTED",
+      "interpretation": "NEEDS_REVIEW",
+      "routing_report": "verification/stage57-raid-routing.json",
+      "rea_report": "verification/stage57-rea-source.json",
+      "new_lifecycle_credits": 0,
+      "scope": "Inventory and bounded UI checks only. Overlap is by PE instruction start.",
+      "ffs_matches": 718,
+      "pe_images": 489,
+      "pe_sections": 2131,
+      "mapped_entry_points": 489,
+      "flat_only_header_candidates": 1,
+      "fd_coverage": "partial",
+      "routing_windows": 24,
+      "routing_instruction_starts": 1098,
+      "instruction_starts_across_raid_reports": {
+        "previous": 1794,
+        "shared": 192,
+        "additional": 906,
+        "union": 2700
+      },
+      "new_scope_notes": 3,
+      "confirmed_supported_settings_added": 0,
+      "stage56_metrics_unchanged": true
     }
   }
 }

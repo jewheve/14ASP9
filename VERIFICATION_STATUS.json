@@ -1578,7 +1578,7 @@
       "status": "OFFLINE_TESTED",
       "report": "verification/stage57-tools.json"
     },
-    "technical_batches_published": 3,
+    "technical_batches_published": 4,
     "current_status": "OFFLINE_TESTED_CANDIDATE_PREPARATION; STAGE_57_REMAINS_IN_PROGRESS",
     "preparation_coverage": {
       "status": "OFFLINE_TESTED",
@@ -1648,6 +1648,46 @@
         "libarchive.so.13": "9b8d5d966c7544aeaef792c4a3568ee9ae58f807b9d71922754d024a59ff37b9"
       },
       "ghidra_rerun": false,
+      "hardware_tests": 0
+    },
+    "rea_and_raid_routing": {
+      "status": "OFFLINE_TESTED",
+      "interpretation": "NEEDS_REVIEW",
+      "routing_report": "verification/stage57-raid-routing.json",
+      "rea_report": "verification/stage57-rea-source.json",
+      "new_lifecycle_credits": 0,
+      "regression": {
+        "pass": 57,
+        "skipped": 9,
+        "fail": 0,
+        "unchanged_prior_checks": 60,
+        "report": "verification/stage57-batch4-suite.json"
+      },
+      "source_modules": 24,
+      "rea_loaders": [
+        "native",
+        "memory",
+        "temporary ES modules for FFS subset"
+      ],
+      "rea_cli_rerun": false,
+      "mcp_rerun": false,
+      "ghidra_rerun": false,
+      "rea_source_mutations_rejected": 6,
+      "routing_mutations_rejected": 16,
+      "selector_mutations_rejected": 14,
+      "name_fixtures": 138,
+      "ifr_presentations": 180,
+      "field_transfers": 3072,
+      "policy_byte_pairs": 65536,
+      "routing_direct_calls": 35,
+      "routing_reports_identical": [
+        "LLVM 19.1.7",
+        "LLVM 17.0.6 with python3 -O"
+      ],
+      "node": "v24.24.0",
+      "node_sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+      "toolchain": "TOOLCHAIN.lock",
+      "prior_attempt": "A run started with a shorter reference report and rejected the expanded report. A fresh suite with the final report passed.",
       "hardware_tests": 0
     }
   }

@@ -1,12 +1,26 @@
 // Offline adapter for reviewed REA 7.0.0 pure parser modules; not REA CLI/MCP.
 const fs=require('node:fs'), path=require('node:path'), os=require('node:os'), crypto=require('node:crypto');
 const [src,input,out]=process.argv.slice(2); if(!src||!input||!out) throw Error('usage: node rea-subset.cjs REA/src image.fd output.json');
-const ts=require('typescript');
+const mode = process.argv[5];
+if (mode && mode !== '--node-transform') throw Error('unknown transform mode');
+const transform = mode === '--node-transform'
+  ? code => require('node:module').stripTypeScriptTypes(code, {mode: 'transform'})
+  : code => {
+      const ts = require('typescript');
+      return ts.transpileModule(code, {compilerOptions: {
+        target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ES2022, verbatimModuleSyntax: true
+      }}).outputText;
+    };
 const files=['domain/binaryContainer','domain/virtualFileMapping','domain/parseFailure','domain/result','domain/internalInvariant','domain/budget','domain/uefi/uefiLimits','kernel/byteToHex','uefi/FirmwareVolume','uefi/FfsFile','uefi/FfsSections','uefi/UefiBytes','uefi/UefiGuid','uefi/UefiCodeTables','uefi/UefiPspDirectory'];
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'rea-reviewed-'));
 (async()=>{try{
 fs.writeFileSync(path.join(temp,'package.json'),'{"type":"module"}');
-for(const f of files){const code=fs.readFileSync(path.join(src,f+'.ts'),'utf8'); const js=ts.transpileModule(code,{compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ES2022,verbatimModuleSyntax:true}}).outputText; const dest=path.join(temp,f+'.js');fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,js);}
+for (const f of files) {
+  const code = fs.readFileSync(path.join(src, f+'.ts'), 'utf8');
+  const dest = path.join(temp, f+'.js');
+  fs.mkdirSync(path.dirname(dest), { recursive:true });
+  fs.writeFileSync(dest, transform(code));
+}
 const load=f=>import(require('node:url').pathToFileURL(path.join(temp,'uefi',f+'.js')).href);
 const {scanFirmwareVolumes}=await load('FirmwareVolume');const {readFfsHeader,checkFfsFileIntegrity}=await load('FfsFile');const {walkSections}=await load('FfsSections');const {scanPspDirectories}=await load('UefiPspDirectory');
 const b=fs.readFileSync(input);const sha=x=>crypto.createHash('sha256').update(x).digest('hex');const region={buffer:b,start:0,end:b.length,origin:0};const scan=scanFirmwareVolumes(region,1024);const psp=scanPspDirectories(b,()=>true);

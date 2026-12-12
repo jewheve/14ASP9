@@ -31,7 +31,7 @@ Expose query keys for module, function, RVA, GUID/protocol, variable, field, que
 
 Publish each complete work package in an independent commit with updated evidence, reports, progress, verification status and `docs/RESUME.md`. Preserve reports and unknowns if a tool or dataset fails, then continue with the next independent package. Stage 57 remains open; do not start Stage 58 or claim completion merely because inventories, packets or tests exist. Every supported firmware interaction remains read-only, and no updater or firmware image is executed.
 
-**Historical opening state:** the administrative opening commit ran no Stage 57 scan or test. The first technical batch below records the current, still provisional progress; Stage 57 remains open.
+**Historical opening state:** the administrative opening commit ran no Stage 57 scan or test. Four technical batches now record provisional progress. Stage 57 remains open.
 
 ## Technical batch 1 — tools and offline replay
 
@@ -64,3 +64,11 @@ Start with [the queue index](../evidence/setup/review-queue/index.json). Publish
 The earlier controller checkpoint now extends to all six 32-option selectors and the level question. The early package constructor receives File Explorer. The later object pairs the RAID package with callback `0x19a40`. Read the [scope reviews](../evidence/setup/stage57/scope-reviews.json) with the preserved Stage 56 decisions. The proposed byte reaches an intermediate level calculation on the latter path. Controller acceptance, persistence and presentation remain unknown.
 
 The read-only audit checked 748 question headers, 1,085 conditions, 222 options and four existing review packets covering 747 unique questions. It compared 1,794 instruction boundaries, 24 direct calls, 47 RIP-relative targets, 19 data anchors and three dispatch table destinations. The 5,084 projection cases and 14 rejection checks give no new lifecycle credit. Stage 57 stays open. The next unresolved members and dispatch IDs are in [the handoff](RESUME.md).
+
+## Technical batch 4 — REA source replay and RAID configuration
+
+[REA methods and reproduction](setup/STAGE57_REA_REPLAY.md) · [RAID decision tables](setup/STAGE57_RAID_ROUTING.md) · [Combined tests](../verification/stage57-batch4-suite.json)
+
+Three local source-loading paths matched the explicit FFS inventory. The recursive scan matched 378 main and 111 AMD PE images. Every machine, image base, examined section and entry mapping agreed. Whole-flash coverage remains partial. A flat-only volume candidate does not fit its containing FFS file.
+
+The RAID audit traces the two configuration handlers and the working-state path from the callback-enabled Create Array links. It checks 138 name fixtures, 180 IFR outcomes, 3,072 byte transfers and all 65,536 read/write policy pairs. Three scope annotations carry these observations into the existing database. They stay NEEDS_REVIEW. No additional supported setting, lifecycle decision or hardware operation is claimed. No Stage 56 metric changed.

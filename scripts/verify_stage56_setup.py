@@ -316,6 +316,13 @@ def check_query_joins(tables, records, lifecycle, paths):
     require(raid["unscoped_checkpoints"]["consumer_acceptance"] == "UNKNOWN", "RAID scope inflated")
     require(any(note["id"] == "S57-RAID-PACKAGES" for note in raid["scope_reviews"]),
             "missing RAID package review")
+    create = query("Q:decoded-main:e59dbe", tables, records, lifecycle, all_paths)
+    require({r["id"] for r in create["scope_reviews"]} >=
+            {"S57-RAID-CREATE-REFS", "S57-RAID-CACHE"}, "missing create context")
+    routing = reverse_lookup("function", "PE:decoded-main:e06440@0x197e8", tables, records,
+                             lifecycle, all_paths)
+    require(any(r["id"] == "S57-RAID-CONFIG-NAMES" for r in routing["scope_reviews"]),
+            "missing name routing context")
     callback = reverse_lookup("function", "PE:decoded-main:e06440@0x19a40", tables, records,
                               lifecycle, all_paths)
     require({r["id"] for r in callback["scope_reviews"]} >= {

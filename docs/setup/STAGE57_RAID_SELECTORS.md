@@ -83,7 +83,7 @@ There is a direct source for 15. The associated-disks REF `0x3423` dispatches to
 
 On the common exit, `0x19c8e` calls `0x11e20`. Three attempts use the exact names and sizes of the [declarations](../../evidence/setup/varstores.json). The GUI, physical and virtual pointers come from slots `0x5a500 / 0x5a510 / 0x5a4e0` and use 231, 3,412 and 6,372 bytes respectively. The code at `0x3400c` requests BlockToConfig through +0x18. With a non-null result it calls `0x33f0c`. The non-null input path uses FormBrowser2 +8 at `0x33fee` with RetrieveData false, the RAID GUID and the store name. This requests an update to uncommitted browser state. A failed attempt can be logged while processing continues. The common exit can return success regardless. No storage write, reboot retention, creation of an array or hardware acceptance is established here.
 
-Keep `U55-DYNAMIC`, `U55-PERSIST`, `U56-RAID-GATES` and `U56-RAID-LEVEL` open. Next, review the separate ExtractConfig and RouteConfig members at `0x194f0` and `0x197e8`, identify the source of `0x3450`, then follow the Create Array action at `0x1af76` to the first consumer and status check. Preserve the handler identity at each step. No on-device action is needed.
+Keep `U55-DYNAMIC`, `U55-PERSIST`, `U56-RAID-GATES` and `U56-RAID-LEVEL` open. The [next review](STAGE57_RAID_ROUTING.md) follows the separate ExtractConfig and RouteConfig members at `0x194f0` and `0x197e8`, and the Create Array action at `0x1af76` to the first inner status check. The producer of `0x3450` remains open. Preserve the handler identity at each step. No on-device action is needed.
 
 ## Replay and limits
 

@@ -1,0 +1,112 @@
+{
+  "status": "OFFLINE_TESTED",
+  "scope": "Selected REA source modules, no CLI or MCP.",
+  "source_manifest_sha256": "f77ca3b91fc8068086ea7c91c7235fb6201bc50549c85bcf720f8dd709dc8105",
+  "matching_loaders": [
+    "native",
+    "memory"
+  ],
+  "legacy_adapter_ffs_matches": {
+    "decoded-main": 503,
+    "amd-pei": 200,
+    "amd-pei-2fd38": 15
+  },
+  "node": "v24.24.0",
+  "limits": {
+    "maxDepth": 5,
+    "maxFiles": 20000,
+    "maxVolumes": 512
+  },
+  "scans": {
+    "FD": {
+      "sha256": "5fc3f0eab82755b04b6cf98398281c72f21c7af83a5430666e925e3201a88dff",
+      "coverage": "partial",
+      "volumes": 5,
+      "files": 509,
+      "decoded_streams": 1,
+      "pe_matches": 378,
+      "omissions": {
+        "unparsed-region": 5,
+        "pad-file": 19
+      },
+      "psp_tables": 4
+    },
+    "decoded-main": {
+      "sha256": "6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a",
+      "coverage": "partial",
+      "volumes": 1,
+      "files": 503,
+      "decoded_streams": 0,
+      "pe_matches": 378,
+      "omissions": {
+        "unparsed-region": 1,
+        "pad-file": 16
+      },
+      "psp_tables": 1
+    },
+    "amd-pei": {
+      "sha256": "24ad83fe94b86283b917349434117a39951413c7952398fad7666116cdc4d302",
+      "coverage": "complete",
+      "volumes": 2,
+      "files": 215,
+      "decoded_streams": 12,
+      "pe_matches": 111,
+      "omissions": {
+        "pad-file": 96
+      },
+      "psp_tables": 0
+    }
+  },
+  "cursors": {
+    "decoded-main": {
+      "detected": 2,
+      "unsupported": [
+        {
+          "offset": 18201288,
+          "declared": 65536,
+          "guid": "7a9354d9-0468-444a-81ce-0bf617d890df",
+          "parent_offset": 18201232,
+          "parent_length": 184,
+          "fits_parent": false
+        }
+      ],
+      "files": 503,
+      "sections": 1698,
+      "integrity": {
+        "unchecked": 487,
+        "pad-file-unchecked": 16
+      }
+    },
+    "amd-pei": {
+      "detected": 1,
+      "unsupported": [],
+      "files": 200,
+      "sections": 469,
+      "integrity": {
+        "pad-file-unchecked": 94,
+        "unchecked": 106
+      }
+    },
+    "amd-pei-2fd38": {
+      "detected": 1,
+      "unsupported": [],
+      "files": 15,
+      "sections": 30,
+      "integrity": {
+        "unchecked": 13,
+        "pad-file-unchecked": 2
+      }
+    }
+  },
+  "ffs_matches": 718,
+  "unique_pe_matches": 489,
+  "pe_sections": 2131,
+  "nonzero_entries": 489,
+  "range_reads": 1956,
+  "pe_machines": {
+    "332": 111,
+    "34404": 378
+  },
+  "header_anomalies": [],
+  "module_summary_sha256": "0a6c47cdafe516636692972ffe737d0c3b07d8d725d1a91a89d411f997a184dc"
+}

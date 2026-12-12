@@ -1249,6 +1249,48 @@
         "scripts/run_recovery_checks.py": "5c10a9db77a1f4b9714f464a477000d2ed9ff612b7c7df8bf74a0ac2f9134972",
         "tests/test_llvm_window.py": "ae1a85f14d4d64e0d97778a642caccbf349e22f9632fc84c34a66bc503000863"
       }
+    },
+    "rea_and_raid_routing": {
+      "status": "OFFLINE_TESTED",
+      "interpretation": "NEEDS_REVIEW",
+      "routing_report": "verification/stage57-raid-routing.json",
+      "rea_report": "verification/stage57-rea-source.json",
+      "new_lifecycle_credits": 0,
+      "input_commit": "3b49cdda13772315157ef2ae1381bc6be15e6a70",
+      "module": "PE:decoded-main:e06440",
+      "module_sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+      "rea_commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+      "rea_source_manifest": "evidence/stage57-rea-sources.json",
+      "setup_notes": [
+        "S57-RAID-CONFIG-NAMES",
+        "S57-RAID-CREATE-REFS",
+        "S57-RAID-CACHE"
+      ],
+      "analysis": [
+        "docs/setup/STAGE57_RAID_ROUTING.md",
+        "docs/setup/STAGE57_REA_REPLAY.md"
+      ],
+      "historical_hashes": "The raid_selector_review file hashes refer to the batch 3 snapshot at this input commit.",
+      "stage56_metrics_sha256": "dce71a42da07003ff4b0f5e39f47803dd9d86eaef670f722c390d0dfe463a0d4",
+      "files_sha256": {
+        "docs/setup/STAGE57_RAID_ROUTING.md": "c26d4bb54c96506372ee055bf7cc203933e307a59b640bee1ddc468b4c3c32bf",
+        "docs/setup/STAGE57_RAID_SELECTORS.md": "309099db14a3076427009068b44b00d0b4649a4a72edb26dd41333fb5144a07d",
+        "docs/setup/STAGE57_REA_REPLAY.md": "849c7f9ab355e8af3bb3a9ad8da504a9a187726e02a665f6bc68d6fe10926a43",
+        "evidence/setup/README.md": "e0103789a427861884c063b5dbfe2d63d77c349b4163d6b3fa018980723eb3e9",
+        "evidence/setup/stage57/scope-reviews.json": "7fb3d7f6646c5257347960f80095f780e91d7043392a5cd4bbf2c6ffc18fb53c",
+        "evidence/stage57-rea-sources.json": "f77ca3b91fc8068086ea7c91c7235fb6201bc50549c85bcf720f8dd709dc8105",
+        "scripts/rea-subset.cjs": "2a1d56efde3f94b44a592ad73e7f31ef6f054704cbee71adcfcf8ba5b9045ef6",
+        "scripts/run_recovery_checks.py": "23566b1990ade80c2e3885eaa97e615d7d1744d84507cfa8774bd5bf38bb06ab",
+        "scripts/stage57_rea.mjs": "21c0d86c5e8c0c628d218b4ebdfa80b56781576803018c0d96e3834ef35316e3",
+        "scripts/verify_stage56_setup.py": "7302a5922ff481ea7e757d44347214e04c499da610893734b59920409dede32c",
+        "scripts/verify_stage57_raid_routing.py": "f78066d6dd9b1cb8d2f1c9b5722094c144cfa2dadf729de5dbb1c0a09755ed14",
+        "scripts/verify_stage57_rea.py": "94eb3b6ed60f221ce3bc1495396f1030f941d21067cd2891981ea3240e699232",
+        "tests/test_stage57_raid_routing.py": "d3c7468250ff2d706a2f5e8daeb9a9ab6c8dc34c2be60577b7cabdf6323f468a",
+        "tests/test_stage57_rea.py": "95715388a124edfedbe39877c67ce5e1ac9cbd7cb8c42e99b62dcaa76fe80d5d",
+        "verification/stage57-batch4-suite.json": "822754dfa6fc659eac3cdc373500419625e8333c0a72f38cab89c19c1964b13d",
+        "verification/stage57-raid-routing.json": "0c8a6dc20f07738541e81c935bc72217de2adba784057e5f94652d40289bb456",
+        "verification/stage57-rea-source.json": "2355cf157b36e73a88a79e4edaee9aaf648a8d460a11b62a45004be04256ae7a"
+      }
     }
   }
 }

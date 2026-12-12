@@ -34,6 +34,10 @@ def main():
         p.add_argument("--" + opt, type=Path)
     p.add_argument("--legacy-llvm-library", type=Path,
                    help="use a trusted LLVM shared library for Stage 8/11/12/13 instruction checks")
+    p.add_argument("--stage57-rea-source", type=Path,
+                   help="pinned REA 7 source tree for the isolated Stage 57 source replay")
+    p.add_argument("--stage57-raid", action="store_true",
+                   help="check both Stage 57 RAID reports and negative fixtures")
     p.add_argument("--ghidra-tsv-sha256")
     p.add_argument("--audited-native", action="store_true")
     p.add_argument("--only", nargs="+")
@@ -41,6 +45,8 @@ def main():
     a = p.parse_args()
     if bool(a.stage56_headless) != bool(a.stage56_rea_ghidra_scripts):
         p.error("--stage56-headless and --stage56-rea-ghidra-scripts are required together")
+    if a.stage57_raid and not a.stage56_llvm_library:
+        p.error("--stage57-raid requires --stage56-llvm-library")
     if a.stage56_headless and not a.stage56_llvm_library:
         p.error("--stage56-headless also requires --stage56-llvm-library")
     work, fd, out = (q.resolve() for q in (a.work_inventory, a.fd, a.output))
@@ -161,6 +167,18 @@ def main():
     task("stage56-setup", "verify_stage56_setup.py", stage56_args,
          ["--stage56-llvm-library"] if a.stage56_llvm_library is None else [])
     task("stage56-flow-negative", "../tests/test_setup_pcode_flow.py", [])
+    if a.stage57_rea_source:
+        source = a.stage57_rea_source.resolve()
+        task("stage57-rea-source", "verify_stage57_rea.py", [source, work, fd])
+        task("stage57-rea-negative", "../tests/test_stage57_rea.py", [source, work, fd])
+    if a.stage57_raid:
+        raid_args = [work, "--llvm-library", a.stage56_llvm_library.resolve()]
+        for name, suffix in (("selectors", ""), ("routing", "_routing")):
+            report = ROOT / "verification" / ("stage57-raid-" + name + ".json")
+            task("stage57-raid-" + name, "verify_stage57_raid" + suffix + ".py", raid_args,
+                 expected=digest(report))
+            task("stage57-raid-" + name + "-negative", "../tests/test_stage57_raid" + suffix + ".py",
+                 raid_args if suffix else [work])
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

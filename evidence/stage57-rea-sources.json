@@ -1,0 +1,32 @@
+{
+  "repository": "https://github.com/morluto/rea",
+  "commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+  "package": "rea-agents@7.0.0",
+  "license": "MIT",
+  "files_sha256": {
+    "src/domain/binaryContainer.ts": "9b011572bcffbb3872ff67e39cf6936cd478d59fbaaf5146328dff19399636cc",
+    "src/domain/budget.ts": "be1f62440cb85254f342b55e2fd423a3f25a2ec5b19787e8b6cbd87e5f7dc91d",
+    "src/domain/dosMz.ts": "21577ce91b71c839383a5d2cdb9936a7f45184a2d3ee833070340d0e0f0969d4",
+    "src/domain/internalInvariant.ts": "50cc88c388e16ae6ef5a3aecb42848dd98f4f447810ae7e84ae7e8fa68b6780d",
+    "src/domain/native/peImage.ts": "0e770f99742ae41530d97c17ac1612d28b81697b05836302e2f23419a24c4d22",
+    "src/domain/parseFailure.ts": "dbd2dfd4997bec5d5b7c8414432f52c2950328f35206c32d86b8b344859a538e",
+    "src/domain/peCoffHeader.ts": "87e48ac71b1ceccfd2691db68b4f65dde843a1c052fa6967de46af87b6b887c8",
+    "src/domain/peMachine.ts": "5bcb4e0453e0112f5e27e50893c474590c498e581c79bbeb831168240e9958ca",
+    "src/domain/peOptionalHeader.ts": "0ebec269fb0f0840b83e7a3ba5c2dddbf32248dddfb902ddf3bc45fb07d9354c",
+    "src/domain/peSectionHeader.ts": "cf1213584d7aacb8852634806ec69afa846db4a849f2a7e58b4cc3317d1798ef",
+    "src/domain/result.ts": "46d1417aa94e5093269858c11449369b278c8de44d7c4258b7443abae0c426a2",
+    "src/domain/uefi/uefiLimits.ts": "8920bec020b2b87f93f7ccf28424f7720171cc39e1b1586b484039654c5ce288",
+    "src/domain/virtualFileMapping.ts": "3b7598ce59f79af72ad1bb9daab9179b2021cc6bdff7090e1eeb5d31b87e1670",
+    "src/kernel/byteToHex.ts": "a6beb7aaa872886a1cb4e8ccca5ca202f4304b27fb74da6a46100be50735122a",
+    "src/kernel/sha256Hex.ts": "1b0c774714f6dc54a2465e4169ae9721557d16460a2815382890e62a4e016836",
+    "src/uefi/FfsFile.ts": "a444da839bb559dbc6dae5f7234930ce97a38827567891e2d37fd2d5293ab747",
+    "src/uefi/FfsSections.ts": "73c063fdc4c42990aea4e86ae487c1686db5cfc3acf26ff90fa48571fef3123e",
+    "src/uefi/FirmwareVolume.ts": "16ca2a10b724736f9a13b34e92c8b17555c6b010b16f6e5573ba14d0d3298f1d",
+    "src/uefi/UefiBytes.ts": "daa6916e6809bb07b724ad3ac10259f5792d11cf781909a2bcd13b15e6199498",
+    "src/uefi/UefiCodeTables.ts": "83f9fb90540907e5e45c160c3d085a431d5523e8bf42141bb293ffaf48085332",
+    "src/uefi/UefiGuid.ts": "22f7e52e4fc421e438acc74aa46540cfacdcaf4f7dec1529028434dd8a42559a",
+    "src/uefi/UefiImageScan.ts": "a36d534b14ecebd2e535e4e1a9e85c05ddffde24acbd53b4b90bbe5b2bf35fe6",
+    "src/uefi/UefiPspDirectory.ts": "c7d24ecd719ccb93b04a4a5b073d7c08993713f2f863d7e4b0b3c0e65cd9df08",
+    "src/uefi/UefiScanContext.ts": "78f8b34c564371016e36577681049ea9c34214da846d101d888927215d50461e"
+  }
+}

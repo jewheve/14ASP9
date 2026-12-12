@@ -1,5 +1,7 @@
 # Stage 56 unresolved evidence
 
+**Stage 57 follow-up.** The [RAID routing audit](STAGE57_RAID_ROUTING.md) identifies a name-only success path and traces cache selection to intermediate fields. U55-PERSIST, U55-DYNAMIC, U56-RAID-LEVEL and U56-RAID-GATES remain open. The next boundaries include 0x1e620, 0x20900 and the first readers of the prepared cache words.
+
 [Stage 56](../STAGE56.md) · [Stage 55 baseline](../STAGE55.md) · [Machine-readable open findings](../../evidence/setup/unknowns.json)
 
 | ID | Last verified decision | Missing input and next evidence |

@@ -1,0 +1,284 @@
+{
+  "status": "OFFLINE_TESTED",
+  "interpretation": "NEEDS_REVIEW",
+  "module": "PE:decoded-main:e06440",
+  "sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+  "ranges": [
+    {
+      "rva": [
+        45088,
+        45233
+      ],
+      "pe_offset": 45088,
+      "sha256": "8232bed51a7ff053646802494fc7d40d492aebfafd08129058d42803c8bf760f",
+      "instruction_count": 30
+    },
+    {
+      "rva": [
+        72852,
+        73245
+      ],
+      "pe_offset": 72852,
+      "sha256": "d4ef88d3298b9c6b595e0663d75d57d6ec40e771611a14857fbd0debd4bf0632",
+      "instruction_count": 121
+    },
+    {
+      "rva": [
+        96698,
+        96751
+      ],
+      "pe_offset": 96698,
+      "sha256": "f27112265bbb2fb75ff03b33262ee7736b91b702e0019d6d3d2625982a6e7791",
+      "instruction_count": 16
+    },
+    {
+      "rva": [
+        98036,
+        98328
+      ],
+      "pe_offset": 98036,
+      "sha256": "7aaf32401fafb685065a513c44968beb23bb3876cecb2c4ff7672cfa40bc2392",
+      "instruction_count": 59
+    },
+    {
+      "rva": [
+        103664,
+        104421
+      ],
+      "pe_offset": 103664,
+      "sha256": "3fca54bd6e5296b9afa853f7588e089f8cdb458d9826e3453efe7c28ea7e6c0b",
+      "instruction_count": 190
+    },
+    {
+      "rva": [
+        104424,
+        105023
+      ],
+      "pe_offset": 104424,
+      "sha256": "e02d5433a763d914ccb152e4dbdabb6f528be8aae4c680e7799eee02078e5c9c",
+      "instruction_count": 143
+    },
+    {
+      "rva": [
+        105024,
+        105490
+      ],
+      "pe_offset": 105024,
+      "sha256": "320bd552e62caab2918588084c6ca214e9cf05830bef848262a1fd2b813a03c6",
+      "instruction_count": 104
+    },
+    {
+      "rva": [
+        105614,
+        105643
+      ],
+      "pe_offset": 105614,
+      "sha256": "577ff0af15afab67372324a25b483a358644051c1b0286e03942a6d2ea7f87b6",
+      "instruction_count": 6
+    },
+    {
+      "rva": [
+        105781,
+        105788
+      ],
+      "pe_offset": 105781,
+      "sha256": "86f84d911a01b45a178a380869b32150faa971f7cd073b6987b97b1677f5e67d",
+      "instruction_count": 2
+    },
+    {
+      "rva": [
+        106301,
+        106384
+      ],
+      "pe_offset": 106301,
+      "sha256": "399a1d5f2a6ebe09fab5daafff3e37205f468b1ba9104eb151c7d005674bf006",
+      "instruction_count": 17
+    },
+    {
+      "rva": [
+        106451,
+        106581
+      ],
+      "pe_offset": 106451,
+      "sha256": "2ede40223ecb1b532876098b9a5c28523022238eb45badc37f46bf6d2e0aa054",
+      "instruction_count": 32
+    },
+    {
+      "rva": [
+        106856,
+        106928
+      ],
+      "pe_offset": 106856,
+      "sha256": "317ad02685c9f4ac9625b4d1d1d7c2a831bbc970abbac7f76f1775c131664115",
+      "instruction_count": 18
+    },
+    {
+      "rva": [
+        107002,
+        107052
+      ],
+      "pe_offset": 107002,
+      "sha256": "d461205535ca0c0f6127a2103499743b42e843657c1f84cb77dac8632460a26b",
+      "instruction_count": 10
+    },
+    {
+      "rva": [
+        107360,
+        107368
+      ],
+      "pe_offset": 107360,
+      "sha256": "23e755a0efd57fa087e8284d9fcb93b18bd2a534bc54ea180cb5e3bbbfe36ce5",
+      "instruction_count": 2
+    },
+    {
+      "rva": [
+        107544,
+        107609
+      ],
+      "pe_offset": 107544,
+      "sha256": "1297d20845c9531d785e727e2b495ea1ded6d8c7bebeca111fafebd22722c392",
+      "instruction_count": 15
+    },
+    {
+      "rva": [
+        107801,
+        107815
+      ],
+      "pe_offset": 107801,
+      "sha256": "5f871db56085f3a881006ff5d5af0473e06ca3d43ccd65ecf90b50bbf5615d68",
+      "instruction_count": 3
+    },
+    {
+      "rva": [
+        110454,
+        110582
+      ],
+      "pe_offset": 110454,
+      "sha256": "cea4d8aa27f5b458edcac44873a48c5d5f225469e0c1e44c50dbdc79283eae5b",
+      "instruction_count": 24
+    },
+    {
+      "rva": [
+        111933,
+        111976
+      ],
+      "pe_offset": 111933,
+      "sha256": "5b91c20a031dbfd6659f161d69376dfed54d3915ac1b3110e7e74efa10200869",
+      "instruction_count": 8
+    },
+    {
+      "rva": [
+        112216,
+        112270
+      ],
+      "pe_offset": 112216,
+      "sha256": "899cb4bc5b0d1f34dace2e9e3e80ffcf09d9d59dddd08a3ba702c66d4adc7959",
+      "instruction_count": 11
+    },
+    {
+      "rva": [
+        126452,
+        126782
+      ],
+      "pe_offset": 126452,
+      "sha256": "afa524922ebfb77906bf081b3be114dbd412baab2df6888e3216b7ddb276eb8f",
+      "instruction_count": 77
+    },
+    {
+      "rva": [
+        151068,
+        151179
+      ],
+      "pe_offset": 151068,
+      "sha256": "6d95c91ee675fb7265f8f00dfad861d74cc4ccffb6928a870f9d7aaa7daac2cc",
+      "instruction_count": 26
+    },
+    {
+      "rva": [
+        218736,
+        218924
+      ],
+      "pe_offset": 218736,
+      "sha256": "f22682eca60c70e93ee55f5e2b60a993e9668c952b2cb94062f08b644c51e074",
+      "instruction_count": 51
+    },
+    {
+      "rva": [
+        219132,
+        219350
+      ],
+      "pe_offset": 219132,
+      "sha256": "5101ccb57f9ecd135cf85913b83f2a6f29bd326c4b74dd1ec72242592d19427f",
+      "instruction_count": 62
+    },
+    {
+      "rva": [
+        219352,
+        219622
+      ],
+      "pe_offset": 219352,
+      "sha256": "2e0e4bc632a2eb42a7a1e05bc810db77143dcf8e0583a3077a3ab3e1a1c7a851",
+      "instruction_count": 71
+    }
+  ],
+  "direct_calls": 35,
+  "instructions": 1098,
+  "overlap_with_selectors": {
+    "previous": 1794,
+    "shared": 192,
+    "additional": 906,
+    "union": 2700
+  },
+  "config": {
+    "extract_prefix_units": 13,
+    "extract_stores": [
+      [
+        "MyRCGuiConfig",
+        369920,
+        231
+      ],
+      [
+        "MyRCPhysDisks",
+        369936,
+        3412
+      ],
+      [
+        "MyRCVirtDisks",
+        369888,
+        6372
+      ]
+    ],
+    "route_exact_names": [
+      "MyRCGuiConfig",
+      "MyRCPhysDisks",
+      "MyRCVirtDisks",
+      "MyRCStrings",
+      "MyRCDellModalFormData"
+    ],
+    "synthetic_decoded_names": 138
+  },
+  "ifr_presentations": {
+    "hidden": 144,
+    "gray": 12,
+    "usable": 24
+  },
+  "policies": {
+    "transfer_cases": 3072,
+    "cache_mask_histogram": {
+      "0": 65025,
+      "4": 255,
+      "8": 255,
+      "12": 1
+    }
+  },
+  "dispatch": {
+    "0x340f": "0x1a023",
+    "0x3411": "0x1af76",
+    "0x3415": "0x1af76",
+    "0x3416": "0x19fa3",
+    "0x341d": "0x1a168",
+    "0x341e": "0x1a18c",
+    "0x341f": "0x19fd3"
+  },
+  "scope": "Static paths and bounded projections only. No service or device execution."
+}

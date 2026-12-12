@@ -88,5 +88,82 @@
     "note": "The operations scan also skips state 4. Its fallback of 1 does not prove that slot 1 was eligible. Native scans and static option counts differ.",
     "report": "docs/setup/STAGE57_RAID_SELECTORS.md",
     "verification": "verification/stage57-raid-selectors.json"
+  },
+  {
+    "id": "S57-RAID-CONFIG-NAMES",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59ba9",
+      "Q:decoded-main:e58548",
+      "Q:decoded-main:e5da51"
+    ],
+    "related": [
+      "S56-RAID-CONFIG",
+      "L56-RAID-ROUTE",
+      "U55-PERSIST"
+    ],
+    "function_rvas": [
+      103664,
+      104424,
+      72852
+    ],
+    "note": "The RAID object checks three name prefixes on extraction and five complete names on routing. A successful status alone establishes neither a converted block nor persistence.",
+    "report": "docs/setup/STAGE57_RAID_ROUTING.md",
+    "verification": "verification/stage57-raid-routing.json"
+  },
+  {
+    "id": "S57-RAID-CREATE-REFS",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59b5b",
+      "Q:decoded-main:e59dbe",
+      "Q:decoded-main:e59de5",
+      "Q:decoded-main:e5e801",
+      "Q:decoded-main:e5e891",
+      "Q:decoded-main:e5e8c1",
+      "Q:decoded-main:e5f1c1",
+      "Q:decoded-main:e59ba9"
+    ],
+    "related": [
+      "U56-RAID-LEVEL",
+      "U56-RAID-GATES"
+    ],
+    "function_rvas": [
+      105024,
+      98036,
+      45088,
+      126452,
+      151068
+    ],
+    "note": "The two callback references share the action-zero branch. The third Create Array reference has another target and no callback flag. The inner status check does not establish a controller result.",
+    "report": "docs/setup/STAGE57_RAID_ROUTING.md",
+    "verification": "verification/stage57-raid-routing.json"
+  },
+  {
+    "id": "S57-RAID-CACHE",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59d64",
+      "Q:decoded-main:e59d85",
+      "Q:decoded-main:e59d32",
+      "Q:decoded-main:e59cf9",
+      "Q:decoded-main:e5e801",
+      "Q:decoded-main:e59b5b",
+      "Q:decoded-main:e59dbe"
+    ],
+    "related": [
+      "VS:decoded-main:e58443",
+      "U56-RAID-GATES"
+    ],
+    "function_rvas": [
+      105024,
+      98036
+    ],
+    "note": "The +15 selector mirrors writes to +14. The action reads +14 and constructs two flags from +16 and +17. All changes are scoped to working memory.",
+    "report": "docs/setup/STAGE57_RAID_ROUTING.md",
+    "verification": "verification/stage57-raid-routing.json"
   }
 ]

@@ -1,5 +1,7 @@
 # PSCN24WW setup evidence database
 
+The [routing study](../../docs/setup/STAGE57_RAID_ROUTING.md) adds three provisional annotations to [scope reviews](stage57/scope-reviews.json). Look up Q:decoded-main:e59dbe for the Create Array and cache notes, and PE:decoded-main:e06440@0x197e8 for the name comparison. These notes do not enter the historical metrics.
+
 [Stage 57 scope reviews](stage57/scope-reviews.json) annotate disputed or incomplete attributions in the question and reverse queries. They do not change the accepted lifecycle records or counts. In particular, see [the RAID package distinction](../../docs/setup/STAGE57_RAID_SELECTORS.md) before interpreting the early 0x3416 fixture.
 
 The active analysis is [Stage 57](../../docs/STAGE57.md). [Stage 56](../../docs/STAGE56.md) preserves the closed semantic-analysis baseline and [Stage 55](../../docs/STAGE55.md) preserves the engineering reference baseline. The files here remain the central machine-readable database; Stage 57 candidate indexes and review packets will join these original IDs instead of duplicating their records. Each record has a stable ID scoped to the pinned input. Offsets in IDs are hexadecimal and numeric fields in JSON use decimal. The Markdown maps reference these IDs. If a record has no individual status, its schema and scope determine what was verified.
