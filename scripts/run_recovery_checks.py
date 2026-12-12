@@ -37,7 +37,7 @@ def main():
     p.add_argument("--stage57-rea-source", type=Path,
                    help="pinned REA 7 source tree for the isolated Stage 57 source replay")
     p.add_argument("--stage57-raid", action="store_true",
-                   help="check both Stage 57 RAID reports and negative fixtures")
+                   help="check the three Stage 57 RAID reports and their negative fixtures")
     p.add_argument("--ghidra-tsv-sha256")
     p.add_argument("--audited-native", action="store_true")
     p.add_argument("--only", nargs="+")
@@ -173,12 +173,17 @@ def main():
         task("stage57-rea-negative", "../tests/test_stage57_rea.py", [source, work, fd])
     if a.stage57_raid:
         raid_args = [work, "--llvm-library", a.stage56_llvm_library.resolve()]
-        for name, suffix in (("selectors", ""), ("routing", "_routing")):
+        for name, suffix in (("selectors", ""), ("routing", "_routing"), ("decisions", "_decisions")):
             report = ROOT / "verification" / ("stage57-raid-" + name + ".json")
             task("stage57-raid-" + name, "verify_stage57_raid" + suffix + ".py", raid_args,
                  expected=digest(report))
             task("stage57-raid-" + name + "-negative", "../tests/test_stage57_raid" + suffix + ".py",
                  raid_args if suffix else [work])
+        if a.stage57_rea_source:
+            span_args = [source, work, fd, "--llvm-library", a.stage56_llvm_library.resolve()]
+            task("stage57-rea-ranges", "verify_stage57_rea_ranges.py", span_args,
+                 expected=digest(ROOT / "verification/stage57-rea-ranges.json"))
+            task("stage57-rea-ranges-negative", "../tests/test_stage57_rea_ranges.py", span_args)
     if a.only and "stage24-match-negative" in a.only and "stage24-match" not in a.only:
         p.error("stage24-match-negative also requires stage24-match")
     if a.only and not set(a.only) <= set(tasks):

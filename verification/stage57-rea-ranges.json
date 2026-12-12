@@ -1,0 +1,41 @@
+{
+  "status": "OFFLINE_TESTED",
+  "source_manifest_sha256": "f77ca3b91fc8068086ea7c91c7235fb6201bc50549c85bcf720f8dd709dc8105",
+  "scope": "Declared file spans, LLVM lengths and in-instruction byte witnesses only.",
+  "matching_loaders": [
+    "native",
+    "memory"
+  ],
+  "setup": {
+    "catalog_sha256": {
+      "modules": "c7dbd747e6a412f81910e30c01adacfceb4c9ecd22b9f665c2da782e269a9ad6",
+      "xrefs": "f20ddbd22ee30ab13c3e5deef6f40a2653b7c5f93a76dba24b968ff3db565742"
+    },
+    "modules_with_targets": 321,
+    "unique_module_instruction_starts": 2600,
+    "windows_by_report": {
+      "selectors": 32,
+      "routing": 24,
+      "decisions": 25
+    },
+    "targets": 1412,
+    "witnesses": {
+      "rip_relative": 2520,
+      "ia32_preferred_va_operand": 80
+    }
+  },
+  "rea": {
+    "images": 489,
+    "executable_sections": 493,
+    "executable_content_bytes": 15440480,
+    "nonidentity_sections": 91,
+    "raw_tails": 483,
+    "raw_tail_bytes": 54464,
+    "entries": 489,
+    "targets": 1412,
+    "rip_relative": 2520,
+    "ia32_preferred_va_operand": 80,
+    "raid_windows": 81,
+    "ordered_span_sha256": "b4b8f0de7a7c332b3e68f5f139922a7ca8729b2adb6cd583698b548f9d503390"
+  }
+}

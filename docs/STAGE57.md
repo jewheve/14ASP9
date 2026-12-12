@@ -31,7 +31,7 @@ Expose query keys for module, function, RVA, GUID/protocol, variable, field, que
 
 Publish each complete work package in an independent commit with updated evidence, reports, progress, verification status and `docs/RESUME.md`. Preserve reports and unknowns if a tool or dataset fails, then continue with the next independent package. Stage 57 remains open; do not start Stage 58 or claim completion merely because inventories, packets or tests exist. Every supported firmware interaction remains read-only, and no updater or firmware image is executed.
 
-**Historical opening state:** the administrative opening commit ran no Stage 57 scan or test. Four technical batches now record provisional progress. Stage 57 remains open.
+**Historical opening state:** the administrative opening commit ran no Stage 57 scan or test. Five technical batches now record provisional progress. Stage 57 remains open.
 
 ## Technical batch 1 — tools and offline replay
 
@@ -72,3 +72,11 @@ The read-only audit checked 748 question headers, 1,085 conditions, 222 options 
 Three local source-loading paths matched the explicit FFS inventory. The recursive scan matched 378 main and 111 AMD PE images. Every machine, image base, examined section and entry mapping agreed. Whole-flash coverage remains partial. A flat-only volume candidate does not fit its containing FFS file.
 
 The RAID audit traces the two configuration handlers and the working-state path from the callback-enabled Create Array links. It checks 138 name fixtures, 180 IFR outcomes, 3,072 byte transfers and all 65,536 read/write policy pairs. Three scope annotations carry these observations into the existing database. They stay NEEDS_REVIEW. No additional supported setting, lifecycle decision or hardware operation is claimed. No Stage 56 metric changed.
+
+## Technical batch 5 — eligibility, record fields and REA span validation
+
+[RAID flow and decision tables](setup/STAGE57_RAID_DECISIONS.md) · [REA method and reproduction](setup/STAGE57_REA_RANGES.md) · [Regression](../verification/stage57-batch5-suite.json)
+
+The two inputs to G+0x44 now have a bounded interpretation. The class reduction writes G+0x50 separately. A zero-size call can return one before record copies. The 0x1bfd branch has its own return paths and appears as RAIDTIER in a display decoder. Record import normalizes a zero tag and merges policy flags. These are provisional interpretations. No physical acceptance, supported setting or lifecycle credit is added.
+
+The decision audit checks 5,078 instruction starts in 25 windows and 298,397 scalar cases. A fresh union with the two earlier reports gives 7,373 starts. The REA range audit checks 81 window occurrences, all 489 PE entries, 493 executable sections and 2,600 setup reference sites. All 41 new mutations were rejected. All 66 earlier suite records remain identical. The expanded suite has 61 passes, nine skips and zero failures. [Resume](RESUME.md) with the unresolved input and outcome links.

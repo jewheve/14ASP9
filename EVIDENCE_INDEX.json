@@ -1291,6 +1291,61 @@
         "verification/stage57-raid-routing.json": "0c8a6dc20f07738541e81c935bc72217de2adba784057e5f94652d40289bb456",
         "verification/stage57-rea-source.json": "2355cf157b36e73a88a79e4edaee9aaf648a8d460a11b62a45004be04256ae7a"
       }
+    },
+    "raid_decisions_and_rea_ranges": {
+      "status": "OFFLINE_TESTED",
+      "interpretation": "NEEDS_REVIEW",
+      "decision_report": "verification/stage57-raid-decisions.json",
+      "rea_report": "verification/stage57-rea-ranges.json",
+      "new_lifecycle_credits": 0,
+      "input_commit": "8369b494a72866a620595fc54703ad60d7798f84",
+      "module": "PE:decoded-main:e06440",
+      "module_sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+      "rea_commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+      "rea_source_manifest": "evidence/stage57-rea-sources.json",
+      "analysis": [
+        "docs/setup/STAGE57_RAID_DECISIONS.md",
+        "docs/setup/STAGE57_REA_RANGES.md"
+      ],
+      "setup_notes": [
+        "S57-RAID-ELIGIBILITY",
+        "S57-RAID-INNER-RESULT",
+        "S57-RAID-OUTPUT-RECORD",
+        "S57-RAID-IMPORT-DISPLAY"
+      ],
+      "open_records": [
+        "U55-DYNAMIC",
+        "U55-PERSIST",
+        "U56-RAID-GATES",
+        "U56-RAID-LEVEL"
+      ],
+      "historical_hashes": "Batch 4 hashes remain scoped to the input commit for this review.",
+      "stage56_metrics_sha256": "dce71a42da07003ff4b0f5e39f47803dd9d86eaef670f722c390d0dfe463a0d4",
+      "files_sha256": {
+        "COVERAGE.json": "18c377ec58d37a026251e5351352f01c6b7b8e00e44be2ddd2b1878ec1226848",
+        "PROGRESS.md": "6bf75095d4cc76c3d062fe0b0ef393bff1b8e26712d0af1fffe32c162015aac3",
+        "README.md": "0ecbaf9ef432c7a134371d53be52f1106ab3eb1cb15b8ff9bf1f862914943a33",
+        "TOOLCHAIN.lock": "da5977e2d2bacf3b77e4e83a583301a07773d03b935986117f58cce7a896f03a",
+        "UNKNOWN.md": "461d1e491f50a3819c89813b443cacaf884112b4ea892731360d7b19516c4fef",
+        "VERIFICATION_STATUS.json": "40fcd90ab6c71075956df4343cee3561baa6cdcdd85481ebd3a36f4dc9e15836",
+        "docs/RESUME.md": "9bf44a6c218234de31e529702585ccdaffdfd43cab2256c2cf2cea6fc3dc1a3c",
+        "docs/STAGE57.md": "bbe6b0cb74e068616c5331eda19edf2860688ab4c2c25056d5b58d3dbef8aa89",
+        "docs/setup/STAGE57_RAID_DECISIONS.md": "a81af4a7d5aaacdec16743fbae1b0860cdc647affbcc7b0c85b35d74948c3229",
+        "docs/setup/STAGE57_REA_RANGES.md": "62dc55d0802b31d60e210ca0e4496a60fc7127077099901f894145fc7e2b2323",
+        "evidence/setup/README.md": "f1abd076c73c77c65577b80f4d9b87a11a2ecfcff77532188186b97cfb942bd6",
+        "evidence/setup/stage57/scope-reviews.json": "151fdbef9a2e0309871603a13e2513f5ead72ac2499f12ddb255099669af2ac4",
+        "scripts/run_recovery_checks.py": "0b4cbab173ec1ac5a450bab4372fc99550c9a5d08581ff62389cd14160f01203",
+        "scripts/stage57_raid_projection.py": "cbbd5f422c012102d0d98f44ef137a860008ff63caa28948d4d16f70d9191c38",
+        "scripts/stage57_rea_ranges.mjs": "e118d98a269b89eb141b842ef40b5a22dda27753c48d628b46124ec771b48d86",
+        "scripts/verify_stage56_setup.py": "e122f558f5ef010a2ffa80a7b0b8b64d6c0602c73e16692983c294f0e3b23ee2",
+        "scripts/verify_stage57_raid_decisions.py": "d65c70eb5fa1b4d7152da6fac51f9bf50bf6f75946624f953178b4043f24c9c1",
+        "scripts/verify_stage57_rea_ranges.py": "0b87251e790a490a824606072a49e688655b2e515bbdfa804288276793165d47",
+        "tests/test_stage57_raid_decisions.py": "2e50568d2839da385f8e956c199bf70e70618e37fe0a4c9101b0117346a95f46",
+        "tests/test_stage57_rea_ranges.py": "704673e1d16614d2c96d1f96768c77fb68062ff94d0df531d0290e90d49183ce",
+        "verification/stage57-batch5-suite.json": "ef84c62adbe0a8ee9161f5688e46a87a07ebb6ad08f606b067e258e44ec2afcd",
+        "verification/stage57-raid-decisions.json": "20eabc535c0e3dcd5bcf34e1e26b1f7bbf05add89916e76acbc612e56fe95596",
+        "verification/stage57-rea-ranges.json": "b4def005ea8c8693df7bab7481ba6347c78b33823b4ab9c74777e80c3a5e4ccd"
+      }
     }
   }
 }

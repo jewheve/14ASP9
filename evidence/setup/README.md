@@ -1,5 +1,7 @@
 # PSCN24WW setup evidence database
 
+The [RAID decision study](../../docs/setup/STAGE57_RAID_DECISIONS.md) adds four provisional scope reviews. Query Q:decoded-main:e5e8c1 for the class reduction and PE:decoded-main:e06440@0x23420 for import and display. The [REA range results](../../verification/stage57-rea-ranges.json) check the physical mapping of existing xrefs without modifying them.
+
 The [routing study](../../docs/setup/STAGE57_RAID_ROUTING.md) adds three provisional annotations to [scope reviews](stage57/scope-reviews.json). Look up Q:decoded-main:e59dbe for the Create Array and cache notes, and PE:decoded-main:e06440@0x197e8 for the name comparison. These notes do not enter the historical metrics.
 
 [Stage 57 scope reviews](stage57/scope-reviews.json) annotate disputed or incomplete attributions in the question and reverse queries. They do not change the accepted lifecycle records or counts. In particular, see [the RAID package distinction](../../docs/setup/STAGE57_RAID_SELECTORS.md) before interpreting the early 0x3416 fixture.

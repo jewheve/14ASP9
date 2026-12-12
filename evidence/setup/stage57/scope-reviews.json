@@ -165,5 +165,116 @@
     "note": "The +15 selector mirrors writes to +14. The action reads +14 and constructs two flags from +16 and +17. All changes are scoped to working memory.",
     "report": "docs/setup/STAGE57_RAID_ROUTING.md",
     "verification": "verification/stage57-raid-routing.json"
+  },
+  {
+    "id": "S57-RAID-ELIGIBILITY",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59ba9",
+      "Q:decoded-main:e5e801",
+      "Q:decoded-main:e5e8c1",
+      "Q:decoded-main:e5f1c1",
+      "Q:decoded-main:e59b5b",
+      "Q:decoded-main:e59dbe",
+      "Q:decoded-main:e59de5"
+    ],
+    "related": [
+      "U56-RAID-GATES",
+      "U56-RAID-LEVEL"
+    ],
+    "function_rvas": [
+      77892,
+      39532,
+      98036,
+      105024,
+      126452
+    ],
+    "note": "The shape check can request a size with a zero first qword. The type count can clear G+0x44. The class reduction writes G+0x50 separately. Class identities, browser refresh and live inputs remain open.",
+    "report": "docs/setup/STAGE57_RAID_DECISIONS.md",
+    "verification": "verification/stage57-raid-decisions.json"
+  },
+  {
+    "id": "S57-RAID-INNER-RESULT",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59ba9",
+      "Q:decoded-main:e59b5b",
+      "Q:decoded-main:e59dbe",
+      "Q:decoded-main:e5e801",
+      "Q:decoded-main:e5f1c1"
+    ],
+    "related": [
+      "U56-RAID-LEVEL",
+      "U55-PERSIST"
+    ],
+    "function_rvas": [
+      45088,
+      77892,
+      126452,
+      124448,
+      151068
+    ],
+    "note": "The 0x1bfd path has a size-only return and a call-result return. The ordinary body also has success paths before the record copies. No live transition from internal level 15 is established.",
+    "report": "docs/setup/STAGE57_RAID_DECISIONS.md",
+    "verification": "verification/stage57-raid-decisions.json"
+  },
+  {
+    "id": "S57-RAID-OUTPUT-RECORD",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59cf9",
+      "Q:decoded-main:e59d32",
+      "Q:decoded-main:e59d64",
+      "Q:decoded-main:e59d85",
+      "Q:decoded-main:e59b5b",
+      "Q:decoded-main:e59dbe"
+    ],
+    "related": [
+      "VS:decoded-main:e58443",
+      "U55-PERSIST"
+    ],
+    "function_rvas": [
+      105024,
+      126452,
+      124448,
+      147320,
+      148508,
+      151068,
+      157432
+    ],
+    "note": "One consumer translates the tag to a count. A separate builder preserves the tag and sets high bits from two cache flags. The alternate path can force bit 3 in the indexed working record. Record emission and controller acceptance are separate questions.",
+    "report": "docs/setup/STAGE57_RAID_DECISIONS.md",
+    "verification": "verification/stage57-raid-decisions.json"
+  },
+  {
+    "id": "S57-RAID-IMPORT-DISPLAY",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59ba9",
+      "Q:decoded-main:e59cf9",
+      "Q:decoded-main:e59d32",
+      "Q:decoded-main:e59d64",
+      "Q:decoded-main:e59d85"
+    ],
+    "related": [
+      "VS:decoded-main:e58443",
+      "U56-RAID-LEVEL",
+      "U55-PERSIST"
+    ],
+    "function_rvas": [
+      42044,
+      92384,
+      105024,
+      134708,
+      144416,
+      147320
+    ],
+    "note": "The reader maps a zero tag to one and merges high policy bits into the working word. The display decoder names 0x1bfd RAIDTIER and returns 15. Neither an IFR option for 15 nor a write followed by a reboot read is established.",
+    "report": "docs/setup/STAGE57_RAID_DECISIONS.md",
+    "verification": "verification/stage57-raid-decisions.json"
   }
 ]

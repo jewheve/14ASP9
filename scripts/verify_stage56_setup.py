@@ -319,6 +319,19 @@ def check_query_joins(tables, records, lifecycle, paths):
     create = query("Q:decoded-main:e59dbe", tables, records, lifecycle, all_paths)
     require({r["id"] for r in create["scope_reviews"]} >=
             {"S57-RAID-CREATE-REFS", "S57-RAID-CACHE"}, "missing create context")
+    for rva, question, review in (
+            (0xa43c, "e59ba9", "S57-RAID-IMPORT-DISPLAY"),
+            (0x23420, "e59d85", "S57-RAID-IMPORT-DISPLAY"),
+            (0x9a6c, "e5e801", "S57-RAID-ELIGIBILITY"),
+            (0x13044, "e5e8c1", "S57-RAID-ELIGIBILITY"),
+            (0x1e620, "e59ba9", "S57-RAID-INNER-RESULT"),
+            (0x23f78, "e59d64", "S57-RAID-OUTPUT-RECORD"),
+            (0x266f8, "e59cf9", "S57-RAID-OUTPUT-RECORD")):
+        by_function = reverse_lookup("function", f"PE:decoded-main:e06440@{rva:#x}", tables,
+                                     records, lifecycle, all_paths)
+        by_question = query("Q:decoded-main:" + question, tables, records, lifecycle, all_paths)
+        require(all(review in {row["id"] for row in result["scope_reviews"]}
+                    for result in (by_question, by_function)), "missing paired RAID review")
     routing = reverse_lookup("function", "PE:decoded-main:e06440@0x197e8", tables, records,
                              lifecycle, all_paths)
     require(any(r["id"] == "S57-RAID-CONFIG-NAMES" for r in routing["scope_reviews"]),

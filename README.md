@@ -14,9 +14,11 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 
 ## Current status — Stage 57 in progress
 
-**Latest review.** [RAID configuration and cache policy](docs/setup/STAGE57_RAID_ROUTING.md) distinguishes the two callback links from a third Create Array reference. Name acknowledgement leaves controller acceptance and persistence open. [Three REA loading paths](docs/setup/STAGE57_REA_REPLAY.md) reproduced the 718-file FFS inventory. Whole-file and range PE readers agreed on 489 modules. The [expanded offline suite](verification/stage57-batch4-suite.json) passed 57 checks, skipped nine and failed none.
+**Latest review.** [RAID eligibility, record import and display](docs/setup/STAGE57_RAID_DECISIONS.md) connects the two form flags to separate checks. The reader converts a zero tag to one and merges cache policy bits. The display decoder names internal level 15 RAIDTIER. Board availability and persistence remain unresolved. [REA mapping checks](docs/setup/STAGE57_REA_RANGES.md) cover 2,600 instruction spans across the setup catalog. The [batch 5 suite](verification/stage57-batch5-suite.json) passed 61 checks, skipped nine and failed none.
 
-**Earlier review.** [RAIDXpert2 package identity and selectors](docs/setup/STAGE57_RAID_SELECTORS.md) separates the File Explorer handler tested in Stage 56 from the RAID callback. The latter has a working-buffer path for RAID level. The audit checked 748 questions, 1,085 conditions, six 32-option selectors and 5,084 bounded cases. Controller acceptance and board visibility remain open. The [latest offline replay](docs/setup/STAGE57_RAID_CONTROLLER_PROGRESS.md) passed 51 checks, skipped nine and failed none. Older replay totals below retain their own input scopes.
+**Batch 4.** [RAID configuration and cache policy](docs/setup/STAGE57_RAID_ROUTING.md) distinguishes the two callback links from a third Create Array reference. Name acknowledgement leaves controller acceptance and persistence open. [Three REA loading paths](docs/setup/STAGE57_REA_REPLAY.md) reproduced the 718-file FFS inventory. Whole-file and range PE readers agreed on 489 modules. The [expanded offline suite](verification/stage57-batch4-suite.json) passed 57 checks, skipped nine and failed none.
+
+**Earlier review.** [RAIDXpert2 package identity and selectors](docs/setup/STAGE57_RAID_SELECTORS.md) separates the File Explorer handler tested in Stage 56 from the RAID callback. The latter has a working-buffer path for RAID level. The audit checked 748 questions, 1,085 conditions, six 32-option selectors and 5,084 bounded cases. Controller acceptance and board visibility remain open. The [earlier offline replay](docs/setup/STAGE57_RAID_CONTROLLER_PROGRESS.md) passed 51 checks, skipped nine and failed none. Older replay totals below retain their own input scopes.
 
 | Metric | Current verified result |
 | --- | --- |
@@ -28,6 +30,7 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Registered C source files | 43 |
 | Stage 55 offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
 | Stage 56 recorded offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint13-suite.json) |
+| Stage 57 batch 5 offline regression | [61 passed, 9 skipped, 0 failed](verification/stage57-batch5-suite.json) |
 | IFR questions with scoped lifecycle evidence | [232 of 2,339](COVERAGE.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |

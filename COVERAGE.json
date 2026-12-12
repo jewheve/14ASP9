@@ -869,6 +869,33 @@
       "new_scope_notes": 3,
       "confirmed_supported_settings_added": 0,
       "stage56_metrics_unchanged": true
+    },
+    "raid_decisions_and_rea_ranges": {
+      "status": "OFFLINE_TESTED",
+      "interpretation": "NEEDS_REVIEW",
+      "decision_report": "verification/stage57-raid-decisions.json",
+      "rea_report": "verification/stage57-rea-ranges.json",
+      "new_lifecycle_credits": 0,
+      "scope": "File-backed spans and bounded RAID calculations. Deduplicate native starts by module and RVA.",
+      "pe_images": 489,
+      "executable_sections": 493,
+      "sections_with_distinct_raw_offsets": 91,
+      "excluded_raw_tail_bytes": 54464,
+      "setup_targets": 1412,
+      "modules_with_setup_targets": 321,
+      "unique_setup_instruction_sites": 2600,
+      "raid_windows_checked_by_rea": 81,
+      "decision_windows": 25,
+      "decision_instruction_starts": 5078,
+      "instruction_starts_across_raid_reports": {
+        "previous": 2700,
+        "shared": 405,
+        "additional": 4673,
+        "union": 7373
+      },
+      "new_scope_notes": 4,
+      "confirmed_supported_settings_added": 0,
+      "stage56_metrics_unchanged": true
     }
   }
 }

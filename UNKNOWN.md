@@ -2,6 +2,9 @@
 
 ## Current research scope (Stage 57 in progress)
 
+- [RAID eligibility, import and display](docs/setup/STAGE57_RAID_DECISIONS.md) identifies both working flags, the 0x1bfd split and tag and policy consumers. The connection between an emitted and a later imported record, initial slot contents, class sources, effective limits and browser refresh remain open. RAIDTIER is an internal label. It does not add a selectable value to 0x3416. Retain U55-DYNAMIC, U55-PERSIST, U56-RAID-GATES and U56-RAID-LEVEL.
+- [REA range checks](docs/setup/STAGE57_REA_RANGES.md) establish where the existing reference bytes fit. Additional references, indirect users and their semantics remain open.
+
 - [RAID routing and Create Array](docs/setup/STAGE57_RAID_ROUTING.md) narrow the static unknowns. Check the downstream consumers of the cache fields, the alternate inner result, the source of ID 0x3450 and the browser's treatment of question 0x109. No successful operation, persistence or board menu was observed.
 - [REA replay](docs/setup/STAGE57_REA_REPLAY.md) found a flat-only volume header that extends outside its parent file. Its intended role and the remaining unparsed regions are unresolved. The complete packaged CLI and native provider were unavailable in this replay.
 
