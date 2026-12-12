@@ -2,6 +2,11 @@
 
 ## Current research scope (Stage 57 in progress)
 
+- [Selection and result paths](docs/setup/STAGE57_RAID_SELECTION.md) narrow the earlier bounds, class and reset questions. The initial 48 and 22 limits, the T object lookup and a fresh allocation clear are scoped observations. Later overrides, class producers, reused slots and selection order relative to the alternate size path remain unresolved. Neither the provider context nor a successful record round trip has been established. Keep 0x3418 without a static question here and 0x3450 open. Retain U55-DYNAMIC, U55-PERSIST, U56-RAID-GATES and U56-RAID-LEVEL.
+- [REA and the HII catalog](docs/setup/STAGE57_REA_HII.md) leave the module ownership of HS:decoded-main:87a442 and HS:decoded-main:87a720 unresolved. Scope nesting alone cannot prove that the browser registers or displays the forms.
+
+### Prior scope notes
+
 - [RAID eligibility, import and display](docs/setup/STAGE57_RAID_DECISIONS.md) identifies both working flags, the 0x1bfd split and tag and policy consumers. The connection between an emitted and a later imported record, initial slot contents, class sources, effective limits and browser refresh remain open. RAIDTIER is an internal label. It does not add a selectable value to 0x3416. Retain U55-DYNAMIC, U55-PERSIST, U56-RAID-GATES and U56-RAID-LEVEL.
 - [REA range checks](docs/setup/STAGE57_REA_RANGES.md) establish where the existing reference bytes fit. Additional references, indirect users and their semantics remain open.
 

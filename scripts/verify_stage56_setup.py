@@ -320,6 +320,14 @@ def check_query_joins(tables, records, lifecycle, paths):
     require({r["id"] for r in create["scope_reviews"]} >=
             {"S57-RAID-CREATE-REFS", "S57-RAID-CACHE"}, "missing create context")
     for rva, question, review in (
+            (0x13618, "e5e861", "S57-RAID-DISK-CHOICES"),
+            (0x13e0c, "e5e881", "S57-RAID-DISK-CHOICES"),
+            (0x173ec, "e59e2a", "S57-RAID-PACKED-KEYS"),
+            (0x17288, "e59cbf", "S57-RAID-ARRAY-SIZE"),
+            (0x17cac, "e59c97", "S57-RAID-ARRAY-SIZE"),
+            (0xacdc, "e5f1c1", "S57-RAID-COMPATIBILITY"),
+            (0xa960, "e59ba9", "S57-RAID-COMPATIBILITY"),
+            (0x1c344, "e59dbe", "S57-RAID-RECORD-RESULT"),
             (0xa43c, "e59ba9", "S57-RAID-IMPORT-DISPLAY"),
             (0x23420, "e59d85", "S57-RAID-IMPORT-DISPLAY"),
             (0x9a6c, "e5e801", "S57-RAID-ELIGIBILITY"),

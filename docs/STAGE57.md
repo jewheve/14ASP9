@@ -31,7 +31,7 @@ Expose query keys for module, function, RVA, GUID/protocol, variable, field, que
 
 Publish each complete work package in an independent commit with updated evidence, reports, progress, verification status and `docs/RESUME.md`. Preserve reports and unknowns if a tool or dataset fails, then continue with the next independent package. Stage 57 remains open; do not start Stage 58 or claim completion merely because inventories, packets or tests exist. Every supported firmware interaction remains read-only, and no updater or firmware image is executed.
 
-**Historical opening state:** the administrative opening commit ran no Stage 57 scan or test. Five technical batches now record provisional progress. Stage 57 remains open.
+**Historical opening state:** the administrative opening commit ran no Stage 57 scan or test. Six technical batches now record provisional progress. Stage 57 remains open.
 
 ## Technical batch 1 — tools and offline replay
 
@@ -80,3 +80,11 @@ The RAID audit traces the two configuration handlers and the working-state path 
 The two inputs to G+0x44 now have a bounded interpretation. The class reduction writes G+0x50 separately. A zero-size call can return one before record copies. The 0x1bfd branch has its own return paths and appears as RAIDTIER in a display decoder. Record import normalizes a zero tag and merges policy flags. These are provisional interpretations. No physical acceptance, supported setting or lifecycle credit is added.
 
 The decision audit checks 5,078 instruction starts in 25 windows and 298,397 scalar cases. A fresh union with the two earlier reports gives 7,373 starts. The REA range audit checks 81 window occurrences, all 489 PE entries, 493 executable sections and 2,600 setup reference sites. All 41 new mutations were rejected. All 66 earlier suite records remain identical. The expanded suite has 61 passes, nine skips and zero failures. [Resume](RESUME.md) with the unresolved input and outcome links.
+
+## Technical batch 6 — disk selection, size conversion and HII cross-check
+
+[RAID selection and result paths](setup/STAGE57_RAID_SELECTION.md) · [REA and HII reproduction](setup/STAGE57_REA_HII.md) · [Regression](../verification/stage57-batch6-suite.json)
+
+The three Apply links share a callback. The count check for RAID 6 accepts four through eight checked positions. The initialized packing limit can exclude positions that were counted. For the same synthetic 104,857,600 bytes with unit MB, Apply shows 105 and numeric zero input yields 104 before the next gate. A separate compatibility sweep can depend on group order. A zero result from the projected dispatch can occur with neither provider called. Provider behavior and a matched output/input path remain open.
+
+GNU and LLVM agree on 4,443 instruction starts in 41 windows. The union across four reports reaches 10,430 distinct starts. Bounded checks cover 169,809 comparisons. REA resolves the 41 windows and the mapped HII spans. Two IFR walks agree on 19,025 opcodes. Catalog checks include 2,339 questions, 1,852 conditions and 2,081 question-to-condition links. Two additional strings packages match only by stream coordinates and digest. All 54 mutations were rejected. The suite passed 65 checks with nine skips and no failures. Five new annotations await review. The 232 questions with scoped lifecycle evidence and the historical recovery registry remain unchanged. [Next review](RESUME.md).

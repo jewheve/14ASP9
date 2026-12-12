@@ -276,5 +276,165 @@
     "note": "The reader maps a zero tag to one and merges high policy bits into the working word. The display decoder names 0x1bfd RAIDTIER and returns 15. Neither an IFR option for 15 nor a write followed by a reboot read is established.",
     "report": "docs/setup/STAGE57_RAID_DECISIONS.md",
     "verification": "verification/stage57-raid-decisions.json"
+  },
+  {
+    "id": "S57-RAID-DISK-CHOICES",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59c66",
+      "Q:decoded-main:e59c49",
+      "Q:decoded-main:e59e2a",
+      "Q:decoded-main:e5ac16",
+      "Q:decoded-main:e5a50c",
+      "Q:decoded-main:e5e861",
+      "Q:decoded-main:e5e871",
+      "Q:decoded-main:e5e881",
+      "Q:decoded-main:e59ba9",
+      "Q:decoded-main:e588bc",
+      "Q:decoded-main:e58e34",
+      "Q:decoded-main:e5a5b0",
+      "Q:decoded-main:e59eb6",
+      "Q:decoded-main:e5b372",
+      "Q:decoded-main:e5c6e5",
+      "Q:decoded-main:e5d070"
+    ],
+    "related": [
+      "U56-RAID-GATES",
+      "U55-DYNAMIC",
+      "VS:decoded-main:e5841f"
+    ],
+    "function_rvas": [
+      105024,
+      87164,
+      99076,
+      79384,
+      81420,
+      95212
+    ],
+    "note": "Six families share physical selection bytes. The seventh uses virtual storage. The 64-byte Apply count, the initialized 22-entry scan and the three Apply links have separate checks. Family representatives are slot zero. No observed board visibility.",
+    "report": "docs/setup/STAGE57_RAID_SELECTION.md",
+    "verification": "verification/stage57-raid-selection.json"
+  },
+  {
+    "id": "S57-RAID-PACKED-KEYS",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59a88",
+      "Q:decoded-main:e59e2a",
+      "Q:decoded-main:e5ac16",
+      "Q:decoded-main:e5a50c",
+      "Q:decoded-main:e59cf9",
+      "Q:decoded-main:e59d32",
+      "Q:decoded-main:e5e8b1",
+      "Q:decoded-main:e5e8c1",
+      "Q:decoded-main:e5a9ca",
+      "Q:decoded-main:e5a9fc",
+      "Q:decoded-main:e5a2d0",
+      "Q:decoded-main:e5a302"
+    ],
+    "related": [
+      "U56-RAID-GATES",
+      "VS:decoded-main:e5841f"
+    ],
+    "function_rvas": [
+      5248,
+      74668,
+      95212,
+      98472,
+      166152,
+      77892
+    ],
+    "note": "Apply compacts selected table words in source order. A class 8 projection can set P+0x184+i to 5. One selected byte of 5 can select the pair 3,3 after the gates. The declared slot count is not a device count.",
+    "report": "docs/setup/STAGE57_RAID_SELECTION.md",
+    "verification": "verification/stage57-raid-selection.json"
+  },
+  {
+    "id": "S57-RAID-ARRAY-SIZE",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59c97",
+      "Q:decoded-main:e59cbf",
+      "Q:decoded-main:e5f161",
+      "Q:decoded-main:e5f1c1",
+      "Q:decoded-main:e5e891",
+      "Q:decoded-main:e5e8b1",
+      "Q:decoded-main:e59e2a",
+      "Q:decoded-main:e5ac16",
+      "Q:decoded-main:e5a50c"
+    ],
+    "related": [
+      "U56-RAID-GATES",
+      "U55-PERSIST",
+      "VS:decoded-main:e58443"
+    ],
+    "function_rvas": [
+      105024,
+      97452,
+      94856,
+      95212,
+      77892,
+      126452
+    ],
+    "note": "The zero-input branch truncates the displayed decimal unit. Refresh rounds up. A failed gate clears both numeric fields in the numeric path and only the byte total in the examined Apply tail. No guarantee of a device change.",
+    "report": "docs/setup/STAGE57_RAID_SELECTION.md",
+    "verification": "verification/stage57-raid-selection.json"
+  },
+  {
+    "id": "S57-RAID-COMPATIBILITY",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59ba9",
+      "Q:decoded-main:e5f1c1",
+      "Q:decoded-main:e5e801",
+      "Q:decoded-main:e59b5b",
+      "Q:decoded-main:e59dbe"
+    ],
+    "related": [
+      "U56-RAID-LEVEL",
+      "U56-RAID-GATES",
+      "U55-DYNAMIC"
+    ],
+    "function_rvas": [
+      77892,
+      44252,
+      43360,
+      42044,
+      166152
+    ],
+    "note": "With V+3 equal to one the provisional flag can be replaced by a compatibility test. An ordered conflict sweep, the first level match and subsequent inclusion checks have different selection rules. No observed entry into this mode.",
+    "report": "docs/setup/STAGE57_RAID_SELECTION.md",
+    "verification": "verification/stage57-raid-selection.json"
+  },
+  {
+    "id": "S57-RAID-RECORD-RESULT",
+    "status": "NEEDS_REVIEW",
+    "module": "PE:decoded-main:e06440",
+    "questions": [
+      "Q:decoded-main:e59b5b",
+      "Q:decoded-main:e59dbe",
+      "Q:decoded-main:e59d64",
+      "Q:decoded-main:e59d85",
+      "Q:decoded-main:e59cf9"
+    ],
+    "related": [
+      "U55-PERSIST",
+      "U56-RAID-GATES"
+    ],
+    "function_rvas": [
+      5248,
+      54056,
+      45444,
+      134708,
+      144416,
+      151068,
+      115524
+    ],
+    "note": "Two output passes use different buffer pairs. A late status can replace the running result. In the projected modes an unmatched context can return zero with neither provider called. The input length and import limit can set the later output veto. No matched round trip or retention.",
+    "report": "docs/setup/STAGE57_RAID_SELECTION.md",
+    "verification": "verification/stage57-raid-selection.json"
   }
 ]

@@ -5,6 +5,14 @@ Work directly on main. Read [AGENTS.md](../AGENTS.md), [RESEARCH_DIRECTION.md](R
 
 ## Active handoff — Stage 57
 
+Start with [RAID disk selection, size and return paths](setup/STAGE57_RAID_SELECTION.md) and [REA HII checks and replay](setup/STAGE57_REA_HII.md). The [batch 6 suite](../verification/stage57-batch6-suite.json) passed 65 checks, skipped nine and failed none. The five new notes are provisional. Keep Stage 57 open and preserve the earlier reports, metrics and open IDs.
+
+1. In PE:decoded-main:e06440, follow 0x1c69c to 0x115d0 and 0x1c6df to 0x2b540. Separate the modes, buffer pairs, lengths, retry conditions and result writers. Establish where the context word at +6 and the pointer at object +0x88 originate. Zero can occur without either call. Check whether the two output positions can actually supply the later input.
+2. Run `python3 scripts/verify_stage56_setup.py --question Q:decoded-main:e59c97` and `python3 scripts/verify_stage56_setup.py --lookup function PE:decoded-main:e06440@0x1c344`. Trace later writers of S+0x338, S+0x34c and S+0x350 and the class field at T[i]+0x50 → +0x80. Compare recalculation before Apply with the next 0x173ec and any 0x1bfd call. Check reused slots separately from new allocations.
+3. Find any dynamic source of 0x3418 or 0x3450. The former can copy a byte into V+3. Its static question is absent in this FormSet. Leave board visibility, device acceptance, persistence and replacement of working flags open. The two stream-only strings packages still need ownership evidence.
+
+## Previous handoff — batch 5
+
 Start with [RAID eligibility, record fields and display](setup/STAGE57_RAID_DECISIONS.md) and [REA spans and replay](setup/STAGE57_REA_RANGES.md). The two new reports and their negative tests are in the [combined suite](../verification/stage57-batch5-suite.json), with 61 passes, nine skips and no failures. The four annotations are provisional. Preserve the previous claims and open IDs.
 
 1. In PE:decoded-main:e06440, follow the class pointer at 0x134ea and the conditional override at 0x1348b into 0xacdc. Establish which producer limits S+0x338 and S+0x350, and which caller restores the selected words. Compare the calls at 0x17647 and 0x17d22 against the one at 0x131d1.

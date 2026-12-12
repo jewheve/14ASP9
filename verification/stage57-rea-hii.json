@@ -1,0 +1,42 @@
+{
+  "status": "OFFLINE_TESTED",
+  "source_manifest_sha256": "f77ca3b91fc8068086ea7c91c7235fb6201bc50549c85bcf720f8dd709dc8105",
+  "scope": "Static PE mappings, HII identities and enclosing scopes. No browser simulation.",
+  "matching_loaders": [
+    "native",
+    "memory"
+  ],
+  "catalog_sha256": {
+    "modules": "c7dbd747e6a412f81910e30c01adacfceb4c9ecd22b9f665c2da782e269a9ad6",
+    "hii-containers": "5226a1f181a29d20f41ea17f3ebd62c691346b743a4380725f8bfab22ddd2c7e",
+    "packages": "6469dcc2facbb16cd41b21b47171aa16ec9afe3eef7de9d46326e9a8a89ee2ba",
+    "formsets": "bdf821fa59c10aca3dd746195b4a9cd7211f8afcafe6c779373eddd99d57ed66",
+    "forms": "2d4afe97baa3382b7158e8555d57757705057590d7e7d121929f514b5c97abc7",
+    "varstores": "6790db1bbf98cf2ef7cb6cc6a2a9bd932ec30cec2538f255726c92c263f53436",
+    "questions": "625a4aeef9e3b0a1d9b8facfc748e1d86feb5f419b72c993fc299f9f63e20cd2",
+    "conditions": "04a430a9067f092a8323b38747e57b3efa8b7c93487c03aba189e7ebd2bb9758"
+  },
+  "selection_sha256": "1dea0bcb83a38714a1e537226a224f4ae38dc225591a263f2d2ff1031c314ea8",
+  "stream_only_string_packages": [
+    "HS:decoded-main:87a442",
+    "HS:decoded-main:87a720"
+  ],
+  "rea": {
+    "containers": 115,
+    "packages": 186,
+    "nonidentity_packages": 14,
+    "form_packages": 41,
+    "opcodes": 19025,
+    "formsets": 41,
+    "forms": 330,
+    "varstores": 47,
+    "questions": 2339,
+    "conditions": 1852,
+    "question_condition_links": 2081,
+    "guid_occurrences": 131,
+    "raid_windows": 41,
+    "modules": 41,
+    "distinct_guids": 55,
+    "ordered_span_sha256": "461aec3e312ce19daa59bdf4fc0e3167000230d8ccf8c1e4a603f61b34af0bf2"
+  }
+}

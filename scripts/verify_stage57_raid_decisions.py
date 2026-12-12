@@ -25,7 +25,8 @@ WINDOWS = [
 PAIRS = (0x17690, 0x17b7d, 0x17e77, 0x17f79, 0x181f0, 0x1b0e4)
 
 
-def native(work, library, module, pe):
+def native(work, library, module, pe, *, windows=WINDOWS, history=('selectors', 'routing'),
+           expected_previous=2700):
     require(module['image_base'] == 0 and module['machine'] == 0x8664, 'architecture')
     path = work / 'inventory/local-only/pe' / (DIGEST + '.efi')
     text = subprocess.run(['objdump', '-dw', '-Mintel', str(path)], capture_output=True,
@@ -59,7 +60,7 @@ def native(work, library, module, pe):
         return result
 
     previous = set()
-    for name in ('selectors', 'routing'):
+    for name in history:
         old = read(ROOT / 'verification' / ('stage57-raid-' + name + '.json'))
         require(old['module'] == MODULE and old['sha256'] == DIGEST, 'historical identity')
         for row in old.get('native', old)['ranges']:
@@ -68,9 +69,9 @@ def native(work, library, module, pe):
             require(len(rows) == row['instruction_count'] and row['pe_offset'] == a
                     and sha(pe[a:b]) == row['sha256'], 'historical window')
             previous.update(rows)
-    require(len(previous) == 2700, 'historical union')
+    require(len(previous) == expected_previous, 'historical union')
     code, ranges = {}, []
-    for a, b in WINDOWS:
+    for a, b in windows:
         require(not ranges or ranges[-1]['rva'][1] <= a, 'range overlap')
         rows = decode(a, b)
         code.update(rows)

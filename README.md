@@ -14,7 +14,9 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 
 ## Current status — Stage 57 in progress
 
-**Latest review.** [RAID eligibility, record import and display](docs/setup/STAGE57_RAID_DECISIONS.md) connects the two form flags to separate checks. The reader converts a zero tag to one and merges cache policy bits. The display decoder names internal level 15 RAIDTIER. Board availability and persistence remain unresolved. [REA mapping checks](docs/setup/STAGE57_REA_RANGES.md) cover 2,600 instruction spans across the setup catalog. The [batch 5 suite](verification/stage57-batch5-suite.json) passed 61 checks, skipped nine and failed none.
+**Latest review · batch 6.** [Applying a RAID selection](docs/setup/STAGE57_RAID_SELECTION.md) separates 32 checkbox positions per family, the 64-byte form count and an initialized scan limit of 22. RAID 6 needs at least four selections at Apply. The size fields can round in opposite directions. A zero return can occur without either provider call. [REA and HII](docs/setup/STAGE57_REA_HII.md) checks the mapped bytes behind 19,025 IFR opcodes, 2,339 questions and 1,852 conditions. These findings cover static paths and bounded fixtures. Device support and persistence remain open.
+
+**Batch 5.** [RAID eligibility, record import and display](docs/setup/STAGE57_RAID_DECISIONS.md) connects the two form flags to separate checks. The reader converts a zero tag to one and merges cache policy bits. The display decoder names internal level 15 RAIDTIER. Board availability and persistence remain unresolved. [REA mapping checks](docs/setup/STAGE57_REA_RANGES.md) cover 2,600 instruction spans across the setup catalog. The [batch 5 suite](verification/stage57-batch5-suite.json) passed 61 checks, skipped nine and failed none.
 
 **Batch 4.** [RAID configuration and cache policy](docs/setup/STAGE57_RAID_ROUTING.md) distinguishes the two callback links from a third Create Array reference. Name acknowledgement leaves controller acceptance and persistence open. [Three REA loading paths](docs/setup/STAGE57_REA_REPLAY.md) reproduced the 718-file FFS inventory. Whole-file and range PE readers agreed on 489 modules. The [expanded offline suite](verification/stage57-batch4-suite.json) passed 57 checks, skipped nine and failed none.
 
@@ -31,6 +33,7 @@ All contributors and automated agents must follow [AGENTS.md](AGENTS.md). Histor
 | Stage 55 offline regression | [54 passed, 4 skipped, 0 failed](verification/stage55-suite.json) |
 | Stage 56 recorded offline regression | [56 passed, 4 skipped, 0 failed](verification/stage56-checkpoint13-suite.json) |
 | Stage 57 batch 5 offline regression | [61 passed, 9 skipped, 0 failed](verification/stage57-batch5-suite.json) |
+| Stage 57 batch 6 offline regression | [65 passed, 9 skipped, 0 failed](verification/stage57-batch6-suite.json) |
 | IFR questions with scoped lifecycle evidence | [232 of 2,339](COVERAGE.json) |
 | Complete original functions formally proven equivalent | 0 |
 | Whole-firmware functional equivalence | Unknown; no verified denominator |

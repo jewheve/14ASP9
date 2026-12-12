@@ -1578,7 +1578,7 @@
       "status": "OFFLINE_TESTED",
       "report": "verification/stage57-tools.json"
     },
-    "technical_batches_published": 5,
+    "technical_batches_published": 6,
     "current_status": "OFFLINE_TESTED_CANDIDATE_PREPARATION; STAGE_57_REMAINS_IN_PROGRESS",
     "preparation_coverage": {
       "status": "OFFLINE_TESTED",
@@ -1764,6 +1764,82 @@
         "alternate": 8,
         "inner": 16
       },
+      "hardware_tests": 0
+    },
+    "raid_selection_and_rea_hii": {
+      "status": "OFFLINE_TESTED",
+      "interpretation": "NEEDS_REVIEW",
+      "selection_report": "verification/stage57-raid-selection.json",
+      "rea_report": "verification/stage57-rea-hii.json",
+      "new_lifecycle_credits": 0,
+      "regression": {
+        "report": "verification/stage57-batch6-suite.json",
+        "pass": 65,
+        "skipped": 9,
+        "fail": 0,
+        "unchanged_prior_checks": 70,
+        "audited_native_enabled": false
+      },
+      "versions": {
+        "python3": "3.12.16",
+        "objdump": "GNU Binutils for Debian 2.44",
+        "gcc": "14.2.0",
+        "libarchive.so.13": "libarchive 3.7.4",
+        "libz3.so.4": "4.13.3.0",
+        "libLLVM-17.so": "17.0.6",
+        "libLLVM-19.so": "19.1.7",
+        "node": "v24.24.0"
+      },
+      "tool_sha256": {
+        "python3": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+        "objdump": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+        "gcc": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "libarchive.so.13": "9b8d5d966c7544aeaef792c4a3568ee9ae58f807b9d71922754d024a59ff37b9",
+        "libz3.so.4": "7accc397d4ac387468b09489bdaff9d82bfac4ca6a7e339b8fbb2167edf9c1c0",
+        "libLLVM-17.so": "c9dce5a1f95cfbf16f9f873eddaf00caf894d039ba48d4318b4de96b7696f893",
+        "libLLVM-19.so": "3523f50f635d2a1ea47518a392451f2854b92823ceaf1345fb806099dd1a3b8a",
+        "node": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd"
+      },
+      "source_files": 24,
+      "source_replay_sha256": "2355cf157b36e73a88a79e4edaee9aaf648a8d460a11b62a45004be04256ae7a",
+      "rea_loaders": [
+        "native",
+        "memory",
+        "temporary ES modules for FFS subset"
+      ],
+      "rea_cli_rerun": false,
+      "mcp_rerun": false,
+      "ghidra_rerun": false,
+      "rea_hii_loaders": [
+        "native",
+        "memory"
+      ],
+      "rea_ranges_replay_sha256": "b4def005ea8c8693df7bab7481ba6347c78b33823b4ab9c74777e80c3a5e4ccd",
+      "selection_and_hii_reports_identical": [
+        "Python 3.12.16 and LLVM 19.1.7 for native boundaries",
+        "Python 3.12.16 -O and LLVM 17.0.6 for native boundaries"
+      ],
+      "selection_mutations_rejected": 41,
+      "hii_mutations_rejected": 13,
+      "comparisons": 169809,
+      "cases_by_scope": {
+        "selection": 954,
+        "browser": 25415,
+        "sizes": 10115,
+        "compatibility": 1619,
+        "providers": 256,
+        "output": 131450
+      },
+      "supplementary_mb_examples": 3,
+      "checked_direct_calls": 237,
+      "relative_branches": 668,
+      "state_word_comparisons": 131072,
+      "synthetic_provider_outcomes": {
+        "cases": 256,
+        "calls": 48,
+        "zero_without_call": 32
+      },
+      "ordered_span_sha256": "461aec3e312ce19daa59bdf4fc0e3167000230d8ccf8c1e4a603f61b34af0bf2",
       "hardware_tests": 0
     }
   }

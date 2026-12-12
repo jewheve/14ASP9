@@ -1346,6 +1346,63 @@
         "verification/stage57-raid-decisions.json": "20eabc535c0e3dcd5bcf34e1e26b1f7bbf05add89916e76acbc612e56fe95596",
         "verification/stage57-rea-ranges.json": "b4def005ea8c8693df7bab7481ba6347c78b33823b4ab9c74777e80c3a5e4ccd"
       }
+    },
+    "raid_selection_and_rea_hii": {
+      "status": "OFFLINE_TESTED",
+      "interpretation": "NEEDS_REVIEW",
+      "selection_report": "verification/stage57-raid-selection.json",
+      "rea_report": "verification/stage57-rea-hii.json",
+      "new_lifecycle_credits": 0,
+      "input_commit": "6cfe90b7ba1ee7124df19c31478ce96334dcc489",
+      "module": "PE:decoded-main:e06440",
+      "module_sha256": "7ecd71840f788b81d5b130243071da653b667fda66e2e01fef46639e52b6bde0",
+      "rea_commit": "fc6867c5145d81031fe7637a56b75e4b720f20c9",
+      "rea_source_manifest": "evidence/stage57-rea-sources.json",
+      "analysis": [
+        "docs/setup/STAGE57_RAID_SELECTION.md",
+        "docs/setup/STAGE57_REA_HII.md"
+      ],
+      "setup_notes": [
+        "S57-RAID-DISK-CHOICES",
+        "S57-RAID-PACKED-KEYS",
+        "S57-RAID-ARRAY-SIZE",
+        "S57-RAID-COMPATIBILITY",
+        "S57-RAID-RECORD-RESULT"
+      ],
+      "open_records": [
+        "U55-DYNAMIC",
+        "U55-PERSIST",
+        "U56-RAID-GATES",
+        "U56-RAID-LEVEL"
+      ],
+      "historical_hashes": "Batch 5 hashes remain scoped to the input commit for this review.",
+      "stage56_metrics_sha256": "dce71a42da07003ff4b0f5e39f47803dd9d86eaef670f722c390d0dfe463a0d4",
+      "files_sha256": {
+        "COVERAGE.json": "9bcd04f153399844ad6a00caccaa9243674df2cf4fd277bf6b7bb9bb8fc4a507",
+        "PROGRESS.md": "aa5a84e86c1e62b6bd024cbc15c531bfa22145ea7c52fb1fb432fa42bcbe46e7",
+        "README.md": "ad9ead70536069863a552105417eb7ef92c248a703ee32476f6c44be5747864d",
+        "TOOLCHAIN.lock": "3dbf52e710b2b79365210fe3bef54559b954ae7b5a050481fb82913c87b6a59d",
+        "UNKNOWN.md": "fc0e6c3e763f7a03fd5dfdd383e2533f05f3e26ad357ce9cb624389c35677524",
+        "VERIFICATION_STATUS.json": "a98490adb50bbda04d60c5e09cfbc6a2199420680b5c0cd10988d83cedb58cb8",
+        "docs/RESUME.md": "542831835ddb154607bf9a5549ecabc9e259e401d62133669edf892843a8c78b",
+        "docs/STAGE57.md": "c4b8b462d39ef20784c0b7c002a18e7dac0b252296a4983924796ef28f328627",
+        "docs/setup/STAGE57_RAID_SELECTION.md": "9dd2ea8f7cd4f908891517e35ba54086a5a44da85a8c0c5de87b722ad33ecfbe",
+        "docs/setup/STAGE57_REA_HII.md": "fd206108dad2d634943e5b55a1fe203b5585459a7549e9ffccd990ce4d7f7ed6",
+        "evidence/setup/README.md": "dee46b09812963657b2f0a246e5ef4d5dd5ab6dc9edff14eaeb608dbe31b09e4",
+        "evidence/setup/stage57/scope-reviews.json": "3bde83b47ca1a395efdff2b346e17f37a17d8610c553b56788926c7dfe0bcd95",
+        "scripts/run_recovery_checks.py": "14608699253e8a3da463facafae50c956ca9ae1f544ad76553fe6fae7f2971c4",
+        "scripts/stage57_raid_cells.py": "ca34602df0a7a3a28c983a66fa72d24fca7183b41a7be1113aac8e655eea9c45",
+        "scripts/stage57_rea_hii.mjs": "faa3a21e253d14577bd01cda15d7d7e1ebc3775adcebfe96cb27b05f92de58f5",
+        "scripts/verify_stage56_setup.py": "2e21646652ec0387cf484cf7c173e88606e1b78f6c08abc1dc08ef550af9639a",
+        "scripts/verify_stage57_raid_decisions.py": "9d10092872fefcbedfc85ff97e46900eb334baa9aaf62ddd44c38108fa86cb57",
+        "scripts/verify_stage57_raid_selection.py": "a670528129d06e9581e1ba542efdb950cb0195abfb92c5a8c06038efe16e112f",
+        "scripts/verify_stage57_rea_hii.py": "dde40f1c412f4ecd9f65acf69069320e463b8d4e30d3ecb282e9e0665172aa62",
+        "tests/test_stage57_raid_selection.py": "8cfff8f236fcee1cd4070b98977e8069e69881e4203f11dd870427908fa52bef",
+        "tests/test_stage57_rea_hii.py": "33a8b54740bb384014f9e98271a39dac39a23edabb304af707e89005d2bf2aff",
+        "verification/stage57-batch6-suite.json": "e509b672240798749641be91b4948759cb4f7e1f6e7a0eefc70efb017f339084",
+        "verification/stage57-raid-selection.json": "1dea0bcb83a38714a1e537226a224f4ae38dc225591a263f2d2ff1031c314ea8",
+        "verification/stage57-rea-hii.json": "0d15696eb0212a6164faae710f4351c9c8c12792624f1e336d1bd913cc85311b"
+      }
     }
   }
 }

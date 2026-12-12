@@ -896,6 +896,46 @@
       "new_scope_notes": 4,
       "confirmed_supported_settings_added": 0,
       "stage56_metrics_unchanged": true
+    },
+    "raid_selection_and_rea_hii": {
+      "status": "OFFLINE_TESTED",
+      "interpretation": "NEEDS_REVIEW",
+      "selection_report": "verification/stage57-raid-selection.json",
+      "rea_report": "verification/stage57-rea-hii.json",
+      "new_lifecycle_credits": 0,
+      "scope": "Catalog identities, mapped spans and bounded RAID paths. Native starts deduplicated by module and RVA.",
+      "hii": {
+        "containers": 115,
+        "packages": 186,
+        "nonidentity_packages": 14,
+        "form_packages": 41,
+        "opcodes": 19025,
+        "formsets": 41,
+        "forms": 330,
+        "varstores": 47,
+        "questions": 2339,
+        "conditions": 1852,
+        "question_condition_links": 2081,
+        "guid_occurrences": 131,
+        "raid_windows": 41,
+        "modules": 41,
+        "distinct_guids": 55
+      },
+      "stream_only_string_packages": 2,
+      "selection_windows": 41,
+      "selection_instruction_starts": 4443,
+      "instruction_starts_across_raid_reports": {
+        "previous": 7373,
+        "shared": 1386,
+        "additional": 3057,
+        "union": 10430
+      },
+      "physical_checkbox_questions": 192,
+      "shared_positions": 32,
+      "initial_selection_scan_bound": 22,
+      "new_scope_notes": 5,
+      "confirmed_supported_settings_added": 0,
+      "stage56_metrics_unchanged": true
     }
   }
 }
