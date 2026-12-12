@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline identity-gate evidence for the exact diagnostic PE. No firmware execution."""
-import hashlib, json, pathlib, re, struct, subprocess, sys
+import argparse, hashlib, json, pathlib, re, struct, subprocess
 
 PE = '04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3'
 MAIN = '6f7266ae5c789447fa0b48d1bcaaa8c3e78131abc6483c9e510986b6eee8704a'
@@ -46,13 +46,24 @@ def reference(version,three_prefix,suffix):
     return ''.join((version[0],version[1]))
 
 def main():
-    path=pathlib.Path(sys.argv[1]).resolve(); b=path.read_bytes()
-    decoded=pathlib.Path(sys.argv[2]).read_bytes()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('image', type=pathlib.Path)
+    parser.add_argument('decoded', type=pathlib.Path)
+    parser.add_argument('--llvm-library', type=pathlib.Path)
+    args = parser.parse_args()
+    path=args.image.resolve(); b=path.read_bytes()
+    decoded=args.decoded.read_bytes()
+    if args.llvm_library:
+        from setup_code_xrefs import LengthChecker
+        checker = LengthChecker(args.llvm_library.resolve(strict=True))
     need(sha(b)==PE and sha(decoded)==MAIN,'wrong input')
     reports=[]
     for a,z in RANGES:
         g=rows(path,b,a,z,['objdump','-d','-w','-Mintel'])
-        l=rows(path,b,a,z,['llvm-objdump','-d','--x86-asm-syntax=intel'])
+        if args.llvm_library:
+            l = {pc: raw for pc, (raw, _) in checker.decode_window(0x8664, b[a:z], a).items()}
+        else:
+            l=rows(path,b,a,z,['llvm-objdump','-d','--x86-asm-syntax=intel'])
         need(g==l,'disassembly disagreement')
         reports.append(dict(start=a,end=z,sha256=sha(b[a:z]),rows=len(g)))
     three=text16(b,0xdc698);suffix=text16(b,0xdc626)

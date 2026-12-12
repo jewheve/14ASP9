@@ -121,6 +121,31 @@ class LengthChecker:
             c.c_void_p, c.c_void_p, c.c_uint64, c.c_uint64, c.c_char_p, c.c_size_t]
         self.lib.LLVMDisasmInstruction.restype = c.c_size_t
         self.lib.LLVMDisasmDispose.argtypes = [c.c_void_p]
+        self.lib.LLVMDisasmDispose.restype = None
+
+    def decode_window(self, machine, code, address):
+        """Decode a complete, contiguous slice from its first byte, without GNU hints."""
+        triples = {0x8664: b"x86_64-unknown-none", 0x14c: b"i386-unknown-none"}
+        if machine not in triples or not code or address < 0:
+            raise ValueError("invalid LLVM instruction window")
+        ctx = self.lib.LLVMCreateDisasm(triples[machine], None, 0, None, None)
+        if not ctx:
+            raise ValueError("LLVM x86 disassembler unavailable")
+        rows, pos = {}, 0
+        result = c.create_string_buffer(256)
+        try:
+            while pos < len(code):
+                chunk = code[pos:pos + 15]
+                pc = address + pos
+                width = self.lib.LLVMDisasmInstruction(
+                    ctx, c.create_string_buffer(chunk), len(chunk), pc, result, len(result))
+                if not 0 < width <= len(chunk):
+                    raise ValueError(f"LLVM decode failed at {pc:#x}")
+                rows[pc] = (chunk[:width], result.value.decode("ascii").strip().lower())
+                pos += width
+        finally:
+            self.lib.LLVMDisasmDispose(ctx)
+        return rows
 
     def widths(self, module, binary, ranges):
         triple = b"x86_64-unknown-none" if module["machine"] == 0x8664 else b"i386-unknown-none"

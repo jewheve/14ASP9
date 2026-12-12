@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline, exact-hash fan read callback test. Only audited local slice runs."""
-import hashlib, json, pathlib, platform, re, subprocess, sys, tempfile
+import argparse, hashlib, json, pathlib, platform, re, subprocess, tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 PE='04dfac7b59b3e1b8a4c3a5ba64aa0e3b961aa588274b57329925da8ea96583b3'
 SLICE='1d9394292e0b69ec2771922b851663b5cca1d531fe3b4c2a186765abc15e95ff'
@@ -22,11 +22,23 @@ def rows(path,raw,a,z,cmd):
 
 def main():
     require(platform.system()=='Linux' and platform.machine()=='x86_64','x86-64 Linux required')
-    path=pathlib.Path(sys.argv[1]).resolve();b=path.read_bytes();require(sha(b)==PE,'wrong PE')
+    parser = argparse.ArgumentParser()
+    parser.add_argument('image', type=pathlib.Path)
+    parser.add_argument('--llvm-library', type=pathlib.Path)
+    args = parser.parse_args()
+    path=args.image.resolve();b=path.read_bytes();require(sha(b)==PE,'wrong PE')
+    if args.llvm_library:
+        from setup_code_xrefs import LengthChecker
+        checker = LengthChecker(args.llvm_library.resolve(strict=True))
     code=b[0x49e2b:0x49f46];require(sha(code)==SLICE,'wrong slice')
     rec=[]
     for a,z in RANGES:
-        g=rows(path,b,a,z,['objdump','-d','-w','-Mintel']);l=rows(path,b,a,z,['llvm-objdump','-d','--x86-asm-syntax=intel']);require(g==l,'engine boundary mismatch')
+        g=rows(path,b,a,z,['objdump','-d','-w','-Mintel'])
+        if args.llvm_library:
+            l = {pc: raw for pc, (raw, _) in checker.decode_window(0x8664, b[a:z], a).items()}
+        else:
+            l=rows(path,b,a,z,['llvm-objdump','-d','--x86-asm-syntax=intel'])
+        require(g==l,'engine boundary mismatch')
         rec.append(dict(start=a,end=z,sha256=sha(b[a:z]),matched_instruction_rows=len(g)))
     results=[]
     with tempfile.TemporaryDirectory() as t:

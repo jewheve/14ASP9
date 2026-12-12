@@ -32,6 +32,8 @@ def main():
                       "stage56-headless", "stage56-rea-ghidra-scripts")
     for opt in optional_paths:
         p.add_argument("--" + opt, type=Path)
+    p.add_argument("--legacy-llvm-library", type=Path,
+                   help="use a trusted LLVM shared library for Stage 8/11/12/13 instruction checks")
     p.add_argument("--ghidra-tsv-sha256")
     p.add_argument("--audited-native", action="store_true")
     p.add_argument("--only", nargs="+")
@@ -50,8 +52,12 @@ def main():
         if getattr(a, opt) is not None:
             setattr(a, opt, getattr(a, opt).resolve())
     tasks = {}
+    legacy = (["--llvm-library", a.legacy_llvm_library.resolve(strict=True)]
+              if a.legacy_llvm_library else [])
 
     def task(name, script, args, missing=(), expected=None, outputs=()):
+        if name in {"stage8-models", "stage11-fan", "stage12-native", "stage13-gate"}:
+            args = args + legacy
         tasks[name] = (script, args, missing, expected, outputs)
 
     task("source-tree", "check_source_tree.py", [inv, fd])
@@ -189,6 +195,8 @@ def main():
         print(name, results[name]["status"], flush=True)
     summary = {"audited_native_enabled": a.audited_native, "checks": results,
                "scope": "offline selected regression checks, not whole-firmware equivalence"}
+    if legacy:
+        summary["legacy_llvm_library_sha256"] = digest(legacy[1])
     (out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     bad = {"FAIL", "SKIPPED", "NOT_SELECTED"} if a.require_all else {"FAIL"}
     return int(any(row["status"] in bad for row in results.values()))

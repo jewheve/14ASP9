@@ -3,8 +3,9 @@
 Uses GNU and LLVM disassembly for byte boundaries; not a general CPU emulator.
 No instructions or calls from the input are executed on the host CPU.
 """
+import argparse
 import ctypes as C
-import hashlib, itertools, json, pathlib, re, subprocess, sys
+import hashlib, itertools, json, pathlib, re, subprocess
 
 BASE=0x09ba2ec0
 START,END=BASE+0x4c9,BASE+0x572
@@ -14,14 +15,14 @@ BUF,STACK=0x1000,0x8000
 STOP=0xdeadbeef
 
 def sha(b): return hashlib.sha256(b).hexdigest()
-def get_code(path):
+def get_code(path, llvm_library=None):
     b=path.read_bytes()
     if sha(b)!='0447e64d0c688aecc1f324603f92610a7c5910f72c529924d56bb6bb6f2b0c01' or sha(b[0x4c9:0x572])!='cb9756d0cd45e99f186d49a01b44cfac473819970f69a696986f86d6d6113825':
         raise ValueError('unexpected module')
     common=[f'--start-address={START}',f'--stop-address={END}']
     cmds=[['objdump','-d','-Mintel',*common,str(path)],['llvm-objdump','-d','--x86-asm-syntax=intel',*common,str(path)]]
     parsed=[]
-    for cmd in cmds:
+    for cmd in cmds[:1] if llvm_library else cmds:
         text=subprocess.run(cmd,check=True,capture_output=True,text=True,timeout=10).stdout
         rows={}
         for line in text.splitlines():
@@ -30,6 +31,10 @@ def get_code(path):
             va=int(m[1],16);raw=bytes.fromhex(m[2]);asm=m[3].split('#')[0].strip().lower()
             rows[va]=(raw,asm)
         parsed.append(rows)
+    if llvm_library:
+        from setup_code_xrefs import LengthChecker
+        checker = LengthChecker(llvm_library.resolve(strict=True))
+        parsed.append(checker.decode_window(0x14c, b[START-BASE:END-BASE], START))
     if {k:v[0] for k,v in parsed[0].items()}!={k:v[0] for k,v in parsed[1].items()}:raise ValueError('disassembly boundary mismatch')
     p=START;rows=parsed[0];out={}
     while p<END:
@@ -134,8 +139,13 @@ class CPU:
         raise ValueError('instruction budget exhausted')
 
 def main():
-    code=get_code(pathlib.Path(sys.argv[1]))
-    lib=C.CDLL(str(pathlib.Path(sys.argv[2]).resolve()))
+    parser = argparse.ArgumentParser()
+    parser.add_argument('image', type=pathlib.Path)
+    parser.add_argument('model', type=pathlib.Path)
+    parser.add_argument('--llvm-library', type=pathlib.Path)
+    args = parser.parse_args()
+    code = get_code(args.image, args.llvm_library)
+    lib=C.CDLL(str(args.model.resolve()))
     R=C.CFUNCTYPE(C.c_uint8,C.c_void_p,C.c_uint32,C.POINTER(C.c_uint32))
     P=C.CFUNCTYPE(None,C.c_void_p,C.c_uint32,C.POINTER(C.c_uint32))
     f=lib.spd_read_model;f.argtypes=[C.c_uint8,C.POINTER(C.c_uint8),C.c_void_p,R,P];f.restype=C.c_uint32

@@ -5,7 +5,9 @@ ROOT=pathlib.Path(__file__).resolve().parents[1]
 
 def sha(b):return hashlib.sha256(b).hexdigest()
 def main():
-    p=argparse.ArgumentParser();p.add_argument('prepared',type=pathlib.Path);p.add_argument('output',type=pathlib.Path);p.add_argument('--z3-library',required=True,type=pathlib.Path);p.add_argument('--audited-native',action='store_true',help='also execute only the hash-pinned leaf slices used in stage 2/4; never load entire firmware');a=p.parse_args()
+    p=argparse.ArgumentParser();p.add_argument('prepared',type=pathlib.Path);p.add_argument('output',type=pathlib.Path);p.add_argument('--z3-library',required=True,type=pathlib.Path);p.add_argument('--audited-native',action='store_true',help='also execute only the hash-pinned leaf slices used in stage 2/4; never load entire firmware')
+    p.add_argument('--llvm-library', type=pathlib.Path)
+    a=p.parse_args()
     prepared=a.prepared.resolve();out=a.output.resolve();out.mkdir(exist_ok=False)
     def pe(h):
         f=prepared/'inventory'/'local-only'/'pe'/(h+'.efi')
@@ -27,7 +29,10 @@ def main():
             for tag,flags in [('O2',['-O2']),('ubsan',['-O0','-fsanitize=undefined','-fno-sanitize-recover=all'])]:
                 lib=pathlib.Path(t)/(name+'-'+tag+'.so')
                 subprocess.run(['cc','-Wall','-Wextra','-Werror','-shared','-fPIC',*flags,str(ROOT/'recovered'/source),'-o',str(lib)],check=True,timeout=30)
-                outputs.append(run(name+'-'+tag,script,*args,lib,*([z] if name=='guid-equal' else [])))
+                extra = [z] if name == 'guid-equal' else []
+                if name == 'spd-read' and a.llvm_library:
+                    extra = ['--llvm-library', a.llvm_library.resolve(strict=True)]
+                outputs.append(run(name+'-'+tag,script,*args,lib,*extra))
             if outputs[0]!=outputs[1]:raise ValueError('model build reports differ: '+name)
     if a.audited_native:
         run('x64-memory-native','differential.py',ram)
